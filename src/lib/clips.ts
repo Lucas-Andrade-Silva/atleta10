@@ -62,6 +62,22 @@ export const CLIPS: Record<string, Clip> = {
   "b-deslize-bracos": { id: "HHFzW6lhjmM", start: 48, end: 70, channel: "Beijing Falcons Basketball", title: "Defensive stance and defensive slides in basketball" },
   "b-tornozelo": { id: "CRgmHELYh3A", start: 0, end: 20, channel: "Alex McBrairty", title: "Knee to Wall Ankle Mobilization" },
   "b-drible-60": { id: "_GL9QJmvTys", start: 4, end: 30, channel: "Billy Clapper Basketball", title: "Pound-Pound/Cross-Cross" },
+  // Nível 3
+  "v-toque-alto-baixo": { id: "WV_bWjWIaxM", start: 216, end: 240, channel: "Sarah Pavan Volleyball", title: "Solo Volleyball Setting Drills To Try At Home" },
+  "v-toque-manchete": { id: "lyhSBEofxgQ", start: 22, end: 42, channel: "The Art of Coaching Volleyball", title: "At Home Drills - Wall Pass-Set (Advanced)" },
+  "v-ataque-lancado": { id: "Zu4XNT40wgI", start: 16, end: 36, channel: "Elevate Yourself", title: "3 Hitting Drills With No Net" },
+  "v-bloqueio-deslocamento": { id: "EguJRcQMs6g", start: 72, end: 92, channel: "Union Volleyball Academy", title: "Quick Volleyball Tutorial: How to Swing Block (Footwork)" },
+  "v-defesa-lateral": { id: "z8ylX1Sn-vk", start: 24, end: 44, channel: "Volleyball Drills TV", title: "Beginner Volleyball Passing Drill: Shuffle Passing" },
+  "v-equilibrio": { id: "Z9_ThjKQyOg", start: 22, end: 38, channel: "Children's Hospital Colorado", title: "Exercises with an Athletic Trainer: Single Leg Balance" },
+  "v-toque-60": { id: "WV_bWjWIaxM", start: 134, end: 160, channel: "Sarah Pavan Volleyball", title: "Solo Volleyball Setting Drills To Try At Home" },
+  "b-t-drill": { id: "f5a8JA-O75s", start: 2, end: 24, channel: "Jeff Dube", title: "T-Drill - Agility Exercise" },
+  "b-saltos-continuos": { id: "j0nl5dWuqN4", start: 2, end: 26, channel: "Runna", title: "Pogo Jumps Tutorial" },
+  "b-passe-cabeca": { id: "68uxXbiHOp4", start: 185, end: 212, channel: "Squatch Sports", title: "Passing Perfection: Master Chest, Bounce, and Overhead Passes" },
+  "b-bandeja-esq": { id: "9I9J1yRpgnA", start: 38, end: 60, channel: "AvcssBasketball", title: "The Basic Steps of Lay Ups (Left Side) for Youth Basketball" },
+  "b-rebote-saida": { id: "wYZiZ7zFqds", start: 16, end: 40, channel: "PlaySportsTV", title: "Rebounding and the Outlet Pass: Basketball Rebounding" },
+  "b-contestacao": { id: "2TpUQ_ByjTo", start: 46, end: 70, channel: "Matt Hackenberg", title: "Closeout & Contest Drill for High-Intensity Defense" },
+  "b-equilibrio": { id: "Z9_ThjKQyOg", start: 58, end: 74, channel: "Children's Hospital Colorado", title: "Exercises with an Athletic Trainer: Single Leg Balance" },
+  "b-arremessos-60": { id: "Iz2Cgh61PoU", start: 8, end: 34, channel: "Noah Basketball", title: "Rapid Fire Basketball Shooting Drill" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
