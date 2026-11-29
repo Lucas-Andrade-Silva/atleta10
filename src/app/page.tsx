@@ -3,12 +3,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { Lightning, CoinVertical, Timer } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
-import { CoachArt, MediaOrArt } from "@/components/exercise-media";
+import { CoachArt } from "@/components/exercise-media";
 import { YouTubeClip } from "@/components/youtube-clip";
-import { clipFor, groupClip } from "@/lib/clips";
+import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, bestScores, dailyMission, exercisesOf, groupsFor, isUnlocked, sportsOf, type Sport,
+  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, exercisesOf, groupsFor, isUnlocked, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { useAuth, type Profile } from "@/lib/auth";
 
@@ -66,7 +66,7 @@ function Home({ profile }: { profile: Profile }) {
           const open = list.filter(e => isUnlocked(e, best)).length;
           return (
             <Link key={g.id} href={`/treinos/${g.id}`} className="group-card">
-              <MediaOrArt clip={groupClip(g.id)} groupId={g.id} />
+              <img className="media-fill" src={categoryPhoto(g.id)} alt="" loading="lazy" decoding="async" />
               <span className="group-count">{open}/{list.length} níveis</span>
               <h3>{g.title}</h3>
               <p>{g.tagline}</p>

@@ -768,3 +768,17 @@ export const BADGES = [
   { id: "allgroups", title: "Atleta completo", hint: "Treine em todas as trilhas do seu esporte" },
   { id: "track", title: "Trilha completa", hint: "Libere o último nível de uma trilha" },
 ];
+
+/**
+ * Foto de capa de cada categoria: banco gratuito Pexels (licença Pexels, uso livre,
+ * sem atribuição obrigatória). Número = id da foto em pexels.com/photo/<id>.
+ */
+export const CATEGORY_PHOTO_SOURCE: Record<string, number> = {
+  "v-impulsao": 15741339, "v-agilidade": 6203501, "v-explosao": 7688862, "v-toque": 6180428,
+  "v-manchete": 15149190, "v-saque": 6203671, "v-cortada": 6203515, "v-bloqueios": 6180408,
+  "v-defesa": 6203648, "v-preparo": 3768901, "v-resistencia": 5961848,
+  "b-impulsao": 5274824, "b-agilidade": 8337486, "b-explosao": 1552248, "b-drible": 13620960,
+  "b-passe": 20615481, "b-arremesso": 1905009, "b-finalizacao": 5274485, "b-rebote": 5274822,
+  "b-defesa": 5274994, "b-preparo": 2247179, "b-resistencia": 27948294,
+};
+export const categoryPhoto = (groupId: string) => `/categorias/${groupId}.webp`;
