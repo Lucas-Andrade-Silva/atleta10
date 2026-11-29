@@ -78,6 +78,25 @@ export const CLIPS: Record<string, Clip> = {
   "b-contestacao": { id: "2TpUQ_ByjTo", start: 46, end: 70, channel: "Matt Hackenberg", title: "Closeout & Contest Drill for High-Intensity Defense" },
   "b-equilibrio": { id: "Z9_ThjKQyOg", start: 58, end: 74, channel: "Children's Hospital Colorado", title: "Exercises with an Athletic Trainer: Single Leg Balance" },
   "b-arremessos-60": { id: "Iz2Cgh61PoU", start: 8, end: 34, channel: "Noah Basketball", title: "Rapid Fire Basketball Shooting Drill" },
+  // Nível 4
+  "v-ataque-2p": { id: "-qmSO3SyBkA", start: 15, end: 45, channel: "Stork Hsu", title: "2 Steps Spike Approach" },
+  "v-deslocamento-m": { id: "MqOQGvTBKYc", start: 18, end: 40, channel: "Front Range Volleyball Club", title: "Penn St Volleyball Defensive Movement Drill" },
+  "v-salto-lateral": { id: "S1aRerlNobs", start: 5, end: 22, channel: "Horton Barbell", title: "Line Hops - Side to Side (Exercise Library)" },
+  "v-toque-deslocamento": { id: "EXsMFJa-AEM", start: 66, end: 90, channel: "The Art of Coaching Volleyball", title: "Emily Hiza - Volleyball Setter Footwork" },
+  "v-manchete-deslocamento": { id: "z8ylX1Sn-vk", start: 50, end: 72, channel: "Volleyball Drills TV", title: "Beginner Volleyball Passing Drill" },
+  "v-saque-viagem": { id: "fGSgD2k-NEU", start: 86, end: 104, channel: "Elevate Yourself", title: "Jump Serve Technique Volleyball Tutorial 2.0" },
+  "v-ataque-direcao": { id: "kvPpqWZVpKM", start: 16, end: 32, channel: "Mitch Sterkenburg", title: "How To Hit Line and Cross in Volleyball" },
+  "v-bloqueio-duplo": { id: "YuBjZeYRLF8", start: 78, end: 104, channel: "International Volleyball Academy", title: "Form a Solid Block (Double and Triple Block)" },
+  "v-mergulho": { id: "qdW_fKLPxgM", start: 66, end: 82, channel: "Elevate Yourself", title: "How to Roll (Volleyball Dive)" },
+  "v-aterrissagem": { id: "ORF7BS3ewQo", start: 28, end: 44, channel: "FAQ Fitness Podcast", title: "How to land properly during jumping exercises" },
+  "b-salto-2p": { id: "dllhCH2pSnc", start: 18, end: 36, channel: "Simple Speed Coach", title: "Quick Step to Approach Jump (Gather Jump)" },
+  "b-closeout": { id: "eXgB-4ZKLGI", start: 38, end: 56, channel: "PGC Coaching", title: "Defensive Close Out Basketball Drills" },
+  "b-salto-unipodal": { id: "7xuL1e_DkgU", start: 1, end: 10, channel: "Brandon Smitley", title: "Single Leg Hops (In-Place)" },
+  "b-passe-drible": { id: "xQFz3xv-tHo", start: 14, end: 30, channel: "DICK'S Sporting Goods", title: "Basketball Fundamentals: Push Pass" },
+  "b-media": { id: "-Vkf21gNQpQ", start: 66, end: 82, channel: "THINCPRO Basketball", title: "How to: Shoot A Basketball Perfectly (Mid Range)" },
+  "b-reversa": { id: "IGcalXmWUwA", start: 66, end: 84, channel: "iSportdotcom", title: "How to Shoot a Reverse Lay Up" },
+  "b-recuperacao": { id: "BOxdd58MGUg", start: 8, end: 28, channel: "STACK Basketball Training", title: "Sprint and Recover Defensive Drill" },
+  "b-aterrissagem": { id: "lCxMeAhj8A0", start: 58, end: 76, channel: "Hospital for Special Surgery", title: "ACL Injury Prevention: Jumping and Landing Technique" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
