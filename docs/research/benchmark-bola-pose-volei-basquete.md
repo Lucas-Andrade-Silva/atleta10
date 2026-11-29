@@ -1,6 +1,6 @@
 # Benchmark de visão computacional: bola e pose em vôlei e basquete
 
-> MOVA Brasil, Hack Brasil 2026. Medido em 28/11/2026 numa RTX 3050 Laptop (6 GB).
+> Atleta10 (antigo MOVA Brasil), Hack Brasil 2026. Medido em 28/11/2026 numa RTX 3050 Laptop (6 GB).
 > Cenário pedido: quadra, câmera fixa, vídeo na horizontal.
 > Pesquisa que motivou este teste: [cv-modelos-volei-basquete.md](cv-modelos-volei-basquete.md).
 > Scripts, tabelas brutas e patches do WASB: [cv-benchmark/](cv-benchmark/).
@@ -83,9 +83,9 @@ Cada imagem do DeepSport virou um clipe de 3 quadros [t0, t0, t0+40 ms], porque 
 - O DeepBall usa **um quadro só**, então a falta do terceiro quadro não explica o resultado dele.
 - A projeção do gabarito foi conferida visualmente (bola e pés caem certos na imagem).
 
-**Conclusão:** os pesos de basquete foram treinados em transmissão da NBA (câmera lateral, 16:9) e não transferem para uma câmera fixa alta de outro ginásio. Isso é diferente do vôlei, onde treino e teste vêm do mesmo tipo de vídeo. **Não testamos** o cenário real do MOVA (celular no tripé, perto da quadra, bola grande na imagem), onde um detector genérico tende a ir melhor que aqui.
+**Conclusão:** os pesos de basquete foram treinados em transmissão da NBA (câmera lateral, 16:9) e não transferem para uma câmera fixa alta de outro ginásio. Isso é diferente do vôlei, onde treino e teste vêm do mesmo tipo de vídeo. **Não testamos** o cenário real do Atleta10 (celular no tripé, perto da quadra, bola grande na imagem), onde um detector genérico tende a ir melhor que aqui.
 
-### 3.1 Basquete no cenário do MOVA: vídeo amador, câmera fixa, um atleta
+### 3.1 Basquete no cenário do Atleta10: vídeo amador, câmera fixa, um atleta
 
 Teste feito depois, em 28/11. Usei o vídeo `video_test_5.mp4` do repositório
 [avishah3/AI-Basketball-Shot-Detection-Tracker](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker):
@@ -112,7 +112,7 @@ O recall abaixo é um **limite aproximado**: a referência favorece o YOLO11x po
 Folhas de auditoria: [img/](cv-benchmark/img/).
 
 **Leitura:**
-- **No cenário do MOVA a bola de basquete é grande na imagem, e detectores de quadro único funcionam bem**, ao contrário da câmera alta de arena do DeepSport. O YOLO11x genérico e o YOLO26m ajustado para basquete acham a bola em ~85% dos quadros da referência.
+- **No cenário do Atleta10 a bola de basquete é grande na imagem, e detectores de quadro único funcionam bem**, ao contrário da câmera alta de arena do DeepSport. O YOLO11x genérico e o YOLO26m ajustado para basquete acham a bola em ~85% dos quadros da referência.
 - Os modelos temporais (WASB) não ajudam aqui. Os pesos de basquete vêm de transmissão da NBA e os de vôlei não servem para basquete.
 - Os erros que sobram são **objetos fixos** (placa na parede, aro, rede) e **a cabeça do atleta**. Os dois casos são fáceis de filtrar: objeto que não se move com a câmera fixa, e candidato colado à cabeça na pose.
 - **Licença:** a Ultralytics afirma que modelos treinados com a biblioteca dela ficam sob AGPL-3.0, então o rótulo "MIT" do card do YOLO26m é questionável. Para o produto, o caminho limpo é treinar um **RF-DETR (Apache 2.0)**, usando o YOLO11x e o YOLO26m só como **rotuladores automáticos** dos nossos vídeos, com revisão humana.
@@ -151,7 +151,7 @@ Cenário de um atleta: recorte em volta de cada jogador anotado, e o modelo esco
 
 ## 6. Limites deste teste
 
-- **Os dados são de transmissão e de câmera de arena, não de celular.** Mostram qual modelo generaliza, mas não substituem um teste com vídeo do próprio MOVA.
+- **Os dados são de transmissão e de câmera de arena, não de celular.** Mostram qual modelo generaliza, mas não substituem um teste com vídeo do próprio Atleta10.
 - **No basquete, os modelos temporais rodaram com 2 quadros reais em vez de 3.** O diagnóstico com modelos de quadro único indica que isso não muda a conclusão.
 - **Vôlei:** 128 de 1.337 clipes de teste, ou ~10%. A ordem entre os modelos é estável, mas os números absolutos têm margem.
 - **O FPS é de uma GPU de notebook e não vale para o celular.** No aparelho só foi medido o MediaPipe em CPU de PC.

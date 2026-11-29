@@ -1,6 +1,6 @@
 # Visão computacional para vôlei e basquete pelo celular: pesquisa de modelos
 
-> MOVA Brasil, Hack Brasil 2026, trilha Saúde & bem-estar. Pesquisa feita em 28/11/2026.
+> Atleta10 (antigo MOVA Brasil), Hack Brasil 2026, trilha Saúde & bem-estar. Pesquisa feita em 28/11/2026.
 > Escopo: medir movimentos de atletas amadores em vídeo de celular (Android de entrada), com modelos especializados por esporte e por exercício e um roteador entre eles.
 
 ## Como ler este documento
@@ -36,7 +36,7 @@
 | **RF-DETR Keypoint** (preview, jun/2026) | 17 COCO, **sem pés** | 71,8 AP COCO [6] | 9,8 ms a 576×576 [6] | T4, TensorRT FP16 [6] | Apache 2.0 [6] | Não testado; contagem de parâmetros diverge entre docs e README (126,4M × 40,7M) [6] |
 | **Sapiens** (Meta) 0,3B–2B | 308 (corpo, mãos, pés, rosto) [9] | — | — | GPU | **CC BY-NC 4.0** (não comercial) [9] | Não |
 
-### 2.2 Leitura para o MOVA
+### 2.2 Leitura para o Atleta10
 
 - **Pés importam.** O tempo de voo depende de detectar o instante em que o pé sai e volta ao chão. Sem calcanhar e ponta do pé (COCO-17), o sinal mais próximo é o tornozelo, que é mais ruidoso. O RF-DETR, o MoveNet e o YOLO-pose são COCO-17. O MediaPipe, o RTMW, as variantes Halpe-26 do RTMPose e o Sapiens têm pés.
 - **Android de entrada.** O único dado de celular "fraco" é o do MediaPipe legado num Pixel 3, de 2018 (lite ~20 ms) [2]. O RTMPose-s faz 70+ FPS num Snapdragon 865 [3], que é topo de linha de 2020, não de entrada. Os números do Qualcomm AI Hub (ex.: RTMPose 1,9 ms na NPU de um Galaxy S23 [23]) **não** valem para um navegador num aparelho de entrada.
@@ -104,7 +104,7 @@ O README da branch `teste/tracknet-bola` documenta o sintoma: com pesos de badmi
 | **MultiSports** [39] | Vôlei, basquete e outros | Ações com localização espaço-temporal e definições de início e fim (ex.: saque, bloqueio) [39] | Não conferida [NV] | Útil como **guia de rotulagem** |
 | **SpaceJam** [40] | Basquete | 10 ações (drible, bandeja, toco, enterrada…) + pose estimada [40] | Não conferida [NV] | Bom para modelos de esqueleto |
 | **NPU RGB+D** [40] | Basquete | 2.169 vídeos, 12 ações, 10 jogadores profissionais, RGB + profundidade + esqueleto, 5 ângulos [40] | Não conferida [NV] | Ângulos variados ajudam na câmera de celular |
-| **MultiSubjects** [41] | Basquete amador | Vídeo + esqueleto; drible, bandeja, arremesso [41] | Não conferida [NV] | O mais próximo do público do MOVA |
+| **MultiSubjects** [41] | Basquete amador | Vídeo + esqueleto; drible, bandeja, arremesso [41] | Não conferida [NV] | O mais próximo do público do Atleta10 |
 | Roboflow *volleyball actions* [42] | Vôlei | Imagens com attack, block, defense, serve, set, ball [42] | Varia por projeto [NV] | Rótulo por imagem, sem temporalidade |
 
 Não encontrei dataset público de vôlei com esqueleto rotulado para os cinco fundamentos (toque, manchete, ataque, saque, bloqueio) filmados de perto. Um levantamento de 2022 confirma que os datasets de vôlei são poucos e pequenos [43].
@@ -112,7 +112,7 @@ Não encontrei dataset público de vôlei com esqueleto rotulado para os cinco f
 ### 4.2 Modelos
 
 - **Esqueleto primeiro.** Classificar sequências de keypoints (ST-GCN, ST-GCN++, PoseC3D) é leve e não depende da aparência. PoseC3D é estado da arte em 5 de 6 benchmarks de esqueleto [44], mas usa CNN 3D e é bem mais lento que as GCNs [45]. O PYSKL tem licença Apache 2 [45].
-- **Para o MOVA, regras sobre pose + bola cobrem o MVP.** Cada exercício é guiado: o app sabe qual fundamento o usuário deve fazer. Então o problema vira *contar e pontuar*, não *classificar entre N classes*. Exemplos: drible = bola oscilando entre a mão e o chão; manchete = contato da bola abaixo da linha do quadril com os braços estendidos; toque = contato acima da cabeça com as duas mãos. Um classificador (ST-GCN++) entra depois, treinado com dados próprios.
+- **Para o Atleta10, regras sobre pose + bola cobrem o MVP.** Cada exercício é guiado: o app sabe qual fundamento o usuário deve fazer. Então o problema vira *contar e pontuar*, não *classificar entre N classes*. Exemplos: drible = bola oscilando entre a mão e o chão; manchete = contato da bola abaixo da linha do quadril com os braços estendidos; toque = contato acima da cabeça com as duas mãos. Um classificador (ST-GCN++) entra depois, treinado com dados próprios.
 
 ---
 
@@ -197,7 +197,7 @@ Tabela do roteador (exemplo de configuração; os modelos marcados com * ainda p
 | R6 | **Dados sintéticos na demo pública** (exigência do regulamento) | Desclassificação se aparecer vídeo real de terceiros | Usar avatares/vídeos sintéticos ou do próprio time com consentimento; nunca clipes do Volleyball Dataset nem do YouTube na demo |
 | R7 | **Datasets acadêmicos são de transmissão de TV**, não de celular amador | Queda de desempenho fora do domínio | Fine-tuning com vídeo próprio |
 | R8 | **Preprints não revisados** (TrackNetV5, Volley3D, RF-DETR Keypoint em preview) | Números podem mudar | Tratar como direção, não como base de afirmação no pitch |
-| R9 | **Diferença de keypoints** entre aparelho (MediaPipe 33) e servidor (COCO-17/WholeBody 133) | Regras quebram ao trocar de modelo | Camada de mapeamento para um esqueleto canônico do MOVA |
+| R9 | **Diferença de keypoints** entre aparelho (MediaPipe 33) e servidor (COCO-17/WholeBody 133) | Regras quebram ao trocar de modelo | Camada de mapeamento para um esqueleto canônico do Atleta10 |
 
 ---
 
