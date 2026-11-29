@@ -8,6 +8,7 @@ import LeagueBadge from "@/components/league-badge";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
   BADGES, EXERCISES, GOAL_LABEL, GROUPS, LEAGUE_TIERS, POSITIONS, SKILLS, SPACE_LABEL, SPORT_LABEL,
+  bestScores, exercisesOf, isUnlocked,
   WEEKLY_LABEL, YEARS_LABEL, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { currentStreak, practiceDays, useAuth, type Activity, type Profile } from "@/lib/auth";
@@ -96,6 +97,10 @@ function Overview({ profile }: { profile: Profile }) {
     mission: false,
     allgroups: sportGroups.length > 0 && sportGroups.every(g =>
       activities.some(a => a.passed && EXERCISES.find(e => e.id === a.exercise_id)?.group === g.id)),
+    track: sportGroups.some(g => {
+      const list = exercisesOf(g.id);
+      return list.length > 1 && isUnlocked(list[list.length - 1], bestScores(activities));
+    }),
   };
 
   return (
