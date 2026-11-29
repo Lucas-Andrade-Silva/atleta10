@@ -12,7 +12,8 @@ from core.schema import TrackingResult, SOURCE_INTERPOLATED, SOURCE_INPAINT
 # Cor por fonte (BGR)
 SOURCE_COLORS = {
     "tracknet": (0, 255, 255),      # amarelo
-    "vballnet": (0, 255, 255),      # amarelo (modelo principal)
+    "vballnet": (0, 255, 255),      # amarelo
+    "wasb": (0, 255, 255),          # amarelo (modelo principal do vôlei)
     "yolo": (0, 200, 0),            # verde
     "color_shape": (255, 160, 0),   # azul-laranja
     "inpaintnet": (200, 0, 200),    # magenta = estimado

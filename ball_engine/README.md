@@ -1,9 +1,20 @@
-# Ball Engine — rastreamento de bola (VballNet / TrackNetV3 + fallback)
+# Ball Engine — rastreamento de bola (WASB / VballNet / TrackNetV3 + fallback)
 
 Motor de detecção e rastreamento de bola para vôlei e basquete,
 núcleo do módulo "medidas com bola" do MOVA.
 
 **Branch:** `teste/tracknet-bola` — validação da tecnologia.
+
+## Modelo padrão por esporte (2026-11-28)
+
+| Esporte | Modelo padrão | Por quê |
+|---|---|---|
+| Vôlei | **WASB** (pesos de vôlei) | Benchmark com 4.992 quadros de vôlei de quadra, câmera lateral fixa: F1 0,955 a 10 px (passo 3) contra 0,481 do VballNet V1b |
+| Basquete | VballNet (inalterado) | Nenhum peso pronto de basquete transferiu para câmera fixa de outro ginásio (WASB-NBA: 1/136). Falta testar com vídeo próprio |
+
+Detalhes, tabelas e limites: `docs/research/benchmark-bola-pose-volei-basquete.md`
+(branch `docs/pesquisa-cv-volei-basquete`). As seções abaixo sobre VballNet
+registram a validação anterior, em vôlei de praia e Shorts verticais.
 
 ## Status validado (2026-11-20)
 
@@ -90,7 +101,16 @@ curl -L -o ball_engine/models/vballnet/VballNetGridV1b_seq9_grayscale_20260319_1
   https://raw.githubusercontent.com/asigatchov/vball-net-pytorch/main/models/VballNetGridV1b_seq9_grayscale_20260319_193937.onnx
 ```
 
-Sem esses pesos (ou sem `onnxruntime`), o padrão volta a ser o TrackNetV3.
+Pesos do WASB para vôlei (padrão do vôlei; não versionados, ~6 MB, MIT —
+[nttcom/WASB-SBDT](https://github.com/nttcom/WASB-SBDT)):
+
+```bash
+mkdir -p ball_engine/models/wasb
+gdown 1M9y4wPJqLc0K-z-Bo5DP8Ft5XwJuLqIS -O ball_engine/models/wasb/wasb_volleyball_best.pth.tar
+```
+
+Sem os pesos do WASB, o vôlei volta para o VballNet; sem os do VballNet (ou
+sem `onnxruntime`), o padrão volta a ser o TrackNetV3.
 O InpaintNet usa o checkpoint do TrackNetV3 com qualquer modelo.
 
 O fallback YOLO baixa `yolov8n.pt` automaticamente no primeiro uso.
@@ -102,7 +122,7 @@ CLI:
 ```bash
 cd ball_engine
 python run_pipeline.py --video data/videos/volley_beach.mp4 \
-    --sport volleyball --start 0 --end 6 [--ball-model vballnet|tracknet|none]
+    --sport volleyball --start 0 --end 6 [--ball-model wasb|vballnet|tracknet|none]
 ```
 
 Interface:
@@ -119,7 +139,8 @@ Saídas: `data/results/*.json|csv` (estrutura por frame com
 ```
 core/video_processor.py   leitura de vídeo, metadados, timestamps reais
 core/background.py        recortes (Canvas), cortes de cena, fundo por tomada
-core/vballnet_detector.py VballNet (ONNX, grade) em streaming — padrão
+core/wasb_detector.py     WASB (HRNet, 3 quadros) em streaming — padrão do vôlei
+core/vballnet_detector.py VballNet (ONNX, grade) em streaming — padrão do basquete
 core/tracknet_detector.py TrackNetV3 em streaming (ensemble temporal) + InpaintNet
 core/trajectory_filter.py escolha de blob, outliers, previsão de posição
 core/fallback_detector.py YOLO 'sports ball' + heurística cor/forma (com ROI)
@@ -129,13 +150,15 @@ core/pipeline.py          ponta a ponta + exports
 visualization/            overlay de trajetória no vídeo
 tests/                    testes unitários (pytest)
 models/tracknet_v3_repo/  código vendored de qaz812345/TrackNetV3
+models/wasb_repo/         hrnet.py vendored de nttcom/WASB-SBDT (MIT)
 ```
 
 Fluxo por trecho (o vídeo é lido em streaming, nunca inteiro em RAM):
 
 0. **Análise da tomada**: cortes de cena, câmera fixa ou em movimento,
    fundo mediano. Cada tomada é processada separadamente.
-1. **Modelo de bola** gera candidatos por frame: VballNet (até 3
+1. **Modelo de bola** gera candidatos por frame: WASB (blobs do heatmap
+   ≥ 0,5, centro ponderado, janelas de 3 quadros), VballNet (até 3
    células por recorte com conf ≥ 0,7) ou TrackNetV3 (blobs do heatmap,
    centroide subpixel). Vídeo fora de 16:9 vira recortes sobrepostos.
 2. **Filtro de trajetória**: entre blobs, fica o coerente com os
@@ -148,7 +171,7 @@ Fluxo por trecho (o vídeo é lido em streaming, nunca inteiro em RAM):
    fixa (usa também os pontos do fallback); depois interpolação de gaps
    de até 2 frames que não atravessem corte.
 
-Cada posição carrega `source` (`vballnet`/`tracknet`/`yolo`/`color_shape`) ou
+Cada posição carrega `source` (`wasb`/`vballnet`/`tracknet`/`yolo`/`color_shape`) ou
 `estimated` (`inpaintnet`/`interpolated`) — posições estimadas nunca
 são contadas como detecção.
 

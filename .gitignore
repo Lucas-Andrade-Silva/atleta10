@@ -17,3 +17,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 nul
+
+# Pesos do WASB (baixar via README)
+*.pth.tar

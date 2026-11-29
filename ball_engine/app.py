@@ -74,12 +74,13 @@ st.caption(f"Frames {start_frame}–{end_frame} ({end_frame - start_frame} frame
 from core.hybrid_detector import BALL_MODELS, default_ball_model  # noqa: E402
 
 _MODEL_LABELS = {
-    "vballnet": "VballNet (treinado para vôlei)",
+    "wasb": "WASB (vôlei de quadra, melhor no benchmark)",
+    "vballnet": "VballNet (treinado para vôlei de praia)",
     "tracknet": "TrackNetV3 (pesos de badminton)",
     "none": "Nenhum (só fallbacks)",
 }
 ball_model = st.sidebar.selectbox(
-    "Modelo de bola", BALL_MODELS, index=BALL_MODELS.index(default_ball_model()),
+    "Modelo de bola", BALL_MODELS, index=BALL_MODELS.index(default_ball_model(sport)),
     format_func=_MODEL_LABELS.get)
 use_yolo = st.sidebar.checkbox("Fallback YOLO", value=True)
 use_color = st.sidebar.checkbox("Fallback cor+forma", value=True)
