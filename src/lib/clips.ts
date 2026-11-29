@@ -45,6 +45,23 @@ export const CLIPS: Record<string, Clip> = {
   "b-base-def": { id: "4i_DoQcgO0M", start: 22, end: 38, channel: "iSportdotcom", title: "How to Get into a Defensive Stance in Basketball" },
   "b-prancha": { id: "grUeLYkz-DU", start: 34, end: 50, channel: "TheMidlifeMovementMethod", title: "Forearm Plank - Tutorial || 1 Min" },
   "b-suicide": { id: "MPL487ToJt8", start: 92, end: 118, channel: "LIVESTRONG", title: "How to Run Suicide Drills" },
+  // Nível 2
+  "v-passo-cruzado": { id: "vx7IUAcBSN4", start: 76, end: 96, channel: "Benjamin Taglucop", title: "Volleyball Blocking (Shuffle Step and Cross Step)" },
+  "v-saque-cima": { id: "NRV0rMeSOBI", start: 228, end: 250, channel: "Elevate Yourself", title: "FLOAT Serve - How to SERVE a Volleyball Tutorial (part 1/3)" },
+  "v-ataque-parede": { id: "Foj6A4WWgCg", start: 172, end: 192, channel: "Sarah Pavan Volleyball", title: "10 Solo Volleyball Drills To Try At Home" },
+  "v-bloqueio-tempo": { id: "PKWbvrTuQik", start: 200, end: 222, channel: "Gold Medal Squared", title: "How To Block A Volleyball - Footwork and Arm Techniques" },
+  "v-defesa-frente": { id: "GFV98syUZMg", start: 44, end: 64, channel: "Coach Chijo", title: "How to DIG a Spike - Volleyball Defense Tutorial" },
+  "v-mobilidade-ombro": { id: "xYomL18JZ3o", start: 0, end: 20, channel: "The Climbing SIG", title: "Standing AROM shoulder flexion (Full range)" },
+  "v-sprints-repetidos": { id: "rLAAYYie32U", start: 95, end: 125, channel: "Wave Volleyball Online", title: "First Step Quickness Drill - Volleyball Defense" },
+  "b-agachamento-salto": { id: "dkS9j0GJw5E", start: 2, end: 22, channel: "FitFx Training", title: "Jump Squats Tutorial" },
+  "b-drible-fraca": { id: "xaOeh5CEc68", start: 56, end: 74, channel: "Pro Skills Basketball", title: "PSB Drills - Pound Dribbles" },
+  "b-passe-picado": { id: "68uxXbiHOp4", start: 108, end: 132, channel: "Squatch Sports", title: "Passing Perfection: Master Chest, Bounce, and Overhead Passes" },
+  "b-perto": { id: "ttaeUzt2L6M", start: 56, end: 80, channel: "Zach Kuba", title: "One Hand Form Shooting - Basketball Shooting Mechanics Series" },
+  "b-bandeja-dir": { id: "uv7COBs24D8", start: 38, end: 60, channel: "AvcssBasketball", title: "The Basic Steps of the Lay Up (Right Side) for Youth Basketball" },
+  "b-rebote-tabela": { id: "rjAT8hKlSuw", start: 28, end: 48, channel: "Jr. NBA Jr. WNBA", title: "Toss & Get It Drill" },
+  "b-deslize-bracos": { id: "HHFzW6lhjmM", start: 48, end: 70, channel: "Beijing Falcons Basketball", title: "Defensive stance and defensive slides in basketball" },
+  "b-tornozelo": { id: "CRgmHELYh3A", start: 0, end: 20, channel: "Alex McBrairty", title: "Knee to Wall Ankle Mobilization" },
+  "b-drible-60": { id: "_GL9QJmvTys", start: 4, end: 30, channel: "Billy Clapper Basketball", title: "Pound-Pound/Cross-Cross" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
