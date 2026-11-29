@@ -23,7 +23,7 @@ Reformulação da interface a partir do HomeCourt como referência. Branch `feat
 
 ## Para colocar no ar
 1. **Banco:** no SQL Editor do projeto `mntxxmkkfrrbschlfrcj`, rodar `supabase/migrations/20261128120000_atleta10_app_v2.sql` uma vez.
-2. **Auth:** em Authentication → URL Configuration, definir o Site URL como `https://hackasesporte.vercel.app`. Decidir se "Confirm email" fica ligado: o SMTP padrão do Supabase envia poucos emails por hora.
+2. **Auth:** em Authentication → URL Configuration, definir o Site URL como `https://atleta10.vercel.app`. Decidir se "Confirm email" fica ligado: o SMTP padrão do Supabase envia poucos emails por hora.
 3. **Vercel:** atualizar `NEXT_PUBLIC_SUPABASE_URL` para `https://mntxxmkkfrrbschlfrcj.supabase.co` (o valor anterior apontava para o projeto descontinuado) e configurar `NEXT_PUBLIC_SUPABASE_ANON_KEY` (a chave publicável, feita para o navegador). A service role não é usada pelo app v2.
 4. Fazer merge na `main` e deploy.
 

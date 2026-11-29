@@ -23,7 +23,7 @@
 <br>
 
 <p>
-  <a href="https://hackasesporte.vercel.app"><strong>Demo ao vivo</strong></a>
+  <a href="https://atleta10.vercel.app"><strong>Demo ao vivo</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#quick-start"><strong>Quick Start</strong></a>
   &nbsp;&middot;&nbsp;
