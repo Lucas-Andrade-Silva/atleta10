@@ -10,7 +10,7 @@ núcleo do módulo "medidas com bola" do MOVA.
 | Esporte | Modelo padrão | Por quê |
 |---|---|---|
 | Vôlei | **WASB** (pesos de vôlei) | Benchmark com 4.992 quadros de vôlei de quadra, câmera lateral fixa: F1 0,955 a 10 px (passo 3) contra 0,481 do VballNet V1b |
-| Basquete | VballNet (inalterado) | Nenhum peso pronto de basquete transferiu para câmera fixa de outro ginásio (WASB-NBA: 1/136). Falta testar com vídeo próprio |
+| Basquete | **YOLO11x por quadro** (COCO "sports ball") | Em vídeo amador de câmera fixa, a bola de basquete é grande: o YOLO11x achou ~85% dos quadros de referência, com 20/20 detecções certas na auditoria; os pesos temporais de basquete (WASB-NBA) ficaram em ~32%. AGPL-3.0: serve para a demo; para o produto, RF-DETR próprio |
 
 Detalhes, tabelas e limites: `docs/research/benchmark-bola-pose-volei-basquete.md`
 (branch `docs/pesquisa-cv-volei-basquete`). As seções abaixo sobre VballNet
@@ -109,6 +109,9 @@ mkdir -p ball_engine/models/wasb
 gdown 1M9y4wPJqLc0K-z-Bo5DP8Ft5XwJuLqIS -O ball_engine/models/wasb/wasb_volleyball_best.pth.tar
 ```
 
+O YOLO11x do basquete (`yolo11x.pt`, ~110 MB) é baixado pelo ultralytics no
+primeiro uso.
+
 Sem os pesos do WASB, o vôlei volta para o VballNet; sem os do VballNet (ou
 sem `onnxruntime`), o padrão volta a ser o TrackNetV3.
 O InpaintNet usa o checkpoint do TrackNetV3 com qualquer modelo.
@@ -122,7 +125,7 @@ CLI:
 ```bash
 cd ball_engine
 python run_pipeline.py --video data/videos/volley_beach.mp4 \
-    --sport volleyball --start 0 --end 6 [--ball-model wasb|vballnet|tracknet|none]
+    --sport volleyball --start 0 --end 6 [--ball-model wasb|yolo|vballnet|tracknet|none]
 ```
 
 Interface:
@@ -140,7 +143,8 @@ Saídas: `data/results/*.json|csv` (estrutura por frame com
 core/video_processor.py   leitura de vídeo, metadados, timestamps reais
 core/background.py        recortes (Canvas), cortes de cena, fundo por tomada
 core/wasb_detector.py     WASB (HRNet, 3 quadros) em streaming — padrão do vôlei
-core/vballnet_detector.py VballNet (ONNX, grade) em streaming — padrão do basquete
+core/yolo_frame_detector.py YOLO11x por quadro — padrão do basquete
+core/vballnet_detector.py VballNet (ONNX, grade) em streaming
 core/tracknet_detector.py TrackNetV3 em streaming (ensemble temporal) + InpaintNet
 core/trajectory_filter.py escolha de blob, outliers, previsão de posição
 core/fallback_detector.py YOLO 'sports ball' + heurística cor/forma (com ROI)
@@ -171,7 +175,7 @@ Fluxo por trecho (o vídeo é lido em streaming, nunca inteiro em RAM):
    fixa (usa também os pontos do fallback); depois interpolação de gaps
    de até 2 frames que não atravessem corte.
 
-Cada posição carrega `source` (`wasb`/`vballnet`/`tracknet`/`yolo`/`color_shape`) ou
+Cada posição carrega `source` (`wasb`/`yolo_frame`/`vballnet`/`tracknet`/`yolo`/`color_shape`) ou
 `estimated` (`inpaintnet`/`interpolated`) — posições estimadas nunca
 são contadas como detecção.
 

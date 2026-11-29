@@ -29,9 +29,10 @@ from config.settings import (
 from config.sports_config import SPORTS
 from core.background import Canvas, Shot, analyze_background
 from core.schema import (Detection, SOURCE_COLOR, SOURCE_TRACKNET, SOURCE_VBALLNET,
-                         SOURCE_WASB)
+                         SOURCE_WASB, SOURCE_YOLO_FRAME)
 from core.tracknet_detector import TrackNetV3Detector, InpaintNetModel
 from core import vballnet_detector, wasb_detector
+from core.yolo_frame_detector import YoloFrameDetector
 from core.fallback_detector import YoloBallDetector, ColorShapeDetector, roi_around
 from core.trajectory_filter import (
     MotionModel, predict_position, reject_outliers, select_candidates,
@@ -47,11 +48,11 @@ def _sub(cb: ProgressFn, a: float, b: float) -> ProgressFn:
     return (lambda p: cb(a + (b - a) * p)) if cb else None
 
 
-BALL_MODELS = ("wasb", "vballnet", "tracknet", "none")
+BALL_MODELS = ("wasb", "yolo", "vballnet", "tracknet", "none")
 
 
 def default_ball_model(sport: Optional[str] = None) -> str:
-    """Padrão do esporte (WASB no vôlei) se houver pesos; senão VballNet; senão TrackNet."""
+    """Padrão do esporte (WASB no vôlei, YOLO no basquete); sem pesos do WASB, VballNet; sem VballNet, TrackNet."""
     model = DEFAULT_BALL_MODEL_BY_SPORT.get(sport, DEFAULT_BALL_MODEL)
     if model == "wasb" and not wasb_detector.available(sport):
         model = DEFAULT_BALL_MODEL
@@ -65,7 +66,8 @@ class HybridBallDetector:
 
     ball_model:
     - "wasb": WASB (HRNet de 3 quadros) — padrão do vôlei.
-    - "vballnet": VballNet (grade, treinado para vôlei de praia) — padrão do basquete.
+    - "yolo": YOLO11x por quadro — padrão do basquete.
+    - "vballnet": VballNet (grade, treinado para vôlei de praia).
     - "tracknet": TrackNetV3 (pesos de badminton) com fundo mediano.
     - "none": só fallbacks YOLO / cor+forma.
     """
@@ -97,8 +99,10 @@ class HybridBallDetector:
                          if ball_model == "vballnet" else None)
         self.wasb = (wasb_detector.WASBDetector(sport=sport, device=device)
                      if ball_model == "wasb" else None)
-        # modelo "por recortes" (mesma interface de candidates): WASB ou VballNet
-        self.frame_model = self.wasb or self.vballnet
+        self.yolo_frame = (YoloFrameDetector(device=device)
+                           if ball_model == "yolo" else None)
+        # modelo com interface candidates(frames, w, h, ...): WASB, YOLO ou VballNet
+        self.frame_model = self.wasb or self.yolo_frame or self.vballnet
         if self.tracknet is not None:
             self.inpainter = self.tracknet.inpainter
         elif self.frame_model is not None and use_inpaint:
@@ -179,6 +183,7 @@ class HybridBallDetector:
                     on_progress=sub(0.0, 0.65))
             if self.ball_model != "none":
                 src = (SOURCE_WASB if self.wasb is not None else
+                       SOURCE_YOLO_FRAME if self.yolo_frame is not None else
                        SOURCE_VBALLNET if self.vballnet is not None else SOURCE_TRACKNET)
                 dets = select_candidates(cands, motion, source=src)
                 dets, removed = reject_outliers(dets, motion)

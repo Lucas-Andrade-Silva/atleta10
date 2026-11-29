@@ -22,8 +22,8 @@ def main():
                  choices=["volleyball", "basketball"])
     p.add_argument("--start", type=float, default=0.0, help="segundo inicial")
     p.add_argument("--end", type=float, default=None, help="segundo final")
-    p.add_argument("--ball-model", choices=["wasb", "vballnet", "tracknet", "none"],
-                   default=None, help="modelo de bola (padrão: wasb no vôlei, vballnet no basquete)")
+    p.add_argument("--ball-model", choices=["wasb", "yolo", "vballnet", "tracknet", "none"],
+                   default=None, help="modelo de bola (padrão: wasb no vôlei, yolo no basquete)")
     p.add_argument("--no-tracknet", action="store_true",
                    help="atalho antigo para --ball-model none")
     p.add_argument("--no-yolo", action="store_true")

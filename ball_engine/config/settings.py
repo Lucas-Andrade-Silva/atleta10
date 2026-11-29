@@ -35,8 +35,16 @@ WASB_WEIGHTS = {"volleyball": WASB_DIR / "wasb_volleyball_best.pth.tar"}
 WASB_STEP = 3              # 3 = janelas sem sobreposição; 1 = +acerto, ~3x mais lento
 WASB_SCORE_THRESHOLD = 0.5  # limiar do heatmap (igual ao original)
 
+# YOLO de quadro único (padrão do basquete). No cenário do MOVA (celular fixo
+# perto da quadra) a bola de basquete é grande e o YOLO11x COCO achou ~85% dos
+# quadros de referência no vídeo amador de teste. Baixado pelo ultralytics no
+# 1º uso (~110 MB). AGPL-3.0: serve para a demo; produto -> RF-DETR próprio.
+YOLO_FRAME_WEIGHTS = "yolo11x.pt"
+YOLO_FRAME_CONF = 0.25
+YOLO_FRAME_IMGSZ = 1280
+
 # Modelo de bola padrão por esporte (cai para DEFAULT_BALL_MODEL se faltar peso)
-DEFAULT_BALL_MODEL_BY_SPORT = {"volleyball": "wasb"}
+DEFAULT_BALL_MODEL_BY_SPORT = {"volleyball": "wasb", "basketball": "yolo"}
 
 # Formato de entrada fixo do TrackNetV3
 TRACKNET_HEIGHT = 288

@@ -75,6 +75,7 @@ from core.hybrid_detector import BALL_MODELS, default_ball_model  # noqa: E402
 
 _MODEL_LABELS = {
     "wasb": "WASB (vôlei de quadra, melhor no benchmark)",
+    "yolo": "YOLO11x por quadro (basquete, câmera fixa)",
     "vballnet": "VballNet (treinado para vôlei de praia)",
     "tracknet": "TrackNetV3 (pesos de badminton)",
     "none": "Nenhum (só fallbacks)",

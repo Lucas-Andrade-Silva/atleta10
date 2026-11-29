@@ -14,6 +14,7 @@ SOURCE_COLORS = {
     "tracknet": (0, 255, 255),      # amarelo
     "vballnet": (0, 255, 255),      # amarelo
     "wasb": (0, 255, 255),          # amarelo (modelo principal do vôlei)
+    "yolo_frame": (0, 255, 255),    # amarelo (modelo principal do basquete)
     "yolo": (0, 200, 0),            # verde
     "color_shape": (255, 160, 0),   # azul-laranja
     "inpaintnet": (200, 0, 200),    # magenta = estimado
