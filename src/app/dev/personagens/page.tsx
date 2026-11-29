@@ -3,6 +3,7 @@
 import { Athlete2D } from "@/components/athlete-2d";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";
+import { signatureOf } from "@/lib/legend-motion";
 import { GROUPS, SPORT_LABEL, exercisesOf, type Motion } from "@/lib/catalog";
 
 export default function Personagens() {
@@ -12,9 +13,10 @@ export default function Personagens() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 10 }}>
         {GROUPS.map(g => (
           <section key={g.id} style={{ background: "#1B1530", borderRadius: 16, padding: 10, textAlign: "center" }}>
-            <LegendBust coach={g.coach} size={130} mood={g.id.length % 3 === 0 ? "grin" : g.id.length % 3 === 1 ? "smile" : "focus"} />
+            <LegendBust coach={g.coach} size={130} />
             <p style={{ fontSize: 13, fontWeight: 700 }}>{g.coach.name}, {legendOf(g.id)?.nickname}</p>
             <p style={{ fontSize: 11, color: "#aaa" }}>{SPORT_LABEL[g.sport]} · {g.title} · {exercisesOf(g.id).length} níveis</p>
+            <p style={{ fontSize: 10, color: "#8b7fb8", marginTop: 4 }}>{(({ mouthA, mouthB, eye, brow, body, arm, d }) => `${mouthA}+${mouthB} · ${eye} · ${brow} · ${body} · ${arm} · ${d}s`)(signatureOf(GROUPS.indexOf(g)))}</p>
           </section>
         ))}
       </div>

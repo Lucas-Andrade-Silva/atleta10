@@ -1,6 +1,7 @@
 // Retrato 2D (busto) das lendas fictícias do Atleta10, no estilo de mascote de app:
 // rosto, ombros e a camisa 10. Desenho vetorial original; não representa pessoa real.
-import type { Coach } from "@/lib/catalog";
+import { GROUPS, type Coach } from "@/lib/catalog";
+import { MOUTHS, motionCss, signatureOf } from "@/lib/legend-motion";
 
 const LILAC = "#7B3FF2";
 const LIME = "#CFF500";
@@ -45,41 +46,77 @@ function Hair({ c }: { c: Coach }) {
   }
 }
 
-function hash(text: string) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
-  return h >>> 0;
+const DARK = "#16111F";
+
+/** Bocas disponíveis; cada personagem usa duas delas, em momentos diferentes do ciclo. */
+function Mouth({ kind }: { kind: (typeof MOUTHS)[number] }) {
+  switch (kind) {
+    case "grin":
+      return <path d="M 82 114 Q 100 134 118 114 Z" fill="#fff" stroke={DARK} strokeWidth={2.5} strokeLinejoin="round" />;
+    case "wow":
+      return <ellipse cx={100} cy={121} rx={7} ry={9} fill={DARK} />;
+    case "smirk":
+      return (
+        <g fill="none" stroke={DARK} strokeWidth={3.5} strokeLinecap="round">
+          <path d="M 86 120 Q 104 126 118 112" />
+          <path d="M 121 109 L 123 114" strokeWidth={2.5} />
+        </g>
+      );
+    case "tongue":
+      return (
+        <g>
+          <path d="M 84 114 Q 100 130 116 114 Z" fill={DARK} stroke={DARK} strokeWidth={2.5} strokeLinejoin="round" />
+          <ellipse cx={100} cy={123} rx={8} ry={6} fill="#FF6B81" />
+        </g>
+      );
+    case "laugh":
+      return (
+        <g>
+          <path d="M 80 111 Q 100 144 120 111 Z" fill={DARK} stroke={DARK} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d="M 85 112 Q 100 118 115 112 L 113 117 Q 100 121 87 117 Z" fill="#fff" />
+        </g>
+      );
+    case "flat":
+      return <path d="M 88 121 L 112 121 M 112 121 L 115 118" stroke={DARK} strokeWidth={3.5} strokeLinecap="round" fill="none" />;
+  }
 }
 
 /**
  * Busto da lenda: da barriga para cima, com rosto. `mood` muda a expressão base.
- * `animated` liga uma animação lenta que sempre volta à pose padrão: piscar,
- * balançar de leve para os lados, mexer a sobrancelha, fazer uma expressão e
- * acenar. Cada personagem tem ritmo e expressão próprios (derivados do nome) e
- * a animação respeita "reduzir movimento" do aparelho.
+ * `animated` liga a animação própria do personagem (assinatura em lib/legend-motion.ts):
+ * duas expressões de boca, um efeito nos olhos (piscadinha, olhar de lado, olhos
+ * arregalados, sorriso nos olhos...), sobrancelhas, balanço do corpo e um gesto
+ * do braço. Ritmo de 5 a 7 s por ciclo, sempre voltando à pose padrão; respeita
+ * "reduzir movimento" do aparelho.
  */
 export function LegendBust({ coach, size = 120, mood = "smile", bg = true, animated = true }:
   { coach: Coach; size?: number; mood?: "smile" | "grin" | "focus"; bg?: boolean; animated?: boolean }) {
   const skin = coach.skin;
   const shade = "rgba(0,0,0,.12)";
-  const h = hash(coach.name);
-  const variant = ["grin", "wink", "wow"][h % 3];
-  const dur = 8 + (h % 5);                 // 8 a 12 s por ciclo (lento)
-  const delay = -((h >> 3) % dur);         // cada um começa num ponto diferente
-  const cls = animated ? `lb lb-${variant}` : "lb";
+  const idx = Math.max(0, GROUPS.findIndex(g => g.coach.name === coach.name));
+  const sig = signatureOf(idx);
+  const css = animated ? motionCss(idx) : "";
   const id = `clip-${coach.name}`;
+  const eyeRy = mood === "focus" ? 4 : 6;
+  const browsFocus = mood === "focus";
+  const browL = browsFocus ? "M 76 84 L 92 87" : "M 76 85 Q 84 80 92 85";
+  const browR = browsFocus ? "M 124 84 L 108 87" : "M 108 85 Q 116 80 124 85";
   return (
-    <svg viewBox="0 0 200 200" width={size} height={size} role="img" className={cls}
-      style={{ ["--d" as string]: `${dur}s`, ["--dl" as string]: `${delay}s` }}
+    <svg viewBox="0 0 200 200" width={size} height={size} role="img" className={animated ? `lb lbm-${idx}` : "lb"}
       aria-label={`${coach.name}, ${coach.role}: personagem fictício do Atleta10`}>
+      {animated && <style>{css}</style>}
       {bg && <circle cx={100} cy={100} r={100} fill="#2A1A55" />}
       <clipPath id={id}><circle cx={100} cy={100} r={100} /></clipPath>
       <g clipPath={`url(#${id})`}>
-        {/* braço que acena: fica para fora do quadro e sobe de vez em quando */}
-        <g className="lb-arm">
-          <line x1={160} y1={176} x2={160} y2={150} stroke={LILAC} strokeWidth={22} strokeLinecap="round" />
-          <line x1={160} y1={156} x2={160} y2={126} stroke={skin} strokeWidth={14} strokeLinecap="round" />
-          <circle cx={160} cy={118} r={9} fill={skin} />
+        {/* braço do gesto: fica fora do quadro e sobe de vez em quando */}
+        <g className="lb-arm-wrap">
+          <g className="lb-arm">
+            <line x1={160} y1={176} x2={160} y2={150} stroke={LILAC} strokeWidth={22} strokeLinecap="round" />
+            <line x1={160} y1={156} x2={160} y2={126} stroke={skin} strokeWidth={14} strokeLinecap="round" />
+            <circle cx={160} cy={118} r={sig.arm === "flex" ? 11 : 9} fill={skin} />
+            {sig.arm === "thumbs" && <rect x={156} y={102} width={7} height={14} rx={3.5} fill={skin} />}
+            {sig.arm === "point" && <rect x={158} y={100} width={5} height={16} rx={2.5} fill={skin} />}
+          </g>
         </g>
         <g className="lb-body">
           {/* camisa */}
@@ -97,36 +134,35 @@ export function LegendBust({ coach, size = 120, mood = "smile", bg = true, anima
             <ellipse cx={139} cy={94} rx={8} ry={11} fill={skin} />
             <Hair c={coach} />
             <ellipse cx={100} cy={92} rx={39} ry={44} fill={skin} />
-            {/* cabelo da frente (franja) */}
             {coach.hair === "buzz"
               ? <path d="M 64 78 Q 100 50 136 78 Q 136 66 100 58 Q 64 66 64 78 Z" fill={coach.hairColor} opacity={0.9} />
               : <path d="M 62 84 Q 70 56 100 54 Q 132 56 138 84 Q 126 66 100 66 Q 76 66 62 84 Z" fill={coach.hairColor} />}
-            {/* faixa de cabeça */}
             <rect x={62} y={70} width={76} height={9} rx={4.5} fill={LIME} />
-            {/* olhos */}
-            <ellipse className="lb-eye lb-eye-l" cx={84} cy={96} rx={5} ry={mood === "focus" ? 4 : 6} fill="#16111F" />
-            <ellipse className="lb-eye lb-eye-r" cx={116} cy={96} rx={5} ry={mood === "focus" ? 4 : 6} fill="#16111F" />
-            <circle cx={85.5} cy={94} r={1.7} fill="#fff" />
-            <circle cx={117.5} cy={94} r={1.7} fill="#fff" />
-            {/* sobrancelhas */}
-            <path className="lb-brows" d={mood === "focus" ? "M 76 84 L 92 87 M 124 84 L 108 87" : "M 76 85 Q 84 80 92 85 M 108 85 Q 116 80 124 85"}
-              stroke={coach.hairColor} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+            {/* olhos: piscar (lb-eye), efeito do personagem (lb-eyes-g e lb-wk) */}
+            <g className="lb-eyes-g">
+              <g className="lb-eye lb-eye-l"><g className="lb-wk-l">
+                <ellipse cx={84} cy={96} rx={5} ry={eyeRy} fill={DARK} /><circle cx={85.5} cy={94} r={1.7} fill="#fff" />
+              </g></g>
+              <g className="lb-eye lb-eye-r"><g className="lb-wk-r">
+                <ellipse cx={116} cy={96} rx={5} ry={eyeRy} fill={DARK} /><circle cx={117.5} cy={94} r={1.7} fill="#fff" />
+              </g></g>
+            </g>
+            {/* olhos felizes (aparecem no lugar dos olhos) */}
+            <path className="lb-happy" d="M 76 99 Q 84 89 92 99 M 108 99 Q 116 89 124 99" stroke={DARK} strokeWidth={4} strokeLinecap="round" fill="none" />
+            {/* sobrancelhas, cada uma por conta própria */}
+            <path className="lb-brow-l" d={browL} stroke={coach.hairColor} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+            <path className="lb-brow-r" d={browR} stroke={coach.hairColor} strokeWidth={3.5} strokeLinecap="round" fill="none" />
             <path d="M 99 98 Q 96 108 101 110" stroke="rgba(0,0,0,.22)" strokeWidth={2.5} strokeLinecap="round" fill="none" />
-            {/* boca: a base e uma expressão que aparece por alguns segundos */}
+            {/* boca: a base e duas expressões que aparecem em momentos diferentes */}
             <g className="lb-mouth-base">
               {mood === "grin"
-                ? <path d="M 82 114 Q 100 134 118 114 Z" fill="#fff" stroke="#16111F" strokeWidth={2.5} strokeLinejoin="round" />
+                ? <Mouth kind="grin" />
                 : mood === "focus"
-                  ? <path d="M 90 120 L 110 120" stroke="#16111F" strokeWidth={3.5} strokeLinecap="round" />
-                  : <path d="M 86 116 Q 100 128 114 116" stroke="#16111F" strokeWidth={3.5} strokeLinecap="round" fill="none" />}
+                  ? <Mouth kind="flat" />
+                  : <path d="M 86 116 Q 100 128 114 116" stroke={DARK} strokeWidth={3.5} strokeLinecap="round" fill="none" />}
             </g>
-            {animated && (
-              <g className="lb-mouth-alt">
-                {variant === "wow"
-                  ? <ellipse cx={100} cy={120} rx={7} ry={9} fill="#16111F" />
-                  : <path d="M 82 114 Q 100 134 118 114 Z" fill="#fff" stroke="#16111F" strokeWidth={2.5} strokeLinejoin="round" />}
-              </g>
-            )}
+            {animated && <g className="lb-m lb-m-a"><Mouth kind={sig.mouthA} /></g>}
+            {animated && <g className="lb-m lb-m-b"><Mouth kind={sig.mouthB} /></g>}
             <circle cx={76} cy={110} r={6} fill="#FF7A8A" opacity={0.28} />
             <circle cx={124} cy={110} r={6} fill="#FF7A8A" opacity={0.28} />
           </g>
