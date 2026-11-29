@@ -1,59 +1,107 @@
+<div align="center">
+
+<img src="public/brand/icon-lime-192.png" alt="Atleta10" width="76" height="76">
+
 # Atleta10
 
-O jogo que acontece fora da tela. Salta. Evolui. Aparece.
+### O jogo que acontece fora da tela. Salta. Evolui. Aparece.
 
-App de desafios de vôlei e basquete para o Hack Brasil 2026, trilha Saúde & bem-estar: trilhas de exercícios com progressão, ranking por ligas e grupos de amigos, e motor de medição por visão computacional em validação.
+**App de desafios de vôlei e basquete** — trilhas de exercícios com progressão por nota, moedas, ligas de ranking e grupos de amigos, com motor de medição por visão computacional em validação. Projeto do **Hack Brasil 2026**, trilha Saúde & bem-estar.
 
-## Executar localmente
+<br>
+
+<p>
+  <a href="https://github.com/Lucas-Andrade-Silva/atleta10/actions/workflows/ci.yml"><img src="https://github.com/Lucas-Andrade-Silva/atleta10/actions/workflows/ci.yml/badge.svg" alt="CI" height="20"></a>&nbsp;
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js&style=flat-square" alt="Next.js 16" height="20">&nbsp;
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=flat-square" alt="React 19" height="20">&nbsp;
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&style=flat-square" alt="TypeScript" height="20">&nbsp;
+  <img src="https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&style=flat-square" alt="Node 22+" height="20">&nbsp;
+  <img src="https://img.shields.io/badge/Supabase-Postgres%2017-3ECF8E?logo=supabase&style=flat-square" alt="Supabase" height="20">&nbsp;
+  <img src="https://img.shields.io/badge/Hack%20Brasil-2026-CFF500?style=flat-square" alt="Hack Brasil 2026" height="20">
+</p>
+
+<br>
+
+<p>
+  <a href="https://hackasesporte.vercel.app"><strong>Demo ao vivo</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#quick-start"><strong>Quick Start</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="docs/"><strong>Docs</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="pessoal/"><strong>Docs internos</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Lucas-Andrade-Silva/atleta10/issues"><strong>Issues</strong></a>
+</p>
+
+</div>
+
+---
+
+## Overview
+
+Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → tentativa → resultado com moedas → ranking por liga ou grupo de amigos → evolução no perfil.
+
+![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
+
+- **19 exercícios em 8 grupos** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
+- **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
+- **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, foto e moedas de terceiros só saem pelas funções de ranking.
+- **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
+
+## Quick start
 
 Node 22+, npm. Na raiz:
 
 ```bash
 npm install
-npm test
+npm test        # 47 testes unitários (node --test)
 npm run typecheck
 npm run build
-npm run dev
+npm run dev     # http://localhost:3000
 ```
 
-Abra http://localhost:3000. Sem credenciais a API de demo roda em modo local (sem persistência remota).
+Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md).
 
 ## Estrutura
 
 ```
 src/            App Next.js (rotas, componentes, motor JS em src/engine/, lib)
 public/         Marca e imagens de categorias
-docs/           Documentação técnica: protocols/, research/, validation/, decisions/
+docs/           Documentação técnica: protocols/, research/, validation/, decisions/, images/
 supabase/       Schema, hardening e migrations do banco dedicado
 tests/          unit (node --test), integration, e2e (Playwright), database (SQL)
 scripts/        Geradores auxiliares (ex.: SQL da progressão)
 benchmarks/     Runner do benchmark sintético de salto
-pessoal/        Documentos internos da equipe: plano, divisão de tarefas e
-                decisões (pessoal/decisions/), mais pessoal/legacy/ com os
-                engines experimentais em Python (não usados pelo app)
+pessoal/        Documentos internos: plano, divisão de tarefas e decisões
+                (pessoal/decisions/) + pessoal/legacy/ com os engines
+                experimentais em Python (não usados pelo app)
 ```
 
 ## Fluxo demonstrável
 
-Início → onboarding → Treinos → exercício → resultado → Ranking / Evolução / Perfil. O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — sem inferência de vídeo na demo principal. Caso inválido (ex.: pés cortados) não recebe marca. O botão "Iniciar" dos exercícios mostra "em breve" até o sistema de vídeo existir. Nunca enviar score do cliente: a API recalcula fixtures conhecidas.
+O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O botão "Iniciar" dos exercícios mostra "em breve" até o sistema de vídeo existir.
 
-## Câmera e captura privada
+Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
 
-Em ambiente privado protegido ou localhost, defina `ENABLE_PRIVATE_CAPTURE=true` em `.env.local`. Captura exige confirmação adulta; MediaPipe Lite processa o vídeo localmente, sem upload de pixels. Experimental e não homologada em aparelho real.
+## CI e qualidade
 
-## Supabase e Vercel
-
-Veja [supabase/README.md](supabase/README.md) e `.env.example`. Sem env, a API usa persistência local; com env e schema aplicado, sessão usa cookie HttpOnly e persistência idempotente. Nunca expor service role. No Vercel, usar Node 22+ e não promover sem build, testes e licenças aprovados.
+| Workflow | O que cobre |
+|---|---|
+| `ci.yml` | testes unitários, benchmark sintético, typecheck, build, smoke da API e páginas |
+| `browser-qa.yml` | Playwright em Chromium desktop + emulação Pixel 7 |
+| `database-qa.yml` | schema, hardening e migrations (incluindo rename idempotente) em Postgres 17 descartável: RLS, grants, idempotência, isolamento entre contas e trava de progressão |
 
 ## Documentação
 
-- Técnica: [docs/](docs/) — protocolos, pesquisa de CV, validação e decisões do produto.
-- Interna da equipe: [pessoal/](pessoal/) — plano mestre, projeto completo, design, divisão de tarefas e legacy.
+- Técnica: [`docs/`](docs/) — protocolo de salto, pesquisa de modelos de CV, validação e decisões do produto.
+- Interna da equipe: [`pessoal/`](pessoal/) — plano mestre, projeto completo, design, divisão de tarefas e `legacy/` com os engines de pesquisa.
+- Banco: [`supabase/README.md`](supabase/README.md) — estado aplicado no projeto dedicado e exceções conhecidas.
 
 ## Status e limitações
 
-Projeto em desenvolvimento para hackathon. Sem benchmark empírico com atletas reais, sem medição por vídeo homologada, sem deploy público de produção. Ver [registro de decisões](pessoal/decisions/) e [docs/validation/](docs/validation/).
+Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas reais, medição por vídeo não homologada, sem entrevistas de validação. O que existe, está testado; o que está pendente, está documentado — ver [`pessoal/decisions/`](pessoal/decisions/) e [`docs/validation/`](docs/validation/).
 
 ## Dependências e atribuições
 
-Next.js, React e MediaPipe são projetos externos. Inventário de terceiros em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Engines experimentais em Python ficam em `pessoal/legacy/` e não são dependência do app.
+Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
