@@ -92,14 +92,20 @@ export default function ExercisePage() {
               <LockSimple size={22} weight="fill" /> Bloqueado
             </button>
           ) : (
-            <button className="btn btn-lime start" disabled aria-describedby="start-note" aria-label="Iniciar, em breve">
-              <Play size={22} weight="fill" /> Iniciar <span className="soon">EM BREVE</span>
-            </button>
+            guided ? (
+              <button className="btn btn-lime start" disabled aria-describedby="start-note">
+                <Play size={22} weight="fill" /> Treino guiado
+              </button>
+            ) : (
+              <Link className="btn btn-lime start" href={`/gravar/${exercise.id}`} aria-describedby="start-note">
+                <Play size={22} weight="fill" /> Iniciar
+              </Link>
+            )
           )}
           <p className="start-note" id="start-note">
             {guided
               ? "Treino guiado: siga os passos, sem nota automática."
-              : <>{NEEDS_LABEL[exercise.needs]}: {exercise.measures.toLowerCase()}. A gravação pela câmera chega na próxima versão.</>}
+              : <>{NEEDS_LABEL[exercise.needs]}: {exercise.measures.toLowerCase()}. A câmera confere a posição antes de gravar; a nota automática chega na próxima versão.</>}
           </p>
 
           <div className="rules">

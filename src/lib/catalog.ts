@@ -631,6 +631,31 @@ export const NEEDS_LABEL: Record<Needs, string> = {
   guided: "Treino guiado, sem nota",
 };
 
+/** Objeto ou marcação que precisa aparecer na câmera para o exercício valer. */
+export type Target = "aro" | "rede" | "linhas" | "alvo";
+
+export const TARGET_LABEL: Record<Target, string> = {
+  aro: "Aro de basquete", rede: "Rede de vôlei", linhas: "Linhas ou marcas no chão", alvo: "Alvo marcado",
+};
+
+const TARGETS: Record<string, Target[]> = {
+  // vôlei
+  "v-deslocamento": ["linhas"], "v-sprint": ["linhas"], "v-deslocamento-m": ["linhas"], "v-salto-lateral": ["linhas"],
+  "v-levantamento-alvo": ["alvo"], "v-recepcao-alvo": ["alvo"],
+  "v-saque-baixo": ["rede"], "v-saque": ["rede", "linhas"], "v-saque-flutuante": ["rede", "linhas"],
+  "v-ataque-direcao": ["rede", "linhas"],
+  // basquete
+  "b-deslize": ["linhas"], "b-5105": ["linhas"], "b-t-drill": ["linhas"], "b-closeout": ["linhas"],
+  "b-salto-lateral": ["linhas"], "b-deslize-bracos": ["linhas"], "b-zigue-zague": ["linhas"], "b-suicide": ["linhas"],
+  "b-passe-alvo": ["alvo"],
+  "b-perto": ["aro"], "b-lance-livre": ["aro", "linhas"], "b-media": ["aro"], "b-arremesso-salto": ["aro"],
+  "b-tres": ["aro", "linhas"], "b-pull-up": ["aro"], "b-bandeja-dir": ["aro"], "b-bandeja-esq": ["aro"],
+  "b-reversa": ["aro"], "b-gancho": ["aro"], "b-rebote-tabela": ["aro"], "b-arremessos-60": ["aro"],
+};
+
+/** O que a câmera precisa enxergar além do atleta. */
+export const targetsOf = (exerciseId: string): Target[] => TARGETS[exerciseId] ?? [];
+
 export const SKILLS: Record<Sport, { id: string; label: string }[]> = {
   volleyball: [
     { id: "impulsao", label: "Impulsão" }, { id: "agilidade", label: "Agilidade" },

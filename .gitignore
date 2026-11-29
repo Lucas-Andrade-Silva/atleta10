@@ -11,3 +11,6 @@ playwright-report/
 test-results/
 .vercel
 supabase/.temp
+
+# vídeos de teste locais (não versionar)
+public/dev-test/
