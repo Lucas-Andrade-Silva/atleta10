@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CaretLeft, CoinVertical, Timer, House, CourtBasketball, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
-import { Athlete2D } from "@/components/athlete-2d";
+import { LegendBust } from "@/components/legend-bust";
+import { legendOf } from "@/lib/legends";
 import { MediaOrArt } from "@/components/exercise-media";
 import { clipFor } from "@/lib/clips";
 import { Coins, TabBar } from "@/components/ui";
@@ -39,10 +40,10 @@ export default function GroupPage() {
               </section>
 
               <div className="coach-row">
-                <div className="coach-face" aria-hidden><Athlete2D coach={group.coach} motion={group.motion} size={74} ring={false} /></div>
+                <div className="coach-face" aria-hidden><LegendBust coach={group.coach} size={64} bg={false} /></div>
                 <div>
-                  <b>{group.coach.name}, {group.coach.role}</b>
-                  <span>Sua referência nesta trilha. Personagem fictício do Atleta10.</span>
+                  <b>{group.coach.name}, {legendOf(group.id)?.nickname ?? group.coach.role}</b>
+                  <span>{legendOf(group.id)?.story} <i>Personagem fictício do Atleta10.</i></span>
                 </div>
               </div>
 

@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { CaretLeft, Play, Pause, Lightning, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
-import { Athlete2D } from "@/components/athlete-2d";
+import { LegendBust } from "@/components/legend-bust";
+import { legendOf } from "@/lib/legends";
 import { MediaOrArt } from "@/components/exercise-media";
 import { ClipCredit, YouTubeClip, type ClipHandle } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
@@ -113,9 +114,10 @@ export default function ExercisePage() {
             <div className="battle-row">
               <div>
                 <div className="battle-face coach" aria-hidden>
-                  {group ? <Athlete2D coach={group.coach} motion={exercise.motion} size={100} ring={false} /> : <img src="/brand/icon-192.png" alt="" />}
+                  {group ? <LegendBust coach={group.coach} size={76} bg={false} mood="grin" /> : <img src="/brand/icon-192.png" alt="" />}
                 </div>
                 <div className="battle-name">{group ? group.coach.name : "Referência"}</div>
+                {group && <div className="battle-nick">{legendOf(group.id)?.nickname}</div>}
                 <div className="battle-score">{exercise.referenceScore}</div>
               </div>
               <span className="battle-vs">VS</span>
@@ -129,7 +131,7 @@ export default function ExercisePage() {
                 <div className="battle-score">{best}</div>
               </div>
             </div>
-            <p>{group ? `${group.coach.name}, ${group.coach.role}, é um personagem fictício do Atleta10; ` : ""}a referência é uma meta do Atleta10 para este exercício, não a marca de um atleta real. Abaixo de {exercise.minScore} pontos a tentativa não vale e você pode refazer, até {ATTEMPTS_PER_DAY} vezes por dia. Com {exercise.unlockScore} pontos você libera o próximo nível.</p>
+            <p>{group ? `${group.coach.name}, ${legendOf(group.id)?.nickname}, é um personagem fictício do Atleta10 (${legendOf(group.id)?.feat.toLowerCase()}); ` : ""}a referência é uma meta do Atleta10 para este exercício, não a marca de um atleta real. Abaixo de {exercise.minScore} pontos a tentativa não vale e você pode refazer, até {ATTEMPTS_PER_DAY} vezes por dia. Com {exercise.unlockScore} pontos você libera o próximo nível.</p>
           </section>
         </main>
       </div>

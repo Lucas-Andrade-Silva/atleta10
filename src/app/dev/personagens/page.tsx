@@ -1,6 +1,8 @@
 "use client";
 // Página temporária de revisão dos personagens 2D das trilhas (sem login). Remover antes do merge.
 import { Athlete2D } from "@/components/athlete-2d";
+import { LegendBust } from "@/components/legend-bust";
+import { legendOf } from "@/lib/legends";
 import { GROUPS, SPORT_LABEL, exercisesOf, type Motion } from "@/lib/catalog";
 
 export default function Personagens() {
@@ -10,8 +12,8 @@ export default function Personagens() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 10 }}>
         {GROUPS.map(g => (
           <section key={g.id} style={{ background: "#1B1530", borderRadius: 16, padding: 10, textAlign: "center" }}>
-            <Athlete2D coach={g.coach} motion={g.motion} size={140} />
-            <p style={{ fontSize: 13, fontWeight: 700 }}>{g.coach.name}, {g.coach.role}</p>
+            <LegendBust coach={g.coach} size={130} mood={g.id.length % 3 === 0 ? "grin" : g.id.length % 3 === 1 ? "smile" : "focus"} />
+            <p style={{ fontSize: 13, fontWeight: 700 }}>{g.coach.name}, {legendOf(g.id)?.nickname}</p>
             <p style={{ fontSize: 11, color: "#aaa" }}>{SPORT_LABEL[g.sport]} · {g.title} · {exercisesOf(g.id).length} níveis</p>
           </section>
         ))}
