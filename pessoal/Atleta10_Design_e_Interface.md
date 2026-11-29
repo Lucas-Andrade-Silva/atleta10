@@ -1,6 +1,6 @@
-# MOVA Brasil: design e interface
+# Atleta10: design e interface
 
-> Documento separado do [projeto completo](MOVA_Brasil_Projeto_Completo_Hack_Brasil_2026.md). Reúne marca, cores, tipografia, usabilidade e telas.
+> Documento separado do [projeto completo](Atleta10_Projeto_Completo_Hack_Brasil_2026.md). Reúne marca, cores, tipografia, usabilidade e telas.
 
 | Campo | Definição |
 |---|---|
@@ -99,7 +99,7 @@ No tema claro, o lima aparece só como fundo de botão, com texto escuro.
 | Ranking | Abas de desempenho, evolução e grupo | Grupo pequeno: não fala em "nacional" |
 | Ghost Mode | Duas tentativas sobrepostas | Sem histórico: "faça mais uma tentativa" |
 | Passaporte | Histórico e recordes | Primeira tentativa vira a linha de base |
-| MOVA Lab | Método, erro e limites | Métrica não medida aparece como "pendente" |
+| Atleta10 Lab | Método, erro e limites | Métrica não medida aparece como "pendente" |
 | Privacidade | O que guardamos e como apagar | — |
 
 A jornada completa (do convite ao ranking) está na seção 8 do projeto.

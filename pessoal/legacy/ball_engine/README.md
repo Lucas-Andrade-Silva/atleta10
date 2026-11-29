@@ -1,7 +1,7 @@
 # Ball Engine — rastreamento de bola (WASB / VballNet / TrackNetV3 + fallback)
 
 Motor de detecção e rastreamento de bola para vôlei e basquete,
-núcleo do módulo "medidas com bola" do MOVA.
+núcleo do módulo "medidas com bola" do Atleta10.
 
 **Branch:** `teste/tracknet-bola` — validação da tecnologia.
 

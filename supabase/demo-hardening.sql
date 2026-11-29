@@ -1,6 +1,6 @@
 -- Apply after schema-draft.sql. Service-role-only RPCs; no client privileges.
 begin;
-create or replace function public.mova_demo_create_session(p_token_hash text)
+create or replace function public.atleta10_demo_create_session(p_token_hash text)
 returns jsonb language plpgsql security invoker set search_path='' as $$
 declare v_session public.demo_sessions%rowtype;
 begin
@@ -15,7 +15,7 @@ begin
   insert into public.demo_sessions(token_hash,expires_at) values(p_token_hash,now()+interval '24 hours') returning * into v_session;
   return to_jsonb(v_session)-'token_hash';
 end $$;
-create or replace function public.mova_demo_save(p_session_id uuid,p_idempotency_key uuid,p_fixture_id text,p_result jsonb)
+create or replace function public.atleta10_demo_save(p_session_id uuid,p_idempotency_key uuid,p_fixture_id text,p_result jsonb)
 returns jsonb language plpgsql security invoker set search_path='' as $$
 declare v_existing public.demo_attempts%rowtype;
 begin
@@ -36,8 +36,8 @@ begin
   insert into public.demo_attempts(session_id,idempotency_key,fixture_id,result) values(p_session_id,p_idempotency_key,p_fixture_id,p_result);
   return p_result;
 end $$;
-revoke all on function public.mova_demo_create_session(text) from public,anon,authenticated;
-revoke all on function public.mova_demo_save(uuid,uuid,text,jsonb) from public,anon,authenticated;
-grant execute on function public.mova_demo_create_session(text) to service_role;
-grant execute on function public.mova_demo_save(uuid,uuid,text,jsonb) to service_role;
+revoke all on function public.atleta10_demo_create_session(text) from public,anon,authenticated;
+revoke all on function public.atleta10_demo_save(uuid,uuid,text,jsonb) from public,anon,authenticated;
+grant execute on function public.atleta10_demo_create_session(text) to service_role;
+grant execute on function public.atleta10_demo_save(uuid,uuid,text,jsonb) to service_role;
 commit;

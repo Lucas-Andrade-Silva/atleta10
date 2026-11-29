@@ -1,6 +1,6 @@
 # Roteiro rápido — conversa e teste (leia e faça as perguntas)
 
-Link para testar: https://hackasesporte.vercel.app/demo
+Link para testar: https://atleta10.vercel.app/demo
 
 **Regras:** só adultos (18+). Voluntário e pode parar quando quiser. Não grave vídeo. Não anote o nome junto com as respostas, use um código (P1, P2, P3...). Anote só o que a pessoa realmente disse ou fez. Nunca invente resposta.
 

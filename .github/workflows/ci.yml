@@ -1,4 +1,4 @@
-name: MOVA CI
+name: Atleta10 CI
 on:
   pull_request:
     branches: [main]
@@ -24,9 +24,9 @@ jobs:
       - run: npm run build
       - name: API and page smoke
         run: |
-          npm run start > /tmp/mova.log 2>&1 &
+          npm run start > /tmp/atleta10.log 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/mova.log' EXIT
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/atleta10.log' EXIT
           for i in $(seq 1 30); do
             if curl --fail --silent http://localhost:3000/api/demo > /dev/null; then break; fi
             sleep 1

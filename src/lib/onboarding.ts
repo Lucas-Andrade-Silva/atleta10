@@ -2,7 +2,7 @@
 import type { Answers } from "./catalog";
 
 // As respostas ficam no aparelho até o cadastro, que as envia ao banco.
-const KEY = "mova-onboarding-v1";
+const KEY = "atleta10-onboarding-v1";
 
 export function loadAnswers(): Answers {
   try {

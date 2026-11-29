@@ -1,4 +1,4 @@
-name: MOVA browser QA
+name: Atleta10 browser QA
 on:
   pull_request:
     branches: [main]
@@ -21,4 +21,4 @@ jobs:
       - run: npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx playwright test
+      - run: npx playwright test --config tests/e2e/playwright.config.ts

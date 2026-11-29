@@ -1,7 +1,7 @@
 """Benchmark de pose nos jogadores anotados do DeepSport (basquete, câmera fixa lateral).
 
 Gabarito: pés (foot1, foot2, z=0, sem esquerdo/direito) projetados na imagem.
-Cenário MOVA (um atleta): recorte em volta de cada jogador anotado; o modelo
+Cenário Atleta10 (um atleta): recorte em volta de cada jogador anotado; o modelo
 roda no recorte e a pessoa escolhida é a de caixa mais central (sem usar o gabarito).
 
 Métricas, normalizadas pela altura do jogador em pixels (h = pé - cabeça):

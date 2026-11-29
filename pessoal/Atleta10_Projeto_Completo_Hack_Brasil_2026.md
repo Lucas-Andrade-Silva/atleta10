@@ -1,4 +1,4 @@
-# MOVA Brasil: projeto completo e plano de competição
+# Atleta10: projeto completo e plano de competição
 
 > **O jogo que acontece fora da tela.**
 > **Todo movimento conta. Todo talento merece uma chance.**
@@ -7,7 +7,7 @@
 |---|---|
 | Versão | 4.1: provas detalhadas, pipeline como referência e design em documento separado |
 | Data | 19/11/2026 |
-| Nome de trabalho | MOVA Brasil (antes Peneira Brasil). Nome final em aberto |
+| Nome de trabalho | Atleta10 (antes Peneira Brasil). Nome final em aberto |
 | Competição | Hack Brasil 2026, trilha **Saúde & bem-estar** (proposta) |
 | Prazo | Submissão em 30/11/2026, 23h59 (Brasília). Final em 12/12/2026, São Paulo |
 | Foco inicial | **Vôlei e basquete.** Depois: futebol, natação, tênis, tênis de mesa e atletismo |
@@ -41,7 +41,7 @@
 
 ## 1. Resumo executivo
 
-O MOVA é um app de desafios esportivos que usa a câmera do celular para medir movimentos reais, como o salto, e transformá-los em ranking entre amigos, evolução pessoal e, no futuro, visibilidade para clubes.
+O Atleta10 é um app de desafios esportivos que usa a câmera do celular para medir movimentos reais, como o salto, e transformá-los em ranking entre amigos, evolução pessoal e, no futuro, visibilidade para clubes.
 
 **Como funciona:** a pessoa escolhe um desafio, apoia o celular, grava dentro do app e recebe a medida na hora. Depois compete com o grupo, compara com a tentativa anterior (Ghost Mode) e constrói um histórico (Passaporte).
 
@@ -55,12 +55,12 @@ O MOVA é um app de desafios esportivos que usa a câmera do celular para medir 
 
 | Módulo | O que faz |
 |---|---|
-| MOVA Engine | Mede o movimento pela câmera e decide se a tentativa é válida |
+| Atleta10 Engine | Mede o movimento pela câmera e decide se a tentativa é válida |
 | Missões | Desafios curtos de vôlei e basquete |
-| Copa MOVA | Ranking de desempenho, de evolução e de grupo |
+| Copa Atleta10 | Ranking de desempenho, de evolução e de grupo |
 | Ghost Mode | Compara visualmente a tentativa atual com a anterior |
 | Passaporte | Histórico com protocolo e nível de verificação |
-| MOVA Lab | Mostra como medimos, o erro e os limites |
+| Atleta10 Lab | Mostra como medimos, o erro e os limites |
 | Radar | Oportunidades esportivas públicas [FUTURO] |
 
 **Meta da competição:** uma prova que funciona de verdade, uma demo que o jurado usa sozinho, sem cadastro, e evidência técnica medida.
@@ -112,7 +112,7 @@ O MOVA é um app de desafios esportivos que usa a câmera do celular para medir 
 
 ### 3.2 Cliente ideal (ICP)
 
-O MOVA tem **dois clientes**: quem usa e quem paga. Definimos um de cada.
+O Atleta10 tem **dois clientes**: quem usa e quem paga. Definimos um de cada.
 
 **Usuário ideal (quem usa, de graça):**
 
@@ -218,7 +218,7 @@ O MOVA tem **dois clientes**: quem usa e quem paga. Definimos um de cada.
 | Modo Demonstração | ✓ | ✓ | Sem login, sem câmera, com dados sintéticos processados de verdade | P0 |
 | Privacidade básica | ✓ | ✓ | Nenhum vídeo real exposto; demo isolada | P0 |
 | Ghost Mode 2D | ✓ | ✓ | Duas tentativas sobrepostas com dados do motor | P1 |
-| MOVA Lab | ✓ | ✓ | Protocolo, erro medido e limites publicados | P1 |
+| Atleta10 Lab | ✓ | ✓ | Protocolo, erro medido e limites publicados | P1 |
 | Desafio coletivo | ✓ | ✓ | Ranking de participação proporcional do grupo | P1 |
 
 **Custo do Core** [DADO]:
@@ -274,7 +274,7 @@ Feed aberto de vídeos, chat entre desconhecidos, apostas, blockchain, diagnóst
 ### 7.1 Missões
 Uma missão define: exercício, protocolo, número limitado de tentativas, janela de tempo e alternativa mais leve. Há pontos limitados por dia, dias de descanso e nenhuma penalidade por pausa. A segurança vem antes do recorde.
 
-### 7.2 Copa MOVA: três rankings
+### 7.2 Copa Atleta10: três rankings
 
 | Ranking | Regra | Proteção |
 |---|---|---|
@@ -314,7 +314,7 @@ flowchart TD
     A[Convite do grupo] --> B[Escolher missão: Ex, Bloqueio ou Rebote]
     B --> C[Guia de câmera e espaço]
     C --> D[Gravar no app]
-    D --> E[MOVA Engine]
+    D --> E[Atleta10 Engine]
     E --> F{Qualidade ok?}
     F -->|Não| G[Explica o motivo e oferece nova tentativa]
     G --> C
@@ -325,7 +325,7 @@ flowchart TD
     J --> B
 ```
 
-As telas, seus estados vazios e de erro e o desenho de cada uma estão em [MOVA_Brasil_Design_e_Interface.md](MOVA_Brasil_Design_e_Interface.md).
+As telas, seus estados vazios e de erro e o desenho de cada uma estão em [Atleta10_Design_e_Interface.md](Atleta10_Design_e_Interface.md).
 
 **Histórias P0:**
 - Como atleta, quero escolher o desafio do meu esporte e entender como fazer.
@@ -412,7 +412,7 @@ Cada prova é um **protocolo próprio**: gesto, posição da câmera, métrica, 
 - **Risco:** distinguir toque de manchete exige um classificador treinado com vídeos nossos. Base de dados pública para isso: **não encontrada**.
 
 **Critério para uma prova mudar de etapa**
-1. Benchmark contra referência (fita métrica, cronômetro ou contagem manual), com erro e viés publicados no MOVA Lab.
+1. Benchmark contra referência (fita métrica, cronômetro ou contagem manual), com erro e viés publicados no Atleta10 Lab.
 2. Testada em pelo menos 3 aparelhos, um deles Android de entrada.
 3. Taxa de rejeição conhecida e motivos de rejeição que o usuário entende.
 4. Protocolo escrito e versionado.
@@ -524,7 +524,7 @@ flowchart TB
 
 ## 11. Design e interface
 
-Marca, paleta, tipografia, usabilidade, telas e momentos-chave da interface estão em documento próprio: **[MOVA_Brasil_Design_e_Interface.md](MOVA_Brasil_Design_e_Interface.md)**.
+Marca, paleta, tipografia, usabilidade, telas e momentos-chave da interface estão em documento próprio: **[Atleta10_Design_e_Interface.md](Atleta10_Design_e_Interface.md)**.
 
 ---
 
@@ -556,7 +556,7 @@ Nada disso impede toda fraude, e não vamos dizer que impede.
 **Justiça do ranking:**
 - Filtro por sexo, idade e trimestre de nascimento.
 - Ranking de evolução ao lado do absoluto.
-- Teste do motor em pessoas de diferentes tons de pele e tipos de corpo, com o resultado publicado no MOVA Lab.
+- Teste do motor em pessoas de diferentes tons de pele e tipos de corpo, com o resultado publicado no Atleta10 Lab.
 
 ---
 
@@ -634,7 +634,7 @@ Link HTTPS, sem cadastro nem câmera. O roteiro:
 3. Aparecem o esqueleto, as fases e o resultado.
 4. O ranking atualiza.
 5. Ghost Mode.
-6. MOVA Lab.
+6. Atleta10 Lab.
 
 Inclui um caso rejeitado. Um número fixo no código não é processamento.
 
@@ -645,7 +645,7 @@ Inclui um caso rejeitado. Um número fixo no código não é processamento.
 | 0:00–0:20 | Problema: entre jovens de 15 a 17 anos que praticam esporte, 8,8% escolhem vôlei, basquete ou handebol (PNAD 2015), e não encontramos app brasileiro que meça a evolução deles |
 | 0:20–1:20 | Demo: salto processado, resultado, ranking |
 | 1:20–1:50 | Ghost Mode e evolução |
-| 1:50–2:20 | Benchmark e limites (MOVA Lab) |
+| 1:50–2:20 | Benchmark e limites (Atleta10 Lab) |
 | 2:20–3:00 | Impacto, próximos passos e frase final |
 
 ### 15.5 Perguntas difíceis
@@ -676,7 +676,7 @@ Inclui um caso rejeitado. Um número fixo no código não é processamento.
 | 22–23/11 | Persistência, ranking, histórico | Sem duplicatas |
 | 24/11 | Ghost Mode | Cortar se instável |
 | 25/11 | Modo Demonstração | Jurado usa sozinho |
-| 26/11 | Benchmark e MOVA Lab | Evidência publicada |
+| 26/11 | Benchmark e Atleta10 Lab | Evidência publicada |
 | 27–28/11 | Correções, design final, README | Versão candidata |
 | 29/11 | Vídeo, banca simulada, submissão antecipada | Links testados |
 | 30/11 | Margem final até 23h59 | Envio |
@@ -727,8 +727,8 @@ Inclui um caso rejeitado. Um número fixo no código não é processamento.
 - [ ] Demo só com dados sintéticos, HTTPS, sem login.
 - [ ] Salto medido de ponta a ponta, com válido e rejeitado.
 - [ ] Ranking e histórico consistentes, sem duplicatas.
-- [ ] Benchmark e MOVA Lab publicados.
-- [ ] Checklist de design cumprido ([MOVA_Brasil_Design_e_Interface.md](MOVA_Brasil_Design_e_Interface.md)).
+- [ ] Benchmark e Atleta10 Lab publicados.
+- [ ] Checklist de design cumprido ([Atleta10_Design_e_Interface.md](Atleta10_Design_e_Interface.md)).
 - [ ] Vídeo de até 3 minutos, público.
 - [ ] README: o que funciona, o que é simulação, roadmap, licenças e fontes.
 - [ ] Envio antes de 30/11 às 23h59; congelamento respeitado.
@@ -763,10 +763,10 @@ Inclui um caso rejeitado. Um número fixo no código não é processamento.
 | F28 | [Oficina da Net / Counterpoint](https://www.oficinadanet.com.br/samsung/72725-nem-galaxy-s-a07-foi-o-celular-mais-vendido-do-brasil-no-1o-semestre) | Celular mais vendido |
 | F29 | [Lance, TryoutPlayers](https://www.lance.com.br/volei/equipes-universitarias-dos-eua-usarao-tecnologia-brasileira.html) · [Google for Startups, iSPORTiSTiCS](https://startup.google.com/intl/pt-BR_ALL/stories/isportistics/) | Concorrência no vôlei |
 
-**Documentos da equipe:** `MOVA_Brasil_Design_e_Interface.md` (design e interface).
+**Documentos da equipe:** `Atleta10_Design_e_Interface.md` (design e interface).
 
 **Pesquisas internas da equipe:** `../tecnologias_peneira_brasil.md` (stack e antifraude), `../papers_visao_computacional_peneira.md` (estudos científicos), `../mescla_aiscout_gymrats_homecourt.md` (modelo de produto), `../ranking_desafios_video_viabilidade.md` (viabilidade e concorrentes).
 
 ---
 
-*MOVA Brasil, versão 4.1, 19/11/2026. A versão 3.0 completa está no histórico do git (commit 7e3972e).*
+*Atleta10, versão 4.1, 19/11/2026. A versão 3.0 completa está no histórico do git (commit 7e3972e).*

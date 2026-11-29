@@ -36,7 +36,7 @@ def single_frame_models():
     E = ROOT / 'ext_models'
     return {
         'yolo11x_coco': lambda: _coco('yolo11x.pt'),
-        'yolov8n_coco': lambda: _coco(str(ROOT.parent / 'hackasEsporteFilasOff' / 'yolov8n.pt')),
+        'yolov8n_coco': lambda: _coco(str(ROOT.parent / 'atleta10' / 'yolov8n.pt')),
         'bb_avishah3_yolov8': lambda: yolo_runner(E / 'avishah3' / 'best.pt'),
         'bb_hf446_yolo26m': lambda: yolo_runner(E / 'hf_446' / 'v1-yolo26m_finetuned.pt'),
         'bb_hf446_yolo11m': lambda: yolo_runner(E / 'hf_446' / 'v1-yolo11m_finetuned.pt'),

@@ -19,7 +19,7 @@ from config.sports_config import SPORTS  # noqa: E402
 from core.video_processor import probe  # noqa: E402
 from core.pipeline import run_analysis  # noqa: E402
 
-st.set_page_config(page_title="MOVA — Ball Engine", layout="wide")
+st.set_page_config(page_title="Atleta10 — Ball Engine", layout="wide")
 st.title("Rastreamento de bola — VballNet / TrackNetV3 + fallback")
 
 # ---------------- Tela 1: seleção e upload ----------------
