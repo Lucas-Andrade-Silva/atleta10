@@ -110,6 +110,14 @@ export const CLIPS: Record<string, Clip> = {
   "b-reacao": { id: "UCiW3MgP3qc", start: 8, end: 24, channel: "FITLIGHT", title: "Basketball Defensive Slide Progression" },
   "b-rebotes-repetidos": { id: "qtTRAzN9K20", start: 2, end: 14, channel: "Performance Course", title: "Continuous Tuck Jump" },
   "b-salto-lateral": { id: "S1aRerlNobs", start: 5, end: 22, channel: "Horton Barbell", title: "Line Hops - Side to Side (Exercise Library)" },
+  // Níveis 6 a 8
+  "v-bloqueios-repetidos": { id: "C6sNVM8zgQQ", start: 0, end: 9, channel: "YST Exercises", title: "Volleyball Crossover Step Block Jump" },
+  "b-costas": { id: "Ze9QKvjZxYQ", start: 46, end: 62, channel: "ILoveBasketballTV", title: "How to Dribble a Basketball BEHIND YOUR BACK" },
+  "b-tres": { id: "Gkofzr8iH2A", start: 12, end: 26, channel: "WSUCougarAthletics", title: "WSU: How to Shoot a Three Pointer" },
+  "b-contato": { id: "XdI4JZiXYPs", start: 26, end: 42, channel: "Daily Training Advisor", title: "Contact Layups: Basketball Skill Development" },
+  "b-pull-up": { id: "InmnmKYCI2s", start: 48, end: 62, channel: "HoopsKing.com", title: "How to: Pull Up Jump Shot Off the Dribble" },
+  "b-zigue-zague": { id: "0EdjJWsDrgs", start: 3, end: 20, channel: "STACK Basketball Training", title: "Crossover Dribbling Drill Zig Zag" },
+  "b-combo": { id: "rRw3YNz7UkU", start: 2, end: 30, channel: "V-Dribble Challenge", title: "V-Dribble Challenge" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
