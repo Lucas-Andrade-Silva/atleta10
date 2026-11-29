@@ -7,7 +7,7 @@ index 473ea0a..873053b 100644
              ret.append( self._idxs[i*self._batch_size:(i+1)*self._batch_size])
          if (not self._drop_last) and (len(self._idxs)%self._batch_size !=0):
 -            ret.append( self._idxs[(i+1)*self._batch_size:])
-+            ret.append( self._idxs[(len(self._idxs)//self._batch_size)*self._batch_size:])  # MOVA: clipes curtos
++            ret.append( self._idxs[(len(self._idxs)//self._batch_size)*self._batch_size:])  # Atleta10: clipes curtos
          return iter(ret)
  
      def __len__(self):
@@ -19,8 +19,8 @@ index 74ad0ff..594e9ac 100644
          result_dict[img_path] = tracker.update(preds)
      
      t_elapsed = time.time() - t_start
-+    # +--------------- MOVA: grava predicoes por quadro para o avaliador comum
-+    _dump = os.environ.get('MOVA_DUMP')
++    # +--------------- Atleta10: grava predicoes por quadro para o avaliador comum
++    _dump = os.environ.get('ATLETA10_DUMP')
 +    if _dump:
 +        with open(_dump, 'a') as _f:
 +            for _p, _r in result_dict.items():

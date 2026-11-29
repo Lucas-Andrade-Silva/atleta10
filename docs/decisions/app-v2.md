@@ -9,7 +9,7 @@ Reformulação da interface a partir do HomeCourt como referência. Branch `feat
 | Onboarding | 7 perguntas antes do cadastro: esporte, posição, tempo de prática, treinos por semana, objetivo, espaço para gravar e confirmação de 18+. Todos começam com os exercícios zerados. |
 | Navegação | 4 abas só com ícone (Phosphor): Treinos, Ranking, Evolução, Perfil. O Lab saiu do app. |
 | Visual | Base branca; limão `#CFF500` e lilás `#7B3FF2` só em detalhes. Tema escuro dentro dos grupos e exercícios. Fonte do sistema (SF Pro no iPhone) e Inter nos demais; escala de texto da Apple. |
-| Exercícios | 19 exercícios em 8 grupos (4 de vôlei, 4 de basquete). Cada um tem nota mínima, 3 tentativas por dia, moedas de recompensa e uma marca de referência MOVA (meta interna, não atleta real). |
+| Exercícios | 19 exercícios em 8 grupos (4 de vôlei, 4 de basquete). Cada um tem nota mínima, 3 tentativas por dia, moedas de recompensa e uma marca de referência Atleta10 (meta interna, não atleta real). |
 | Botão Iniciar | Mostra "em breve" em todos os exercícios até o sistema de vídeo existir. |
 | Imagens | Animações 2D em SVG geradas no app (`src/components/motion-figure.tsx`), sem vídeo para baixar. |
 | Ranking | Liga opcional: grupos de até 20 pessoas da mesma divisão de moedas (0, 100, 300, 600, 1000, 1500), com realocação ao mudar de divisão. Amigos: grupos privados por código de 6 caracteres. Os dois modos podem coexistir. |
@@ -22,7 +22,7 @@ Reformulação da interface a partir do HomeCourt como referência. Branch `feat
 - Testes: `tests/database/app-v2.sql` (Postgres descartável, no CI `database-qa.yml`).
 
 ## Para colocar no ar
-1. **Banco:** no SQL Editor do projeto `nxsnyfvqhbiofsivnnuc`, rodar `supabase/migrations/20261128120000_mova_app_v2.sql` uma vez.
+1. **Banco:** no SQL Editor do projeto `nxsnyfvqhbiofsivnnuc`, rodar `supabase/migrations/20261128120000_atleta10_app_v2.sql` uma vez.
 2. **Auth:** em Authentication → URL Configuration, definir o Site URL como `https://hackasesporte.vercel.app`. Decidir se "Confirm email" fica ligado: o SMTP padrão do Supabase envia poucos emails por hora.
 3. **Vercel:** `NEXT_PUBLIC_SUPABASE_URL` já está em Production. Falta `NEXT_PUBLIC_SUPABASE_ANON_KEY` (a chave publicável, feita para o navegador). A service role não é usada pelo app v2.
 4. Fazer merge na `main` e deploy.

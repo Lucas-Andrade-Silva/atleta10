@@ -1,6 +1,6 @@
 # Benchmark de visão computacional: bola e pose em vôlei e basquete
 
-> Atleta10 (antigo MOVA Brasil), Hack Brasil 2026. Medido em 28/11/2026 numa RTX 3050 Laptop (6 GB).
+> Atleta10, Hack Brasil 2026. Medido em 28/11/2026 numa RTX 3050 Laptop (6 GB).
 > Cenário pedido: quadra, câmera fixa, vídeo na horizontal.
 > Pesquisa que motivou este teste: [cv-modelos-volei-basquete.md](cv-modelos-volei-basquete.md).
 > Scripts, tabelas brutas e patches do WASB: [cv-benchmark/](cv-benchmark/).

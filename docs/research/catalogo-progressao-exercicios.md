@@ -1,6 +1,6 @@
 # Catálogo de exercícios com progressão: vôlei e basquete
 
-> Atleta10 (antigo MOVA Brasil), Hack Brasil 2026. Escrito em 29/11/2026.
+> Atleta10, Hack Brasil 2026. Escrito em 29/11/2026.
 > Base: catálogo atual em `src/lib/catalog.ts` (8 grupos, 19 exercícios), o benchmark de modelos
 > ([benchmark-bola-pose-volei-basquete.md](benchmark-bola-pose-volei-basquete.md)) e o que se sabe publicamente do aiScout.
 

@@ -8,8 +8,8 @@ W=../../pretrained_weights
 if [ "$SPORT" = basketball ]; then DS="dataset.root_dir=../../datasets/deepsport_wasb dataset.test.matches=[0]"; else DS="dataset.root_dir=../../datasets/volleyball"; fi
 COMMON="$DS runner.gpus=[0] dataloader.test_num_workers=0 dataloader.inference_video_num_workers=0 dataloader.train_num_workers=0"
 run() { name=$1; shift
-  export MOVA_DUMP=$BASE/results/$SPORT/$name.csv; mkdir -p $BASE/results/$SPORT
-  : > $MOVA_DUMP; : > $MOVA_DUMP.time
+  export ATLETA10_DUMP=$BASE/results/$SPORT/$name.csv; mkdir -p $BASE/results/$SPORT
+  : > $ATLETA10_DUMP; : > $ATLETA10_DUMP.time
   $PY main.py --config-name=eval dataset=volleyball "$@" $COMMON hydra.run.dir=$BASE/results/hydra/$SPORT/$name 2>&1 | grep -E "TOTAL|FPS|Error|error" | tail -3
   echo "== $name done"; }
 run wasb_step3 model=wasb detector.model_path=$W/wasb_${SPORT}_best.pth.tar

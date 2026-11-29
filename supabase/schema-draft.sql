@@ -1,4 +1,4 @@
--- DRAFT: run only on a dedicated MOVA development database after local verification.
+-- DRAFT: run only on a dedicated Atleta10 development database after local verification.
 -- No live migration applied. Server-only Data API access for demo; no real athlete data.
 begin;
 create table public.demo_sessions (

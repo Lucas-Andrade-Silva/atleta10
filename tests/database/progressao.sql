@@ -23,7 +23,7 @@ create function storage.foldername(name text) returns text[] language sql immuta
 $$;
 grant usage on schema auth, storage to anon, authenticated;
 
-\ir ../../supabase/migrations/20261128120000_mova_app_v2.sql
+\ir ../../supabase/migrations/20261128120000_atleta10_app_v2.sql
 \ir ../../supabase/migrations/20261129120000_atleta10_progressao.sql
 
 insert into auth.users values

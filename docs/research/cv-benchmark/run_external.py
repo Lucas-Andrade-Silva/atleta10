@@ -72,7 +72,7 @@ def run_tracknetv3(clips):
 
 def run_yolo(name, clips):
     from ultralytics import YOLO
-    model = YOLO(str(ROOT.parent / 'hackasEsporteFilasOff' / 'yolov8n.pt') if name == 'yolov8n' else f'{name}.pt')
+    model = YOLO(str(ROOT.parent / 'atleta10' / 'yolov8n.pt') if name == 'yolov8n' else f'{name}.pt')
     dump = Dump(ROOT / 'results' / SPORT / f'{name}.csv')
     for (m, c), gt in clips.items():
         frames = [cv2.imread(p) for p, _ in gt]

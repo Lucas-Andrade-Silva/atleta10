@@ -1,8 +1,8 @@
--- MOVA app v2: perfis, atividades, ligas e grupos de amigos.
+-- Atleta10 app v2: perfis, atividades, ligas e grupos de amigos.
 -- Isolamento por conta: RLS em todas as tabelas. Dados de outros usuários
 -- (nome, foto e moedas) só saem pelas funções de ranking, e só para quem
 -- está na mesma liga ou no mesmo grupo. Moedas não são graváveis pelo cliente.
--- Aplicar uma vez, no SQL Editor do projeto MOVA, depois das migrations da demo.
+-- Aplicar uma vez, no SQL Editor do projeto Atleta10, depois das migrations da demo.
 
 -- ---------------------------------------------------------------- perfis
 create table public.profiles (
@@ -37,19 +37,19 @@ grant update (display_name, avatar_path, bio, sport, position, years_playing,
   weekly_sessions, goal, recording_space, height_cm, weight_kg)
   on public.profiles to authenticated;
 
-create or replace function public.mova_touch_updated_at() returns trigger
+create or replace function public.atleta10_touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;
 end $$;
 
-create trigger mova_profiles_touch before update on public.profiles
-  for each row execute function public.mova_touch_updated_at();
+create trigger atleta10_profiles_touch before update on public.profiles
+  for each row execute function public.atleta10_touch_updated_at();
 
 -- Cria o perfil a partir das respostas do onboarding enviadas no cadastro.
 -- Recusa o cadastro sem a confirmação de 18+ (regra do produto e do hackathon).
-create or replace function public.mova_handle_new_user() returns trigger
+create or replace function public.atleta10_handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   m jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
@@ -73,8 +73,8 @@ begin
   return new;
 end $$;
 
-create trigger mova_on_auth_user_created after insert on auth.users
-  for each row execute function public.mova_handle_new_user();
+create trigger atleta10_on_auth_user_created after insert on auth.users
+  for each row execute function public.atleta10_handle_new_user();
 
 -- ---------------------------------------------------------------- atividades
 -- Uma linha por tentativa de exercício. A gravação entra junto com o sistema
@@ -116,7 +116,7 @@ alter table public.league_members enable row level security;
 revoke all on public.leagues, public.league_members from anon, authenticated;
 
 -- Divisões por moedas acumuladas: 0, 100, 300, 600, 1000, 1500.
-create or replace function public.mova_league_tier(p_coins integer) returns smallint
+create or replace function public.atleta10_league_tier(p_coins integer) returns smallint
 language sql immutable set search_path = '' as $$
   select (case
     when p_coins >= 1500 then 5
@@ -139,7 +139,7 @@ declare
   lid uuid;
 begin
   if uid is null then raise exception 'NOT_AUTHENTICATED'; end if;
-  select public.mova_league_tier(coins) into my_tier from public.profiles where id = uid;
+  select public.atleta10_league_tier(coins) into my_tier from public.profiles where id = uid;
   if my_tier is null then raise exception 'PROFILE_NOT_FOUND'; end if;
 
   select m.league_id, l.tier into current_league, current_tier
@@ -149,7 +149,7 @@ begin
     return current_league;
   end if;
 
-  perform pg_advisory_xact_lock(hashtext('mova_league_tier_' || my_tier));
+  perform pg_advisory_xact_lock(hashtext('atleta10_league_tier_' || my_tier));
   delete from public.league_members where user_id = uid;
 
   select l.id into lid
@@ -301,7 +301,7 @@ grant execute on function public.join_league(), public.leave_league(), public.le
   public.create_friend_group(text), public.join_friend_group(text), public.leave_friend_group(uuid),
   public.my_friend_groups(), public.friend_group_ranking(uuid)
   to authenticated;
-revoke execute on function public.mova_handle_new_user() from public, anon, authenticated;
+revoke execute on function public.atleta10_handle_new_user() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------- fotos de perfil
 -- Bucket público para leitura (a foto aparece no ranking); cada pessoa só
@@ -310,11 +310,11 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('avatars', 'avatars', true, 2097152, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
 
-create policy mova_avatars_select_own on storage.objects for select to authenticated
+create policy atleta10_avatars_select_own on storage.objects for select to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy mova_avatars_insert_own on storage.objects for insert to authenticated
+create policy atleta10_avatars_insert_own on storage.objects for insert to authenticated
   with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy mova_avatars_update_own on storage.objects for update to authenticated
+create policy atleta10_avatars_update_own on storage.objects for update to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
-create policy mova_avatars_delete_own on storage.objects for delete to authenticated
+create policy atleta10_avatars_delete_own on storage.objects for delete to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);

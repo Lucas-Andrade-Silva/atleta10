@@ -1,6 +1,6 @@
 # Visão computacional para vôlei e basquete pelo celular: pesquisa de modelos
 
-> Atleta10 (antigo MOVA Brasil), Hack Brasil 2026, trilha Saúde & bem-estar. Pesquisa feita em 28/11/2026.
+> Atleta10, Hack Brasil 2026, trilha Saúde & bem-estar. Pesquisa feita em 28/11/2026.
 > Escopo: medir movimentos de atletas amadores em vídeo de celular (Android de entrada), com modelos especializados por esporte e por exercício e um roteador entre eles.
 
 ## Como ler este documento

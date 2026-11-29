@@ -1,4 +1,4 @@
-name: MOVA browser QA
+name: Atleta10 browser QA
 on:
   pull_request:
     branches: [main]

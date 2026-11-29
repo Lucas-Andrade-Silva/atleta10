@@ -1,4 +1,4 @@
-name: MOVA database QA
+name: Atleta10 database QA
 on:
   pull_request:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: ci-disposable-only
-          POSTGRES_DB: mova_test
+          POSTGRES_DB: atleta10_test
         ports:
           - 5432:5432
         options: >-
@@ -33,9 +33,10 @@ jobs:
           PGPASSWORD: ci-disposable-only
         run: |
           command -v psql
-          psql -h 127.0.0.1 -U postgres -d mova_test -v ON_ERROR_STOP=1 -f tests/database/demo-schema.sql
-          psql -h 127.0.0.1 -U postgres -d mova_test -v ON_ERROR_STOP=1 -f tests/database/demo-hardening.sql
-          createdb -h 127.0.0.1 -U postgres mova_app_v2
-          psql -h 127.0.0.1 -U postgres -d mova_app_v2 -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
+          psql -h 127.0.0.1 -U postgres -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/demo-schema.sql
+          psql -h 127.0.0.1 -U postgres -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/demo-hardening.sql
+          createdb -h 127.0.0.1 -U postgres atleta10_app_v2
+          psql -h 127.0.0.1 -U postgres -d atleta10_app_v2 -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
           createdb -h 127.0.0.1 -U postgres atleta10_progressao
           psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f tests/database/progressao.sql
+          psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f supabase/migrations/20261129130000_atleta10_rename.sql

@@ -1,4 +1,4 @@
-# MOVA Brasil — Plano mestre de desenvolvimento e entrega
+# Atleta10 — Plano mestre de desenvolvimento e entrega
 
 > O jogo que acontece fora da tela. Todo movimento conta.
 >
@@ -8,10 +8,10 @@
 
 Este documento consolida o plano operacional, sem substituir a documentação original. A Parte I (seções 0–13) preserva a síntese e o backlog original. A Parte II (seções 14–21) contém especificações completas, detalhamento das tarefas e matriz de rastreabilidade da análise original. Os requisitos do regulamento prevalecem; as tarefas são propostas, não evidências de implementação.
 
-- [Projeto completo v4.1](MOVA_Brasil_Projeto_Completo_Hack_Brasil_2026.md)
-- [Design e interface v1.0](MOVA_Brasil_Design_e_Interface.md)
-- [Protótipo RF-DETR](https://github.com/Lucas-Andrade-Silva/hackasEsporteFilasOff/tree/teste/rfdetr-pose)
-- [Protótipo de bola](https://github.com/Lucas-Andrade-Silva/hackasEsporteFilasOff/tree/teste/tracknet-bola)
+- [Projeto completo v4.1](Atleta10_Projeto_Completo_Hack_Brasil_2026.md)
+- [Design e interface v1.0](Atleta10_Design_e_Interface.md)
+- [Protótipo RF-DETR](https://github.com/Lucas-Andrade-Silva/atleta10/tree/teste/rfdetr-pose)
+- [Protótipo de bola](https://github.com/Lucas-Andrade-Silva/atleta10/tree/teste/tracknet-bola)
 - [Regulamento Hack Brasil](https://hackbrasil.com/regulamento), atualização de 18/11/2026, consultado em 24/11/2026, §§2–9.
 
 | Marco | Data, horário de Brasília |
@@ -71,7 +71,7 @@ P0: essencial; P1: diferencial após estabilidade P0; P2: opcional condicionado 
 | F10 | 0 | Passaporte | Histórico idempotente |
 | F11 | 0 | Ranking | Só tentativas válidas, por grupo/protocolo |
 | F12 | 0 | Privacidade | Sem vídeo real público; isolamento de sessões |
-| F13 | 0 | MOVA Lab | Método, benchmark ou lacunas explícitas, limites |
+| F13 | 0 | Atleta10 Lab | Método, benchmark ou lacunas explícitas, limites |
 | F14 | 1 | Ghost Mode | Comparação sincronizada ou lado a lado |
 | F15 | 1 | Evolução | Baseline múltipla e incerteza |
 | F16 | 1 | Participação | Percentual, período e regra definida |
@@ -83,9 +83,9 @@ P0: essencial; P1: diferencial após estabilidade P0; P2: opcional condicionado 
 | F22 | 2 | Salto com passada/alcance | Protocolo e benchmark específicos |
 | F23–25 | futuro | Radar, recrutamento, app nativo | Roadmap pós-hackathon |
 
-MOVA Lab elevado de P1 a P0 pela relevância científica; Ghost Mode é diferencial visual, não bloqueador. Fora de escopo: menores, feed público, chat com desconhecidos, diagnóstico, prescrição, apostas e nota universal de talento.
+Atleta10 Lab elevado de P1 a P0 pela relevância científica; Ghost Mode é diferencial visual, não bloqueador. Fora de escopo: menores, feed público, chat com desconhecidos, diagnóstico, prescrição, apostas e nota universal de talento.
 
-Jornada: início → esporte/missão → preparação segura → captura ou demo → processamento → resultado → Ghost/Passaporte → Copa MOVA → Lab.
+Jornada: início → esporte/missão → preparação segura → captura ou demo → processamento → resultado → Ghost/Passaporte → Copa Atleta10 → Lab.
 
 Design: preservar #0E1A2B, #16263D, #C6F432, #4D8DFF, #FF7A1A, #FF5A5F, #F5F7FA; Barlow Condensed e Inter. Controles ≥48 px, informação nunca só por cor, segurança física, timer visual/sonoro opcional, estados vazios, rejeições com instrução, câmera negada, rede fraca, acessibilidade e legibilidade ao ar livre.
 
@@ -103,7 +103,7 @@ flowchart TD
   A --> B[(Supabase PostgreSQL)]
   B --> H[Histórico e ranking]
   R --> G[Ghost Mode]
-  X[RF-DETR e VballNet experimentais] --> L[MOVA Lab]
+  X[RF-DETR e VballNet experimentais] --> L[Atleta10 Lab]
   E --> L
 ```
 
@@ -350,7 +350,7 @@ Definition of Done: implementação integrada, aceite cumprido, testes aplicáve
 
 ## 9. GitHub e infraestrutura
 
-- main estável; branches curtas feat/pose-engine, feat/jump-protocol, feat/mobile-app, feat/backend, feat/demo, feat/ghost-mode, feat/mova-lab, test/benchmark conforme necessidade.
+- main estável; branches curtas feat/pose-engine, feat/jump-protocol, feat/mobile-app, feat/backend, feat/demo, feat/ghost-mode, feat/atleta10-lab, test/benchmark conforme necessidade.
 - Auditar todos os commits, pesos, assets e datasets, especialmente código vendored TrackNetV3. §6.2 exige origem na mensagem do commit que copia código aberto preexistente; consultar organização se histórico não conforme, sem reescrever história sem decisão explícita.
 - Preview/produção, migrations, seeds sintéticos, variáveis, quotas, logs sem PII. Teste externo e não habilitar gasto não autorizado.
 - README: objetivo, demo, setup, arquitetura, testes, benchmark, real vs experimental, limitações, fontes, privacidade, licenças e roadmap.
@@ -381,7 +381,7 @@ Cortar: recrutamento/radar → bola → painel treinador → protocolos novos �
 | Tempo de vídeo | Conteúdo |
 |---|---|
 | 0:00–0:15 | Problema, público, fonte e ano |
-| 0:15–0:30 | MOVA e proposta de valor |
+| 0:15–0:30 | Atleta10 e proposta de valor |
 | 0:30–1:10 | Demo sintética, processamento real |
 | 1:10–1:25 | Resultado, qualidade e ranking |
 | 1:25–1:45 | Ghost/comparação |
@@ -415,7 +415,7 @@ Pós-submissão:
 - [ ] Rejeição com motivo e orientação.
 - [ ] Histórico idempotente e ranking válido.
 - [ ] Ghost ou alternativa comparativa.
-- [ ] MOVA Lab com evidências, incerteza e limites.
+- [ ] Atleta10 Lab com evidências, incerteza e limites.
 - [ ] Segurança física, acessibilidade e privacidade.
 - [ ] Benchmark e lacunas documentados.
 - [ ] Unitários, integração, E2E e teste mobile.
@@ -448,11 +448,11 @@ A parte I mantém as decisões e os IDs originais. Esta parte detalha a execuç�
 
 | Pilar | Benefício | Evidência de entrega | Dependências |
 |---|---|---|---|
-| MOVA Engine | Medição acessível e transparente | Pose, evento, resultado calculado e controle de qualidade | CV02–13 |
+| Atleta10 Engine | Medição acessível e transparente | Pose, evento, resultado calculado e controle de qualidade | CV02–13 |
 | Missões | Incentivo para praticar esporte | Escolha de desafio, protocolo, guia e repetição voluntária | FE03–09 |
-| Copa MOVA | Motivação social | Ranking isolado, atualizado por tentativas elegíveis | BE06–11, FE11 |
+| Copa Atleta10 | Motivação social | Ranking isolado, atualizado por tentativas elegíveis | BE06–11, FE11 |
 | Ghost Mode / Passaporte | Evolução pessoal | Histórico e comparação de duas tentativas comparáveis | BE10, FE10, CV14, FE14 |
-| MOVA Lab | Credibilidade | Método, versão, evidência, métricas e limitações | CV11, CV13, FE13, PD08 |
+| Atleta10 Lab | Credibilidade | Método, versão, evidência, métricas e limitações | CV11, CV13, FE13, PD08 |
 
 Não depender de clubes ou treinadores para gerar valor. Produto inicial gratuito para atleta; hipótese B2B de gestão de turmas, relatórios e selo futuro, sem alegação de receita. O primeiro valor precisa aparecer antes de cadastro obrigatório. O MVP não precisa de feed, chat, scouting, monetização efetiva ou app nativo.
 
@@ -497,7 +497,7 @@ Usabilidade: alvo de primeira missão em menos de dois minutos; testar com uma m
 
 ```text
 INÍCIO                          CAPTURA
-MOVA BRASIL                     [Vôlei · Bloqueio] [Sair]
+ATLETA10                     [Vôlei · Bloqueio] [Sair]
 Salta. Evolui. Aparece.          [Verde + ícone] Pode saltar
 [Missão: Bloqueio]               ┌────────────────────────┐
 [Começar missão]                 │ silhueta / pose / pés   │
@@ -512,7 +512,7 @@ RESULTADO                       GHOST
 [Tentar novamente]              36 → 42 cm (ilustrativo)
 [Ver ranking] [Comparar]        [Método e comparabilidade]
 
-LAB                             COPA MOVA
+LAB                             COPA Atleta10
 Método · versão · dispositivo   [Grupo] [Protocolo]
 Erro / amostra / rejeições       Desempenho | Evolução | Grupo
 [Gráfico se houver evidência]   [lista de marcas aceitas]
@@ -564,7 +564,7 @@ Para tempo de voo de 0,5 s, a fórmula h = 9,81 t² / 8 produz 30,65625 cm. Acre
 | 60 | 16,67 ms | +2,08 cm |
 | 120 | 8,33 ms | +1,03 cm |
 
-Isto é cálculo teórico, não medição do MOVA. O erro pode ser maior se ambos os eventos forem deslocados, se houver erros de pose ou se as hipóteses biomecânicas falharem. Incluir esses casos nos testes unitários.
+Isto é cálculo teórico, não medição do Atleta10. O erro pode ser maior se ambos os eventos forem deslocados, se houver erros de pose ou se as hipóteses biomecânicas falharem. Incluir esses casos nos testes unitários.
 
 ### 15.3. Estratégia de reaproveitamento dos motores já existentes
 
@@ -696,7 +696,7 @@ As tabelas da seção 6 são a lista canônica de tarefas (63). Esta seção exp
 | FE08 | processamento e feedback | loading, timeout, erro, retry, cancelamento |
 | FE09 | tela de resultado e ações | três estados, unidade, método e limites |
 | FE10 | passaporte | refresh, vazio e acesso autorizado |
-| FE11 | Copa MOVA | ranking e atualização real, empate e vazio |
+| FE11 | Copa Atleta10 | ranking e atualização real, empate e vazio |
 | FE12 | demo sem conta/câmera | D01–D06 testados conforme escopo, selo sintético |
 | FE13 | Lab | evidência real/pendente distinguida, versões e metodologia |
 | FE14 | Ghost Mode | sincronização, legenda e alternativa lado a lado |
@@ -955,7 +955,7 @@ Roteiro de entrevista treinador: como acompanha evolução; se mede salto e com 
 ### 20.2. Roteiro detalhado da demo e vídeo
 
 1. 0:00–0:15: problema concreto em quadra e dado com fonte/ano.
-2. 0:15–0:30: MOVA e benefício em uma frase, público e escolha de modalidade.
+2. 0:15–0:30: Atleta10 e benefício em uma frase, público e escolha de modalidade.
 3. 0:30–1:10: selecionar clipe sintético, mostrar inferência, esqueleto e fases; resultado calculado.
 4. 1:10–1:25: qualidade, tentativa rejeitada se couber, atualização de ranking.
 5. 1:25–1:45: Ghost ou comparação simples, histórico, evolução sem falsa precisão.

@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash,randomBytes } from "node:crypto";
 import type { DemoAttempt } from "@/contracts/attempt";
-const COOKIE="mova_demo";
+const COOKIE="atleta10_demo";
 const TTL=60*60*24;
 type SessionRow={id:string;expires_at:string};
 type AttemptRow={fixture_id:string;result:DemoAttempt};
@@ -35,7 +35,7 @@ export async function getSession(req:Request,create:boolean):Promise<{id:string|
   }
   if(!create)return {id:null};
   const fresh=randomBytes(32).toString("hex");
-  const row=await rest<SessionRow|RpcError>("rpc/mova_demo_create_session",{method:"POST",body:JSON.stringify({p_token_hash:hash(fresh)})});
+  const row=await rest<SessionRow|RpcError>("rpc/atleta10_demo_create_session",{method:"POST",body:JSON.stringify({p_token_hash:hash(fresh)})});
   if("error" in row)throw new Error(row.error);
   if(!row.id)throw new Error("SESSION_CREATE_FAILED");
   return {id:row.id,cookie:cookie(req,fresh)};
@@ -46,7 +46,7 @@ export async function history(id:string|null):Promise<DemoAttempt[]>{
   return rows.map(r=>r.result);
 }
 export async function save(id:string,key:string,attempt:DemoAttempt):Promise<DemoAttempt>{
-  const row=await rest<DemoAttempt|RpcError>("rpc/mova_demo_save",{method:"POST",body:JSON.stringify({p_session_id:id,p_idempotency_key:key,p_fixture_id:attempt.fixtureId,p_result:attempt})});
+  const row=await rest<DemoAttempt|RpcError>("rpc/atleta10_demo_save",{method:"POST",body:JSON.stringify({p_session_id:id,p_idempotency_key:key,p_fixture_id:attempt.fixtureId,p_result:attempt})});
   if("error" in row)throw new Error(row.error);
   return row;
 }
