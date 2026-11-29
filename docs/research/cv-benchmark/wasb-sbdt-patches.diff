@@ -1,0 +1,92 @@
+diff --git a/src/dataloaders/samplers/samplers.py b/src/dataloaders/samplers/samplers.py
+index 473ea0a..873053b 100644
+--- a/src/dataloaders/samplers/samplers.py
++++ b/src/dataloaders/samplers/samplers.py
+@@ -33,7 +33,7 @@ class RandomSampler(Sampler):
+         for i in range(len(self._idxs)//self._batch_size):
+             ret.append( self._idxs[i*self._batch_size:(i+1)*self._batch_size])
+         if (not self._drop_last) and (len(self._idxs)%self._batch_size !=0):
+-            ret.append( self._idxs[(i+1)*self._batch_size:])
++            ret.append( self._idxs[(len(self._idxs)//self._batch_size)*self._batch_size:])  # MOVA: clipes curtos
+         return iter(ret)
+ 
+     def __len__(self):
+diff --git a/src/runners/eval.py b/src/runners/eval.py
+index 74ad0ff..594e9ac 100644
+--- a/src/runners/eval.py
++++ b/src/runners/eval.py
+@@ -72,6 +72,14 @@ def inference_video(detector,
+         result_dict[img_path] = tracker.update(preds)
+     
+     t_elapsed = time.time() - t_start
++    # +--------------- MOVA: grava predicoes por quadro para o avaliador comum
++    _dump = os.environ.get('MOVA_DUMP')
++    if _dump:
++        with open(_dump, 'a') as _f:
++            for _p, _r in result_dict.items():
++                _f.write('{},{},{},{},{}'.format(_p, _r['x'], _r['y'], int(bool(_r['visi'])), _r['score']) + chr(10))
++        with open(_dump + '.time', 'a') as _f:
++            _f.write('{},{}'.format(t_elapsed, len(result_dict)) + chr(10))
+     # +---------------
+     log.info('Time:{:.1f}(sec)'.format(t_elapsed))
+ 
+diff --git a/src/runners/train_and_test.py b/src/runners/train_and_test.py
+index 1f1b230..966f006 100644
+--- a/src/runners/train_and_test.py
++++ b/src/runners/train_and_test.py
+@@ -116,8 +116,8 @@ class Trainer(BaseRunner):
+         if self._inference_video_before_train:  
+             self._vi_runner.run(model=self._model)
+         
+-        best_loss  = np.Inf
+-        best_f1acc = -np.Inf
++        best_loss  = np.inf
++        best_f1acc = -np.inf
+         #is_best    = False
+         for epoch in range(self._max_epoch):
+             log.info('(TRAIN) Epoch {}, lr: {}'.format(epoch+1, self._scheduler.get_last_lr()))
+diff --git a/src/trackers/intra_frame_peak.py b/src/trackers/intra_frame_peak.py
+index 53c3590..e8d030b 100644
+--- a/src/trackers/intra_frame_peak.py
++++ b/src/trackers/intra_frame_peak.py
+@@ -5,9 +5,9 @@ class IntraFramePeakTracker:
+         pass
+     
+     def update(self, frame_dets):
+-        best_score = - np.Inf
++        best_score = - np.inf
+         visi = False
+-        x, y = - np.Inf, - np.Inf
++        x, y = - np.inf, - np.inf
+         for det in frame_dets:
+             score = det['score']
+             if score > best_score:
+diff --git a/src/trackers/online.py b/src/trackers/online.py
+index 6e3c17f..511dbd3 100644
+--- a/src/trackers/online.py
++++ b/src/trackers/online.py
+@@ -49,9 +49,9 @@ class OnlineTracker:
+         self._track    = Track()
+ 
+     def _select_best(self, frame_dets):
+-        best_score = - np.Inf
++        best_score = - np.inf
+         visi       = False
+-        x, y       = - np.Inf, - np.Inf
++        x, y       = - np.inf, - np.inf
+ 
+         xy_pred = None
+     
+diff --git a/src/utils/evaluator.py b/src/utils/evaluator.py
+index 9abd394..27d6da0 100644
+--- a/src/utils/evaluator.py
++++ b/src/utils/evaluator.py
+@@ -131,7 +131,7 @@ class Evaluator(object):
+ 
+     @property
+     def rmse(self):
+-        _rmse = - np.Inf
++        _rmse = - np.inf
+         if len(self.sq_errs) > 0:
+             _rmse = np.sqrt(np.array(self.sq_errs).mean())
+         return _rmse
