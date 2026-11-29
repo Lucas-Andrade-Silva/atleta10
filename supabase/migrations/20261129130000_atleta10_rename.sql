@@ -1,9 +1,15 @@
 -- Atleta10: renomeia os identificadores internos mova_* criados antes do
--- rename do produto. Aplicar uma vez no SQL Editor de bancos que já receberam
--- schema-draft.sql, demo-hardening.sql e a migration do app v2 com os nomes
--- antigos. Idempotente: em banco novo (que já nasce com nomes atleta10_*) os
--- blocos pulam cada alter. Renomear preserva grants e dependências por OID;
--- join_league é recriada porque o corpo referencia o nome antigo da função.
+-- rename do produto. Aplicar uma vez em bancos que já receberam o schema da
+-- demo e a migration do app v2 com os nomes antigos. Idempotente: em banco
+-- novo (que já nasce com nomes atleta10_*) os blocos pulam cada alter.
+-- Renomear preserva grants e dependências por OID; join_league é recriada
+-- porque o corpo referencia o nome antigo da função.
+--
+-- Exceção documentada: o trigger em auth.users e as policies em
+-- storage.objects mantêm o prefixo mova_ — ALTER TRIGGER/ALTER POLICY exigem
+-- ownership da tabela, que no Supabase hospedado pertence a supabase_auth_admin
+-- e supabase_storage_admin. São rótulos internos sem uso pelo app; o trigger
+-- já invoca atleta10_handle_new_user por OID.
 
 do $$
 begin
@@ -22,33 +28,11 @@ begin
   if to_regprocedure('public.mova_league_tier(integer)') is not null then
     alter function public.mova_league_tier(integer) rename to atleta10_league_tier;
   end if;
-end $$;
-
-do $$
-begin
   if exists (select 1 from pg_trigger t join pg_class c on c.oid = t.tgrelid
              join pg_namespace n on n.oid = c.relnamespace
              where t.tgname = 'mova_profiles_touch' and n.nspname = 'public' and c.relname = 'profiles') then
     alter trigger mova_profiles_touch on public.profiles rename to atleta10_profiles_touch;
   end if;
-  if exists (select 1 from pg_trigger t join pg_class c on c.oid = t.tgrelid
-             join pg_namespace n on n.oid = c.relnamespace
-             where t.tgname = 'mova_on_auth_user_created' and n.nspname = 'auth' and c.relname = 'users') then
-    alter trigger mova_on_auth_user_created on auth.users rename to atleta10_on_auth_user_created;
-  end if;
-end $$;
-
-do $$
-declare
-  p record;
-begin
-  for p in
-    select policyname from pg_policies
-    where schemaname = 'storage' and tablename = 'objects' and policyname like 'mova_avatars_%'
-  loop
-    execute format('alter policy %I on storage.objects rename to %I',
-      p.policyname, replace(p.policyname, 'mova_avatars_', 'atleta10_avatars_'));
-  end loop;
 end $$;
 
 -- Recria o corpo atualizado (a função renomeada e a chave do advisory lock).
