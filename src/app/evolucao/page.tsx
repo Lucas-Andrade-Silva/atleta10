@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { CheckCircle, XCircle, CoinVertical } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
-import { ClipFrame } from "@/components/exercise-media";
-import { clipFor } from "@/lib/clips";
+import { ClipFrame, MediaOrArt } from "@/components/exercise-media";
+import { CLIPS, clipFor } from "@/lib/clips";
 import { AppShell, Coins } from "@/components/ui";
 import { SPORT_LABEL, findExercise } from "@/lib/catalog";
 import { practiceDays, useAuth, type Profile } from "@/lib/auth";
@@ -28,7 +28,7 @@ function Evolution({ profile }: { profile: Profile }) {
 
       {!activities.length ? (
         <section className="empty">
-          <div className="empty-art"><ClipFrame clip={clipFor("b-drible-alternado")} alt="Atleta driblando" /></div>
+          <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
           <h2>Sua história começa no primeiro treino</h2>
           <p>Cada exercício que você fizer aparece aqui, com a pontuação, se passou e as moedas que ganhou.</p>
           <Link href="/" className="btn btn-primary">Ver treinos</Link>
@@ -40,7 +40,7 @@ function Evolution({ profile }: { profile: Profile }) {
             const date = new Date(a.created_at);
             return (
               <Link key={a.id} href={`/exercicio/${a.exercise_id}`} className="activity">
-                <span className="activity-thumb">{e && <ClipFrame clip={clipFor(e.id)} />}</span>
+                <span className="activity-thumb">{e && <MediaOrArt clip={clipFor(e.id)} groupId={e.group} motion={e.motion} />}</span>
                 <span>
                   <span className="t-headline" style={{ display: "block" }}>{e?.title ?? a.exercise_id}</span>
                   <span className="t-foot muted">

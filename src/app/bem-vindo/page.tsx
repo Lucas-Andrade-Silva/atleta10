@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "@phosphor-icons/react";
 import { YouTubeClip } from "@/components/youtube-clip";
-import { clipFor } from "@/lib/clips";
+import { CLIPS } from "@/lib/clips";
 import { useAuth } from "@/lib/auth";
 import { Wordmark } from "@/components/ui";
 
@@ -16,7 +16,7 @@ export default function Welcome() {
   return (
     <main className="welcome">
       <div className="welcome-art">
-        <YouTubeClip clip={clipFor("v-ataque")} label="Atleta atacando no vôlei" />
+        <YouTubeClip clip={CLIPS["v-ataque"]} label="Atleta atacando no vôlei" />
         <span className="welcome-logo"><Wordmark light height={32} /></span>
       </div>
       <div className="welcome-body">

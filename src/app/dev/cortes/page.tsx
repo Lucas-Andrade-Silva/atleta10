@@ -2,9 +2,12 @@
 // Página temporária de revisão dos cortes do YouTube. Remover antes do merge.
 // ?scan=<id>&from=<s>&to=<s> mostra 9 pontos do vídeo ao mesmo tempo.
 import { useEffect, useState } from "react";
-import { EXERCISES } from "@/lib/catalog";
+import { EXERCISES as ALL } from "@/lib/catalog";
 import { CLIPS, watchUrl, type Clip } from "@/lib/clips";
 import { YouTubeClip } from "@/components/youtube-clip";
+
+// Só os exercícios que já têm corte de vídeo.
+const EXERCISES = ALL.filter(e => CLIPS[e.id]);
 
 function Scan({ id, from, to }: { id: string; from: number; to: number }) {
   const step = (to - from) / 9;

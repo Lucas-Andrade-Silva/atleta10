@@ -314,3 +314,29 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 /* As imagens do YouTube vêm em 4:3 com tarjas pretas: amplia para cortá-las. */
 .yt-frame { transform: scale(1.34); }
 .ex-hero { overflow: hidden; }
+
+/* ---------- Progressão e personagens 2D ---------- */
+.art-fill { display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 70% 20%, #3A2580 0%, #1B1530 55%, var(--dark) 100%); }
+.art-fill svg { width: 78%; height: auto; max-height: 96%; }
+.art-right { place-items: center end; }
+.art-right svg { width: auto; height: 92%; margin-right: 4%; }
+.ex-thumb .art-fill svg { width: 92%; }
+.level-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--lime); }
+.ex-card.locked h3, .ex-card.locked p { opacity: .55; }
+.ex-card.locked .ex-thumb { position: relative; }
+.ex-card.locked .ex-thumb::after { content: ""; position: absolute; inset: 0; background: rgba(11,11,15,.55); }
+.lock-badge { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: #fff; }
+.ex-thumb { position: relative; }
+.unlock-hint { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: #D7D7DC; margin-top: 8px; }
+.locked-banner { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(123,63,242,.18); color: #E9E1FF; font-size: 14px; line-height: 19px; }
+.locked-banner a { color: var(--lime); font-weight: 700; }
+.start.is-locked { background: var(--dark-3); color: #D7D7DC; box-shadow: none; }
+.coach-row { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 12px; border-radius: 18px; background: var(--dark-2); }
+.coach-row .coach-face { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #2A1A55; display: grid; place-items: end center; flex: none; }
+.coach-row .coach-face svg { width: 74px; height: auto; margin-bottom: -6px; }
+.coach-row b { display: block; font-size: 15px; }
+.coach-row span { font-size: 13px; color: var(--dark-muted); }
+.battle-face.coach { background: #2A1A55; overflow: hidden; place-items: end center; }
+.battle-face.coach svg { width: 100px; height: auto; margin-bottom: -8px; }
+.track-progress { height: 6px; border-radius: 4px; background: var(--dark-3); margin-top: 10px; overflow: hidden; }
+.track-progress i { display: block; height: 100%; background: var(--lime); border-radius: 4px; }

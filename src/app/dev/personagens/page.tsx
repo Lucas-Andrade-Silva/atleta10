@@ -1,0 +1,30 @@
+"use client";
+// Página temporária de revisão dos personagens 2D das trilhas (sem login). Remover antes do merge.
+import { Athlete2D } from "@/components/athlete-2d";
+import { GROUPS, SPORT_LABEL, exercisesOf, type Motion } from "@/lib/catalog";
+
+export default function Personagens() {
+  return (
+    <main style={{ padding: 12, background: "#0b0b0f", color: "#fff", minHeight: "100dvh" }}>
+      <h1 style={{ fontSize: 20, fontWeight: 800, marginBottom: 12 }}>Personagens das trilhas ({GROUPS.length})</h1>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", gap: 10 }}>
+        {GROUPS.map(g => (
+          <section key={g.id} style={{ background: "#1B1530", borderRadius: 16, padding: 10, textAlign: "center" }}>
+            <Athlete2D coach={g.coach} motion={g.motion} size={140} />
+            <p style={{ fontSize: 13, fontWeight: 700 }}>{g.coach.name}, {g.coach.role}</p>
+            <p style={{ fontSize: 11, color: "#aaa" }}>{SPORT_LABEL[g.sport]} · {g.title} · {exercisesOf(g.id).length} níveis</p>
+          </section>
+        ))}
+      </div>
+      <h2 style={{ fontSize: 16, fontWeight: 800, margin: "18px 0 8px" }}>Todas as poses</h2>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 8 }}>
+        {(["jump", "block", "approach", "spike", "set", "bump", "serve", "squat", "lateral", "sprint", "dribble", "shot", "pass", "rebound", "dig", "plank", "balance", "layup"] as Motion[]).map(m => (
+          <div key={m} style={{ background: "#1B1530", borderRadius: 12, padding: 6, textAlign: "center" }}>
+            <Athlete2D coach={GROUPS[6].coach} motion={m} size={96} />
+            <p style={{ fontSize: 11, color: "#aaa" }}>{m}</p>
+          </div>
+        ))}
+      </div>
+    </main>
+  );
+}

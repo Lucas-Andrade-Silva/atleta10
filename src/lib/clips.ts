@@ -27,15 +27,18 @@ export const CLIPS: Record<string, Clip> = {
   "b-arremesso-salto": { id: "qhgs5ZODc4A", start: 37, end: 70, channel: "SIKANA English", title: "The Jump Shot | Basketball" },
 };
 
-/** Exercício que representa cada grupo nos cards. */
+/** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
 export const GROUP_CLIP: Record<string, string> = {
-  "v-impulsao": "v-bloqueio", "v-agilidade": "v-deslocamento", "v-fundamentos": "v-toque", "v-explosao": "v-agachamento",
+  "v-impulsao": "v-bloqueio", "v-agilidade": "v-deslocamento", "v-explosao": "v-agachamento",
+  "v-toque": "v-toque", "v-manchete": "v-manchete", "v-saque": "v-saque",
   "b-impulsao": "b-alcance", "b-agilidade": "b-deslize", "b-drible": "b-drible-alternado", "b-arremesso": "b-lance-livre",
+  "b-finalizacao": "b-bandeja",
 };
 
 export const thumb = (c: Clip) => `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`;
 /** Quadro real do meio do vídeo (gerado pelo YouTube), sem os letreiros da capa. */
 export const frame = (c: Clip) => `https://i.ytimg.com/vi/${c.id}/hq2.jpg`;
-export const clipFor = (exerciseId: string) => CLIPS[exerciseId];
-export const groupClip = (groupId: string) => CLIPS[GROUP_CLIP[groupId]];
+/** Vídeo de demonstração do exercício; undefined quando ainda não há corte. */
+export const clipFor = (exerciseId: string): Clip | undefined => CLIPS[exerciseId];
+export const groupClip = (groupId: string): Clip | undefined => CLIPS[GROUP_CLIP[groupId]];
 export const watchUrl = (c: Clip) => `https://www.youtube.com/watch?v=${c.id}&t=${c.start}s`;
