@@ -4,8 +4,8 @@ Ordem dos passos (cada um só atua onde o anterior deixou lacuna):
 0. Uma passada de análise: cortes de cena, câmera parada/em movimento e
    fundo mediano por tomada (core.background). Cada tomada é processada
    de forma independente — nada atravessa um corte.
-1. Modelo de bola em streaming (VballNet, padrão, ou TrackNetV3): candidatos
-   por frame. Vídeo vertical é coberto por recortes 16:9 sobrepostos.
+1. Modelo de bola em streaming (WASB no vôlei; VballNet ou TrackNetV3):
+   candidatos por frame. Vídeo vertical é coberto por recortes 16:9 sobrepostos.
 2. Escolha do blob coerente com os vizinhos + remoção de outliers.
 3. Fallback YOLO / cor+forma *restrito à trajetória*: busca só numa ROI
    em volta da posição prevista e aceita apenas candidatos dentro do raio
@@ -24,13 +24,15 @@ import numpy as np
 
 from config.settings import (
     TRACKNET_CONF_THRESHOLD, UNGATED_YOLO_CONF, MAX_INPAINT_GAP_S,
-    DEFAULT_BALL_MODEL,
+    DEFAULT_BALL_MODEL, DEFAULT_BALL_MODEL_BY_SPORT,
 )
 from config.sports_config import SPORTS
 from core.background import Canvas, Shot, analyze_background
-from core.schema import Detection, SOURCE_COLOR, SOURCE_TRACKNET, SOURCE_VBALLNET
+from core.schema import (Detection, SOURCE_COLOR, SOURCE_TRACKNET, SOURCE_VBALLNET,
+                         SOURCE_WASB, SOURCE_YOLO_FRAME)
 from core.tracknet_detector import TrackNetV3Detector, InpaintNetModel
-from core import vballnet_detector
+from core import vballnet_detector, wasb_detector
+from core.yolo_frame_detector import YoloFrameDetector
 from core.fallback_detector import YoloBallDetector, ColorShapeDetector, roi_around
 from core.trajectory_filter import (
     MotionModel, predict_position, reject_outliers, select_candidates,
@@ -46,21 +48,26 @@ def _sub(cb: ProgressFn, a: float, b: float) -> ProgressFn:
     return (lambda p: cb(a + (b - a) * p)) if cb else None
 
 
-BALL_MODELS = ("vballnet", "tracknet", "none")
+BALL_MODELS = ("wasb", "yolo", "vballnet", "tracknet", "none")
 
 
-def default_ball_model() -> str:
-    """VballNet se os pesos e o onnxruntime existirem; senão TrackNet."""
-    if DEFAULT_BALL_MODEL == "vballnet" and not vballnet_detector.available():
+def default_ball_model(sport: Optional[str] = None) -> str:
+    """Padrão do esporte (WASB no vôlei, YOLO no basquete); sem pesos do WASB, VballNet; sem VballNet, TrackNet."""
+    model = DEFAULT_BALL_MODEL_BY_SPORT.get(sport, DEFAULT_BALL_MODEL)
+    if model == "wasb" and not wasb_detector.available(sport):
+        model = DEFAULT_BALL_MODEL
+    if model == "vballnet" and not vballnet_detector.available():
         return "tracknet"
-    return DEFAULT_BALL_MODEL
+    return model
 
 
 class HybridBallDetector:
     """Combina um modelo temporal de bola com detectores por-frame.
 
     ball_model:
-    - "vballnet": VballNet (grade, treinado para vôlei) — padrão.
+    - "wasb": WASB (HRNet de 3 quadros) — padrão do vôlei.
+    - "yolo": YOLO11x por quadro — padrão do basquete.
+    - "vballnet": VballNet (grade, treinado para vôlei de praia).
     - "tracknet": TrackNetV3 (pesos de badminton) com fundo mediano.
     - "none": só fallbacks YOLO / cor+forma.
     """
@@ -79,7 +86,7 @@ class HybridBallDetector:
         if sport not in SPORTS:
             raise ValueError(f"Esporte desconhecido: {sport}. Use {list(SPORTS)}")
         if ball_model is None:
-            ball_model = default_ball_model() if use_tracknet else "none"
+            ball_model = default_ball_model(sport) if use_tracknet else "none"
         if ball_model not in BALL_MODELS:
             raise ValueError(f"Modelo de bola desconhecido: {ball_model}. Use {BALL_MODELS}")
         self.sport = sport
@@ -90,9 +97,15 @@ class HybridBallDetector:
                          if ball_model == "tracknet" else None)
         self.vballnet = (vballnet_detector.VballNetDetector()
                          if ball_model == "vballnet" else None)
+        self.wasb = (wasb_detector.WASBDetector(sport=sport, device=device)
+                     if ball_model == "wasb" else None)
+        self.yolo_frame = (YoloFrameDetector(device=device)
+                           if ball_model == "yolo" else None)
+        # modelo com interface candidates(frames, w, h, ...): WASB, YOLO ou VballNet
+        self.frame_model = self.wasb or self.yolo_frame or self.vballnet
         if self.tracknet is not None:
             self.inpainter = self.tracknet.inpainter
-        elif self.vballnet is not None and use_inpaint:
+        elif self.frame_model is not None and use_inpaint:
             self.inpainter = InpaintNetModel(device=device)
             if self.inpainter.net is None:
                 self.inpainter = None
@@ -164,12 +177,14 @@ class HybridBallDetector:
                 cands = self.tracknet.candidates(
                     frames(a, b), canvas, lambda f, o=a: bg.median_for(o + f),
                     n_expected=n, on_progress=sub(0.0, 0.65))
-            elif self.vballnet is not None:
-                cands = self.vballnet.candidates(
+            elif self.frame_model is not None:
+                cands = self.frame_model.candidates(
                     frames(a, b), frame_w, frame_h, n_expected=n,
                     on_progress=sub(0.0, 0.65))
             if self.ball_model != "none":
-                src = SOURCE_VBALLNET if self.vballnet is not None else SOURCE_TRACKNET
+                src = (SOURCE_WASB if self.wasb is not None else
+                       SOURCE_YOLO_FRAME if self.yolo_frame is not None else
+                       SOURCE_VBALLNET if self.vballnet is not None else SOURCE_TRACKNET)
                 dets = select_candidates(cands, motion, source=src)
                 dets, removed = reject_outliers(dets, motion)
                 stats["outliers_removidos"] += removed
@@ -193,10 +208,10 @@ class HybridBallDetector:
             on_progress(1.0)
         stats["tomadas"] = [{"inicio": s.start, "fim": s.end,
                              "camera_movel": s.moving} for s in shots]
-        stats["modelo_bola"] = (self.vballnet.name if self.vballnet is not None
+        stats["modelo_bola"] = (self.frame_model.name if self.frame_model is not None
                                 else self.ball_model)
         stats["recortes"] = len(
-            self.vballnet.canvas(frame_w, frame_h).tiles if self.vballnet is not None
+            self.frame_model.canvas(frame_w, frame_h).tiles if self.frame_model is not None
             else canvas.tiles)
         self.last_stats = stats
         self.last_breaks = [s.start for s in shots[1:]]
