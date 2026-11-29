@@ -117,7 +117,7 @@ export const CLIPS: Record<string, Clip> = {
   "b-contato": { id: "XdI4JZiXYPs", start: 26, end: 42, channel: "Daily Training Advisor", title: "Contact Layups: Basketball Skill Development" },
   "b-pull-up": { id: "InmnmKYCI2s", start: 48, end: 62, channel: "HoopsKing.com", title: "How to: Pull Up Jump Shot Off the Dribble" },
   "b-zigue-zague": { id: "0EdjJWsDrgs", start: 3, end: 20, channel: "STACK Basketball Training", title: "Crossover Dribbling Drill Zig Zag" },
-  "b-combo": { id: "rRw3YNz7UkU", start: 2, end: 30, channel: "V-Dribble Challenge", title: "V-Dribble Challenge" },
+  "b-combo": { id: "rRw3YNz7UkU", start: 2, end: 30, channel: "Make Yourself", title: "V-Dribble Challenge" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
