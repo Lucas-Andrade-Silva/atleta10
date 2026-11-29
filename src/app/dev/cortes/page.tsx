@@ -27,14 +27,36 @@ function Scan({ id, from, to }: { id: string; from: number; to: number }) {
   );
 }
 
+/** ?multi=ID:t1:t2:t3,ID:t1:t2:t3 — vários vídeos lado a lado, um por linha, três instantes cada. */
+function Multi({ spec }: { spec: string }) {
+  const rows = spec.split(",").map(r => { const [id, ...ts] = r.split(":"); return { id, ts: ts.map(Number) }; });
+  return (
+    <div style={{ display: "grid", gap: 6 }}>
+      {rows.map(r => (
+        <div key={r.id + r.ts.join()} style={{ display: "grid", gridTemplateColumns: `repeat(${r.ts.length}, 1fr)`, gap: 6 }}>
+          {r.ts.map(t => (
+            <div key={t}>
+              <div style={{ position: "relative", aspectRatio: "16/9" }}><YouTubeClip clip={{ id: r.id, start: t, end: t + 4, channel: "", title: "" }} label={`${r.id} ${t}s`} /></div>
+              <p style={{ fontSize: 11, fontWeight: 700 }}>{r.id} · {t}s</p>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Cortes() {
   const [page, setPage] = useState(0);
   const [scan, setScan] = useState<{ id: string; from: number; to: number } | null>(null);
+  const [multi, setMulti] = useState("");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    setMulti(q.get("multi") ?? "");
     const id = q.get("scan");
     if (id) setScan({ id, from: Number(q.get("from") ?? 0), to: Number(q.get("to") ?? 90) });
   }, []);
+  if (multi) return <main style={{ padding: 8, background: "#0b0b0f", color: "#fff", minHeight: "100dvh" }}><Multi spec={multi} /></main>;
   if (scan) return <main style={{ padding: 8, background: "#0b0b0f", color: "#fff", minHeight: "100dvh" }}><Scan {...scan} /></main>;
 
   const per = 4;

@@ -25,6 +25,26 @@ export const CLIPS: Record<string, Clip> = {
   "b-drible-baixo": { id: "YuK1JHuq_aE", start: 15, end: 45, channel: "CoachUp", title: "Pound Dribbling" },
   "b-lance-livre": { id: "iW2VFzBiaQo", start: 20, end: 60, channel: "SIKANA English", title: "The Free Throw | Basketball" },
   "b-arremesso-salto": { id: "qhgs5ZODc4A", start: 37, end: 70, channel: "SIKANA English", title: "The Jump Shot | Basketball" },
+  // Nível 1 das trilhas novas (trechos conferidos na varredura /dev/cortes?multi=)
+  "v-salto-parado": { id: "YFSbIHiXkRM", start: 0, end: 16, channel: "John Wallace", title: "Vertical jump testing CMJ (vertec)" },
+  "v-agachamento-livre": { id: "eWatHIujxPM", start: 56, end: 72, channel: "Over The Hill Athlete", title: "How to Do a Bodyweight Squat (Perfect Form + Common Mistakes)" },
+  "v-toque-parede": { id: "Foj6A4WWgCg", start: 46, end: 60, channel: "Sarah Pavan Volleyball", title: "10 Solo Volleyball Drills To Try At Home" },
+  "v-manchete-parede": { id: "Foj6A4WWgCg", start: 66, end: 82, channel: "Sarah Pavan Volleyball", title: "10 Solo Volleyball Drills To Try At Home" },
+  "v-saque-baixo": { id: "xBNNxQiR2VI", start: 182, end: 200, channel: "Sarah Pavan Volleyball", title: "How to Underhand Serve a Volleyball" },
+  "v-ataque-sem-bola": { id: "Kfmdv8Oeves", start: 8, end: 22, channel: "Volleyball Drills TV", title: "Volleyball Hitter Drill: Box Arm Swings" },
+  "v-maos-bloqueio": { id: "u-V5R4pDkIE", start: 92, end: 110, channel: "Elevate Yourself", title: "Middle Blocker Hand + Arm Positioning - How to BLOCK a Volleyball" },
+  "v-base-defesa": { id: "0WehcUpPcoE", start: 12, end: 26, channel: "Alastair Thomas", title: "Volleyball ready position and forearm pass / digging" },
+  "v-prancha": { id: "grUeLYkz-DU", start: 18, end: 34, channel: "TheMidlifeMovementMethod", title: "Forearm Plank - Tutorial || 1 Min" },
+  "v-circuito": { id: "C6sNVM8zgQQ", start: 0, end: 18, channel: "YST Exercises", title: "Volleyball Crossover Step Block Jump" },
+  "b-salto-parado": { id: "YFSbIHiXkRM", start: 10, end: 26, channel: "John Wallace", title: "Vertical jump testing CMJ (vertec)" },
+  "b-agachamento": { id: "eWatHIujxPM", start: 92, end: 108, channel: "Over The Hill Athlete", title: "How to Do a Bodyweight Squat (Perfect Form + Common Mistakes)" },
+  "b-drible-forte": { id: "xaOeh5CEc68", start: 18, end: 36, channel: "Pro Skills Basketball", title: "PSB Drills - Pound Dribbles" },
+  "b-passe-peito": { id: "68uxXbiHOp4", start: 68, end: 90, channel: "Squatch Sports", title: "Passing Perfection: Master Chest, Bounce, and Overhead Passes" },
+  "b-mecanica": { id: "3-IXV3-v3P0", start: 26, end: 44, channel: "Eltham Wildcats Basketball", title: "Shooting Technique - BEEF" },
+  "b-box-out": { id: "Gwx3qFRgsQo", start: 58, end: 80, channel: "FIBA Basketball", title: "How to Box Out and Rebound - Robert Bauer" },
+  "b-base-def": { id: "4i_DoQcgO0M", start: 22, end: 38, channel: "iSportdotcom", title: "How to Get into a Defensive Stance in Basketball" },
+  "b-prancha": { id: "grUeLYkz-DU", start: 34, end: 50, channel: "TheMidlifeMovementMethod", title: "Forearm Plank - Tutorial || 1 Min" },
+  "b-suicide": { id: "MPL487ToJt8", start: 92, end: 118, channel: "LIVESTRONG", title: "How to Run Suicide Drills" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
