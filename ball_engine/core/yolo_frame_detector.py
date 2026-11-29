@@ -1,6 +1,6 @@
 """Detector de bola de quadro único (YOLO "sports ball") — padrão do basquete.
 
-Por que: no cenário do MOVA (celular fixo na horizontal, perto da quadra, um
+Por que: no cenário do Atleta10 (celular fixo na horizontal, perto da quadra, um
 atleta), a bola de basquete é grande na imagem e um detector de quadro único
 basta. No vídeo amador de teste, o YOLO11x COCO achou a bola em ~85% dos quadros
 de referência, com 20/20 detecções corretas na auditoria visual; os modelos
