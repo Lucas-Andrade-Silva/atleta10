@@ -97,6 +97,19 @@ export const CLIPS: Record<string, Clip> = {
   "b-reversa": { id: "IGcalXmWUwA", start: 66, end: 84, channel: "iSportdotcom", title: "How to Shoot a Reverse Lay Up" },
   "b-recuperacao": { id: "BOxdd58MGUg", start: 8, end: 28, channel: "STACK Basketball Training", title: "Sprint and Recover Defensive Drill" },
   "b-aterrissagem": { id: "lCxMeAhj8A0", start: 58, end: 76, channel: "Hospital for Special Surgery", title: "ACL Injury Prevention: Jumping and Landing Technique" },
+  // Nível 5
+  "v-afundo-salto": { id: "BR1A8T9SjIU", start: 0, end: 9, channel: "OPEX Fitness", title: "Jump Lunge - OPEX Exercise Library" },
+  "v-ataque-velocidade": { id: "UeeiWw3bGU4", start: 46, end: 60, channel: "Volleyball Tools", title: "How to Spike HARDER in volleyball!" },
+  "v-levantamento-alvo": { id: "N5U15WuAcqM", start: 40, end: 56, channel: "Sarah Sponcil", title: "Volleyball Setting Drill For Beginners - Basketball Hoop Game" },
+  "v-reacao": { id: "rLAAYYie32U", start: 48, end: 62, channel: "Wave Volleyball Online", title: "First Step Quickness Drill - Volleyball Defense" },
+  "v-recepcao-alvo": { id: "iAsH4YZKyLc", start: 50, end: 66, channel: "Coach Chijo", title: "PASSING Drills for a Team Practice" },
+  "v-saque-flutuante": { id: "eg0Yx8VI-ek", start: 46, end: 58, channel: "Elevate Yourself", title: "How To Serve A Volleyball | Overhand Float Tutorial" },
+  "b-entre-pernas": { id: "h7s31K0kPh4", start: 78, end: 96, channel: "Atlanta Hawks", title: "Stationary Crossover & Between the Legs (Beginner Dribble Moves)" },
+  "b-gancho": { id: "uh_Qd2awC9Y", start: 38, end: 52, channel: "SIKANA English", title: "The Hook Shot" },
+  "b-passe-alvo": { id: "MEfbnNR6pOk", start: 4, end: 20, channel: "Teach PE", title: "Basketball Drill - Passing - Chest / Wall Pass" },
+  "b-reacao": { id: "UCiW3MgP3qc", start: 8, end: 24, channel: "FITLIGHT", title: "Basketball Defensive Slide Progression" },
+  "b-rebotes-repetidos": { id: "qtTRAzN9K20", start: 2, end: 14, channel: "Performance Course", title: "Continuous Tuck Jump" },
+  "b-salto-lateral": { id: "S1aRerlNobs", start: 5, end: 22, channel: "Horton Barbell", title: "Line Hops - Side to Side (Exercise Library)" },
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
