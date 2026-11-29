@@ -1,7 +1,7 @@
 // Retrato 2D (busto) das lendas fictícias do Atleta10, no estilo de mascote de app:
 // rosto, ombros e a camisa 10. Desenho vetorial original; não representa pessoa real.
 import { GROUPS, type Coach } from "@/lib/catalog";
-import { MOUTHS, motionCss, signatureOf } from "@/lib/legend-motion";
+import { ARMS, MOUTHS, motionCss, signatureOf } from "@/lib/legend-motion";
 
 const LILAC = "#7B3FF2";
 const LIME = "#CFF500";
@@ -81,6 +81,64 @@ function Mouth({ kind }: { kind: (typeof MOUTHS)[number] }) {
   }
 }
 
+const OUTLINE = "rgba(0,0,0,.28)";
+
+type HandKind = "open" | "fist" | "thumbs" | "peace";
+const HAND_FOR: Record<(typeof ARMS)[number], HandKind> = { wave: "open", thumbs: "thumbs", flex: "fist", pump: "fist", peace: "peace" };
+
+/** Mão com dedos, desenhada acima do pulso (160, 127) com os dedos para cima. */
+function Hand({ kind, skin, big = false }: { kind: HandKind; skin: string; big?: boolean }) {
+  const line = { stroke: OUTLINE, strokeWidth: 1.2, strokeLinejoin: "round" as const };
+  // dedo: retângulo arredondado que nasce em (x, y) e sobe `h`, inclinado `a` graus a partir da base
+  const finger = (x: number, h: number, a = 0, w = 4.4) => (
+    <rect key={`${x}-${h}`} x={x} y={110 - h} width={w} height={h + 4} rx={w / 2} fill={skin} {...line}
+      transform={`rotate(${a} ${x + w / 2} 112)`} />
+  );
+  const knuckles = [154.4, 158.8, 163.2, 167.4].map(x => <circle key={x} cx={x} cy={112} r={2.6} fill={skin} {...line} />);
+  const creases = <path d="M 156.8 114 L 156.8 121 M 161.2 114 L 161.2 121 M 165.4 114 L 165.4 121" stroke={OUTLINE} strokeWidth={1} strokeLinecap="round" fill="none" />;
+  const palm = <rect x={151.5} y={109} width={17} height={19} rx={6} fill={skin} {...line} />;
+  const scale = big ? 1.18 : 1;
+  const wrap = (children: React.ReactNode) => <g transform={`translate(160 127) scale(${scale}) translate(-160 -127)`}>{children}</g>;
+  switch (kind) {
+    case "open":
+      return wrap(
+        <g>
+          {finger(152, 10, -9)}{finger(156.4, 13, -3)}{finger(160.8, 14.5, 2)}{finger(165.2, 12.5, 8)}
+          {palm}
+          {/* polegar aberto para o lado */}
+          <rect x={167.5} y={114} width={4.8} height={12} rx={2.4} fill={skin} {...line} transform="rotate(38 170 124)" />
+        </g>,
+      );
+    case "fist":
+      return wrap(
+        <g>
+          {palm}{knuckles}{creases}
+          {/* polegar cruzado na frente dos dedos */}
+          <rect x={153.5} y={118} width={14} height={5.4} rx={2.7} fill={skin} {...line} />
+        </g>,
+      );
+    case "thumbs":
+      return wrap(
+        <g>
+          {/* punho visto de lado: quatro dedos enrolados em faixas, com o polegar grosso para cima */}
+          <rect x={151.5} y={111} width={18} height={18} rx={6} fill={skin} {...line} />
+          {[113.5, 118, 122.5, 127].map(y => <rect key={y} x={152.5} y={y - 2} width={16} height={4.4} rx={2.2} fill={skin} {...line} />)}
+          <rect x={153.5} y={95.5} width={8.4} height={20} rx={4.2} fill={skin} {...line} />
+          <path d="M 155.5 104 Q 157.7 106 160 104" stroke={OUTLINE} strokeWidth={1} fill="none" strokeLinecap="round" />
+        </g>,
+      );
+    case "peace":
+      return wrap(
+        <g>
+          {finger(157.6, 15, -10)}{finger(163.2, 15, 10)}
+          {palm}
+          <circle cx={154.4} cy={112} r={2.6} fill={skin} {...line} /><circle cx={167.8} cy={112} r={2.6} fill={skin} {...line} />
+          <rect x={153.5} y={118} width={14} height={5.4} rx={2.7} fill={skin} {...line} />
+        </g>,
+      );
+  }
+}
+
 /**
  * Busto da lenda: da barriga para cima, com rosto. `mood` muda a expressão base.
  * `animated` liga a animação própria do personagem (assinatura em lib/legend-motion.ts):
@@ -111,11 +169,12 @@ export function LegendBust({ coach, size = 120, mood = "smile", bg = true, anima
         {/* braço do gesto: fica fora do quadro e sobe de vez em quando */}
         <g className="lb-arm-wrap">
           <g className="lb-arm">
-            <line x1={160} y1={176} x2={160} y2={150} stroke={LILAC} strokeWidth={22} strokeLinecap="round" />
-            <line x1={160} y1={156} x2={160} y2={126} stroke={skin} strokeWidth={14} strokeLinecap="round" />
-            <circle cx={160} cy={118} r={sig.arm === "flex" ? 11 : 9} fill={skin} />
-            {sig.arm === "thumbs" && <rect x={156} y={102} width={7} height={14} rx={3.5} fill={skin} />}
-            {sig.arm === "point" && <rect x={158} y={100} width={5} height={16} rx={2.5} fill={skin} />}
+            {/* antebraço afinando para o pulso, com contorno leve */}
+            <path d="M 151 158 L 169 158 L 166 127 L 154 127 Z" fill={skin} stroke={OUTLINE} strokeWidth={1.2} strokeLinejoin="round" />
+            {/* manga da camisa com punho limão */}
+            <rect x={147} y={150} width={26} height={30} rx={10} fill={LILAC} />
+            <rect x={148} y={150} width={24} height={5} rx={2.5} fill={LIME} />
+            <Hand kind={HAND_FOR[sig.arm]} skin={skin} big={sig.arm === "flex"} />
           </g>
         </g>
         <g className="lb-body">

@@ -6,7 +6,7 @@ export const MOUTHS = ["grin", "wow", "smirk", "tongue", "laugh", "flat"] as con
 export const EYE_FX = ["wink-l", "wink-r", "happy", "wide", "look-l", "look-r", "squint"] as const;
 export const BROWS = ["raise", "furrow", "skeptic", "wiggle"] as const;
 export const BODIES = ["sway", "bounce", "nod", "lean", "shimmy"] as const;
-export const ARMS = ["wave", "thumbs", "flex", "pump", "point"] as const;
+export const ARMS = ["wave", "thumbs", "flex", "pump", "peace"] as const;
 
 export type Signature = {
   mouthA: (typeof MOUTHS)[number];
@@ -80,7 +80,7 @@ function armKeyframes(name: string, arm: Signature["arm"], w: { from: number; to
     thumbs: [[0.15, r(20)], [0.4, r(14)], [0.6, r(22)], [0.8, r(16)]],
     flex: [[0.15, r(58)], [0.3, r(52)], [0.45, r(60)], [0.6, r(50)], [0.75, r(58)]],
     pump: [[0.12, r(30)], [0.25, r(6)], [0.38, r(34)], [0.5, r(6)], [0.62, r(34)], [0.75, r(8)]],
-    point: [[0.15, r(4)], [0.3, r(-6)], [0.45, r(4)], [0.6, r(-6)], [0.75, r(2)]],
+    peace: [[0.15, r(4)], [0.3, r(-6)], [0.45, r(4)], [0.6, r(-6)], [0.75, r(2)]],
   };
   const stops = [`0% { ${ARM_REST} }`, `${w.from.toFixed(1)}% { ${ARM_REST} }`];
   beats[arm].forEach(([k, css]) => stops.push(`${at(k).toFixed(1)}% { ${css} }`));
