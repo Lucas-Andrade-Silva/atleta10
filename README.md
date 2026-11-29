@@ -49,6 +49,39 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 - **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, foto e moedas de terceiros só saem pelas funções de ranking.
 - **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
 
+## Aplicação
+
+<div align="center">
+<table>
+<tr>
+  <td><img src="docs/images/screens/01-boas-vindas.webp" width="190" alt="Boas-vindas"><br><sub><b>Boas-vindas</b></sub></td>
+  <td><img src="docs/images/screens/02-onboarding.webp" width="190" alt="Onboarding"><br><sub><b>Onboarding (1/7)</b></sub></td>
+  <td><img src="docs/images/screens/05-home.webp" width="190" alt="Home"><br><sub><b>Home + missão do dia</b></sub></td>
+  <td><img src="docs/images/screens/06-trilha-impulsao.webp" width="190" alt="Trilha"><br><sub><b>Trilha com níveis</b></sub></td>
+</tr>
+<tr>
+  <td><img src="docs/images/screens/07-exercicio-bloqueio.webp" width="190" alt="Exercício"><br><sub><b>Exercício + clipe</b></sub></td>
+  <td><img src="docs/images/screens/08-ranking.webp" width="190" alt="Ranking"><br><sub><b>Liga de ranking</b></sub></td>
+  <td><img src="docs/images/screens/09-evolucao.webp" width="190" alt="Evolução"><br><sub><b>Evolução</b></sub></td>
+  <td><img src="docs/images/screens/10-perfil.webp" width="190" alt="Perfil"><br><sub><b>Perfil + habilidades</b></sub></td>
+</tr>
+</table>
+</div>
+
+<details>
+<summary><strong>Mais telas</strong> — posição no onboarding, entrar e personagens fictícios das trilhas</summary>
+<br>
+<div align="center">
+<table>
+<tr>
+  <td><img src="docs/images/screens/03-onboarding-posicao.webp" width="190" alt="Posição"><br><sub><b>Escolha de posição</b></sub></td>
+  <td><img src="docs/images/screens/04-entrar.webp" width="190" alt="Entrar"><br><sub><b>Entrar</b></sub></td>
+  <td><img src="docs/images/screens/11-dev-personagens.webp" width="190" alt="Personagens"><br><sub><b>Lendas 2D das trilhas</b></sub></td>
+</tr>
+</table>
+</div>
+</details>
+
 ## Quick start
 
 Node 22+, npm. Na raiz:
