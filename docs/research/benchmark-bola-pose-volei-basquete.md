@@ -85,6 +85,39 @@ Cada imagem do DeepSport virou um clipe de 3 quadros [t0, t0, t0+40 ms], porque 
 
 **Conclusão:** os pesos de basquete foram treinados em transmissão da NBA (câmera lateral, 16:9) e não transferem para uma câmera fixa alta de outro ginásio. Isso é diferente do vôlei, onde treino e teste vêm do mesmo tipo de vídeo. **Não testamos** o cenário real do MOVA (celular no tripé, perto da quadra, bola grande na imagem), onde um detector genérico tende a ir melhor que aqui.
 
+### 3.1 Basquete no cenário do MOVA: vídeo amador, câmera fixa, um atleta
+
+Teste feito depois, em 28/11. Usei o vídeo `video_test_5.mp4` do repositório
+[avishah3/AI-Basketball-Shot-Detection-Tracker](https://github.com/avishah3/AI-Basketball-Shot-Detection-Tracker):
+960×540, 30 fps, 113 s, câmera fixa na horizontal, um atleta driblando e arremessando.
+**O vídeo não tem gabarito.** A referência foi montada assim:
+- 676 quadros, um a cada 5;
+- referência por consenso: posição em que ≥ 3 modelos concordam a menos de 15 px, encontrada em 284 quadros;
+- somadas as detecções do YOLO11x, que acertou 20 de 20 numa auditoria visual das detecções fora do consenso;
+- total de 340 quadros com bola na referência.
+
+O recall abaixo é um **limite aproximado**: a referência favorece o YOLO11x por construção e deixa de fora acertos que só outro modelo teve.
+
+| Modelo | Treinado em | Detecções | Acertos na referência | Recall aprox. | Auditoria visual das detecções fora do consenso | Licença |
+|---|---|---|---|---|---|---|
+| **YOLO26m fine-tuned** ([446f6e6e79](https://huggingface.co/446f6e6e79/YOLO-basketball-fineTuned)) | jogo universitário | 391 | 291 | **0,86** | 17/20 corretas; erra na placa "1" da parede (27 repetições) | MIT no card, mas treinado com Ultralytics (veja abaixo) |
+| **YOLO11x COCO "sports ball"** | genérico | 289 | 289 | 0,85 | **20/20 corretas**, inclusive no drible | AGPL-3.0 (Ultralytics) |
+| YOLO11m fine-tuned (446f6e6e79) | jogo universitário | 270 | 213 | 0,63 | ~14/20; confunde o aro e a rede | idem YOLO26m |
+| YOLOv8 do avishah3 | arremessos amadores | 279 | 212 | 0,62 | ~11/20; **confunde a cabeça do atleta** com a bola | **sem licença** |
+| YOLOv8n do E-BARD | NBA | 150 | 127 | 0,37 | — | CC BY 4.0 |
+| WASB, pesos de basquete | NBA | 130 | 110 | 0,32 | — | MIT |
+| YOLOv8n COCO (o fallback de hoje) | genérico | 33 | 33 | 0,10 | — | AGPL-3.0 |
+| WASB, pesos de vôlei | vôlei | 16 | 4 | 0,01 | — | MIT |
+
+Folhas de auditoria: [img/](cv-benchmark/img/).
+
+**Leitura:**
+- **No cenário do MOVA a bola de basquete é grande na imagem, e detectores de quadro único funcionam bem**, ao contrário da câmera alta de arena do DeepSport. O YOLO11x genérico e o YOLO26m ajustado para basquete acham a bola em ~85% dos quadros da referência.
+- Os modelos temporais (WASB) não ajudam aqui. Os pesos de basquete vêm de transmissão da NBA e os de vôlei não servem para basquete.
+- Os erros que sobram são **objetos fixos** (placa na parede, aro, rede) e **a cabeça do atleta**. Os dois casos são fáceis de filtrar: objeto que não se move com a câmera fixa, e candidato colado à cabeça na pose.
+- **Licença:** a Ultralytics afirma que modelos treinados com a biblioteca dela ficam sob AGPL-3.0, então o rótulo "MIT" do card do YOLO26m é questionável. Para o produto, o caminho limpo é treinar um **RF-DETR (Apache 2.0)**, usando o YOLO11x e o YOLO26m só como **rotuladores automáticos** dos nossos vídeos, com revisão humana.
+- Limites: é **um vídeo só**, com um atleta e uma quadra, e sem gabarito manual.
+
 ## 4. Pose: pés dos jogadores (DeepSport)
 
 Cenário de um atleta: recorte em volta de cada jogador anotado, e o modelo escolhe a pessoa mais central do recorte, sem usar o gabarito. O "pé" é a média entre calcanhar e dedão quando o modelo tem pés; senão, o tornozelo. O gabarito tem os 2 pés (sem esquerdo/direito), e uso a melhor atribuição. O erro é normalizado pela altura do jogador em pixels.
