@@ -34,3 +34,6 @@ supabase/.temp
 
 # vídeos de teste locais (não versionar)
 public/dev-test/
+
+# Gerado automaticamente pelo next dev (Next.js 16)
+AGENTS.md
