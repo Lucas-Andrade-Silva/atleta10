@@ -1,3 +1,4 @@
+import {isEmptyRequest} from "@/engine/voice/empty-request.mjs";
 import {demoOriginAllowed} from "@/engine/voice/request-origin.mjs";
 import {elevenEnvStatus} from "@/engine/voice/eleven-env.mjs";
 import {inspectElevenAgent,providerCode} from "@/engine/voice/eleven-server";
@@ -8,9 +9,9 @@ const g=globalThis as typeof globalThis & {__atleta10Eleven?:{day:string;count:n
 export async function POST(req:Request){
  if(process.env.NODE_ENV!=="development"||process.env.VOICE_DEMO_LOCAL_ENABLED!=="true")return fail("VOICE_DEMO_DISABLED",403);
  if(!demoOriginAllowed(req))return fail("FORBIDDEN",403);
- if(!elevenEnvStatus(process.env).ready)return fail("ELEVEN_NOT_CONFIGURED",503);
  // No request data is accepted. Only the configured private agent can be used.
- if(req.body!==null)return fail("INVALID_BODY",400);
+ if(!(await isEmptyRequest(req)))return fail("INVALID_BODY",400);
+ if(!elevenEnvStatus(process.env).ready)return fail("ELEVEN_NOT_CONFIGURED",503);
  const now=Date.now(),day=new Date(now).toISOString().slice(0,10);
  const q=g.__atleta10Eleven??={day,count:0,last:0};if(q.day!==day){q.day=day;q.count=0;q.last=0}
  if(q.count>=20||now-q.last<10000)return fail("ELEVEN_LIMIT",429);
