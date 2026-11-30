@@ -138,7 +138,7 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 
 ### 3.1.10 Validação
 
-### 3.1.11 Perguntas difíceis do júri
+### 3.1.11 Perguntas difíceis sobre o negócio
 
 ## 3.2 Personas
 
