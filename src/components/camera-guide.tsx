@@ -130,28 +130,28 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     const list: Check[] = [];
 
     // 1. orientação
-    list.push({ id: "horizontal", label: "Horizontal", ok: landscape, hint: "Gire o celular de lado" });
+    list.push({ id: "horizontal", label: "Celular na horizontal", ok: landscape, hint: "Gire o celular de lado" });
 
     // 2. nível (acelerômetro)
     const g = gravity.current;
     if (g) {
       const t = tiltFromGravity(g.x, g.y, g.z, window.innerWidth >= window.innerHeight);
       setRoll(t.roll);
-      list.push({ id: "nivel", label: "Reta", ok: t.roll <= LEVEL_MAX_ROLL, hint: `Endireite ${t.roll.toFixed(0)}°` });
-      list.push({ id: "angulo", label: "Em pé", ok: t.pitch <= LEVEL_MAX_PITCH, hint: t.pitch > LEVEL_MAX_PITCH ? "Não incline a tela para cima ou para baixo" : "" });
+      list.push({ id: "nivel", label: "Câmera reta", ok: t.roll <= LEVEL_MAX_ROLL, hint: `Endireite ${t.roll.toFixed(0)}°` });
+      list.push({ id: "angulo", label: "Celular em pé", ok: t.pitch <= LEVEL_MAX_PITCH, hint: t.pitch > LEVEL_MAX_PITCH ? "Não incline a tela para cima ou para baixo" : "" });
     } else {
       setRoll(null);
-      list.push({ id: "nivel", label: "Reta", ok: null, hint: "Sem sensor: use as linhas da tela" });
+      list.push({ id: "nivel", label: "Câmera reta", ok: null, hint: "Sem sensor: use as linhas da tela" });
     }
 
     // 3. atleta (pose)
     let people: { x: number; y: number; visibility?: number }[][] = [];
     try { people = p.detectForVideo(v, now).landmarks; } catch { /* quadro perdido */ }
     const f = framingFromPose(people);
-    list.push({ id: "pessoa", label: "Pessoa", ok: f.people === 1, hint: f.people > 1 ? "Só o atleta no quadro" : "Entre no quadro" });
-    list.push({ id: "corpo", label: "Corpo inteiro", ok: f.people === 1 && f.fullBody, hint: "Afaste o celular ou mostre os pés" });
-    list.push({ id: "centro", label: "Na mira", ok: f.people === 1 && f.centered, hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
-    list.push({ id: "tamanho", label: "Distância", ok: f.people === 1 && f.sizeOk, hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
+    list.push({ id: "pessoa", label: "Uma pessoa no quadro", ok: f.people === 1, hint: f.people > 1 ? "Só o atleta no quadro" : "Entre no quadro" });
+    list.push({ id: "corpo", label: "Corpo inteiro, pés visíveis", ok: f.people === 1 && f.fullBody, hint: "Afaste o celular ou mostre os pés" });
+    list.push({ id: "centro", label: "Atleta na mira", ok: f.people === 1 && f.centered, hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
+    list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && f.sizeOk, hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
 
     // 4. aro, rede, alvo marcados com toque (reconfere a cada 1 s: se a câmera mexer, cai)
     const recheck = now - lastMarkCheck.current > 1000;
@@ -292,11 +292,11 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
           <span key={t} className={`cg-mark${m.ok ? " ok" : ""}`} style={{ left: `${(facing === "user" ? 1 - m.x : m.x) * 100}%`, top: `${m.y * 100}%` }}>{t}</span>
         ))}
 
-        {/* conferências: só o que falta, em palavras curtas à esquerda */}
-        <ul className="cg-live" aria-label="Ajustes pendentes da câmera">
-          {checks.filter(c => c.ok !== true).map(c => (
-            <li key={c.id} className={c.ok === null ? "na" : "bad"}>
-              <span aria-hidden>{c.ok === null ? "–" : "!"}</span>{c.label}
+        {/* conferências ao vivo na lateral: círculo verde = ok, cinza = pendente */}
+        <ul className="cg-live" aria-label="Conferências da câmera">
+          {checks.map(c => (
+            <li key={c.id} className={c.ok === true ? "ok" : "off"}>
+              <i aria-hidden />{c.label}
             </li>
           ))}
         </ul>
