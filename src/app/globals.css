@@ -479,3 +479,5 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .duel-ghost .ghost-line.short { width: 60%; }
 @keyframes duel-spin { to { transform: translateY(calc(-50% - 5px)); } }
 @keyframes duel-in { from { opacity: 0; transform: translateX(24px); } }
+
+.training-result{position:relative;display:grid;gap:12px;margin:16px 0;padding:16px;border:1px solid #8885;border-radius:18px;background:#23232c;color:#fff}.training-score{display:grid;gap:5px;background:#15151c;padding:16px;border-radius:12px}.training-score b{font-size:28px;color:#cff500}.training-score small,.training-score span,.training-metrics small{color:#c6c5ce;font-size:12px}.training-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.training-metrics>div{display:grid;gap:4px;background:#15151c;border-radius:10px;padding:10px}.training-metrics b{font-size:18px;font-variant-numeric:tabular-nums}.training-history{margin:16px 0;padding:12px;border:1px solid #8884;border-radius:14px}.training-history-entry{padding:10px 0;border-bottom:1px solid #8884}.training-history-entry summary{cursor:pointer}.training-history-entry p{font-size:13px;margin:5px 0}

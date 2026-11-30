@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import {useEffect,useState} from "react";
+import {trainingHistory,clearTraining,type TrainingRecord} from "@/lib/training-history";
 import { CheckCircle, XCircle, CoinVertical } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { ClipFrame, MediaOrArt } from "@/components/exercise-media";
@@ -9,7 +11,7 @@ import { SPORT_LABEL, findExercise } from "@/lib/catalog";
 import { practiceDays, useAuth, type Profile } from "@/lib/auth";
 
 function Evolution({ profile }: { profile: Profile }) {
-  const { activities } = useAuth();
+  const { activities } = useAuth();const [training,setTraining]=useState<TrainingRecord[]>([]);useEffect(()=>setTraining(trainingHistory(profile.id)),[profile.id]);
   const days = practiceDays(activities);
   const passed = activities.filter(a => a.passed).length;
 
@@ -26,6 +28,7 @@ function Evolution({ profile }: { profile: Profile }) {
         <div><b>{days.size}</b><span>dias treinados</span></div>
       </div>
 
+      {training.length>0&&<section className="training-history"><h2 className="t-title2">Resultados dos meus treinos</h2><p className="t-foot muted">Análises experimentais salvas neste aparelho, separadas do ranking.</p>{training.map(a=><details key={a.id} className="training-history-entry"><summary><b>{findExercise(a.exerciseId)?.title??a.exerciseId}</b> · {a.result.score===null?"Parcial":a.result.score+" pts"} · {new Date(a.createdAt).toLocaleDateString("pt-BR")}</summary>{a.result.metrics.map(m=><p key={m.id}>{m.label}: <b>{m.value} {m.unit}</b></p>)}{a.result.warnings.map((w,i)=><p className="muted" key={i}>{w}</p>)}</details>)}<button className="btn btn-ghost" onClick={()=>{if(window.confirm("Apagar análises locais deste aparelho?")){clearTraining(profile.id);setTraining([])}}}>Limpar análises locais</button></section>}
       {!activities.length ? (
         <section className="empty">
           <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
