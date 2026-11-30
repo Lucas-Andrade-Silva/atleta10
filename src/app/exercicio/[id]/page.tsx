@@ -60,8 +60,8 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p>{supportsActivityMetric(exercise.id)&&<p className="notice">Avaliação experimental disponível: grave um salto de 5 segundos, calcule altura e nota de treino. Não vale moedas ou ranking.</p>}
-          <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
+          <p className="ex-summary">{exercise.summary}</p>{supportsActivityMetric(exercise.id)&&<p className="notice">Avaliação experimental disponível: grave um salto de 5 segundos, calcule altura e nota de treino. Use o piloto para testar recompensas e progressão sem afetar o ranking.</p>}
+          {supportsActivityMetric(exercise.id)&&<Link href="/treino-piloto" className="btn btn-ghost-dark">Abrir treino piloto</Link>}<ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (
             <>

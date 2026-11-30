@@ -1,5 +1,8 @@
 "use client";
 import Link from "next/link";
+import {useEffect,useState} from "react";
+import {readPractice,type PracticeRecord} from "@/lib/practice-history";
+import {pilotUnlocked} from "@/engine/protocols/practice-economy.mjs";
 import { useParams } from "next/navigation";
 import { CaretLeft, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
@@ -9,12 +12,14 @@ import { useAuth } from "@/lib/auth";
 
 export default function RecordPage() {
   const { id } = useParams<{ id: string }>();
-  const { activities } = useAuth();
+  const { activities,profile } = useAuth();
+  const [pilot,setPilot]=useState(false),[practice,setPractice]=useState<PracticeRecord[]>([]);
+  useEffect(()=>{setPilot(new URLSearchParams(window.location.search).get("piloto")==="1");if(profile)setPractice(readPractice(profile.id))},[profile?.id,id]);
   const exercise = findExercise(id);
   return (
     <Gate>{() => {
       if (!exercise) return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p></div></main>;
-      const unlocked = isUnlocked(exercise, bestScores(activities));
+      const unlocked = isUnlocked(exercise, bestScores(activities)) || (pilot&&pilotUnlocked(exercise.id,practice));
       const prev = prerequisiteOf(exercise);
       return (
         <div className="dark">
