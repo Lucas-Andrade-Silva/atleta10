@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
-  GlobeHemisphereWest, UsersThree, CoinVertical, ShareNetwork, SignOut, Plus, ArrowRight, Medal,
+  GlobeHemisphereWest, UsersThree, CoinVertical, ShareNetwork, SignOut, Plus, ArrowRight, Medal, Sword,
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { AppShell, Avatar, Coins, Segmented } from "@/components/ui";
 import LeagueBadge from "@/components/league-badge";
+import DuelView from "@/components/duel/duel-view";
 import { LEAGUE_TIERS } from "@/lib/catalog";
 import { friendlyError, supabase } from "@/lib/supabase";
 import type { Profile } from "@/lib/auth";
@@ -210,7 +211,27 @@ function Friends() {
 }
 
 function RankingScreen({ profile }: { profile: Profile }) {
-  const [tab, setTab] = useState<"league" | "friends">("league");
+  const [tab, setTab] = useState<"league" | "friends" | "duel">("league");
+
+  if (tab === "duel") {
+    return (
+      <div className="dark">
+        <AppShell>
+          <header className="topbar">
+            <h1 className="t-large">Ranking</h1>
+            <Coins value={profile.coins} dark />
+          </header>
+          <Segmented dark label="Tipo de ranking" value={tab} onChange={setTab} options={[
+            { value: "league", label: <><Medal size={18} weight="fill" /> Liga</>, aria: "Liga" },
+            { value: "friends", label: <><UsersThree size={18} weight="fill" /> Amigos</>, aria: "Amigos" },
+            { value: "duel", label: <><Sword size={18} weight="fill" /> 1X1</>, aria: "1X1" },
+          ]} />
+          <DuelView profile={profile} />
+        </AppShell>
+      </div>
+    );
+  }
+
   return (
     <AppShell>
       <header className="topbar">
@@ -220,6 +241,7 @@ function RankingScreen({ profile }: { profile: Profile }) {
       <Segmented label="Tipo de ranking" value={tab} onChange={setTab} options={[
         { value: "league", label: <><Medal size={18} weight="fill" /> Liga</>, aria: "Liga" },
         { value: "friends", label: <><UsersThree size={18} weight="fill" /> Amigos</>, aria: "Amigos" },
+        { value: "duel", label: <><Sword size={18} weight="fill" /> 1X1</>, aria: "1X1" },
       ]} />
       {tab === "league" ? <League profile={profile} /> : <Friends />}
     </AppShell>

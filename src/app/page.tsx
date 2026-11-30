@@ -8,7 +8,7 @@ import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, exercisesOf, groupsFor, isUnlocked, sportsOf, type Sport,
+  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { useAuth, type Profile } from "@/lib/auth";
 
@@ -61,18 +61,12 @@ function Home({ profile }: { profile: Profile }) {
         </div>
       )}
       <div className="groups">
-        {groups.map(g => {
-          const list = exercisesOf(g.id);
-          const open = list.filter(e => isUnlocked(e, best)).length;
-          return (
-            <Link key={g.id} href={`/treinos/${g.id}`} className="group-card">
-              <img className="media-fill" src={categoryPhoto(g.id)} alt="" loading="lazy" decoding="async" />
-              <span className="group-count">{open}/{list.length} níveis</span>
-              <h3>{g.title}</h3>
-              <p>{g.tagline}</p>
-            </Link>
-          );
-        })}
+        {groups.map(g => (
+          <Link key={g.id} href={`/treinos/${g.id}`} className="group-card">
+            <img className="media-fill" src={categoryPhoto(g.id)} alt="" loading="lazy" decoding="async" />
+            <h3>{g.title}</h3>
+          </Link>
+        ))}
       </div>
     </AppShell>
   );

@@ -182,8 +182,8 @@ export function LegendBust({ coach, size = 120, mood = "smile", bg = true, anima
           <path d="M 14 210 Q 18 150 70 140 L 130 140 Q 182 150 186 210 Z" fill={LILAC} />
           <path d="M 76 140 Q 100 168 124 140 Z" fill={LIME} />
           <path d="M 82 140 Q 100 160 118 140 Z" fill={LILAC} />
-          <text x={100} y={192} textAnchor="middle" fontSize={34} fontWeight={900} fill={LIME}
-            fontFamily="system-ui, -apple-system, sans-serif">10</text>
+          <text x={100} y={192} textAnchor="middle" fontSize={34} fontWeight={800} fill={LIME}
+            style={{ fontFamily: "var(--font)" }}>10</text>
           {/* pescoço */}
           <path d="M 86 118 L 86 146 Q 100 160 114 146 L 114 118 Z" fill={skin} />
           <path d="M 86 130 Q 100 142 114 130 L 114 140 Q 100 152 86 140 Z" fill={shade} />

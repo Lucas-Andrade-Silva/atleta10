@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 import type { SportChoice, Space } from "./catalog";
+import type { Collectibles } from "./collectibles";
 
 export type Profile = {
   id: string;
@@ -19,6 +20,7 @@ export type Profile = {
   height_cm: number | null;
   weight_kg: number | null;
   coins: number;
+  collectibles: Collectibles | null;
   created_at: string;
   updated_at: string;
 };
