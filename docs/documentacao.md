@@ -1,6 +1,8 @@
 # Documentação do Atleta10 - Hack Brasil 2026
 
-## Equipe
+## Equipe FilasOff
+
+João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jéssica Ferreira Alves, Lucas Andrade e Pablo Marchina.
 
 ## Sumário
 
