@@ -522,6 +522,14 @@ Há, por outro lado, partes ainda sem testes automáticos. As telas que vieram d
 
 ## 6.2 Integração contínua
 
+A integração contínua é a prática de conferir automaticamente cada mudança no código assim que ela é enviada, em vez de deixar os testes para o fim do projeto. No Atleta10, ela é feita pelo GitHub Actions, com as três rotinas apresentadas na seção 2.2, que rodam sempre que alguém envia código para a versão principal ou para uma branch de nova função e sempre que um pull request é aberto para a versão principal. Cada rotina usa uma máquina nova e limpa, criada só para aquela verificação, o que garante que o resultado não dependa de nada que esteja instalado no computador de algum integrante.
+
+A primeira rotina, chamada *Atleta10 CI*, instala as dependências, roda os testes de unidade e o teste do salto com movimentos gerados por computador, confere os tipos do código, monta a versão final do app e, com ele já rodando, executa os testes de integração. A segunda, *Atleta10 browser QA*, monta o app e o percorre com o Playwright no navegador Chromium, simulando um computador e um celular. A terceira, *Atleta10 database QA*, sobe um PostgreSQL temporário e aplica nele, em sequência, cada um dos roteiros de teste do banco de dados. Se qualquer passo falhar, a rotina inteira é marcada como falha, e o GitHub mostra isso no próprio pull request, antes que a mudança seja incluída.
+
+As rotinas também foram escritas com cuidados de segurança. Elas só têm permissão para ler o repositório, não guardam as credenciais de acesso depois de baixar o código e usam versões fixas das ferramentas externas, identificadas por um código único, para que uma mudança feita por terceiros nessas ferramentas não altere o comportamento das verificações sem que a equipe perceba. Além disso, os testes rodam sem nenhuma chave do banco de dados real, e por isso nunca tocam nos dados de atletas.
+
+Na última versão incluída na branch principal até 30 de novembro de 2026, as três rotinas terminaram com sucesso, assim como em todas as execuções anteriores registradas naquele dia e no dia 29. Esse histórico mostra que as mudanças feitas na reta final, como a segunda versão do app, os colecionáveis e o duelo 1X1, entraram sem quebrar o que já funcionava.
+
 ## 6.3 Benchmark sintético
 
 ## 6.4 Validação pendente
