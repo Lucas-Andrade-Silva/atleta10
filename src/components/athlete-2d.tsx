@@ -3,7 +3,10 @@
 // imagem de pessoa real exige autorização; ver docs/research/catalogo-progressao-exercicios.md).
 import type { Coach, Motion } from "@/lib/catalog";
 
+// Um ponto do desenho, em coordenadas x e y.
 type Pt = [number, number];
+// Pose do personagem: posição do pescoço, quadril, cotovelos, mãos, joelhos e pés, além da bola
+// e de se o personagem está no ar.
 type Pose = {
   neck: Pt; hip: Pt;
   lElbow: Pt; lHand: Pt; rElbow: Pt; rHand: Pt;
@@ -33,10 +36,12 @@ const POSES: Record<Motion, Pose> = {
   layup: { neck: [102, 68], hip: [98, 118], lElbow: [86, 90], lHand: [80, 108], rElbow: [116, 46], rHand: [122, 24], lKnee: [94, 154], lFoot: [86, 186], rKnee: [116, 138], rFoot: [112, 166], ball: [126, 13], air: true },
 };
 
+// Cores da camisa, dos detalhes e do short do uniforme do Atleta10.
 const LILAC = "#7B3FF2";
 const LIME = "#CFF500";
 const SHORTS = "#1E1B2E";
 
+// Funções de geometria do desenho: direção entre dois pontos, soma e ponto intermediário.
 function unit(a: Pt, b: Pt): Pt {
   const dx = b[0] - a[0], dy = b[1] - a[1];
   const n = Math.hypot(dx, dy) || 1;
@@ -46,6 +51,7 @@ const add = (a: Pt, b: Pt, k = 1): Pt => [a[0] + b[0] * k, a[1] + b[1] * k];
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const line = (...pts: Pt[]) => pts.map(p => p.join(",")).join(" ");
 
+// Desenha o cabelo do personagem conforme o estilo e a cor definidos na trilha.
 function Hair({ c, head, dir }: { c: Coach; head: Pt; dir: Pt }) {
   const [x, y] = head;
   const back: Pt = [-dir[0], -dir[1]]; // para trás da cabeça (oposto ao "para cima" do tronco)
