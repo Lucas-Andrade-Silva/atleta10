@@ -366,6 +366,32 @@ A estrutura do banco é criada por arquivos de migração, que são roteiros com
 
 ## 5.7 API e contratos de dados
 
+O Atleta10 tem dois caminhos de comunicação entre o app e o servidor. O primeiro, usado pelas telas do dia a dia, liga o app diretamente ao Supabase, que já oferece login e acesso ao banco de dados, e por isso a equipe não precisou criar uma API própria para essas funções. Nesse caminho, o app usa uma chave pública, feita para ficar no navegador, e toda a proteção vem das regras de acesso e das funções do banco descritas na seção 5.6. O Quadro 5 lista as funções do banco que o app chama.
+
+<p align="center">Quadro 5 - Funções do banco de dados chamadas pelo app</p>
+
+| Função | O que faz |
+|---|---|
+| join_league | Coloca o atleta numa liga da sua divisão com vaga, ou cria uma nova, e confirma a liga atual quando a divisão não mudou. |
+| leave_league | Tira o atleta da liga. |
+| league_ranking | Devolve a classificação da liga do atleta, com posição, nome, foto, moedas e divisão de cada participante. |
+| create_friend_group | Cria um grupo de amigos e gera o seu código de entrada. |
+| join_friend_group | Coloca o atleta no grupo que tem o código informado. |
+| leave_friend_group | Tira o atleta de um grupo. |
+| my_friend_groups | Lista os grupos de que o atleta participa. |
+| friend_group_ranking | Devolve a classificação de um grupo do qual o atleta faz parte. |
+| atleta10_buy_collectible | Compra um colecionável, conferindo preço, saldo e se o atleta já o possui. |
+| atleta10_equip_collectible | Equipa um colecionável que o atleta possui, ou tira o que está equipado. |
+| atleta10_open_pack | Abre um pacote surpresa de uma coleção e devolve o item sorteado. |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+O segundo caminho é a rota de demonstração, a única API escrita pela própria equipe, que fica no endereço */api/demo* do servidor da aplicação. Ela aceita três tipos de pedido. O pedido de consulta devolve as tentativas já feitas na sessão de demonstração. O pedido de envio recebe apenas dois dados, a identificação de um dos saltos de demonstração e uma chave única criada pelo app, que garante que, se o mesmo pedido chegar duas vezes por uma falha de conexão, a tentativa seja registrada uma só vez. Com isso, o servidor calcula a medida pelo motor descrito na seção 5.5 e devolve o resultado completo. Por fim, o pedido de apagar encerra a sessão e descarta as tentativas.
+
+Essa rota se protege de várias formas. Ela só aceita pedidos de envio e de apagar vindos do próprio site, recusa mensagens com mais de 2 KB ou fora do formato esperado e identifica cada sessão por um cookie que o código da página não consegue ler, válido por um dia. Quando o banco de dados está configurado, as próprias funções do banco limitam cada sessão a 12 tentativas por minuto e a 100 no total, e o sistema inteiro a 60 novas sessões por minuto e a 2 mil sessões ativas. Sem essa configuração, como nos testes automáticos, a rota funciona em modo local, calculando a medida sem guardar nada.
+
+Todas essas trocas seguem contratos de dados escritos em TypeScript, que definem com precisão o formato de cada informação. O contrato de um quadro do vídeo traz o momento da captura, o tamanho da imagem, quantas pessoas apareceram e a posição e a confiança de cada ponto do corpo. O contrato da medida traz o protocolo e a versão do algoritmo usados, o esporte, o valor e a unidade, o estado da tentativa, a taxa de quadros efetiva, os motivos de alerta e os momentos de saída do chão, ponto mais alto e volta ao chão. Como o app, o servidor e os testes usam os mesmos contratos, qualquer mudança no formato de um dado aparece como erro antes mesmo de o código ser publicado.
+
 ## 5.8 Estrutura de pastas
 
 ## 5.9 Privacidade e LGPD
