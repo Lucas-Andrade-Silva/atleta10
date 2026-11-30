@@ -4,6 +4,7 @@ import {
   GlobeHemisphereWest, UsersThree, CoinVertical, ShareNetwork, SignOut, Plus, ArrowRight, Medal,
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
+import {PageHeading,VerificationNote} from "@/components/career/career-ui";
 import PlayerAvatar from "@/components/avatar/player-avatar";
 import type {Hair,Loadout} from "@/lib/cosmetics";
 import { AppShell, Avatar, Coins, Segmented } from "@/components/ui";
@@ -215,10 +216,7 @@ function RankingScreen({ profile }: { profile: Profile }) {
   const [tab, setTab] = useState<"league" | "friends">("league");
   return (
     <AppShell>
-      <header className="topbar">
-        <h1 className="t-large">Ranking</h1>
-        <Coins value={profile.coins} />
-      </header>
+      <PageHeading eyebrow="COMPETIR · LIGAS" title="Ranking de progresso" description="Compare sua participação acumulada com atletas da sua liga ou grupo." back={{href:"/arena",label:"Competir"}}/><VerificationNote>Esta classificação é de engajamento no aplicativo, não um ranking de habilidade ou seleção de clubes.</VerificationNote>
       <Segmented label="Tipo de ranking" value={tab} onChange={setTab} options={[
         { value: "league", label: <><Medal size={18} weight="fill" /> Liga</>, aria: "Liga" },
         { value: "friends", label: <><UsersThree size={18} weight="fill" /> Amigos</>, aria: "Amigos" },
