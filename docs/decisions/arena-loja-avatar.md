@@ -14,3 +14,6 @@ Aplicar somente após revisão e QA, ao projeto dedicado atual. Arquivos SQL inc
 - Homologação em dispositivos físicos, dois navegadores conectados ao Supabase remoto, entrevistas e validação de acessibilidade/contraste ainda necessárias. Temas iniciais dependem de auditoria visual. Sem prova de concorrência simultânea de compras por clientes reais, embora lock e testes SQL sequenciais protejam o contrato.
 - Preços, recompensa fictícia 15/45, saldo demo 600, janela 20s e deadline de envio 90s são hipóteses de design; sem compras monetárias, sem apostas.
 - Não habilitar real ranking até homologação. Nenhum deploy/merge em main nesta revisão.
+
+## Fundação adicional de crédito verificado
+`arena-verified-activity.sql` fornece registro de evidência, catálogo de protocolos aprovados vazio/desativado, RPC exclusiva do service_role, limite diário em America/Sao_Paulo, idempotência e crédito atômico. Não existe endpoint que aceite score do navegador. Requer um verificador real confiável e calibração antes de habilitar qualquer protocolo. `competitive.mjs` implementa política Elo unitária, ainda não usada em salas sintéticas. Testes usam protocolo fictício apenas em transação revertida. Aplicar esse quarto SQL após os anteriores.

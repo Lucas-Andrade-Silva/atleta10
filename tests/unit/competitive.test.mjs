@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {ratingChange} from "../../src/engine/replay/competitive.mjs";
+test("verified Elo policy conserves points and handles draws",()=>{assert.deepEqual(ratingChange(1000,1000,1),{a:1012,b:988,delta:12});assert.deepEqual(ratingChange(1000,1000,.5),{a:1000,b:1000,delta:0});assert.ok(ratingChange(800,1200,1).delta>12);assert.throws(()=>ratingChange(1000,1000,2))});
