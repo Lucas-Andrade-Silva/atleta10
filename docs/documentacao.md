@@ -556,6 +556,14 @@ node benchmarks/synthetic-jump.mjs
 
 ## 6.4 Validação pendente
 
+Os testes apresentados até aqui mostram que o código faz o que foi planejado, mas não respondem à pergunta mais importante para o produto, que é se a medida tirada de um vídeo real corresponde ao salto real do atleta. Essa validação ainda não foi feita. A equipe já preparou os instrumentos para realizá-la, com roteiros, regras de consentimento e modelos de registro, mas, até 30 de novembro de 2026, nenhuma coleta com pessoas havia acontecido, e por isso nenhuma medida feita pela câmera pode ser apresentada como precisa.
+
+O primeiro passo previsto é um teste físico da medição. O plano é reunir de 8 a 12 adultos voluntários, pedir de três a cinco saltos a cada um e gravar cada salto ao mesmo tempo pelo app e por um método de referência independente, que pode ser uma plataforma de força ou um vídeo de alta velocidade analisado por alguém que não conhece o resultado do app. Os testes devem usar três celulares diferentes, incluindo um Android de entrada, e registrar todas as tentativas, inclusive as rejeitadas, com a taxa de quadros observada, o tempo de processamento e os motivos de cada alerta. A meta de trabalho é um erro médio de até 3 centímetros a 30 quadros por segundo, o mesmo limite que o plano de negócio usa para decidir quando uma marca pode ser chamada de verificada. Enquanto essa meta não for alcançada, todas as marcas da câmera continuam experimentais.
+
+O segundo passo é um teste de uso, com 5 a 10 pessoas usando o app no próprio celular sem nenhuma ajuda, enquanto a equipe observa quanto tempo cada uma leva até ver o primeiro resultado, onde se confunde e se entende o que significam os estados aceito, experimental e rejeitado. Ao lado dele, estão previstas conversas com atletas e treinadores sobre a forma como hoje acompanham a evolução, que alimentam também a validação do negócio descrita na seção 3.1.10.
+
+Todos esses passos seguem as mesmas regras de cuidado. Só participam adultos, a participação é voluntária e pode ser interrompida a qualquer momento, os vídeos e os nomes nunca são publicados e as respostas são registradas com códigos, sem ligar a identidade da pessoa às suas medidas. Os resultados só serão divulgados de forma agrupada, e os limites usados pelo motor, descritos na seção 5.5, serão ajustados a partir deles. Esse é o caminho para que o Atleta10 passe de um cálculo correto a uma medida confiável.
+
 # <a name="c7"></a>7. Resultados
 
 # <a name="c8"></a>8. Conclusões, expectativas e próximos passos
