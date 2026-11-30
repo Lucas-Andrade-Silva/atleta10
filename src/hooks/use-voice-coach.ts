@@ -4,6 +4,7 @@ import {instruction,createPolicy,commandAllowed} from "@/engine/voice/coach.mjs"
 import {speakLocal,stopLocal} from "@/engine/voice/local";
 import {voiceMessage} from "@/engine/voice/diagnostics.mjs";
 import {RealtimeCoach} from "@/engine/voice/realtime";
+import {ElevenCoach} from "@/engine/voice/eleven";
 import {DEFAULT_VOICE,type VoiceCue,type VoicePreferences} from "@/contracts/voice";
 import {GROUPS,type Exercise} from "@/lib/catalog";
 import {useAuth} from "@/lib/auth";
@@ -12,7 +13,7 @@ import {supabase} from "@/lib/supabase";
 export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,ready:boolean,shortJump:boolean,onCancel:()=>void){
  const {profile}=useAuth();const coachName=GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10";
  const [preferences,setPreferences]=useState<VoicePreferences>(DEFAULT_VOICE),[naturalState,setNaturalState]=useState("idle"),[talking,setTalking]=useState(false),[caption,setCaption]=useState(""),[requestStart,setRequestStart]=useState(false),[notice,setNotice]=useState("");
- const controller=useRef<RealtimeCoach|null>(null),policy=useRef(createPolicy()),latest=useRef({phase,ready,preferences,onCancel}),mounted=useRef(false);
+ const controller=useRef<RealtimeCoach|ElevenCoach|null>(null),policy=useRef(createPolicy()),latest=useRef({phase,ready,preferences,onCancel}),mounted=useRef(false);
  latest.current={phase,ready,preferences,onCancel};
  const cue=instruction(checks,phase,{title:exercise.title,shortJump,ready,goal:profile?.goal,experience:profile?.years_playing}) as VoiceCue|null;
  const current=useRef(cue);current.current=cue;
@@ -38,20 +39,26 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  try{const {data}=await (supabase()?.auth.getSession()??Promise.resolve({data:{session:null}}));if(!mounted.current||!connectionPending.current)return;
  const token=data.session?.access_token;if(!token)throw Error("AUTH_REQUIRED");
  const p={...latest.current.preferences,enabled:true};update(p);
- let client:RealtimeCoach;
- client=new RealtimeCoach({onCaption:s=>{if(mounted.current&&controller.current===client)setCaption(s)},onTalking:s=>{if(mounted.current&&controller.current===client)setTalking(s)},onNotice:code=>{if(mounted.current&&controller.current===client)setNotice(voiceMessage(code)+" ["+code+"]")},onState:(s,code)=>{
+ let client:RealtimeCoach|ElevenCoach;
+ const onState=(s:string,code?:string)=>{
  if(!mounted.current||controller.current!==client)return;setNaturalState(s);
  if(s==="connected"){setNotice("");connectionPending.current=false;const c=current.current;if(c)client.cue(c)}
  if(s==="failed"||s==="expired"){connectionPending.current=false;controller.current=null;setCaption("");setTalking(false);if(current.current)speak(current.current,true);setNotice(s==="expired"?"Sessão natural encerrada após 3 minutos.":voiceMessage(code)+" ["+(code??"VOICE_UNAVAILABLE")+"] Orientação local disponível.")}
- },onCommand:command=>{
+ };
+ const onCommand=(command:string)=>{
  const q=latest.current;if(!commandAllowed(command,q.phase,q.ready))return false;
  if(command==="request_start")setRequestStart(true);
  else if(command==="repeat"&&current.current)speak(current.current);
  else if(command==="mute"){update({...q.preferences,enabled:false})}
  else if(command==="cancel"){stop();q.onCancel()}
  return true;
- }});
- controller.current=client;await client.connect(token,exercise.id,p);
+ };
+ const onCaption=(s:string)=>{if(mounted.current&&controller.current===client)setCaption(s)};
+ const onTalking=(s:boolean)=>{if(mounted.current&&controller.current===client)setTalking(s)};
+ if(process.env.NEXT_PUBLIC_VOICE_PROVIDER==="eleven")client=new ElevenCoach({onState,onCommand,onCaption,onTalking,onUser:()=>{},onAudio:()=>{}});
+ else client=new RealtimeCoach({onState,onCommand,onCaption,onTalking,onNotice:code=>{if(mounted.current&&controller.current===client)setNotice(voiceMessage(code)+" ["+code+"]")}});
+ controller.current=client;
+ if(client instanceof ElevenCoach)await client.connect(token);else await client.connect(token,exercise.id,p);
  }catch{connectionPending.current=false;setNaturalState("failed");if(current.current)speak(current.current,true);setNotice("Entre novamente na conta e tente ativar a voz natural. [AUTH_REQUIRED]")}
  }
  return {cue,caption,coachName,preferences,update,toggle,explain:(text:string)=>{if(phase==="recording"||phase==="countdown")return;if(!latest.current.preferences.enabled)update({...latest.current.preferences,enabled:true});speak({id:"exercise-step",text,stage:1},false,true)},repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current,false,true)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",silence:()=>{stopLocal();speaking.current=false},countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};

@@ -26,7 +26,19 @@ const messages={
  AUDIO_BLOCKED:"O navegador bloqueou a reprodução automática. Toque em Conversar com o treinador para liberar o áudio.",
  MIC_DENIED:"Microfone bloqueado. Autorize o acesso nas permissões do site e tente novamente.",
  MIC_UNAVAILABLE:"Microfone indisponível. Confira a entrada de áudio do aparelho.",
- MIC_INSECURE:"O microfone exige HTTPS ou localhost. Abra o preview seguro."
+ MIC_INSECURE:"O microfone exige HTTPS ou localhost. Abra o preview seguro.",
+ ELEVEN_NOT_CONFIGURED:"Voz natural indisponível no servidor. Confira a configuração do ElevenLabs.",
+ ELEVEN_AUTH:"O ElevenLabs recusou a credencial ou a permissão do agente. Verifique a chave da API.",
+ ELEVEN_LIMIT:"Limite de uso ou caracteres do ElevenLabs atingido. Confira o plano.",
+ ELEVEN_AGENT_NOT_FOUND:"Agente de voz não encontrado no ElevenLabs. Confira ELEVENLABS_AGENT_ID.",
+ ELEVEN_PROVIDER:"O ElevenLabs recusou a sessão de voz. Tente novamente em instantes.",
+ ELEVEN_BROWSER:"Este navegador não oferece o áudio necessário para a voz natural. Use Chrome ou Safari atualizado.",
+ ELEVEN_AUDIO_FORMAT:"Formato de áudio incompatível com o agente de voz.",
+ ELEVEN_NETWORK:"Falha de rede com o ElevenLabs. Confira sua conexão e tente novamente.",
+ ELEVEN_PROTOCOL:"A sessão de voz recebeu dados inesperados do provedor.",
+ ELEVEN_DISCONNECTED:"A sessão de voz foi interrompida. Toque para reconectar.",
+ ELEVEN_TIMEOUT:"A sessão de voz não respondeu a tempo. Tente novamente.",
+ ELEVEN_AUDIO_BACKLOG:"Áudio acumulado na sessão. Reconecte a voz natural."
 };
 export function voiceMessage(code){return messages[code]??messages.VOICE_UNAVAILABLE}
 export function providerFailure(status){return status===401||status===403?"VOICE_PROVIDER_AUTH":status===429?"VOICE_PROVIDER_LIMIT":status===400||status===404||status===422?"VOICE_PROVIDER_CONFIG":"VOICE_PROVIDER_UNAVAILABLE"}
