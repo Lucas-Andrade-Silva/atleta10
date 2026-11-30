@@ -21,6 +21,8 @@ export const ASSETS: Record<string, { Icon: typeof Question; color: string }> = 
 
 /** Badge de colecionável: círculo na cor do item + ícone Phosphor. */
 export default function CollectibleArt({ asset, size = 56, dim = false }: { asset: string; size?: number; dim?: boolean }) {
+  // Item sem arte cadastrada aparece com um ponto de interrogação em cinza. dim deixa o item
+  // apagado, como nos itens que o atleta ainda não tem.
   const a = ASSETS[asset];
   const Icon = a?.Icon ?? Question;
   return (
