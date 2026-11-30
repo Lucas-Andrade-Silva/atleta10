@@ -342,6 +342,28 @@ O motor também traz um recurso para comparar duas tentativas do mesmo atleta, a
 
 ## 5.6 Banco de dados
 
+O banco de dados do Atleta10 usa o PostgreSQL, oferecido pelo Supabase, e guarda tudo o que precisa sobreviver entre uma visita e outra, como as contas, os perfis, as tentativas, as ligas, os grupos e os colecionáveis. Mais do que um lugar para guardar informações, ele é também a principal barreira de segurança do sistema, porque é nele que estão as regras que decidem quem pode ler e alterar cada dado. O Quadro 4 apresenta as tabelas e o papel de cada uma.
+
+<p align="center">Quadro 4 - Tabelas do banco de dados do Atleta10</p>
+
+| Tabela | O que guarda |
+|---|---|
+| profiles | O perfil de cada atleta, com nome, foto, descrição, esporte, posição, rotina, objetivo, espaço para gravar, altura, peso, confirmação de idade, saldo de moedas e colecionáveis possuídos e equipado. |
+| activities | Uma linha para cada tentativa de exercício, com a nota, se foi aprovada, as moedas ganhas e a data. |
+| exercise_progression | A ordem dos níveis de cada trilha, indicando qual exercício precisa ser concluído antes de outro e com quantos pontos. |
+| leagues e league_members | As ligas de cada divisão e os atletas que participam de cada uma. |
+| friend_groups e friend_group_members | Os grupos de amigos, com nome, código de entrada e dono, e os seus participantes. |
+| collectible_catalog | O catálogo de colecionáveis, com coleção, nome, preço, série e se o item é secreto. |
+| demo_sessions e demo_attempts | As sessões e tentativas da rota de demonstração, que expiram em um dia. |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+A proteção desses dados funciona em camadas. Na primeira, todas as tabelas usam regras de acesso por linha, um recurso do PostgreSQL que filtra automaticamente o que cada pessoa pode ver, de modo que um atleta só lê o próprio perfil e as próprias tentativas. Na segunda, o banco limita até as colunas que o app pode alterar, e por isso campos como o saldo de moedas e a confirmação de idade não podem ser mudados diretamente, mesmo pelo dono da conta. Na terceira, as ações que envolvem mais de uma pessoa, como entrar numa liga, criar um grupo, ver um ranking ou comprar um colecionável, só acontecem por meio de funções guardadas no próprio banco. Cada uma dessas funções confere quem está pedindo, aplica as regras de negócio descritas na seção 5.2 e devolve apenas o necessário, como o nome, a foto e as moedas dos colegas de liga, sem expor o restante do perfil.
+
+Duas funções automáticas completam esse cuidado. A primeira entra em ação no momento do cadastro, cria o perfil a partir das respostas iniciais e recusa a conta de quem não confirmou ter 18 anos ou mais. A segunda é acionada antes de cada nova tentativa ser gravada e impede o registro em um nível que o atleta ainda não liberou. As fotos de perfil ficam num espaço de arquivos separado, que aceita apenas imagens de até 2 MB e permite que cada pessoa grave somente na própria pasta. A leitura dessas fotos, porém, é aberta, para que elas possam aparecer nos rankings, o que significa que quem tiver o endereço de uma foto consegue vê-la, ainda que esse endereço só seja revelado aos colegas de liga e de grupo.
+
+A estrutura do banco é criada por arquivos de migração, que são roteiros com as instruções para montar e atualizar as tabelas em ordem, guardados na pasta *supabase/migrations* do repositório. Até 30 de novembro eram cinco migrações, que criaram a base do app, a progressão de níveis, a troca dos nomes internos de *MOVA* para *Atleta10* e as duas etapas dos colecionáveis. Aplicadas em ordem de data, junto com os dois arquivos que criam a estrutura da demonstração, elas permitem recriar o banco do zero em qualquer ambiente, o que é exatamente o que os testes automáticos fazem a cada envio de código. A migração da troca de nomes foi escrita para poder ser aplicada mais de uma vez sem causar erros, mas as demais devem ser aplicadas uma única vez em cada banco.
+
 ## 5.7 API e contratos de dados
 
 ## 5.8 Estrutura de pastas
