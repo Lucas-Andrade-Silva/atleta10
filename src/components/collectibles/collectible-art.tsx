@@ -1,4 +1,4 @@
-import { Crown, Lightning, Medal, Question, Seal, Sneaker, SneakerMove, Sparkle, TShirt, Trophy, Volleyball } from "@phosphor-icons/react";
+import { Crown, Lightning, Medal, Question, Seal, SealCheck, Sneaker, SneakerMove, Sparkle, TShirt, Trophy, Volleyball } from "@phosphor-icons/react";
 
 // asset (banco) → ícone e cor (app). Mesma paleta dos personagens 2D.
 export const ASSETS: Record<string, { Icon: typeof Question; color: string }> = {
@@ -14,6 +14,9 @@ export const ASSETS: Record<string, { Icon: typeof Question; color: string }> = 
   "tenis-base": { Icon: Sneaker, color: "#BEE3F8" },
   "tenis-air": { Icon: SneakerMove, color: "#D9C8F5" },
   "tenis-elite": { Icon: Sparkle, color: "#CFF500" },
+  "selo-fundador": { Icon: SealCheck, color: "#F9D67A" },
+  "coroa-fundador": { Icon: Crown, color: "#E8C8FF" },
+  "manto-10": { Icon: TShirt, color: "#CFF500" },
 };
 
 /** Badge de colecionável: círculo na cor do item + ícone Phosphor. */

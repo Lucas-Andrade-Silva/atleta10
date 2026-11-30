@@ -28,3 +28,13 @@ Reimplementação do duelo e da loja a partir de `main` (branch `feat/1x1-coleci
 
 ## Fora de escopo
 Portfólio, loja de roupas de avatar, arena/demo da branch anterior e matching real de duelo.
+
+## Adendo — estilo HomeCourt (v2)
+
+A guia Colecionáveis foi redesenhada no padrão HomeCourt Rewards: cards com
+colagem vazando da borda, detalhe escuro com hero e anel de progresso,
+rarity pills, séries, itens `secret` (silhueta `?` até possuir) e o
+**Pacote Surpresa** — RPC `atleta10_open_pack(collection)` que cobra o item
+mais barato não possuído e entrega um aleatório (gacha). A coleção
+`cofre-fundador` é exclusiva: todos os itens são secretos e caros
+(2.000–5.000 moedas).

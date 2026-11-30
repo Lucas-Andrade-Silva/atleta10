@@ -37,6 +37,7 @@ const ERRORS: Record<string, string> = {
   NOT_ENOUGH_COINS: "Moedas insuficientes para essa compra.",
   ALREADY_OWNED: "Você já tem esse colecionável.",
   NOT_OWNED: "Você ainda não tem esse colecionável.",
+  PACK_EMPTY: "Todos os itens dessa coleção já são seus.",
 };
 
 export function friendlyError(message: string | undefined) {

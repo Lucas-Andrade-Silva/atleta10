@@ -25,6 +25,7 @@ grant usage on schema auth, storage to anon, authenticated;
 
 \ir ../../supabase/migrations/20261128120000_atleta10_app_v2.sql
 \ir ../../supabase/migrations/20261129140000_atleta10_collectibles.sql
+\ir ../../supabase/migrations/20261129150000_atleta10_collectibles_surpresa.sql
 
 insert into auth.users values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"display_name":"Ana","adult_confirmed":"true","sport":"volleyball"}');
@@ -35,6 +36,7 @@ set local role authenticated;
 set local request.jwt.claim.sub = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
 do $$
+declare pack_item text;
 begin
   -- Catálogo visível, mas preços só valem no servidor.
   if (select count(*) from public.collectible_catalog) < 10 then raise exception 'catálogo vazio'; end if;
@@ -85,6 +87,31 @@ begin
   perform public.atleta10_equip_collectible(null);
   if (select collectibles ->> 'equipped' from public.profiles
       where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') is not null then raise exception 'desequipar não limpou'; end if;
+
+  -- Pacote Surpresa: cobra o item mais barato não possuído (100 do pin-rede) e
+  -- entrega um item aleatório da coleção, já registrado como possuído.
+  select into pack_item public.atleta10_open_pack('pins-quadra');
+  if pack_item is null
+     or not exists (select 1 from public.collectible_catalog c
+                    where c.id = pack_item and c.collection = 'pins-quadra') then
+    raise exception 'pacote devolveu item fora da coleção';
+  end if;
+  if not (select collectibles -> 'owned' ? pack_item from public.profiles
+          where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') then raise exception 'item do pacote não registrado'; end if;
+  if (select coins from public.profiles
+      where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') <> 100 then raise exception 'saldo deveria ser 100 após pacote de 100'; end if;
+  begin
+    perform public.atleta10_open_pack('cofre-fundador');
+    raise exception 'pacote sem saldo deveria falhar';
+  exception when others then
+    if sqlerrm <> 'NOT_ENOUGH_COINS' then raise; end if;
+  end;
+  begin
+    perform public.atleta10_open_pack('nao-existe');
+    raise exception 'pacote de coleção vazia deveria falhar';
+  exception when others then
+    if sqlerrm <> 'PACK_EMPTY' then raise; end if;
+  end;
 end $$;
 commit;
 
