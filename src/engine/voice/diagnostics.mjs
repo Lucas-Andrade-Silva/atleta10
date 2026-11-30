@@ -1,4 +1,7 @@
 const messages={
+ AUDIO_NO_TRACK:"Sessão conectada, mas nenhuma faixa de áudio foi recebida. Encerre e teste outro modelo.",
+ AUDIO_NO_PACKETS:"Faixa de áudio criada, porém sem pacotes recebidos. Confira a rede e tente o teste de fala.",
+ AUDIO_BUSY:"O modelo está gerando uma resposta. Aguarde a conclusão e tente novamente.",
  VOICE_DEMO_DISABLED:"Conversa de demonstração disponível apenas no localhost em desenvolvimento com VOICE_DEMO_LOCAL_ENABLED=true.",
  VOICE_DISABLED:"Voz natural desativada no servidor. Configure VOICE_REALTIME_ENABLED=true e OPENAI_API_KEY.",
  VOICE_NOT_CONFIGURED:"Configuração do Supabase incompleta no servidor de voz.",

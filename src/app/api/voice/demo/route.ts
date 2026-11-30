@@ -18,7 +18,7 @@ export async function POST(req:Request){
  let raw="",bytes=0;const decoder=new TextDecoder();
  while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>65536){await reader.cancel();return fail("PAYLOAD_TOO_LARGE",413)}raw+=decoder.decode(value,{stream:true})}
  let body;try{body=JSON.parse(raw+decoder.decode())}catch{return fail("INVALID_BODY",400)}
- if(!body||!["exerciseId,sdp,style,voice","engine,exerciseId,sdp,style,voice"].includes(Object.keys(body).sort().join(","))||(body.engine!==undefined&&!isVoiceEngine(body.engine))||typeof body.exerciseId!=="string"||typeof body.sdp!=="string"||!body.sdp.startsWith("v=0")||!body.sdp.includes("m=audio")||body.sdp.includes("m=video")||!["calm","technical","motivating"].includes(body.style)||!["marin","cedar"].includes(body.voice))return fail("INVALID_BODY",400);
+ if(!body||!["exerciseId,sdp,style,voice","engine,exerciseId,sdp,style,voice"].includes(Object.keys(body).sort().join(","))||(body.engine!==undefined&&!isVoiceEngine(body.engine))||typeof body.exerciseId!=="string"||typeof body.sdp!=="string"||!body.sdp.startsWith("v=0")||!body.sdp.includes("m=audio")||body.sdp.includes("m=video")||!["calm","technical","motivating"].includes(body.style)||!(body.engine==="live"?["marin","cedar","tempo","bossa"]:["marin","cedar"]).includes(body.voice))return fail("INVALID_BODY",400);
 
  if(body.exerciseId!=="v-salto-parado")return fail("EXERCISE_UNAVAILABLE",400);
  const exercise=findExercise(body.exerciseId);if(!exercise)return fail("EXERCISE_UNAVAILABLE",400);
@@ -33,7 +33,7 @@ export async function POST(req:Request){
   const data=await upstream.json();if(typeof data.transport?.sdp!=="string")return fail("VOICE_PROVIDER_CONFIG",502);
   return new Response(data.transport.sdp,{headers:{"Content-Type":"application/sdp","Cache-Control":"no-store","X-Voice-Model":model}});
  }
- const fd=new FormData();fd.set("sdp",body.sdp);fd.set("session",JSON.stringify({type:"realtime",model,instructions:prompt,output_modalities:["audio"],max_output_tokens:1024,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"semantic_vad",eagerness:"auto",create_response:true,interrupt_response:true}},output:{voice:body.voice}}}));
+ const fd=new FormData();fd.set("sdp",body.sdp);fd.set("session",JSON.stringify({type:"realtime",model,instructions:prompt,output_modalities:["audio"],max_output_tokens:1024,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:engine==="mini"?{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}:{type:"semantic_vad",eagerness:"auto",create_response:true,interrupt_response:true}},output:{voice:body.voice}}}));
  const upstream=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+process.env.OPENAI_API_KEY},body:fd,signal:AbortSignal.timeout(20000)});
  if(!upstream.ok){const code=providerFailure(upstream.status);console.warn("[voice/demo] provider",upstream.status,code);return fail(code,502);}
  return new Response(await upstream.text(),{headers:{"Content-Type":"application/sdp","Cache-Control":"no-store","X-Voice-Model":model}});
