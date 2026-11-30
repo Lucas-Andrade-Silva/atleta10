@@ -7,3 +7,5 @@ test("demo waits for Portuguese voice list and speaks on explicit click",async({
  window.setTimeout(()=>{voices=[{lang:"pt-BR",localService:true}];synth.dispatchEvent(new Event("voiceschanged"))},900)
  });await page.goto("/demo");await page.getByRole("button",{name:"Ouvir treinador"}).click();await expect(page.locator("html")).toHaveAttribute("data-spoken",/Vamos preparar/,{timeout:5000})});
 test("recording and demo document microphone policies",async({request})=>{expect((await request.get("/gravar/v-salto-parado")).headers()["permissions-policy"]).toContain("microphone=(self)");expect((await request.get("/demo")).headers()["permissions-policy"]).toContain("microphone=()")});
+
+test("ElevenLabs signed sessions cannot be minted in production",async({request})=>{expect((await request.post("/api/voice/eleven")).status()).toBe(403)});

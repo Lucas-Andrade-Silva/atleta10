@@ -1,0 +1,17 @@
+# ElevenAgents Expressive pilot
+User rejected OpenAI voice naturalness; keep existing OpenAI connection and native fallback. New demo provider ElevenLabs; default when configured. No changes to authenticated capture, 1x1, ranking, collectibles, database or production.
+## Setup
+1. Create API key at https://elevenlabs.io/app/settings/api-keys with Agents read/write and conversation access. Never send credentials to chat or commit. Choose a native Brazilian Portuguese voice from https://elevenlabs.io/app/voice-library, copy voice ID. Use an original/licensed voice, not unauthorized cloning.
+2. Add VOICE_DEMO_LOCAL_ENABLED=true, VOICE_ELEVENLABS_ENABLED=true, ELEVENLABS_API_KEY and ELEVENLABS_VOICE_ID to .env.local. No OpenAI key or Supabase is required for this pilot.
+3. Run node --env-file=.env.local scripts/create-eleven-agent.mjs. This creates a dedicated private agent on your account (no auto retry, no modifications to existing agents). Copy ELEVENLABS_AGENT_ID returned into env. Or create manually in dashboard using config from src/engine/voice/eleven-config.mjs. In dashboard verify V4 Turbo / Expressive Mode, Portuguese, authentication enabled, publish, maximum duration 180s, PCM input 16000 and output pcm_44100, client events audio/interruption/agent_response/user_transcript/agent_response_correction. Review retention, disable audio storage and minimize transcript retention where available. Agent can use its chosen LLM; provider charges apply.
+4. Restart npm run dev -- --hostname 127.0.0.1. Open http://127.0.0.1:3000/demo, choose ElevenLabs, click Conversar com Rafa, authorize mic. Speak naturally and change simulated stage. End session before switching provider. Session stops when page hidden/unmounted. On first setup failure check codes shown.
+## Architecture
+Local-only POST signed URL, same-origin loopback, provider credentials server-only. GET agent validates private auth, v4 turbo, expressive not explicitly disabled, language, 180s server duration, PCM formats and events before signing. No fallback to other TTS without explicit choice. 20 session attempts per UTC day per process, 10s cooldown; not a financial cap. Signed URL only to browser, no logged content or keys. WS direct to ElevenLabs using documented initiation/metadata/audio/ping/interruption/contextual_update/user_message events. AudioWorklet at 16kHz PCM16 input, output plays declared provider sample rate via Web Audio (no pitch-changing resample). Queue cleared on interruptions, session expiry, close; transcript displayed in memory only. Context updates noninterrupting; simulated step advance explicitly asks for updated guidance. No camera, tools or actual results. Microphone permission opt-in and stop tracks on close. Browser support/echo/actual sound need physical test.
+## References
+https://elevenlabs.io/docs/eleven-agents/customization/voice/expressive-mode
+https://elevenlabs.io/docs/eleven-agents/libraries/web-sockets
+https://elevenlabs.io/docs/eleven-agents/customization/authentication
+https://elevenlabs.io/docs/api-reference/agents/create
+https://elevenlabs.io/docs/eleven-agents/customization/events/client-events
+## Limitations
+Direct documented WebSocket API rather than SDK to avoid dependency changes and preserve lockfile. No agent created from this chat, no paid call and no ElevenLabs credentials available. Real voice quality and actual API contract require local account test. Do not expose dev server. No authenticated camera integration until demo sound validated.
