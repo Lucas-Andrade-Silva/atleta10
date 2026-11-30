@@ -42,7 +42,15 @@ Existem, portanto, duas faltas que se somam. De um lado, o atleta amador não te
 
 ### Objetivo geral
 
+O objetivo geral do Atleta10 é dar a qualquer pessoa que joga vôlei ou basquete, usando apenas o próprio celular, uma forma acessível de treinar com orientação, acompanhar a própria evolução com números confiáveis e, no futuro, ser vista por quem recruta talentos. A ideia é que o treino deixe de depender da disciplina solitária e passe a ter metas claras, comparação com os amigos e um histórico que mostre o progresso. Ao mesmo tempo, esse histórico, construído sempre com o mesmo método de medida, deve formar a base de uma vitrine em que clubes, universidades e agências possam comparar atletas de qualquer lugar do país sem que eles precisem viajar para ser vistos.
+
 ### Objetivos específicos
+
+Para chegar a esse objetivo, o projeto se divide em metas mais concretas, que dependem umas das outras. A primeira é oferecer trilhas de exercícios de vôlei e de basquete organizadas por habilidade, como impulsão, saque, drible ou defesa, em que cada nível só é liberado quando o atleta alcança uma nota mínima no anterior, para que o treino siga uma ordem segura e coerente. A segunda é medir os movimentos pela câmera do celular, começando pelo salto, que é comum às duas modalidades, com um método descrito em detalhes, com margem de erro conhecida e com o vídeo processado no próprio aparelho, sem sair dele.
+
+A partir dessas medidas, a terceira meta é manter o atleta motivado por meio de recompensas e de competição saudável, com moedas, ligas de ranking entre pessoas de nível parecido, grupos privados de amigos, duelos e itens colecionáveis. A quarta é guardar o histórico de cada atleta e mostrar a sua evolução ao longo do tempo, de modo que a melhora apareça de forma clara e não só a melhor marca.
+
+Por fim, a quinta meta é preparar o caminho para a parte profissional do produto. Isso significa validar a medição com atletas reais antes de chamar qualquer marca de verificada, proteger os dados de quem usa o app e só então abrir esses resultados, com a autorização do atleta, para recrutadores. Essa ordem existe porque a confiança nos números é o que dá valor à vitrine, e por isso cada etapa só avança quando a anterior está firme.
 
 ## 1.3 Proposta da solução
 
