@@ -67,7 +67,7 @@ function League({ profile }: { profile: Profile }) {
         <span className="big-num" aria-hidden>20</span>
         <span className="mission-tag"><GlobeHemisphereWest size={14} weight="fill" /> Liga Atleta10</span>
         <h2>Dispute com quem está no seu nível</h2>
-        <p>Você entra num grupo de até 20 pessoas com pontuação parecida com a sua. Cada exercício que você passa vale moedas, e as moedas sobem você no ranking e de divisão.</p>
+        <p>Você entra num grupo de até 20 pessoas com pontuação parecida com a sua. O ranking usa moedas conquistadas ao longo do tempo. Gastar na loja não reduz sua divisão.</p>
         <button className="btn btn-lime" onClick={join} disabled={busy}>{busy ? "Entrando..." : "Entrar na liga"} <ArrowRight size={20} weight="bold" /></button>
         {error && <p className="error-text">{error}</p>}
       </section>
@@ -83,10 +83,10 @@ function League({ profile }: { profile: Profile }) {
         <div>
           <p className="t-caps">Divisão</p>
           <h2 className="t-title1">{LEAGUE_TIERS[tier].name}</h2>
-          <p className="t-foot muted">{rows.length} de 20 pessoas · ordem por moedas</p>
+          <p className="t-foot muted">{rows.length} de 20 pessoas · ordem por moedas conquistadas</p>
         </div>
       </div>
-      {next && <p className="notice" style={{ marginTop: 12 }}>Chegue a <b>{next.min} moedas</b> para subir para a divisão {next.name}. Você tem {profile.coins}.</p>}
+      {next && <p className="notice" style={{ marginTop: 12 }}>Chegue a <b>{next.min} moedas</b> para subir para a divisão {next.name}. Você conquistou {profile.lifetime_coins ?? profile.coins}.</p>}
       <RankList rows={rows} />
       <button className="danger-link" style={{ marginTop: 8 }} onClick={leave}><SignOut size={18} /> Sair da liga</button>
     </>

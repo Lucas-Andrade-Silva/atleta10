@@ -19,6 +19,7 @@ export type Profile = {
   height_cm: number | null;
   weight_kg: number | null;
   coins: number;
+  lifetime_coins?: number;
   created_at: string;
   updated_at: string;
 };
