@@ -501,6 +501,25 @@ Em 30 de novembro de 2026, os 53 testes de unidade passavam no ambiente da equip
 
 ## 6.1 Testes automatizados
 
+O Atleta10 é conferido por quatro tipos de teste automático, cada um olhando o sistema de um ângulo diferente. Juntos, eles verificam desde pequenas funções isoladas até o comportamento do app num navegador e as regras guardadas no banco de dados, o que permite mudar o código com segurança, sabendo que um erro em qualquer dessas partes vai aparecer antes de chegar ao atleta. O Quadro 7 resume o que cada tipo cobre.
+
+<p align="center">Quadro 7 - Testes automatizados do Atleta10</p>
+
+| Tipo | Quantidade | O que confere |
+|---|---|---|
+| Unidade | 53 testes em 7 arquivos | O cálculo do salto e as regras de rejeição, os saltos de demonstração, a comparação entre tentativas, a liberação de níveis e a missão do dia, a coerência do catálogo de exercícios com o banco, as checagens do guia de câmera, os colecionáveis e os movimentos dos personagens. |
+| Integração | 7 testes | O app rodando de verdade, com as páginas principais e o manifesto abrindo, e a rota de demonstração calculando a medida no servidor, ignorando notas inventadas e recusando pedidos vindos de outros sites ou grandes demais. |
+| Navegador | 4 testes, rodados como computador e como celular | A jornada inicial, como o envio para as boas-vindas de quem não entrou, as sete perguntas com a exigência de 18 anos, a volta às perguntas para quem tenta se cadastrar sem respondê-las e a preservação das respostas ao voltar uma tela. |
+| Banco de dados | 5 roteiros | As regras de acesso por linha, as permissões de cada coluna, o isolamento entre contas, a trava de progressão, a compra de colecionáveis sem desconto duplo, os limites da demonstração e a troca de nomes internos. |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Os testes de unidade são os mais numerosos e os mais rápidos, e rodam em menos de um segundo usando a ferramenta de testes que já vem com o Node.js. Alguns deles protegem decisões importantes do produto, como o que garante que uma captura feita com a câmera real nunca seja considerada apta ao ranking e o que confere se a ordem dos níveis escrita no código é exatamente a mesma guardada no banco de dados. Os testes de navegador, por sua vez, usam o Playwright para abrir o app como uma pessoa faria e repetem cada caminho duas vezes, uma simulando um computador e outra simulando um celular Pixel 7.
+
+Os testes de banco de dados merecem uma atenção especial, porque é no banco que está a maior parte das regras de segurança. Cada roteiro cria a estrutura do zero num PostgreSQL temporário, entra como diferentes atletas e tenta fazer o que não deveria ser permitido, como ler o perfil de outra pessoa, alterar o próprio saldo de moedas ou gravar uma tentativa num nível bloqueado, falhando o teste se alguma dessas ações der certo. Assim, a equipe confere não só que o app funciona, mas também que ele resiste a quem tenta contorná-lo.
+
+Há, por outro lado, partes ainda sem testes automáticos. As telas que vieram depois da segunda versão, como o ranking, a evolução, o perfil, o duelo 1X1 e a compra de colecionáveis pela interface, não são percorridas pelos testes de navegador, e o guia de câmera não pode ser testado dessa forma porque depende de uma câmera e de sensores reais. Esses pontos dependem hoje de conferência manual.
+
 ## 6.2 Integração contínua
 
 ## 6.3 Benchmark sintético
