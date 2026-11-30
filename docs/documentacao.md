@@ -236,6 +236,33 @@ Os três requisitos parciais explicam a maior parte do que ainda falta. No caso 
 
 ## 5.2 Regras de negócio
 
+Enquanto os requisitos funcionais dizem o que o sistema faz, as regras de negócio dizem as condições em que ele deve fazer. No Atleta10, essas regras protegem três coisas, a justiça da competição, a privacidade dos atletas e a confiança nas medidas, e por isso a maior parte delas é conferida no banco de dados, onde não pode ser contornada por alguém que altere o app no próprio celular. O Quadro 2 apresenta cada regra e indica onde ela é conferida hoje.
+
+<p align="center">Quadro 2 - Regras de negócio do Atleta10</p>
+
+| Código | Regra | Onde é conferida |
+|---|---|---|
+| RN01 | Só pode criar conta quem confirmar ter 18 anos ou mais. Sem essa confirmação, o cadastro é recusado. | Banco de dados |
+| RN02 | Cada exercício tem uma nota mínima para que a tentativa seja aprovada e renda moedas, que é de 40 pontos nos exercícios medidos pelo corpo e de 30 nos exercícios com bola. | Aplicativo, até existir a gravação de tentativas |
+| RN03 | O primeiro nível de cada trilha está sempre liberado, e cada nível seguinte só é liberado quando a melhor nota do atleta no nível anterior chega a 60 pontos. | Banco de dados |
+| RN04 | Cada atleta pode fazer no máximo três tentativas por exercício a cada dia. | Aplicativo, até existir a gravação de tentativas |
+| RN05 | A recompensa de um exercício aprovado começa em 30 moedas nos exercícios medidos pelo corpo e em 35 nos exercícios com bola, e cresce 5 moedas a cada nível. A missão do dia multiplica a recompensa por 1,5. | Aplicativo, até existir a gravação de tentativas |
+| RN06 | O saldo de moedas e a confirmação de idade não podem ser alterados pelo aparelho do atleta, só pelas funções do servidor. | Banco de dados |
+| RN07 | A divisão do atleta é definida pelas moedas acumuladas, sendo Bronze a partir de 0, Prata a partir de 100, Ouro a partir de 300, Platina a partir de 600, Diamante a partir de 1.000 e Elite a partir de 1.500. | Banco de dados |
+| RN08 | Cada liga reúne no máximo 20 atletas da mesma divisão. Quando o atleta muda de divisão, ele é colocado numa liga da nova divisão ao voltar para o ranking. | Banco de dados |
+| RN09 | Cada atleta pode criar até 10 grupos de amigos, e cada grupo aceita até 50 pessoas. O código de entrada tem seis caracteres e não usa letras e números fáceis de confundir, como O e 0. | Banco de dados |
+| RN10 | O nome, a foto e as moedas de outro atleta só podem ser vistos por quem está na mesma liga ou no mesmo grupo de amigos. | Banco de dados |
+| RN11 | O preço de um colecionável é sempre lido do catálogo no servidor, e a compra só acontece se o atleta tiver saldo e ainda não tiver o item, tudo numa única operação, para que o mesmo valor não seja descontado duas vezes. | Banco de dados |
+| RN12 | Só é possível equipar um colecionável que o atleta já possui. | Banco de dados |
+| RN13 | O pacote surpresa custa o preço do item mais barato que o atleta ainda não tem e sempre entrega um item que ele também não tem. | Banco de dados |
+| RN14 | Nenhuma nota enviada pelo aparelho é aceita. A medida é sempre recalculada no servidor a partir dos pontos do corpo. | Servidor |
+| RN15 | Medidas tiradas da câmera real são experimentais e não contam para o ranking até que a medição seja validada com atletas reais. | Aplicativo |
+| RN16 | O vídeo gravado nunca sai do aparelho do atleta. | Aplicativo |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+As regras RN02, RN04 e RN05 ainda são aplicadas só pelo app, porque dependem do registro de tentativas, que ainda não existe, como explicado nos requisitos funcionais. Quando esse registro for criado, a intenção da equipe, registrada no próprio código do banco de dados, é que uma função do servidor passe a conferir as três regras ao mesmo tempo, o que fecha a última brecha para que alguém ganhe moedas sem ter treinado de verdade.
+
 ## 5.3 Requisitos não funcionais
 
 ## 5.4 Arquitetura
