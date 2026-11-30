@@ -16,6 +16,6 @@ export async function POST(req:Request){
  const sb=createClient(url,anon,opts);const {data:{user},error}=await sb.auth.getUser(jwt);if(error||!user||user.is_anonymous)return json({error:"AUTH_REQUIRED"},401);
  const admin=createClient(url,key,opts);const {data,error:e}=await admin.rpc("atleta10_save_practice_pilot",{p_user:user.id,p_id:b.id,p_exercise:b.exerciseId,p_height:b.heightCm,p_flight:b.flightMs,p_fps:b.fps});
  if(e){const code=["PROFILE_REQUIRED","PILOT_LOCKED","PILOT_LIMIT","PILOT_HISTORY_LIMIT","IDEMPOTENCY_CONFLICT"].find(x=>e.message.includes(x));return json({error:code??"PILOT_SYNC_UNAVAILABLE"},code?409:503)}
- return json({record:data});
+ const record=Array.isArray(data)?data[0]:data;if(!record)return json({error:"PILOT_SYNC_UNAVAILABLE"},503);return json({record});
  }catch{return json({error:"PILOT_SYNC_UNAVAILABLE"},503)}
 }
