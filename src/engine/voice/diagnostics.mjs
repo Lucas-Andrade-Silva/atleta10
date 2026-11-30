@@ -1,4 +1,5 @@
 const messages={
+ VOICE_CUSTOM_NOT_CONFIGURED:"Crie a voz do Rafa e configure OPENAI_LIVE_RAFA_VOICE_ID no .env.local. Reinicie o servidor.",
  AUDIO_NO_TRACK:"Sessão conectada, mas nenhuma faixa de áudio foi recebida. Encerre e teste outro modelo.",
  AUDIO_NO_PACKETS:"Faixa de áudio criada, porém sem pacotes recebidos. Confira a rede e tente o teste de fala.",
  AUDIO_BUSY:"O modelo está gerando uma resposta. Aguarde a conclusão e tente novamente.",
