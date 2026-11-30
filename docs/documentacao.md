@@ -64,6 +64,12 @@ Essa medição, no entanto, ainda está em fase de testes. O método foi conferi
 
 ## 1.4 Justificativa
 
+A primeira razão para o formato escolhido é a forma como os brasileiros se conectam. Segundo a pesquisa TIC Domicílios de 2024, 84% da população com 10 anos ou mais usa a internet, e 60% desses usuários acessam a rede apenas pelo celular. A mesma pesquisa mostra que os planos pré-pagos, com pacotes de dados mais limitados, são ainda mais comuns no Nordeste, onde chegam a 66%, e nas classes D e E, onde chegam a 69% ([CETIC.BR, 2025](#ref-cetic-2025)). Por isso o Atleta10 funciona no navegador do celular, roda em aparelhos simples e processa o vídeo no próprio telefone, sem gastar o pacote de dados do atleta com o envio de gravações.
+
+A segunda razão está no que já existe no mercado. A ideia de medir o desempenho esportivo pela câmera não é nova: o HomeCourt, voltado ao basquete, faz isso em parceria com a NBA no programa *NBA Global Scout*, que convida jogadores de qualquer lugar a registrar as próprias medidas e mostrá-las à liga, mas funciona apenas em iPhone e iPad ([HOMECOURT, [s. d.]](#ref-homecourt-faq)). Na loja brasileira, o aplicativo não tem versão em português e a assinatura custa R$ 23,90 por mês ([HOMECOURT, 2022](#ref-homecourt-appstore-2022)). No vôlei, a iniciativa brasileira mais próxima encontrada foi a TryoutPlayers, que analisa com inteligência artificial os treinos filmados de equipes universitárias dos Estados Unidos, ou seja, atende times já estruturados e não o atleta que treina sozinho ([EQUIPES..., 2019](#ref-lance-2019)). Assim, sobra um espaço pouco ocupado, o do atleta amador brasileiro de vôlei e de basquete, que usa um celular comum, fala português e não faz parte de nenhum time profissional.
+
+A terceira razão é a confiança, sem a qual uma vitrine de atletas perde o sentido. Vídeos editados e marcas informadas pelo próprio atleta são fáceis de exagerar, e por isso o Atleta10 recalcula cada medida no servidor, descreve publicamente o método usado e só pretende chamar uma marca de verificada depois de compará-la com medições feitas por pessoas, com a margem de erro conhecida. Com isso, o app não tenta substituir as peneiras presenciais, mas ajudar atletas e recrutadores a decidir quem vale uma viagem, o que reduz o custo para os dois lados e abre espaço para talentos que hoje não chegam a ser vistos.
+
 # <a name="c2"></a>2. Metodologia
 
 ## 2.1 Organização da equipe
@@ -153,6 +159,14 @@ Essa medição, no entanto, ainda está em fase de testes. O método foi conferi
 # <a name="c8"></a>8. Conclusões, expectativas e próximos passos
 
 # <a name="c9"></a>9. Referências
+
+<a name="ref-cetic-2025"></a>CETIC.BR. *Pesquisa TIC Domicílios 2024: resumo executivo*. São Paulo: Comitê Gestor da Internet no Brasil, 2025. Disponível em: https://cetic.br/media/docs/publicacoes/2/20250512115624/tic_domicilios_2024_resumo_executivo.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-lance-2019"></a>EQUIPES universitárias dos EUA usarão tecnologia brasileira. *Lance!*, Rio de Janeiro, 27 fev. 2019. Disponível em: https://www.lance.com.br/volei/equipes-universitarias-dos-eua-usarao-tecnologia-brasileira.html. Acesso em: 30 nov. 2026.
+
+<a name="ref-homecourt-appstore-2022"></a>HOMECOURT. *HomeCourt: Basketball Training*. App Store Brasil. [S. l.]: NEX Team, 2022. Disponível em: https://apps.apple.com/BR/app/id1258520424. Acesso em: 30 nov. 2026.
+
+<a name="ref-homecourt-faq"></a>HOMECOURT. *Global Scout FAQ*. [S. l.]: NEX Team, [s. d.]. Disponível em: https://homecourt.ai/faq/globalscout. Acesso em: 30 nov. 2026.
 
 <a name="ref-ibge-2017"></a>IBGE. *Práticas de esporte e atividade física: 2015*. Rio de Janeiro: IBGE, 2017. (Pesquisa Nacional por Amostra de Domicílios). Disponível em: https://biblioteca.ibge.gov.br/visualizacao/livros/liv100364.pdf. Acesso em: 30 nov. 2026.
 
