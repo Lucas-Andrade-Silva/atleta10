@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {supportsActivityMetric} from "@/engine/protocols/activity-score.mjs";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { CaretLeft, Play, Pause, Lightning, LockSimple } from "@phosphor-icons/react";
@@ -59,7 +60,7 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p>
+          <p className="ex-summary">{exercise.summary}</p>{supportsActivityMetric(exercise.id)&&<p className="notice">Avaliação experimental disponível: grave um salto de 5 segundos, calcule altura e nota de treino. Não vale moedas ou ranking.</p>}
           <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (

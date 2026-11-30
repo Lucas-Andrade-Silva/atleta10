@@ -12,7 +12,7 @@ export function snapshot(video:HTMLVideoElement,canvas:HTMLCanvasElement,timesta
  const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("CANVAS_UNAVAILABLE");
  ctx.drawImage(video,0,0,w,h);frames.push({timestampMs,pixels:ctx.getImageData(0,0,w,h)});
 }
-export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal):Promise<PixelFrame[]>{
+export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal,maxSide=480):Promise<PixelFrame[]>{
  const frames:PixelFrame[]=[],canvas=document.createElement("canvas");
  if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback)throw Error("VIDEO_CALLBACK_UNAVAILABLE");
  if(signal.aborted)throw Error("CANCELLED");
@@ -21,7 +21,7 @@ export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal):Prom
  let done=false,handle=0;const timer=setTimeout(()=>finish(Error("VIDEO_TIMEOUT")),25000);
  const finish=(e?:Error)=>{if(done)return;done=true;clearTimeout(timer);video.cancelVideoFrameCallback(handle);video.removeEventListener("ended",ended);video.removeEventListener("error",failed);signal.removeEventListener("abort",abort);video.pause();if(e){frames.length=0;reject(e)}else resolve(frames)};
  const ended=()=>finish(),failed=()=>finish(Error("VIDEO_DECODE_FAILED")),abort=()=>finish(Error("CANCELLED"));
- const next:VideoFrameRequestCallback=(_now,meta)=>{if(done)return;try{snapshot(video,canvas,meta.mediaTime*1000,frames);handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("FRAME_FAILED"))}};
+ const next:VideoFrameRequestCallback=(_now,meta)=>{if(done)return;try{snapshot(video,canvas,meta.mediaTime*1000,frames,maxSide);handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("FRAME_FAILED"))}};
  video.addEventListener("ended",ended);video.addEventListener("error",failed);signal.addEventListener("abort",abort,{once:true});handle=video.requestVideoFrameCallback(next);video.play().catch(()=>finish(Error("PLAYBACK_FAILED")));
  });
 }

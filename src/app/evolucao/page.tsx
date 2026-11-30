@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import {useEffect,useState} from "react";
+import {readPractice,clearPractice,type PracticeRecord} from "@/lib/practice-history";
 import { CheckCircle, XCircle, CoinVertical } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { ClipFrame, MediaOrArt } from "@/components/exercise-media";
@@ -10,6 +12,8 @@ import { practiceDays, useAuth, type Profile } from "@/lib/auth";
 
 function Evolution({ profile }: { profile: Profile }) {
   const { activities } = useAuth();
+  const [practice,setPractice]=useState<PracticeRecord[]>([]);
+  useEffect(()=>{setPractice(readPractice(profile.id))},[profile.id]);
   const days = practiceDays(activities);
   const passed = activities.filter(a => a.passed).length;
 
@@ -26,11 +30,12 @@ function Evolution({ profile }: { profile: Profile }) {
         <div><b>{days.size}</b><span>dias treinados</span></div>
       </div>
 
+      {practice.length>0&&<section className="practice-history"><h2 className="t-title2">Treinos experimentais</h2><p className="t-foot muted">Histórico pessoal neste aparelho · sem moedas ou ranking.</p>{practice.map(a=><Link key={a.id} href={`/exercicio/${a.exerciseId}`} className="activity"><span><b>{findExercise(a.exerciseId)?.title??a.exerciseId}</b><small className="t-foot muted" style={{display:"block"}}>{new Date(a.createdAt).toLocaleString("pt-BR")} · {a.heightCm.toFixed(1)} cm</small></span><span/><b>{a.score} pts</b></Link>)}<button className="btn btn-ghost" onClick={()=>{if(window.confirm("Apagar seus treinos experimentais deste aparelho?")){clearPractice(profile.id);setPractice([])}}}>Limpar histórico experimental</button></section>}
       {!activities.length ? (
         <section className="empty">
           <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
-          <h2>Sua história começa no primeiro treino</h2>
-          <p>Cada exercício que você fizer aparece aqui, com a pontuação, se passou e as moedas que ganhou.</p>
+          <h2>Seu histórico competitivo</h2>
+          <p>Atividades verificadas, aprovações e moedas aparecem aqui. Os resultados experimentais são separados.</p>
           <Link href="/" className="btn btn-primary">Ver treinos</Link>
         </section>
       ) : (
