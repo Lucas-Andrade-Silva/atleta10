@@ -6,8 +6,10 @@
 // alvo que a pessoa marca com um toque (conferidos pela cor ou pela textura).
 // O vídeo gravado fica só no aparelho.
 import { useEffect, useRef, useState } from "react";
+import { Microphone, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
+import { useVoiceCoach } from "@/hooks/use-voice-coach";
 import {
   HOOP_MIN_SCORE, LEVEL_MAX_PITCH, LEVEL_MAX_ROLL, NET_MIN_SCORE,
   framingFromPose, hoopColorScore, netTextureScore, tiltFromGravity, type Check,
@@ -42,6 +44,21 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const [elapsed, setElapsed] = useState(0);
   const marksRef = useRef(marks); marksRef.current = marks;
   const lastMarkCheck = useRef(0);
+
+  // -------------------------------------------------------------- voz do treinador
+  const coachRef = useRef<ReturnType<typeof useVoiceCoach> | null>(null);
+  function closeCamera() { coachRef.current?.stop(); stopAll(); setMarks({}); setPhase("idle"); }
+  const coach = useVoiceCoach(exercise, checks, phase, ready, false, closeCamera);
+  coachRef.current = coach;
+  const voiceAuto = useRef(false);
+  // Liga a orientação por voz (TTS local) na primeira vez que a câmera abre.
+  useEffect(() => {
+    if (phase === "live" && !voiceAuto.current) { voiceAuto.current = true; coachRef.current?.toggle(); }
+  }, [phase]);
+  // Comando de voz "pode começar" dispara a gravação quando tudo está ok.
+  useEffect(() => {
+    if (coach.requestStart && phase === "live" && ready) { coach.clearRequest(); record(); }
+  }, [coach, phase, ready]);
 
   // ---------------------------------------------------------------- ciclo de vida
   function stopAll() {
@@ -302,13 +319,33 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         </ul>
 
         <div className="cg-status" role="status" aria-live="polite">
-          {phase === "loading" ? "Abrindo câmera e modelo…"
+          {coach.notice || coach.caption
+            || (phase === "loading" ? "Abrindo câmera e modelo…"
             : phase === "recording" ? (ready ? `● Gravando ${elapsed}s · posição OK` : `● Gravando ${elapsed}s · ${firstProblem?.hint ?? "ajuste a câmera"}`)
               : marking ? `Toque em cima do ${marking}`
-                : ready ? "✓ Tudo certo. Pode gravar." : firstProblem ? firstProblem.hint : "Conferindo…"}
+                : ready ? "✓ Tudo certo. Pode gravar." : firstProblem ? firstProblem.hint : "Conferindo…")}
         </div>
 
         <div className="cg-controls">
+          {phase === "live" && (
+            <div className="cg-voice-row">
+              <button type="button" className="icon-btn" aria-pressed={coach.preferences.enabled}
+                aria-label={coach.preferences.enabled ? "Desativar orientação por voz" : "Ativar orientação por voz"}
+                onClick={coach.toggle}>
+                {coach.preferences.enabled ? <SpeakerHigh size={20} weight="fill" /> : <SpeakerSlash size={20} />}
+              </button>
+              {coach.naturalState === "connected" ? (
+                <button type="button" className="btn btn-ghost-dark cg-voice-btn" onClick={coach.talk}>
+                  {coach.talking ? "Pausar conversa" : "Conversar"}
+                </button>
+              ) : (
+                <button type="button" className="btn btn-ghost-dark cg-voice-btn"
+                  disabled={coach.naturalState === "connecting"} onClick={() => void coach.natural()}>
+                  <Microphone size={17} weight="fill" /> {coach.naturalState === "connecting" ? "Conectando…" : "Voz natural"}
+                </button>
+              )}
+            </div>
+          )}
           {markable.length > 0 && phase !== "recording" && (
             <div className="cg-row">
               {markable.map(t => (
@@ -321,7 +358,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
           <div className="cg-row">
             {phase === "live" && <button className="btn btn-lime" disabled={!ready} onClick={record}>● Gravar</button>}
             {phase === "recording" && <button className="btn btn-lime" onClick={() => recorder.current?.stop()}>■ Parar</button>}
-            <button className="btn btn-ghost-dark" onClick={() => { stopAll(); setMarks({}); setPhase("idle"); }}>Fechar</button>
+            <button className="btn btn-ghost-dark" onClick={closeCamera}>Fechar</button>
           </div>
         </div>
       </div>

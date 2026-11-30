@@ -373,6 +373,10 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .cg-live li.ok i { background: var(--lime); box-shadow: 0 0 7px rgba(207,245,0,.75); }
 .cg-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; gap: 4px; padding: 40px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, transparent, rgba(11,11,15,.88) 60%); }
 .cg-controls .cg-row { margin-top: 0; }
+.cg-voice-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.cg-voice-row .icon-btn { background: rgba(38,36,46,.85); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.cg-voice-row .icon-btn[aria-pressed="true"] { color: var(--lime); }
+.cg-voice-btn { width: auto; min-height: 44px; border-radius: 12px; font-size: 13px; font-weight: 700; padding: 0 14px; display: inline-flex; gap: 6px; }
 .cg-grid { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
               linear-gradient(180deg, transparent calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
