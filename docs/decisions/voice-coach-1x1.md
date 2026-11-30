@@ -10,3 +10,5 @@ Base 31f5002. Porta seletiva dos módulos de voz e câmera, sem substituir ranki
 Configure NEXT_PUBLIC_SUPABASE_URL/ANON_KEY, SUPABASE_SERVICE_ROLE_KEY e aplique supabase/voice-coach-quota.sql no banco correto, se ausente. Navegue pelo link de documento completo para /gravar/:id. Mantém confirmação e câmera sem microfone. Erros de API e áudio apresentam códigos redigidos.
 ## Limites
 Testes de navegador usam síntese simulada; não provam áudio físico nem conversa real. Não foi usada chave exposta na conversa; revogue e gere nova. Sem deploy, alteração remota ou merge. A verificação com chave real fica no localhost do usuário.
+
+QA de desenvolvimento separado: endpoint sem chave e origem inválida, permissões e conexão WebRTC simulada, ativação/encerramento de microfone simulado. Não comprova áudio real do provedor.

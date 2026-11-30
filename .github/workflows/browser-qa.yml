@@ -22,3 +22,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npx playwright test --config tests/e2e/playwright.config.ts
+      - run: npx playwright test --config tests/e2e/voice-dev.config.ts
+        env:
+          VOICE_DEV_TEST: '1'
