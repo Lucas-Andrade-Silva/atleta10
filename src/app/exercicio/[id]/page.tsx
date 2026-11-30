@@ -11,7 +11,7 @@ import { ClipCredit, YouTubeClip, type ClipHandle } from "@/components/youtube-c
 import { clipFor } from "@/lib/clips";
 import { Avatar, Coins, initials } from "@/components/ui";
 import {
-  ATTEMPTS_PER_DAY, MISSION_BONUS, NEEDS_LABEL, SPORT_LABEL, bestScores, findExercise, findGroup, isUnlocked, prerequisiteOf,
+  ATTEMPTS_PER_DAY, MISSION_BONUS, bestScores, findExercise, findGroup, isUnlocked, prerequisiteOf,
 } from "@/lib/catalog";
 import { attemptsToday, useAuth } from "@/lib/auth";
 
@@ -54,12 +54,8 @@ export default function ExercisePage() {
               <Coins value={profile.coins} dark />
             </div>
             <div className="ex-hero-text">
-              <p className="ex-kicker">
-                {mission && <><Lightning size={12} weight="fill" /> Missão do dia · </>}
-                {SPORT_LABEL[exercise.sport]} · {group?.title} · Nível {exercise.level}
-              </p>
+              {mission && <p className="ex-kicker"><Lightning size={12} weight="fill" /> Missão do dia</p>}
               <h1 className="ex-title">{exercise.title}</h1>
-              <p className="ex-meta">{exercise.minutes} min · +{reward} moedas{mission ? " (bônus da missão)" : ""}</p>
             </div>
           </section>
 
@@ -88,25 +84,20 @@ export default function ExercisePage() {
           )}
 
           {!unlocked ? (
-            <button className="btn start is-locked" disabled aria-describedby="start-note" aria-label="Iniciar, bloqueado">
+            <button className="btn start is-locked" disabled aria-label="Iniciar, bloqueado">
               <LockSimple size={22} weight="fill" /> Bloqueado
             </button>
           ) : (
             guided ? (
-              <button className="btn btn-lime start" disabled aria-describedby="start-note">
+              <button className="btn btn-lime start" disabled>
                 <Play size={22} weight="fill" /> Treino guiado
               </button>
             ) : (
-              <Link className="btn btn-lime start" href={`/gravar/${exercise.id}`} aria-describedby="start-note">
+              <Link className="btn btn-lime start" href={`/gravar/${exercise.id}`}>
                 <Play size={22} weight="fill" /> Iniciar
               </Link>
             )
           )}
-          <p className="start-note" id="start-note">
-            {guided
-              ? "Treino guiado: siga os passos, sem nota automática."
-              : <>{NEEDS_LABEL[exercise.needs]}: {exercise.measures.toLowerCase()}. A câmera confere a posição antes de gravar; a nota automática chega na próxima versão.</>}
-          </p>
 
           <div className="rules">
             <div className="rule"><b>{exercise.minScore}</b><span>mínimo para valer</span></div>
@@ -137,7 +128,6 @@ export default function ExercisePage() {
                 <div className="battle-score">{best}</div>
               </div>
             </div>
-            <p>{group ? `${group.coach.name}, ${legendOf(group.id)?.nickname}, é um personagem fictício do Atleta10 (${legendOf(group.id)?.feat.toLowerCase()}); ` : ""}a referência é uma meta do Atleta10 para este exercício, não a marca de um atleta real. Abaixo de {exercise.minScore} pontos a tentativa não vale e você pode refazer, até {ATTEMPTS_PER_DAY} vezes por dia. Com {exercise.unlockScore} pontos você libera o próximo nível.</p>
           </section>
         </main>
       </div>

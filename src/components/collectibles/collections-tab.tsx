@@ -80,7 +80,7 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
   }
 
   const meta = (c: string) => COLLECTION_META[c] ?? {
-    title: c, tagline: "", kind: "ITENS DIGITAIS", desc: "", dark: false,
+    title: c, tagline: "", kind: "ITENS DIGITAIS", dark: false,
   };
 
   // Lista: card por coleção — texto à esquerda, colagem vazando à direita.
@@ -153,7 +153,6 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
         {m.tag && <span className={`collect-pill tag-${m.tagTone ?? "lilac"}`}>{m.tag}</span>}
         <h2 className="cd-title">{m.title}</h2>
         <p className="cd-kind">{m.kind}</p>
-        <p className="cd-desc">{m.desc}</p>
       </header>
 
       {packPrice !== null && (

@@ -9,7 +9,7 @@ export type CollectibleItem = {
 export type Collectibles = { owned: string[]; equipped: string | null };
 
 export type CollectionMeta = {
-  title: string; tagline: string; kind: string; desc: string;
+  title: string; tagline: string; kind: string;
   tag?: string; tagTone?: "lime" | "lilac" | "gold"; dark?: boolean;
 };
 
@@ -17,22 +17,18 @@ export const COLLECTION_META: Record<string, CollectionMeta> = {
   "pins-quadra": {
     title: "Pins de Quadra", tagline: "Insígnias de jogo para o seu perfil",
     kind: "INSÍGNIAS DIGITAIS",
-    desc: "Colecione insígnias de jogo. Cada pin carrega uma conquista de quadra — resgate com moedas.",
   },
   "camisas": {
     title: "Camisas Clássicas", tagline: "Mantos que contam história",
     kind: "CAMISAS DIGITAIS", tag: "NOVO", tagTone: "lime",
-    desc: "Mantos que contam história do jogo. Quanto mais rara a camisa, mais ela pesa no perfil.",
   },
   "tenis": {
     title: "Tênis de Salto", tagline: "Pisantes que fazem você voar",
     kind: "TÊNIS DIGITAIS",
-    desc: "Pisantes feitos para quem mede salto. O Elite é para poucos — você sabe disso.",
   },
   "cofre-fundador": {
     title: "Cofre do Fundador", tagline: "Itens que só fundadores têm",
     kind: "EDIÇÃO FUNDADOR", tag: "EXCLUSIVO", tagTone: "gold", dark: true,
-    desc: "Itens secretos de quem chegou primeiro. A arte só se revela para quem possui — até lá, é um mistério.",
   },
 };
 
