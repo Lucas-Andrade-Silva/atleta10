@@ -619,3 +619,25 @@ Ao longo da pesquisa, esse motor passou por vários modelos de visão computacio
 Esse código não é usado pelo app publicado. Ele exige uma placa de vídeo de computador para rodar numa velocidade útil e depende de bibliotecas pesadas, como o PyTorch, o que não combina com a escolha de processar tudo no celular do atleta. Foi mantido no repositório porque registra o que já foi testado e porque serve de ponto de partida para quando o app passar a medir fundamentos que dependem da bola. Dois trechos de código de terceiros foram copiados para dentro dele, o do TrackNetV3 e parte do WASB, ambos sob a licença MIT e acompanhados dos seus arquivos de licença. Uma das bibliotecas que o motor usa, a Ultralytics, adota a licença AGPL-3.0, que exige abrir todo o código de quem a usa num produto, salvo com uma licença comercial paga ([ULTRALYTICS, [s. d.]](#ref-ultralytics)), e por isso o seu uso precisaria ser revisto antes de qualquer aproveitamento desse motor no app.
 
 ## 10.2 Inventário de terceiros
+
+O Atleta10 foi construído sobre ferramentas de código aberto e usa conteúdos de terceiros em algumas telas, e por isso a equipe mantém um inventário desses itens no arquivo *THIRD_PARTY_NOTICES.md*, na raiz do repositório. O Quadro 8 resume as principais bibliotecas usadas pelo app e as suas licenças, todas de uso livre, inclusive comercial, desde que os avisos de autoria sejam mantidos.
+
+<p align="center">Quadro 8 - Principais bibliotecas usadas pelo app</p>
+
+| Biblioteca | Para que é usada | Licença |
+|---|---|---|
+| Next.js | Estrutura do app e do servidor | MIT |
+| React | Construção das telas | MIT |
+| MediaPipe Tasks Vision | Identificação dos pontos do corpo no celular | Apache 2.0 |
+| Supabase JS | Comunicação com o login e o banco de dados | MIT |
+| Phosphor Icons | Ícones da interface | MIT |
+| Inter | Fonte usada fora do iPhone | SIL Open Font License 1.1 |
+| Playwright | Testes de navegador, fora do app publicado | Apache 2.0 |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Além das bibliotecas, o app usa dois tipos de conteúdo de terceiros. As fotos que aparecem nas capas das trilhas vêm do Pexels, um banco de imagens gratuito, e o catálogo do app registra o número de cada foto no site de origem, o que permite conferir a licença de cada uma. Já os vídeos de demonstração dos exercícios são trechos de vídeos públicos do YouTube, exibidos pelo próprio player do YouTube, sem que nenhum arquivo seja copiado para o projeto. Cada exercício aponta para um trecho específico de um vídeo, e o nome do canal de origem aparece logo abaixo do player, mantendo o crédito de quem produziu o conteúdo. Ao todo, são 106 trechos, tirados de 95 vídeos diferentes, e a equipe trata esse uso como temporário, até que possa gravar os próprios vídeos de demonstração.
+
+Também fazem parte do inventário os itens usados apenas na pesquisa, como os modelos de rastreamento de bola descritos na seção 10.1 e as bases de vídeos de vôlei e de basquete usadas nos testes da seção 2.4, que não podem ser usadas comercialmente e por isso ficam fora do app. Os saltos de demonstração do motor, por sua vez, são gerados pelo próprio código do projeto, sem imagens nem dados de pessoas reais.
+
+Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
