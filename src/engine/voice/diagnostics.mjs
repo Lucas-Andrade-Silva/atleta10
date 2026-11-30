@@ -1,4 +1,5 @@
 const messages={
+ VOICE_DEMO_DISABLED:"Conversa de demonstração disponível apenas no localhost em desenvolvimento com VOICE_DEMO_LOCAL_ENABLED=true.",
  VOICE_DISABLED:"Voz natural desativada no servidor. Configure VOICE_REALTIME_ENABLED=true e OPENAI_API_KEY.",
  VOICE_NOT_CONFIGURED:"Configuração do Supabase incompleta no servidor de voz.",
  AUTH_REQUIRED:"Sua sessão expirou. Entre novamente na conta.",

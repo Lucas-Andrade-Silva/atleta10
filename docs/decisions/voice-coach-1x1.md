@@ -1,0 +1,12 @@
+# Voice Coach sobre feat/1x1-colecionaveis
+Base 31f5002. Porta seletiva dos módulos de voz e câmera, sem substituir ranking, colecionáveis, perfil, progressão ou schema deles. Não inclui análise experimental de salto nem a Arena/Loja do PR 11.
+## Teste local sem Supabase
+1. Copie .env.example para .env.local se ainda não existir (preserve configurações existentes).
+2. Defina VOICE_REALTIME_ENABLED=true, VOICE_DEMO_LOCAL_ENABLED=true, OPENAI_REALTIME_MODEL=gpt-realtime-2.1-mini e OPENAI_API_KEY com chave nova privada.
+3. npm ci; npm run dev -- --hostname 127.0.0.1
+4. Abra http://127.0.0.1:3000/demo (recarregue documento inteiro após mudar env). Ouvir treinador usa voz do navegador; aguarda lista assíncrona e permite opt-in de voz remota do navegador somente para frases fictícias. Ativar voz natural abre sessão OpenAI real; Conversar solicita microfone. Não precisa de conta ou quota Supabase na demo local. Nenhuma câmera ou resultado esportivo.
+5. Nunca exponha o servidor de desenvolvimento à rede. Demo externa fica bloqueada em produção. Limite local 20 sessões/dia por processo, 10s entre sessões, duração de 3min no cliente; não é limite financeiro inviolável. Configure orçamento na OpenAI. Não há chave no frontend.
+## Captura autenticada
+Configure NEXT_PUBLIC_SUPABASE_URL/ANON_KEY, SUPABASE_SERVICE_ROLE_KEY e aplique supabase/voice-coach-quota.sql no banco correto, se ausente. Navegue pelo link de documento completo para /gravar/:id. Mantém confirmação e câmera sem microfone. Erros de API e áudio apresentam códigos redigidos.
+## Limites
+Testes de navegador usam síntese simulada; não provam áudio físico nem conversa real. Não foi usada chave exposta na conversa; revogue e gere nova. Sem deploy, alteração remota ou merge. A verificação com chave real fica no localhost do usuário.
