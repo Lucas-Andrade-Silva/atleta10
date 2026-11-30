@@ -15,3 +15,5 @@ https://elevenlabs.io/docs/api-reference/agents/create
 https://elevenlabs.io/docs/eleven-agents/customization/events/client-events
 ## Limitations
 Direct documented WebSocket API rather than SDK to avoid dependency changes and preserve lockfile. No agent created from this chat, no paid call and no ElevenLabs credentials available. Real voice quality and actual API contract require local account test. Do not expose dev server. No authenticated camera integration until demo sound validated.
+
+Browser QA dedicated: mocked session endpoint and WebSocket, real Chrome AudioContext/AudioWorklet with fake microphone, PCM playback scheduling, ping/pong, context, interruption and cleanup. No actual ElevenLabs connection, no credentials or credit usage. Unit tests verify configuration and PCM decoding.

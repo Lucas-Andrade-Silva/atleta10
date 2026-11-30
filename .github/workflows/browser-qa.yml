@@ -25,3 +25,6 @@ jobs:
       - run: npx playwright test --config tests/e2e/voice-dev.config.ts
         env:
           VOICE_DEV_TEST: '1'
+      - run: npx playwright test --config tests/e2e/eleven-dev.config.ts
+        env:
+          ELEVEN_DEV_TEST: '1'

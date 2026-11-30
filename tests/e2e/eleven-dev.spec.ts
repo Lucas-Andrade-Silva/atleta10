@@ -1,0 +1,16 @@
+import {test,expect} from "@playwright/test";
+test.skip(!process.env.ELEVEN_DEV_TEST,"Dedicated ElevenAgents browser QA");
+test("real browser audio pipeline with simulated ElevenAgents server, interruption and cleanup",async({page})=>{
+ const events:string[]=[];let socket:any=null;let sentAudio=0,closed=false;
+ // Intercept both signed-session minting and the remote socket: never call paid APIs.
+ await page.route("**/api/voice/eleven",r=>r.fulfill({status:200,contentType:"application/json",body:JSON.stringify({signedUrl:"wss://api.elevenlabs.io/v1/convai/conversation?token=mock",model:"eleven_v4_turbo",expressive:true})}));
+ await page.routeWebSocket("wss://api.elevenlabs.io/v1/convai/conversation?token=mock",ws=>{socket=ws;ws.onClose(()=>{closed=true});ws.onMessage(raw=>{const e=JSON.parse(String(raw));if(e.user_audio_chunk){sentAudio++;return}events.push(e.type);
+ if(e.type==="conversation_initiation_client_data"){ws.send(JSON.stringify({type:"conversation_initiation_metadata",conversation_initiation_metadata_event:{conversation_id:"mock",agent_output_audio_format:"pcm_44100",user_input_audio_format:"pcm_16000"}}));ws.send(JSON.stringify({type:"ping",ping_event:{event_id:1}}));}
+ if(e.type==="user_message"){const samples=Buffer.alloc(4410*2);for(let i=0;i<4410;i++)samples.writeInt16LE(Math.round(Math.sin(i*2*Math.PI*440/44100)*500),i*2);ws.send(JSON.stringify({type:"audio",audio_event:{event_id:2,audio_base_64:samples.toString("base64")}}));ws.send(JSON.stringify({type:"agent_response",agent_response_event:{agent_response:"Boa, vamos preparar o salto."}}));}
+ })});
+ await page.addInitScript(()=>{const native=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async(...args)=>{const stream=await native(...args);for(const t of stream.getTracks()){const stop=t.stop.bind(t);t.stop=()=>{document.documentElement.dataset.elevenMicStopped="true";stop()}}return stream}});
+ await page.goto("/demo");await expect(page.getByLabel("Motor de voz")).toHaveValue("eleven");await page.getByRole("button",{name:"Conversar com Rafa · ElevenLabs"}).click();await expect(page.getByRole("button",{name:"Silenciar microfone"})).toBeVisible({timeout:20000});await expect.poll(()=>sentAudio).toBeGreaterThan(0);await expect.poll(()=>events).toContain("pong");await expect.poll(()=>events).toContain("contextual_update");
+ await page.getByRole("button",{name:"Testar fala da IA"}).click();await expect(page.getByText("Boa, vamos preparar o salto.",{exact:true})).toBeVisible();await expect.poll(()=>events).toContain("user_message");
+ socket.send(JSON.stringify({type:"interruption",interruption_event:{event_id:2}}));await expect(page.getByTestId("eleven-status")).toContainText("Interrompido");await page.getByRole("button",{name:"Próxima etapa"}).click();await expect.poll(()=>events.filter(x=>x==="contextual_update").length).toBeGreaterThan(1);
+ await page.getByRole("button",{name:"Silenciar microfone"}).click();await expect(page.getByRole("button",{name:"Ativar microfone"})).toBeVisible();await page.getByRole("button",{name:"Encerrar conversa ElevenLabs"}).click();await expect(page.locator("html")).toHaveAttribute("data-eleven-mic-stopped","true");await expect.poll(()=>closed).toBe(true);
+});
