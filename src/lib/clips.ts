@@ -123,7 +123,6 @@ export const CLIPS: Record<string, Clip> = {
 };
 
 /** Exercício que representa cada trilha nos cards (trilhas sem vídeo usam o personagem 2D). */
-// Qual corte representa cada trilha na capa, escolhido entre os cortes dos seus exercícios.
 export const GROUP_CLIP: Record<string, string> = {
   "v-impulsao": "v-bloqueio", "v-agilidade": "v-deslocamento", "v-explosao": "v-agachamento",
   "v-toque": "v-toque", "v-manchete": "v-manchete", "v-saque": "v-saque",
