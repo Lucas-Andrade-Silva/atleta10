@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { CaretLeft, CoinVertical, Timer, House, CourtBasketball, LockSimple } from "@phosphor-icons/react";
+import { CaretLeft, CoinVertical, Timer, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";
 import { MediaOrArt } from "@/components/exercise-media";
 import { clipFor } from "@/lib/clips";
 import { Coins, TabBar } from "@/components/ui";
-import { SPORT_LABEL, bestScores, exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
+import { bestScores, exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
 import { useAuth } from "@/lib/auth";
 
 export default function GroupPage() {
@@ -29,9 +29,7 @@ export default function GroupPage() {
           {!group ? <p className="muted">Trilha não encontrada.</p> : (
             <>
               <section className="group-hero">
-                <p className="ex-kicker">{SPORT_LABEL[group.sport]} · {list.length} níveis</p>
                 <h1 className="t-large">{group.title}</h1>
-                <p className="muted" style={{ marginTop: 6 }}>{group.tagline}</p>
                 <div className="track-progress" role="progressbar" aria-label="Níveis liberados"
                   aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={open}>
                   <i style={{ width: `${(open / Math.max(1, list.length)) * 100}%` }} />
@@ -43,7 +41,7 @@ export default function GroupPage() {
                 <div className="coach-face" aria-hidden><LegendBust coach={group.coach} size={64} bg={false} /></div>
                 <div>
                   <b>{group.coach.name}, {legendOf(group.id)?.nickname ?? group.coach.role}</b>
-                  <span>{legendOf(group.id)?.story} <i>Personagem fictício do Atleta10.</i></span>
+                  <span>{legendOf(group.id)?.story}</span>
                 </div>
               </div>
 
@@ -61,14 +59,10 @@ export default function GroupPage() {
                       <div>
                         <span className="level-chip">Nível {e.level}</span>
                         <h3>{e.title}</h3>
-                        <p>{e.summary}</p>
                         {unlocked ? (
                           <div className="ex-tags">
                             <span><Timer size={13} /> {e.minutes} min</span>
                             <span className="tag-coins"><CoinVertical size={13} weight="fill" /> +{e.coins}</span>
-                            <span aria-label={e.space === "small" ? "Cabe em casa" : "Precisa de espaço amplo"}>
-                              {e.space === "small" ? <House size={13} /> : <CourtBasketball size={13} />}
-                            </span>
                           </div>
                         ) : prev && (
                           <span className="unlock-hint"><LockSimple size={13} weight="bold" /> Faça {prev.unlockScore} pontos em {prev.title}</span>

@@ -110,7 +110,7 @@ export function Athlete2D({ coach, motion, size = 120, ring = true }: { coach: C
       {arm(lSh, p.lElbow, p.lHand, true)}
       <polygon points={torso} fill={LILAC} stroke={LILAC} strokeWidth={6} strokeLinejoin="round" />
       <text x={chest[0]} y={chest[1] + 6} textAnchor="middle" fontSize={17} fontWeight={800} fill={LIME}
-        fontFamily="system-ui, -apple-system, sans-serif"
+        style={{ fontFamily: "var(--font)" }}
         transform={`rotate(${(Math.atan2(up[1], up[0]) * 180) / Math.PI + 90} ${chest[0]} ${chest[1]})`}>10</text>
       {leg(rHip, p.rKnee, p.rFoot, false)}
       <line x1={p.neck[0]} y1={p.neck[1]} x2={add(p.neck, up, 6)[0]} y2={add(p.neck, up, 6)[1]} stroke={skin} strokeWidth={9} strokeLinecap="round" />
