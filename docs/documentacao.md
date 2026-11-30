@@ -206,6 +206,34 @@ Por fim, as moedas acumuladas podem ser trocadas por colecionáveis, itens digit
 
 ## 5.1 Requisitos funcionais
 
+Os requisitos funcionais descrevem o que o sistema precisa fazer para cumprir a proposta apresentada na introdução. Eles foram levantados a partir do código e dos registros de decisão do repositório, e por isso cada um traz também a sua situação em 30 de novembro de 2026, que pode ser *implementado*, quando a função existe e está disponível no app, *parcial*, quando existe só uma parte dela, ou *pendente*, quando ainda não começou a ser construída. O Quadro 1 reúne esses requisitos na ordem em que aparecem na jornada do atleta.
+
+<p align="center">Quadro 1 - Requisitos funcionais do Atleta10</p>
+
+| Código | Requisito | Situação |
+|---|---|---|
+| RF01 | O sistema deve fazer sete perguntas iniciais, sobre esporte, posição, tempo de prática, treinos por semana, objetivo, espaço para gravar e idade, e guardar as respostas no aparelho até o cadastro. | Implementado |
+| RF02 | O sistema deve permitir criar conta e entrar com e-mail e senha, recusando o cadastro de quem não confirmar ter 18 anos ou mais. | Implementado |
+| RF03 | O sistema deve permitir que o atleta edite o próprio perfil, com nome, foto, descrição, altura, peso, esporte, posição, rotina e objetivo. | Implementado |
+| RF04 | O sistema deve sugerir uma missão do dia de acordo com o esporte, o objetivo e o espaço do atleta, com bônus de moedas. | Implementado |
+| RF05 | O sistema deve exibir as trilhas de exercícios do esporte do atleta, ordenadas pela ligação com o objetivo dele. | Implementado |
+| RF06 | O sistema deve exibir, para cada exercício, a explicação, os passos, o vídeo de demonstração com crédito, a nota mínima, as tentativas restantes no dia e as moedas em jogo. | Implementado |
+| RF07 | O sistema deve liberar cada nível de uma trilha só depois de o atleta alcançar 60 pontos no nível anterior, com a regra conferida pelo banco de dados. | Implementado |
+| RF08 | O sistema deve guiar o posicionamento da câmera antes e durante a gravação, conferindo se o celular está nivelado e se o atleta aparece inteiro e centralizado, e manter o vídeo apenas no aparelho. | Implementado |
+| RF09 | O sistema deve calcular a altura do salto pelo tempo de voo a partir dos pontos do corpo, rejeitando tentativas em que os pés não aparecem ou a imagem não tem qualidade suficiente. | Parcial |
+| RF10 | O sistema deve registrar cada tentativa com nota, aprovação e moedas, respeitando o limite de três tentativas por exercício por dia. | Parcial |
+| RF11 | O sistema deve permitir entrar e sair de uma liga de até 20 pessoas da mesma divisão e ver o ranking dela. | Implementado |
+| RF12 | O sistema deve permitir criar grupos de amigos, entrar neles por um código de seis caracteres, sair deles e ver o ranking de cada grupo. | Implementado |
+| RF13 | O sistema deve mostrar a evolução do atleta, com o total de atividades, as aprovadas, os dias treinados e o histórico de cada tentativa. | Implementado |
+| RF14 | O sistema deve mostrar no perfil as notas de cada habilidade, a sequência de dias de treino e as conquistas. | Implementado |
+| RF15 | O sistema deve permitir comprar colecionáveis com moedas, equipar um deles e abrir pacotes surpresa, com preço e saldo conferidos pelo servidor. | Implementado |
+| RF16 | O sistema deve permitir desafiar outro atleta em um duelo 1X1. | Parcial |
+| RF17 | O sistema deve permitir que o atleta compartilhe, com a própria autorização, os seus resultados verificados com recrutadores. | Pendente |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Os três requisitos parciais explicam a maior parte do que ainda falta. No caso do RF09, o cálculo do salto já existe e é testado com movimentos gerados por computador, mas ainda não foi ligado às gravações feitas nas trilhas. No RF10, a tabela que guarda as tentativas e a regra que impede pular níveis já estão no banco de dados, porém nenhuma tela grava tentativas ainda, e o limite de três por dia aparece para o atleta, mas só será conferido pelo servidor quando essa gravação existir. Já no RF16, a tela do duelo mostra o cartão do atleta e uma busca animada por adversários, mas a escolha real de um oponente ficou para depois. O RF17, por fim, depende de todos os anteriores e da validação da medição com atletas reais, e corresponde à parte profissional do produto descrita no plano de negócio.
+
 ## 5.2 Regras de negócio
 
 ## 5.3 Requisitos não funcionais
