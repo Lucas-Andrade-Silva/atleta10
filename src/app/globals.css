@@ -394,6 +394,13 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .cg-status { position: absolute; left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 3; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.62); color: #fff; font-size: 14px; font-weight: 700; text-align: center; backdrop-filter: blur(6px); }
 .cg-stage.is-ready .cg-status { background: rgba(207,245,0,.92); color: var(--ink); }
 .cg-review { width: 100%; border-radius: 18px; background: #000; }
+.cg-metric { background: var(--dark-2); border: 1px dashed rgba(207,245,0,.35); border-radius: 18px; padding: 14px 16px; display: grid; gap: 8px; }
+.cg-metric.bad { border-color: rgba(255,159,28,.45); }
+.cg-metric-value { font-size: 40px; font-weight: 800; line-height: 1; color: var(--lime); }
+.cg-metric-value small { font-size: 16px; font-weight: 700; margin-left: 4px; }
+.cg-metric.bad .cg-metric-value { color: #8e8e93; }
+.cg-metric-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.cg-metric-why { margin: 0; font-size: 13px; color: #E5E5EA; }
 
 .cg-intro .check { background: var(--dark-2); color: #E5E5EA; }
 

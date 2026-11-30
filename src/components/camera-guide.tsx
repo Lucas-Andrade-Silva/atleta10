@@ -8,7 +8,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Microphone, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
-import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
+import { adaptPose, createPoseModel } from "@/engine/pose/mediapipe-adapter";
+import { measureJump } from "@/engine/protocols/segment.mjs";
+import type { Measurement, PoseFrame } from "@/contracts/attempt";
+import { useAuth } from "@/lib/auth";
+import { supabase } from "@/lib/supabase";
 import { useVoiceCoach } from "@/hooks/use-voice-coach";
 import {
   HOOP_MIN_SCORE, LEVEL_MAX_PITCH, LEVEL_MAX_ROLL, NET_MIN_SCORE,
@@ -18,6 +22,30 @@ import { TARGET_LABEL, type Exercise, type Target } from "@/lib/catalog";
 
 type Phase = "idle" | "loading" | "live" | "recording" | "done";
 type Mark = { x: number; y: number; ok: boolean; score: number };
+
+const FLAG_PT: Record<string, string> = {
+  NO_JUMP: "Nenhum salto detectado — grave o momento do salto",
+  MULTIPLE_JUMPS: "Vários saltos no vídeo — grave apenas um",
+  MULTIPLE_ATHLETES: "Mais de uma pessoa apareceu no quadro",
+  CLIP_TOO_LONG: "Trecho muito longo — salte logo após começar",
+  MISSING_OR_ESTIMATED_CRITICAL_LANDMARKS: "Corpo fora do quadro ou mal iluminado",
+  MISSING_STABLE_WINDOWS: "Fique parado no início e no fim do vídeo",
+  UNSTABLE_CONTACT: "Os pés se moveram antes ou depois do salto",
+  LANDING_NOT_OBSERVED: "A aterrissagem não apareceu no vídeo",
+  FLIGHT_DURATION_OUT_OF_PROTOCOL: "Tempo de voo fora do esperado",
+  INSUFFICIENT_TIMING: "Câmera lenta — feche outros apps e tente de novo",
+  INVALID_SEQUENCE: "Poucos quadros — grave alguns segundos",
+  INVALID_FRAME: "Quadros inválidos",
+  INVALID_TIMESTAMP: "Tempo de quadros inválido",
+  FRAME_GEOMETRY_CHANGED: "A câmera girou durante a gravação",
+  BODY_TOO_SMALL: "Atleta pequeno no quadro — aproxime o celular",
+  LOW_OR_IRREGULAR_FPS: "FPS irregular — mais luz ajuda a câmera",
+  APEX_UNCERTAIN: "Ponto mais alto incerto",
+  PERSPECTIVE_OR_BODY_CHANGE: "Câmera ou corpo se moveram demais",
+  TRAJECTORY_FIT_UNRELIABLE: "Trajetória pouco clara",
+  ESTIMATORS_DIVERGE: "Medidas divergentes",
+};
+const WARN_FLAGS = new Set(["LOW_OR_IRREGULAR_FPS", "APEX_UNCERTAIN", "PERSPECTIVE_OR_BODY_CHANGE", "TRAJECTORY_FIT_UNRELIABLE", "ESTIMATORS_DIVERGE"]);
 
 export default function CameraGuide({ exercise, targets }: { exercise: Exercise; targets: Target[] }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -44,6 +72,14 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const [elapsed, setElapsed] = useState(0);
   const marksRef = useRef(marks); marksRef.current = marks;
   const lastMarkCheck = useRef(0);
+
+  // -------------------------------------------------------------- medição do salto
+  const { refresh } = useAuth();
+  const measurable = exercise.needs === "pose" && ["jump", "block", "approach", "rebound", "squat"].includes(exercise.motion);
+  const poseRing = useRef<PoseFrame[]>([]);
+  const recordingPose = useRef(false);
+  const [measurement, setMeasurement] = useState<Measurement | null>(null);
+  const [awarded, setAwarded] = useState<number | null>(null);
 
   // -------------------------------------------------------------- voz do treinador
   const coachRef = useRef<ReturnType<typeof useVoiceCoach> | null>(null);
@@ -164,6 +200,11 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     // 3. atleta (pose)
     let people: { x: number; y: number; visibility?: number }[][] = [];
     try { people = p.detectForVideo(v, now).landmarks; } catch { /* quadro perdido */ }
+    if (recordingPose.current && v.videoWidth) {
+      const ring = poseRing.current;
+      if (ring.length >= 240) ring.shift();
+      ring.push(adaptPose(people, now, Math.round(v.videoWidth), Math.round(v.videoHeight)));
+    }
     const f = framingFromPose(people);
     list.push({ id: "pessoa", label: "Uma pessoa no quadro", ok: f.people === 1, hint: f.people > 1 ? "Só o atleta no quadro" : "Entre no quadro" });
     list.push({ id: "corpo", label: "Corpo inteiro, pés visíveis", ok: f.people === 1 && f.fullBody, hint: "Afaste o celular ou mostre os pés" });
@@ -222,12 +263,27 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     const rec = new MediaRecorder(stream.current, type ? { mimeType: type } : undefined);
     rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
     rec.onstop = () => {
+      recordingPose.current = false;
       const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
       setClipUrl(URL.createObjectURL(blob));
+      if (measurable) {
+        const { measurement: m } = measureJump(poseRing.current, exercise.sport, { source: "authorized_capture" }) as { measurement: Measurement };
+        poseRing.current = [];
+        setMeasurement(m);
+        if (m.status !== "rejected" && m.value != null) {
+          const passed = m.value >= exercise.minScore;
+          void supabase()?.rpc("atleta10_record_activity", { p_exercise: exercise.id, p_score: m.value, p_passed: passed, p_coins: exercise.coins })
+            .then(({ data, error }) => { if (!error) { setAwarded((data as { coins_awarded?: number } | null)?.coins_awarded ?? 0); void refresh(); } });
+        }
+      }
       setPhase("done");
       stopAll();
     };
     recorder.current = rec;
+    poseRing.current = [];
+    setMeasurement(null);
+    setAwarded(null);
+    recordingPose.current = measurable;
     rec.start(1000);
     setPhase("recording");
     const t0 = Date.now();
@@ -268,14 +324,43 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
 
   if (phase === "done") {
+    const measured = measurement && measurement.status !== "rejected" && measurement.value != null;
+    const passed = measured && (measurement.value ?? 0) >= exercise.minScore;
+    const warnings = measured ? measurement.qualityFlags.filter(f => WARN_FLAGS.has(f)) : [];
+    const reasons = measurement && !measured ? measurement.qualityFlags.map(f => FLAG_PT[f] ?? f).filter(Boolean).slice(0, 3) : [];
     return (
       <section className="cg-intro">
         <h2 className="t-title2">Vídeo gravado</h2>
         <video className="cg-review" src={clipUrl} controls playsInline />
-        <p className="muted">O vídeo ficou só no seu aparelho. A nota automática deste exercício chega na próxima versão.</p>
+        {measurable && measurement && (
+          <section className={`cg-metric${measured ? "" : " bad"}`}>
+            {measured ? (
+              <>
+                <div className="cg-metric-value">{measurement.value!.toLocaleString("pt-BR")}<small>cm</small></div>
+                <div className="cg-metric-row">
+                  <span className={`tag ${passed ? "tag-lime" : "tag-gold"}`}>{passed ? `Passou · mín. ${exercise.minScore}` : `Abaixo de ${exercise.minScore}`}</span>
+                  {passed && awarded !== null && <span className="tag tag-lime">+{awarded} moedas</span>}
+                </div>
+                <div className="cg-metric-row muted">
+                  <span>{measurement.effectiveFps ?? "—"} fps</span>
+                  <span>voo {measurement.diagnostics?.flightDurationMs ?? "—"} ms</span>
+                  <span>{measurement.diagnostics?.sampleCount ?? "—"} quadros</span>
+                </div>
+                {warnings.length > 0 && <p className="cg-metric-why muted">{warnings.map(f => FLAG_PT[f] ?? f).join(" · ")}</p>}
+              </>
+            ) : (
+              <>
+                <div className="cg-metric-value">—</div>
+                <p className="cg-metric-why">{reasons.join(" · ") || "Salto não identificado neste trecho."}</p>
+              </>
+            )}
+          </section>
+        )}
+        {measurable && !measurement && <p className="muted">Analisando o vídeo…</p>}
+        {!measurable && <p className="muted">Este exercício ainda não tem medição automática. O vídeo ficou só no seu aparelho.</p>}
         <div className="cg-row">
           <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.webm`}>Salvar vídeo</a>
-          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
+          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); setClipUrl(""); setMarks({}); setMeasurement(null); setAwarded(null); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>
     );
