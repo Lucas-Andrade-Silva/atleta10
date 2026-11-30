@@ -289,6 +289,45 @@ Alguns desses requisitos só serão totalmente comprovados com testes em aparelh
 
 ## 5.4 Arquitetura
 
+A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a análise do vídeo, aconteça no celular do atleta, enquanto o servidor cuida apenas do que precisa ser confiável e compartilhado, como contas, moedas e rankings. Ela se divide em três partes principais, o aplicativo no navegador, o servidor da aplicação e o banco de dados, além de alguns serviços externos que fornecem o modelo de visão computacional e os vídeos de demonstração. A Figura 7 mostra como essas partes se ligam.
+
+<p align="center">Figura 7 - Arquitetura do Atleta10</p>
+
+```mermaid
+flowchart LR
+  subgraph Celular["Celular do atleta"]
+    App["App no navegador<br/>Next.js e React"]
+    Camera["Câmera e sensores<br/>de movimento"]
+    Pose["MediaPipe<br/>pontos do corpo"]
+    Camera --> Pose --> App
+  end
+  subgraph Vercel["Servidor da aplicação na Vercel"]
+    Paginas["Páginas do app"]
+    API["Rota de demonstração<br/>motor de medição"]
+  end
+  subgraph Supabase["Supabase, região de São Paulo"]
+    Auth["Contas e login"]
+    Banco["Banco de dados<br/>regras de acesso e funções"]
+    Fotos["Fotos de perfil"]
+  end
+  Externos["Serviços externos<br/>modelo do MediaPipe e vídeos do YouTube"]
+  App -- "carrega as telas" --> Paginas
+  Testes["Testes automáticos"] -. "pedem a medida de um salto de demonstração" .-> API
+  App -- "login, perfil, ranking e colecionáveis" --> Auth
+  App --> Banco
+  App --> Fotos
+  API -- "guarda sessões de demonstração" --> Banco
+  App -- "baixa o modelo e os vídeos" --> Externos
+```
+
+<p align="center">Fonte: os autores (2026).</p>
+
+A primeira parte é o aplicativo que roda no navegador do celular, construído com Next.js e React, duas ferramentas bastante usadas para criar sites que se comportam como aplicativos. É nele que ficam as telas, a lógica das trilhas e o guia de câmera, que combina a imagem da câmera, os sensores de movimento do celular, usados para saber se ele está nivelado, e o MediaPipe, que localiza os pontos do corpo em cada quadro. Como tudo isso acontece no próprio aparelho, o vídeo não precisa viajar pela internet.
+
+A segunda parte é o servidor da aplicação, hospedado na Vercel, um serviço que publica e mantém o app no ar. Ele entrega as telas ao navegador e também abriga a rota de demonstração, que recebe apenas a identificação de um dos saltos de demonstração gerados por computador, monta no próprio servidor os pontos do corpo desse salto e calcula a medida com o mesmo motor usado nos testes, sem aceitar do aparelho nem uma nota pronta nem pontos do corpo prontos. Essa rota nasceu na primeira versão do app, que tinha uma tela de demonstração sem login, e foi mantida quando a interface foi refeita, mas hoje é usada apenas pelos testes automáticos, que conferem a cada envio de código se o motor continua calculando o salto corretamente. A terceira parte é o Supabase, um serviço que reúne login, banco de dados e armazenamento de arquivos, hospedado na região de São Paulo. O app conversa com ele de forma direta para criar contas, salvar o perfil, entrar em ligas e grupos e comprar colecionáveis, mas cada uma dessas ações passa pelas regras de acesso e pelas funções do próprio banco, descritas na seção 5.6, o que impede que um atleta veja ou altere o que não deve.
+
+Por fim, dois serviços externos completam a arquitetura. O modelo do MediaPipe é baixado dos servidores do Google na primeira vez em que a câmera é usada, e os vídeos de demonstração dos exercícios vêm do YouTube, exibidos num modo que não grava cookies antes de o atleta apertar o play. Essa divisão mantém o custo do servidor baixo, já que ele não processa vídeo, e faz com que o app possa crescer para muitos atletas sem que o gasto com servidores cresça no mesmo ritmo.
+
 ## 5.5 Motor de medição
 
 ## 5.6 Banco de dados
