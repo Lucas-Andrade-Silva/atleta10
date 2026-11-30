@@ -3,19 +3,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import {
-  SneakerMove, Ranking, ClockCounterClockwise, IdentificationCard, CoinVertical, Sword, Storefront,
+  SneakerMove, ChartLineUp, IdentificationCard, CoinVertical, Sword,
 } from "@phosphor-icons/react";
 import { avatarUrl } from "@/lib/supabase";
 
 const TABS = [
   { href: "/", label: "Treinos", Icon: SneakerMove },
-  { href: "/ranking", label: "Ranking", Icon: Ranking },
-  { href: "/arena", label: "Arena", Icon: Sword },
-  { href: "/loja", label: "Loja", Icon: Storefront },
-  { href: "/perfil", label: "Perfil", Icon: IdentificationCard },
+  { href: "/evolucao", label: "Evolução", Icon: ChartLineUp },
+  { href: "/arena", label: "Competir", Icon: Sword },
+  { href: "/perfil", label: "Carreira", Icon: IdentificationCard },
 ];
 
-/** Barra inferior: só ícones. O nome de cada aba fica no aria-label. */
+/** Navegação por objetivos do atleta, com rótulos visíveis. */
 export function TabBar() {
   const path = usePathname();
   return (
@@ -23,11 +22,11 @@ export function TabBar() {
       {TABS.map(({ href, label, Icon }) => {
         const active = href === "/"
           ? path === "/" || path.startsWith("/treinos") || path.startsWith("/exercicio") || path.startsWith("/gravar")
-          : path.startsWith(href) || (href==="/perfil"&&(path.startsWith("/avatar")||path.startsWith("/inventario")||path.startsWith("/evolucao")));
+          : path.startsWith(href) || (href==="/arena"&&path.startsWith("/ranking")) || (href==="/perfil"&&["/avatar","/inventario","/loja","/portfolio"].some(p=>path.startsWith(p)));
         return (
           <Link key={href} href={href} aria-label={label} aria-current={active ? "page" : undefined} className="tab">
             <Icon size={28} weight={active ? "fill" : "regular"} />
-            {active && <span className="tab-dot" aria-hidden />}
+            <span className="tab-label">{label}</span>
           </Link>
         );
       })}

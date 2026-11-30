@@ -5,6 +5,8 @@ import {
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import ProfileAvatar from "@/components/avatar/profile-avatar";
+import {CareerLink,PageHeading,SectionHeading,Stats,VerificationNote} from "@/components/career/career-ui";
+import {IdentificationCard,Storefront,TShirt,ArrowRight} from "@phosphor-icons/react";
 import Link from "next/link";
 import LeagueBadge from "@/components/league-badge";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
@@ -107,26 +109,28 @@ function Overview({ profile }: { profile: Profile }) {
 
   return (
     <>
-      <div className="quick">
-        <div><b>{profile.height_cm ?? "—"}</b><span>altura (cm)</span></div>
-        <div><b>{profile.weight_kg ?? "—"}</b><span>peso (kg)</span></div>
-        <div><b>{days.size}</b><span>dias treinados</span></div>
-        <div><b>{profile.coins}</b><span>moedas</span></div>
-      </div>
-
-      <ProfileAvatar/><Link className="btn btn-ghost" href="/evolucao">Ver evolução completa</Link><SectionTitle>Habilidades</SectionTitle>
+      <Stats items={[{value:days.size,label:"Dias registrados"},{value:new Set(activities.map(a=>a.exercise_id)).size,label:"Exercícios registrados"},{value:activities.filter(a=>a.passed).length,label:"Aprovações"}]}/>
+      <section className="career-feature">
+        <p className="career-kicker">APRESENTAÇÃO ESPORTIVA</p>
+        <h2>Seu talento merece ser visto.</h2>
+        <p>Organize seus dados e resultados registrados em uma apresentação que você pode compartilhar por conta própria.</p>
+        <Link href="/portfolio" className="career-action career-action-primary">Montar portfólio <ArrowRight size={20}/></Link>
+        <small>Privado por padrão. Nenhum clube recebe seus dados automaticamente.</small>
+      </section>
+      <SectionHeading title="Desempenho" description="Referências dos exercícios, não avaliação oficial de clubes." action={<Link className="career-text-link" href="/evolucao">Histórico</Link>}/>
       {sports.length > 1 && <div style={{ marginBottom: 14 }}><Segmented label="Esporte" value={sport} onChange={setSport} options={sports.map(s => ({ value: s, label: SPORT_LABEL[s] }))} /></div>}
       <div className="skills">
         {skillScores(sport, activities).map(s => (
           <div key={s.id} className="skill">
-            <span>{s.label}</span><b>{s.value}</b>
+            <span>{s.label}</span><b>{activities.some(a=>EXERCISES.some(e=>e.id===a.exercise_id&&e.sport===sport&&e.skill===s.id))?s.value:"—"}</b>
             <span className="bar" aria-hidden><i style={{ width: `${s.value}%` }} /></span>
           </div>
         ))}
       </div>
-      <p className="t-foot muted" style={{ marginTop: 12 }}>De 0 a 100, comparado com a marca de referência de cada exercício. Começa em zero até você fazer o primeiro.</p>
+      <p className="t-foot muted" style={{ marginTop: 12 }}>De 0 a 100, comparado com a marca de referência de cada exercício. Sem registros, a habilidade aparece como não avaliada.</p>
 
-      <SectionTitle>Coleção</SectionTitle>
+      <SectionHeading title="Consistência" description="Dias registrados, não uma obrigação de treinar todos os dias."/><Calendar days={days}/>
+      <SectionHeading title="Conquistas e personalização" description="Recompensas do aplicativo, separadas do perfil profissional."/><CareerLink href="/avatar" title="Meu avatar" description="Uniformes e inventário" icon={<TShirt size={23}/>}/><CareerLink href="/loja" title="Loja" description={profile.coins+" moedas disponíveis"} icon={<Storefront size={23}/>}/><details className="career-details"><summary>Ver conquistas e liga</summary>
       <div className="badges">
         <div className={`badge ${leagueTier === null ? "locked" : "league"}`}>
           {leagueTier === null ? <LockSimple size={30} /> : <LeagueBadge tier={leagueTier} size={44} />}
@@ -140,8 +144,7 @@ function Overview({ profile }: { profile: Profile }) {
         ))}
       </div>
 
-      <SectionTitle>Ofensiva</SectionTitle>
-      <Calendar days={days} />
+      </details>
     </>
   );
 }
@@ -267,9 +270,9 @@ function ProfileScreen({ profile }: { profile: Profile }) {
     <AppShell>
       <header className="topbar">
         <Wordmark />
-        <Coins value={profile.coins} />
+        <span className="career-kicker">MINHA CARREIRA</span>
       </header>
-      <section className="profile-top">
+      <section className="profile-top career-profile-top">
         <Avatar name={profile.display_name} path={profile.avatar_path} version={profile.updated_at} size={104} />
         <h1 className="profile-name">{profile.display_name || "Atleta"}</h1>
         <p className="profile-sub">
@@ -277,9 +280,9 @@ function ProfileScreen({ profile }: { profile: Profile }) {
         </p>
         {profile.bio && <p className="t-sub" style={{ marginTop: 8, color: "var(--ink-2)" }}>{profile.bio}</p>}
       </section>
-      <div className="subtabs" role="tablist" aria-label="Seções do perfil">
-        <button role="tab" aria-selected={tab === "overview"} aria-label="Visão geral" onClick={() => setTab("overview")}><ChartBar size={26} weight={tab === "overview" ? "fill" : "regular"} /></button>
-        <button role="tab" aria-selected={tab === "edit"} aria-label="Editar dados" onClick={() => setTab("edit")}><SlidersHorizontal size={26} weight={tab === "edit" ? "fill" : "regular"} /></button>
+      <div className="subtabs career-subtabs" role="tablist" aria-label="Seções do perfil">
+        <button role="tab" aria-selected={tab === "overview"} aria-label="Visão geral" onClick={() => setTab("overview")}><ChartBar size={26} weight={tab === "overview" ? "fill" : "regular"} /> Visão geral</button>
+        <button role="tab" aria-selected={tab === "edit"} aria-label="Editar dados" onClick={() => setTab("edit")}><SlidersHorizontal size={26} weight={tab === "edit" ? "fill" : "regular"} /> Editar dados</button>
       </div>
       {tab === "overview" ? <Overview profile={profile} /> : <EditData profile={profile} />}
     </AppShell>

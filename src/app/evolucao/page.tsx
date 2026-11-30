@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { CheckCircle, XCircle, CoinVertical } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
+import {PageHeading,Stats,SectionHeading,VerificationNote} from "@/components/career/career-ui";
 import { ClipFrame, MediaOrArt } from "@/components/exercise-media";
 import { CLIPS, clipFor } from "@/lib/clips";
 import { AppShell, Coins } from "@/components/ui";
@@ -15,22 +16,15 @@ function Evolution({ profile }: { profile: Profile }) {
 
   return (
     <AppShell>
-      <header className="topbar">
-        <h1 className="t-large">Evolução</h1>
-        <Coins value={profile.coins} />
-      </header>
-
-      <div className="quick" style={{ gridTemplateColumns: "repeat(3, 1fr)", marginTop: 8 }}>
-        <div><b>{activities.length}</b><span>atividades</span></div>
-        <div><b>{passed}</b><span>aprovadas</span></div>
-        <div><b>{days.size}</b><span>dias treinados</span></div>
-      </div>
-
+      <PageHeading eyebrow="DESEMPENHO" title="Sua evolução" description="Acompanhe a consistência e os resultados registrados no seu histórico."/>
+      <Stats items={[{value:activities.length,label:"Atividades"},{value:passed,label:"Aprovações"},{value:days.size,label:"Dias registrados"}]}/>
+      <Link href="/portfolio" className="career-action career-action-secondary">Preparar apresentação esportiva →</Link>
+      <SectionHeading title="Histórico de treinos" description="Resultados registrados, não certificações de desempenho."/>
       {!activities.length ? (
         <section className="empty">
           <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
           <h2>Sua história começa no primeiro treino</h2>
-          <p>Cada exercício que você fizer aparece aqui, com a pontuação, se passou e as moedas que ganhou.</p>
+          <p>As atividades aprovadas pelo sistema aparecerão aqui. As análises locais experimentais não geram registros verificados.</p>
           <Link href="/" className="btn btn-primary">Ver treinos</Link>
         </section>
       ) : (
