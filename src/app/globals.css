@@ -359,11 +359,21 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .btn-ghost-dark { background: var(--dark-3); color: #fff; }
 .btn-ghost-dark.active { background: var(--lilac); }
 .cg { display: grid; gap: 4px; }
-.cg-stage { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; outline: 3px solid transparent; transition: outline-color .3s; touch-action: manipulation; }
+.cg-stage { position: fixed; inset: 0; z-index: 55; overflow: hidden; background: #000; outline: 3px solid transparent; outline-offset: -3px; transition: outline-color .3s; touch-action: manipulation; }
 .cg-stage.is-ready { outline-color: var(--lime); }
 .cg-stage.is-marking { cursor: crosshair; outline-color: var(--lilac); }
 .cg-stage video, .cg-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cg-stage .mirror { transform: scaleX(-1); }
+.cg-mold { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); height: 72%; pointer-events: none; z-index: 1; }
+.cg-mold .cg-mold-shape > * { fill: rgba(255,255,255,.10); stroke: rgba(255,255,255,.78); stroke-width: 2.5; stroke-dasharray: 9 7; stroke-linejoin: round; transition: fill .3s, stroke .3s; }
+.cg-mold.ok .cg-mold-shape > * { fill: rgba(207,245,0,.16); stroke: var(--lime); }
+.cg-live { position: absolute; left: 10px; top: 20%; z-index: 3; display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; pointer-events: none; }
+.cg-live li { display: inline-flex; align-items: center; gap: 6px; width: max-content; padding: 5px 10px; border-radius: 999px; background: rgba(11,11,15,.62); color: #fff; font-size: 12px; font-weight: 700; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.cg-live li span { font-size: 11px; font-weight: 800; }
+.cg-live li.bad span { color: #FF5A5A; }
+.cg-live li.na span { color: var(--dark-muted); }
+.cg-controls { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: grid; gap: 4px; padding: 40px 16px calc(14px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, transparent, rgba(11,11,15,.88) 60%); }
+.cg-controls .cg-row { margin-top: 0; }
 .cg-grid { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% + .5px), transparent calc(66.66% + .5px)),
               linear-gradient(180deg, transparent calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% - .5px), rgba(255,255,255,.22) calc(33.33% + .5px), transparent calc(33.33% + .5px), transparent calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% - .5px), rgba(255,255,255,.22) calc(66.66% + .5px), transparent calc(66.66% + .5px)); }
@@ -378,14 +388,8 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .cg-horizon.ok { background: var(--lime); }
 .cg-mark { position: absolute; transform: translate(-50%, -50%); padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #FF5A5A; color: #fff; pointer-events: none; text-transform: uppercase; }
 .cg-mark.ok { background: var(--lime); color: var(--ink); }
-.cg-status { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.62); color: #fff; font-size: 14px; font-weight: 700; text-align: center; backdrop-filter: blur(6px); }
+.cg-status { position: absolute; left: 10px; right: 10px; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 3; padding: 8px 12px; border-radius: 12px; background: rgba(0,0,0,.62); color: #fff; font-size: 14px; font-weight: 700; text-align: center; backdrop-filter: blur(6px); }
 .cg-stage.is-ready .cg-status { background: rgba(207,245,0,.92); color: var(--ink); }
-.cg-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-top: 10px; list-style: none; padding: 0; }
-.cg-checks li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--dark-2); font-size: 13px; color: #D7D7DC; }
-.cg-checks li span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 12px; font-weight: 800; flex: none; }
-.cg-checks li.ok span { background: var(--lime); color: var(--ink); }
-.cg-checks li.bad span { background: #FF5A5A; color: #fff; }
-.cg-checks li.na span { background: var(--dark-3); color: #aaa; }
 .cg-review { width: 100%; border-radius: 18px; background: #000; }
 
 .cg-intro .check { background: var(--dark-2); color: #E5E5EA; }
