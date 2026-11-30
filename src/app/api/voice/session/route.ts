@@ -1,6 +1,7 @@
 import {createClient} from "@supabase/supabase-js";
 import {createHash} from "node:crypto";
 import {findExercise,GROUPS} from "@/lib/catalog";
+import {providerFailure} from "@/engine/voice/diagnostics.mjs";
 import {voicePrompt,COMMAND_TOOL} from "@/engine/voice/prompt";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -25,14 +26,15 @@ export async function POST(req:Request){
  const {data:{user},error}=await sb.auth.getUser(jwt);if(error||!user||user.is_anonymous)return fail("AUTH_REQUIRED",401);
  const admin=createClient(url,secret,opts);
  const {data:profile,error:pe}=await admin.from("profiles").select("adult_confirmed,years_playing,goal").eq("id",user.id).maybeSingle();
- if(pe||!profile?.adult_confirmed)return fail("PROFILE_REQUIRED",403);
+ if(pe)return fail("VOICE_PROFILE_UNAVAILABLE",503);
+ if(!profile?.adult_confirmed)return fail("PROFILE_REQUIRED",403);
  const {data:reserved,error:qe}=await admin.rpc("reserve_voice_session",{p_user:user.id});if(qe)return fail("VOICE_QUOTA_UNAVAILABLE",503);if(!reserved)return fail("VOICE_LIMIT",429);
  const experience=["lt1","1to3","gt3"].includes(profile.years_playing)?profile.years_playing:"não informada";
  const goal=["jump","agility","skills","friends","visibility"].includes(profile.goal)?profile.goal:"não informado";
  const fd=new FormData();fd.set("sdp",body.sdp);
  fd.set("session",JSON.stringify({type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1-mini",instructions:voicePrompt(exercise,body.style,experience,goal,GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10"),output_modalities:["audio"],max_output_tokens:256,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}},output:{voice:body.voice}},tools:[COMMAND_TOOL],tool_choice:"auto"}));
  const upstream=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+process.env.OPENAI_API_KEY,"OpenAI-Safety-Identifier":createHash("sha256").update(user.id).digest("hex")},body:fd,signal:AbortSignal.timeout(20000)});
- if(!upstream.ok)return fail("VOICE_PROVIDER_UNAVAILABLE",502);
+ if(!upstream.ok)return fail(providerFailure(upstream.status),502);
  return new Response(await upstream.text(),{headers:{"Content-Type":"application/sdp","Cache-Control":"no-store"}});
  }catch{return fail("VOICE_UNAVAILABLE",503)}
 }

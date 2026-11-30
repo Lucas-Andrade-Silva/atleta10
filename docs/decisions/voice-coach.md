@@ -17,3 +17,6 @@ https://developers.openai.com/api/reference/resources/realtime/subresources/clie
 https://supabase.com/docs/reference/javascript/auth-getuser
 
 Revisão de naturalidade: atualizações de contexto também durante conversa, fila espera eventos de término do áudio, personagem da trilha aparece no painel, passos do catálogo podem ser ouvidos individualmente. Contexto local adapta objetivo e experiência; não transmite nome do atleta. Sessão natural depende da API e deve ser testada em voz real.
+
+## Troubleshooting
+A demo não chama a IA. Para conversa real, abra /gravar/v-salto-parado diretamente em HTTPS ou localhost, autenticado, ative voz natural e depois conversar. A navegação do exercício para gravação é um link de documento completo para aplicar a política de microfone da rota. Erros agora exibem códigos seguros: VOICE_DISABLED (flag/chave), VOICE_NOT_CONFIGURED (env Supabase), VOICE_QUOTA_UNAVAILABLE (SQL), VOICE_PROVIDER_AUTH/LIMIT/CONFIG (provedor), RTC_TIMEOUT/FAILED (rede), MIC_DENIED/INSECURE (permissões). Não registrar chaves, SDP ou corpos do provedor. Chaves expostas devem ser revogadas. Teste real ainda depende de configuração e conta autorizada.

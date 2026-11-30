@@ -10,3 +10,5 @@ test("anonymous synthetic voice guidance changes with observations",async({page}
  await expect(page.getByRole("button",{name:"Próxima etapa"})).toBeDisabled();
 });
 test("cloud voice is disabled without configuration",async({request})=>{const r=await request.post("/api/voice/session",{data:{}});expect(r.status()).toBe(503);expect(await r.json()).toEqual({error:"VOICE_DISABLED"})});
+
+test("microphone policy is restricted to recording documents",async({request})=>{const outside=await request.get("/demo"),inside=await request.get("/gravar/v-salto-parado");expect(outside.headers()["permissions-policy"]).toContain("microphone=()");expect(inside.headers()["permissions-policy"]).toContain("microphone=(self)")});

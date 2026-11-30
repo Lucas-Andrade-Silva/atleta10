@@ -97,9 +97,9 @@ export default function ExercisePage() {
                 <Play size={22} weight="fill" /> Treino guiado
               </button>
             ) : (
-              <Link className="btn btn-lime start" href={`/gravar/${exercise.id}`} aria-describedby="start-note">
+              <a className="btn btn-lime start" href={`/gravar/${exercise.id}`} aria-describedby="start-note">
                 <Play size={22} weight="fill" /> Iniciar
-              </Link>
+              </a>
             )
           )}
           <p className="start-note" id="start-note">
