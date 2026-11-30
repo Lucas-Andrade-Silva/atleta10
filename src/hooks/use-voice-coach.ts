@@ -22,7 +22,7 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  setCaption("");speaking.current=true;
  if(!speakLocal(c.text,latest.current.preferences.rate,()=>{speaking.current=false})){speaking.current=false;setNotice("Voz local em português indisponível neste aparelho. Siga as legendas ou ative a voz natural.")}
  }
- function disconnect(){connectionPending.current=false;const c=controller.current;controller.current=null;c?.close();setTalking(false);setCaption("");setNaturalState("idle");stopLocal()}
+ function disconnect(){connectionPending.current=false;const c=controller.current;controller.current=null;c?.close();setTalking(false);setCaption("");setNaturalState("idle");stopLocal();speaking.current=false}
  function stop(){disconnect();policy.current.reset();setRequestStart(false)}
  useEffect(()=>{setCaption("");if(phase!=="live")setRequestStart(false);if(phase==="recording"||phase==="countdown"){disconnect();policy.current.reset();return}const tick=()=>{const c=policy.current.next(current.current,performance.now()) as VoiceCue|null;if(c&&latest.current.preferences.enabled&&!speaking.current)speak(c)};tick();const timer=setInterval(tick,250);return()=>clearInterval(timer)},[phase,preferences.enabled]); // controller access through refs
  useEffect(()=>{if(!ready)setRequestStart(false)},[ready]);
@@ -51,5 +51,5 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  controller.current=client;await client.connect(token,exercise.id,p);
  }catch{connectionPending.current=false;setNaturalState("failed");setNotice("Voz natural indisponível. Entre em sua conta e confira a conexão.");if(current.current)speak(current.current,true)}
  }
- return {cue:cue?{...cue,text:caption||cue.text}:null,preferences,update,toggle,repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};
+ return {cue,caption,preferences,update,toggle,repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",silence:()=>{stopLocal();speaking.current=false},countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};
 }

@@ -1,12 +1,12 @@
 import type {VoicePreferences,VoiceCue} from "@/contracts/voice";
 type Callbacks={onCaption:(s:string)=>void;onState:(s:string)=>void;onCommand:(command:string)=>boolean;onTalking:(s:boolean)=>void};
 export class RealtimeCoach{
- private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private abort=new AbortController();private calls=new Set<string>();
+ private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private micPending=false;private abort=new AbortController();private calls=new Set<string>();
  constructor(private cb:Callbacks){}
  private send(e:object){if(this.dc?.readyState!=="open")return false;this.dc.send(JSON.stringify(e));return true}
  async connect(token:string,exerciseId:string,p:VoicePreferences){
  try{
- const pc=this.pc=new RTCPeerConnection();const audio=this.audio=document.createElement("audio");audio.autoplay=true;audio.playsInline=true;
+ const pc=this.pc=new RTCPeerConnection();const audio=this.audio=document.createElement("audio");audio.autoplay=true;audio.setAttribute("playsinline","");
  pc.ontrack=e=>{audio.srcObject=e.streams[0]??new MediaStream([e.track]);void audio.play().catch(()=>this.close("failed"))};
  pc.onconnectionstatechange=()=>{if(["failed","disconnected","closed"].includes(pc.connectionState)&&!this.closed)this.close("failed")};
  // Audio transceiver starts with no input track. Mic permission is separate and only on user action.
@@ -42,19 +42,19 @@ export class RealtimeCoach{
  if(e.type==="error")this.close("failed");
  }
  async toggleTalk(){
- if(this.closed||!this.pc||this.dc?.readyState!=="open")return;
+ if(this.closed||!this.pc||this.dc?.readyState!=="open"||this.micPending)return;
  if(this.talking){this.stopMic();return}
- try{
+ this.micPending=true;try{
  const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
  if(this.closed){mic.getTracks().forEach(t=>t.stop());return}
  this.mic=mic;this.talking=true;this.cb.onTalking(true);
  const sender=this.pc.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(!sender)throw Error("NO_AUDIO_SENDER");
  await sender.replaceTrack(mic.getAudioTracks()[0]);
- }catch{this.stopMic();this.cb.onState("connected")}
+ }catch{this.stopMic();this.cb.onCaption("Microfone indisponível. As instruções por voz continuam disponíveis.")}finally{this.micPending=false}
  }
- stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false)}
+ stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false);if(!this.closed&&this.pending&&!this.response){const c=this.pending;this.pending=null;this.cue(c)}}
  close(state="idle"){
- if(this.closed)return;this.closed=true;this.abort.abort();if(this.timer)clearTimeout(this.timer);if(this.watchdog)clearTimeout(this.watchdog);
+ if(this.closed)return;this.closed=true;this.pending=null;this.abort.abort();if(this.timer)clearTimeout(this.timer);if(this.watchdog)clearTimeout(this.watchdog);
  this.stopMic();try{this.dc?.close()}catch{}try{this.pc?.close()}catch{}if(this.audio){this.audio.pause();this.audio.srcObject=null}
  this.cb.onState(state);
  }

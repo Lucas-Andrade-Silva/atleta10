@@ -7,6 +7,7 @@ import {useEffect,useRef,useState} from "react";
 import ShopPanel from "@/components/shop/shop-panel";
 import AvatarEditor from "@/components/avatar/avatar-editor";
 import PlayerAvatar from "@/components/avatar/player-avatar";
+import CoachDemo from "@/components/voice/coach-demo";
 import SyntheticInference from "@/components/synthetic-inference";
 import {DEFAULT_AVATAR,DEMO_ITEMS,type Hair,type Loadout,type Slot} from "@/lib/cosmetics";
 import type {Measurement} from "@/contracts/attempt";
@@ -26,7 +27,7 @@ export default function Demo(){const [data,setData]=useState<DemoData>(initial),
  <header className="topbar"><Wordmark/><Link href="/bem-vindo" className="career-text-link">Entrar no app</Link></header>
  <PageHeading eyebrow="EXPERIÊNCIA DEMONSTRATIVA" title="Demonstração Atleta10" description="Do treino à apresentação esportiva."/>
  <p className="demo-disclaimer"><ShieldCheck size={17}/> Sem login · dados fictícios · sem câmera</p>
- <nav className="demo-navigation" aria-label="Seções da demonstração">{[["career","Carreira"],["arena","Arena"],["shop","Loja"],["avatar","Avatar"],["lab","Motor"]].map(([id,title])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{title}</button>)}</nav>
+ <nav className="demo-navigation" aria-label="Seções da demonstração">{[["career","Carreira"],["arena","Arena"],["shop","Loja"],["avatar","Avatar"],["lab","Motor"],["voice","Voz"]].map(([id,title])=><button key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{title}</button>)}</nav>
  {tab==="career"&&<section aria-label="Carreira demonstrativa">
  <div className="career-home-hero"><p className="career-kicker">JORNADA DO ATLETA</p><h1>Treine para ser visto.</h1><p>Construa um histórico esportivo e prepare sua apresentação para treinadores e clubes. A visibilidade depende de resultados confiáveis e da sua iniciativa.</p><button className="career-action career-action-primary" onClick={()=>setTab("arena")}>Experimentar um desafio <ArrowRight size={19}/></button></div>
  <SectionHeading title="Sua evolução demonstrativa" description="Resultados artificiais, separados de desempenho humano."/>
@@ -44,6 +45,7 @@ export default function Demo(){const [data,setData]=useState<DemoData>(initial),
  </section>}
  {tab==="shop"&&<><SectionHeading title="Loja" description="Cosméticos fictícios, sem vantagem esportiva."/><ShopPanel items={DEMO_ITEMS} owned={data.owned} loadout={data.loadout} balance={data.coins} buy={buy} equip={equip}/></>}
  {tab==="avatar"&&<><SectionHeading title="Meu avatar" description="Personagem do jogo, separado do portfólio."/><AvatarEditor avatar={data.avatar} loadout={data.loadout} items={DEMO_ITEMS} owned={data.owned} save={save} equip={equip}/></>}
+ {tab==="voice"&&<><SectionHeading title="Treinador por voz" description="Orientação contextual da gravação, com eventos sintéticos."/><CoachDemo/></>}
  {tab==="lab"&&<><SectionHeading title="Tecnologia de medição" description="Teste de inferência real do modelo sobre um clipe sintético."/><VerificationNote>Detectar a pose não equivale a uma medida esportiva aprovada.</VerificationNote><SyntheticInference/></>}
  {error&&<p role="alert">{error}</p>}<footer className="demo-footer"><p>Dados e moedas fictícios, isolados das contas reais.</p><button className="career-text-link" disabled={busy} onClick={()=>{setData(initial());setResult(null)}}>Reiniciar demonstração</button></footer></main>
 }

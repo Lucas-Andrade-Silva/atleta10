@@ -36,7 +36,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
   const observation=useRef<{checks:Check[];ready:boolean;at:number}>({checks:[],ready:false,at:-Infinity});
-  const generation=useRef(0),discard=useRef(false),countTimer=useRef<ReturnType<typeof setInterval>|null>(null),lastUI=useRef(0);
+  const generation=useRef(0),discard=useRef(false),countTimer=useRef<ReturnType<typeof setInterval>|null>(null),lastUI=useRef(0),lastMediaTime=useRef(-1);
 
   const [phase, setPhase] = useState<Phase>("idle");
   const [consent, setConsent] = useState(false);
@@ -53,8 +53,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const coach=useVoiceCoach(exercise,checks,phase,ready,SUPPORTED_JUMPS.includes(exercise.id),closeCamera);
   const coachRef=useRef(coach);coachRef.current=coach;
   function closeCamera(){discard.current=true;coachRef.current.stop();stopAll();setMarks({});setMarking(null);setChecks([]);setReady(false);setPhase("idle");}
-  function cancelCountdown(){if(countTimer.current)clearInterval(countTimer.current);countTimer.current=null;coachRef.current.clearRequest();setPhase("live");}
-  function panel(){return <><CoachPanel cue={coach.cue} preferences={coach.preferences} onEnable={coach.toggle} onRepeat={coach.repeat} onPreferences={coach.update} mode={coach.mode} naturalState={coach.naturalState} onNatural={()=>void coach.natural()} onTalk={coach.talk} talking={coach.talking} canNatural={phase!=="recording"&&phase!=="countdown"} requestStart={coach.requestStart&&phase==="live"&&ready} onConfirmStart={beginCountdown}/>{coach.notice&&<p className="voice-notice" role="status">{coach.notice}</p>}</>;}
+  function cancelCountdown(){coachRef.current.silence();if(countTimer.current)clearInterval(countTimer.current);countTimer.current=null;coachRef.current.clearRequest();setPhase("live");}
+  useEffect(()=>{if(phase==="countdown")coachRef.current.countdown(count);if(phase==="recording")coachRef.current.startCue();},[phase,count]);
+  function panel(){return <><CoachPanel cue={coach.cue} caption={coach.caption} preferences={coach.preferences} onEnable={coach.toggle} onRepeat={coach.repeat} onPreferences={coach.update} mode={coach.mode} naturalState={coach.naturalState} onNatural={()=>void coach.natural()} onTalk={coach.talk} talking={coach.talking} canNatural={phase!=="recording"&&phase!=="countdown"} requestStart={coach.requestStart&&phase==="live"&&ready} onConfirmStart={beginCountdown}/>{coach.notice&&<p className="voice-notice" role="status">{coach.notice}</p>}</>;}
   const marksRef = useRef(marks); marksRef.current = marks;
   const lastLines = useRef({ at: 0, floor: false });
   const lastMarkCheck = useRef(0);
@@ -81,7 +82,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
 
   async function start() {
     if(!consent)return;
-    const gen=++generation.current;discard.current=false;gravity.current=null;lastLines.current={at:0,floor:false};lastMarkCheck.current=0;okSince.current=0;observation.current={checks:[],ready:false,at:-Infinity};setReady(false);setChecks([]);setError(""); setPhase("loading");
+    const gen=++generation.current;discard.current=false;gravity.current=null;lastLines.current={at:0,floor:false};lastMarkCheck.current=0;lastMediaTime.current=-1;okSince.current=0;observation.current={checks:[],ready:false,at:-Infinity};setReady(false);setChecks([]);setError(""); setPhase("loading");
     try {
       // iOS pede permissão para o acelerômetro, e só a partir de um toque
       const DM = (window as unknown as { DeviceMotionEvent?: { requestPermission?: () => Promise<string> } }).DeviceMotionEvent;
@@ -151,6 +152,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     if (!v || !c || !p || !stream.current) return;
     const now = performance.now();
     if(v.readyState<2||!v.videoWidth||!v.videoHeight){observation.current={checks:[],ready:false,at:-Infinity};setReady(false);raf.current=requestAnimationFrame(loop);return;}
+    if(v.currentTime===lastMediaTime.current){if(now-observation.current.at>1200){okSince.current=0;setReady(false);observation.current.ready=false;}raf.current=requestAnimationFrame(loop);return;}
+    lastMediaTime.current=v.currentTime;
     const landscape = v.videoWidth >= v.videoHeight && window.innerWidth >= window.innerHeight;
     const list: Check[] = [];
 
@@ -192,12 +195,13 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     if (recheck) lastMarkCheck.current = now;
     for (const t of targets.filter(t => t !== "linhas")) {
       const m = marksRef.current[t];
+      let observed=m?.ok??false;
       if (m && recheck) {
-        const r = scoreMark(t, m);
+        const r = scoreMark(t, m);observed=r.ok;
         if (r.ok !== m.ok || Math.abs(r.score - m.score) > 0.02) setMarks(prev => ({ ...prev, [t]: { ...m, ...r } }));
       }
       list.push({
-        id: t, label: TARGET_LABEL[t], ok: m ? m.ok : false,
+        id: t, label: TARGET_LABEL[t], ok: observed,
         hint: m ? (m.ok ? "" : t === "aro" ? "Não parece um aro: toque de novo em cima dele" : "Não parece uma rede: toque de novo") : `Toque em "Marcar ${t}"`,
       });
     }
@@ -235,9 +239,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   function eligible(){const o=observation.current;return canStart(o.checks,o.ready,performance.now()-o.at,consent);}
   function beginCountdown(){
     if(countTimer.current||phase!=="live"||!eligible()||!stream.current)return;
-    coachRef.current.stop();setCount(3);setPhase("countdown");coachRef.current.countdown(3);
+    coachRef.current.stop();setCount(3);setPhase("countdown");
     const start=performance.now();let previous=3;
-    countTimer.current=setInterval(()=>{if(!eligible()||document.hidden){cancelCountdown();return;}const n=Math.max(0,3-Math.floor((performance.now()-start)/1000));if(n===0){clearInterval(countTimer.current!);countTimer.current=null;record();return;}if(n!==previous){previous=n;setCount(n);coachRef.current.countdown(n);}},100);
+    countTimer.current=setInterval(()=>{if(!eligible()||document.hidden){cancelCountdown();return;}const n=Math.max(0,3-Math.floor((performance.now()-start)/1000));if(n===0){clearInterval(countTimer.current!);countTimer.current=null;record();return;}if(n!==previous){previous=n;setCount(n);}},100);
   }
   function record() {
     if (!stream.current||!eligible()||document.hidden){cancelCountdown();return;}
@@ -258,7 +262,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     recorder.current = rec;
     rec.onerror=()=>{discard.current=true;stopAll();setError("Falha na gravação. Tente novamente.");setPhase("idle")};
     try{rec.start(1000)}catch{setError("Não foi possível gravar.");setPhase("live");return;}
-    setPhase("recording");coachRef.current.startCue();
+    setPhase("recording");
     const t0 = Date.now();
     const limit = SUPPORTED_JUMPS.includes(exercise.id)?5000:Math.min(120,Math.max(20,exercise.minutes*60))*1000;
     const tick = setInterval(() => {
@@ -272,6 +276,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const okCount = checks.filter(c => c.ok).length;
   const firstProblem = checks.find(c => c.ok === false);
   const markable = targets.filter(t => t !== "linhas");
+  useEffect(()=>{const hide=()=>{if(document.hidden&&["loading","live","countdown","recording"].includes(phase))closeCamera()};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide)},[phase]);
 
   if (phase === "idle") {
     return (
