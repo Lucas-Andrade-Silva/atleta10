@@ -2,7 +2,7 @@ import {knownVoiceError} from "@/engine/voice/diagnostics.mjs";
 import type {VoicePreferences,VoiceCue} from "@/contracts/voice";
 type Callbacks={onCaption:(s:string)=>void;onState:(s:string,code?:string)=>void;onNotice:(code:string)=>void;onCommand:(command:string)=>boolean;onTalking:(s:boolean)=>void};
 export class RealtimeCoach{
- private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private playing=false;private context="";private pendingToolReply=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private micPending=false;private abort=new AbortController();private calls=new Set<string>();
+ private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private playing=false;private context="";private pendingToolReply=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private micPending=false;private abort=new AbortController();private calls=new Set<string>();private micSender:RTCRtpSender|null=null;
  constructor(private cb:Callbacks){}
  private send(e:object){if(this.dc?.readyState!=="open")return false;this.dc.send(JSON.stringify(e));return true}
  async connect(token:string,exerciseId:string,p:VoicePreferences,demo=false){
@@ -12,16 +12,16 @@ export class RealtimeCoach{
  pc.ontrack=e=>{audio.srcObject=e.streams[0]??new MediaStream([e.track]);void audio.play().catch(()=>this.cb.onNotice("AUDIO_BLOCKED"))};
  pc.onconnectionstatechange=()=>{if(["failed","disconnected","closed"].includes(pc.connectionState)&&!this.closed)this.close("failed","RTC_FAILED")};
  // Audio transceiver starts with no input track. Mic permission is separate and only on user action.
- pc.addTransceiver("audio",{direction:"sendrecv"});const dc=this.dc=pc.createDataChannel("oai-events");
+ this.micSender=pc.addTransceiver("audio",{direction:"sendrecv"}).sender;const dc=this.dc=pc.createDataChannel("oai-events");
  dc.onopen=()=>{if(this.closed)return;this.cb.onState("connected");if(this.pending){const c=this.pending;this.pending=null;this.cue(c)}};
- dc.onclose=()=>{if(!this.closed)this.close("failed")};dc.onerror=()=>this.close("failed");
+ dc.onclose=()=>{if(!this.closed)this.close("failed","RTC_FAILED")};dc.onerror=()=>this.close("failed","RTC_FAILED");
  dc.onmessage=e=>{try{this.event(JSON.parse(e.data))}catch{/* unknown provider event */}};
- const offer=await pc.createOffer();await pc.setLocalDescription(offer);
- const r=await fetch(demo?"/api/voice/demo":"/api/voice/session",{method:"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({exerciseId,sdp:offer.sdp,style:p.style,voice:p.voice}),signal:this.abort.signal});
+ const offer=await pc.createOffer();await pc.setLocalDescription(offer);if(this.closed)return;
+ const r=await fetch(demo?"/api/voice/demo":"/api/voice/session",{method:"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:JSON.stringify({exerciseId,sdp:pc.localDescription?.sdp??offer.sdp,style:p.style,voice:p.voice}),signal:this.abort.signal});
  if(!r.ok){const detail=await r.json().catch(()=>null);throw Error(knownVoiceError(detail?.error));}const sdp=await r.text();if(this.closed)return;await pc.setRemoteDescription({type:"answer",sdp});
- this.timer=setTimeout(()=>this.close("expired"),180000);
+ if(this.closed)return;this.timer=setTimeout(()=>this.close("expired"),180000);
  if(dc.readyState!=="open")this.watchdog=setTimeout(()=>{if(dc.readyState!=="open")this.close("failed","RTC_TIMEOUT")},12000);
- }catch(e){if(!this.closed)this.close("failed",e instanceof Error?knownVoiceError(e.message):"RTC_FAILED")}
+ }catch(e){if(!this.closed)this.close("failed",e instanceof Error&&knownVoiceError(e.message)!=="VOICE_UNAVAILABLE"?knownVoiceError(e.message):e instanceof Error&&e.message==="VOICE_UNAVAILABLE"?"VOICE_UNAVAILABLE":"RTC_FAILED")}
  }
  cue(c:VoiceCue){
  if(this.closed)return false;
@@ -49,20 +49,21 @@ export class RealtimeCoach{
  if(e.type==="error")this.close("failed","RTC_PROVIDER_EVENT");
  }
  private flush(){if(this.closed||this.response||this.playing||this.talking||!this.pending)return;const next=this.pending;this.pending=null;this.cue(next)}
+ resumeAudio(){if(this.audio?.srcObject)void this.audio.play().catch(()=>this.cb.onNotice("AUDIO_BLOCKED"))}
  async toggleTalk(){
  if(this.closed||!this.pc||this.dc?.readyState!=="open"||this.micPending)return;
  if(this.talking){this.stopMic();return}
  this.micPending=true;try{
- if(this.audio)void this.audio.play().catch(()=>this.cb.onNotice("AUDIO_BLOCKED"));
+ this.resumeAudio();
  if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error("MIC_INSECURE");
  const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
  if(this.closed){mic.getTracks().forEach(t=>t.stop());return}
- this.mic=mic;this.talking=true;this.cb.onTalking(true);
- const sender=this.pc.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(!sender)throw Error("NO_AUDIO_SENDER");
- await sender.replaceTrack(mic.getAudioTracks()[0]);
+ this.mic=mic;
+ const sender=this.micSender??this.pc.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(!sender)throw Error("NO_AUDIO_SENDER");
+ await sender.replaceTrack(mic.getAudioTracks()[0]);if(this.closed){mic.getTracks().forEach(t=>t.stop());return}this.talking=true;this.cb.onTalking(true);
  }catch(e){this.stopMic();this.cb.onNotice(e instanceof Error&&e.message==="MIC_INSECURE"?"MIC_INSECURE":e instanceof DOMException&&(e.name==="NotAllowedError"||e.name==="SecurityError")?"MIC_DENIED":"MIC_UNAVAILABLE")}finally{this.micPending=false}
  }
- stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false);this.flush()}
+ stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.micSender??this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false);this.flush()}
  close(state="idle",code?:string){
  if(this.closed)return;this.closed=true;this.pending=null;this.abort.abort();if(this.timer)clearTimeout(this.timer);if(this.watchdog)clearTimeout(this.watchdog);
  this.stopMic();try{this.dc?.close()}catch{}try{this.pc?.close()}catch{}if(this.audio){this.audio.pause();this.audio.srcObject=null;this.audio.remove()}

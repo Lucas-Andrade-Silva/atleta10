@@ -1,6 +1,7 @@
 import {createClient} from "@supabase/supabase-js";
 import {createHash} from "node:crypto";
 import {findExercise,GROUPS} from "@/lib/catalog";
+import {voiceSameOrigin} from "@/engine/voice/request-origin.mjs";
 import {providerFailure} from "@/engine/voice/diagnostics.mjs";
 import {voicePrompt,COMMAND_TOOL} from "@/engine/voice/prompt";
 export const runtime="nodejs";
@@ -8,7 +9,7 @@ export const dynamic="force-dynamic";
 const fail=(error:string,status:number)=>Response.json({error},{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(req:Request){
  if(process.env.VOICE_REALTIME_ENABLED!=="true"||!process.env.OPENAI_API_KEY)return fail("VOICE_DISABLED",503);
- if(req.headers.get("origin")!==new URL(req.url).origin)return fail("FORBIDDEN",403);
+ if(!voiceSameOrigin(req,process.env.NODE_ENV==="development"))return fail("FORBIDDEN",403);
  if(!req.headers.get("content-type")?.startsWith("application/json"))return fail("INVALID_CONTENT_TYPE",415);
  const jwt=req.headers.get("authorization")?.match(/^Bearer ([^ ]+)$/)?.[1];
  if(!jwt||jwt.length>8192)return fail("AUTH_REQUIRED",401);
@@ -32,9 +33,9 @@ export async function POST(req:Request){
  const experience=["lt1","1to3","gt3"].includes(profile.years_playing)?profile.years_playing:"não informada";
  const goal=["jump","agility","skills","friends","visibility"].includes(profile.goal)?profile.goal:"não informado";
  const fd=new FormData();fd.set("sdp",body.sdp);
- fd.set("session",JSON.stringify({type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1-mini",instructions:voicePrompt(exercise,body.style,experience,goal,GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10"),output_modalities:["audio"],max_output_tokens:256,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}},output:{voice:body.voice}},tools:[COMMAND_TOOL],tool_choice:"auto"}));
+ fd.set("session",JSON.stringify({type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1-mini",instructions:voicePrompt(exercise,body.style,experience,goal,GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10"),output_modalities:["audio"],max_output_tokens:1024,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}},output:{voice:body.voice}},tools:[COMMAND_TOOL],tool_choice:"auto"}));
  const upstream=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+process.env.OPENAI_API_KEY,"OpenAI-Safety-Identifier":createHash("sha256").update(user.id).digest("hex")},body:fd,signal:AbortSignal.timeout(20000)});
- if(!upstream.ok)return fail(providerFailure(upstream.status),502);
+ if(!upstream.ok){const code=providerFailure(upstream.status);console.warn("[voice/session] provider",upstream.status,code);return fail(code,502);}
  return new Response(await upstream.text(),{headers:{"Content-Type":"application/sdp","Cache-Control":"no-store"}});
  }catch{return fail("VOICE_UNAVAILABLE",503)}
 }

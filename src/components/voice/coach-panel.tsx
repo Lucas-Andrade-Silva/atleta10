@@ -1,8 +1,11 @@
 "use client";
 import {SpeakerHigh,SpeakerSlash,ArrowsClockwise,Microphone,MicrophoneSlash} from "@phosphor-icons/react";
+import {LegendBust} from "@/components/legend-bust";
+import {GROUPS} from "@/lib/catalog";
 import type {VoicePreferences,VoiceCue} from "@/contracts/voice";
 export default function CoachPanel({cue,caption,coachName,steps,onExplain,preferences,onEnable,onRepeat,onPreferences,mode,naturalState,onNatural,onTalk,talking,canNatural,requestStart,onConfirmStart}:{cue:VoiceCue|null;caption?:string;coachName:string;steps:string[];onExplain:(s:string)=>void;preferences:VoicePreferences;onEnable:()=>void;onRepeat:()=>void;onPreferences:(p:VoicePreferences)=>void;mode:string;naturalState:string;onNatural:()=>void;onTalk:()=>void;talking:boolean;canNatural:boolean;requestStart:boolean;onConfirmStart:()=>void}){
- return <section className="voice-panel" aria-label="Treinador por voz"><div className="voice-heading"><div className="voice-symbol"><SpeakerHigh size={24}/></div><div><b>{coachName} · Treinador Atleta10</b><small>IA de orientação · {mode}</small></div><button className="voice-icon" aria-label={preferences.enabled?"Silenciar treinador":"Ativar voz"} aria-pressed={preferences.enabled} onClick={onEnable}>{preferences.enabled?<SpeakerHigh size={23}/>:<SpeakerSlash size={23}/>}</button></div>
+ const character=GROUPS.find(g=>g.coach.name===coachName)?.coach;
+ return <section className="voice-panel" aria-label="Treinador por voz"><div className="voice-heading"><div className="voice-symbol">{character?<LegendBust coach={character} size={42} bg={false}/>:<SpeakerHigh size={24}/>}</div><div><b>{coachName} · Treinador Atleta10</b><small>IA de orientação · {mode}</small></div><button className="voice-icon" aria-label={preferences.enabled?"Silenciar treinador":"Ativar voz"} aria-pressed={preferences.enabled} onClick={onEnable}>{preferences.enabled?<SpeakerHigh size={23}/>:<SpeakerSlash size={23}/>}</button></div>
  <div className="voice-progress" aria-label={"Etapa "+(cue?.stage??3)+" de 5"}>{[1,2,3,4,5].map(i=><span key={i} className={i<=(cue?.stage??3)?"complete":""}/>)}</div>
  <p className="voice-caption" aria-live="polite">{cue?.text??"Siga as instruções da gravação."}</p>
  {caption&&<p className="voice-natural-caption" aria-live="polite"><small>Treinador IA</small>{caption}</p>}

@@ -1,3 +1,4 @@
+import {demoOriginAllowed} from "@/engine/voice/request-origin.mjs";
 import {providerFailure} from "@/engine/voice/diagnostics.mjs";
 import {findExercise,GROUPS} from "@/lib/catalog";
 import {voicePrompt} from "@/engine/voice/prompt";
@@ -7,9 +8,8 @@ const fail=(error:string,status:number)=>Response.json({error},{status,headers:{
 // Explicit development-only pilot. Bind next dev to loopback; never expose a dev server to the internet.
 const g=globalThis as typeof globalThis & {__atleta10DemoVoice?:{day:string;count:number;last:number}};
 export async function POST(req:Request){
- const u=new URL(req.url);
- if(process.env.NODE_ENV!=="development"||process.env.VOICE_DEMO_LOCAL_ENABLED!=="true"||!["localhost","127.0.0.1","[::1]"].includes(u.hostname))return fail("VOICE_DEMO_DISABLED",403);
- if(req.headers.get("origin")!==u.origin||req.headers.get("sec-fetch-site")!=="same-origin")return fail("FORBIDDEN",403);
+ if(process.env.NODE_ENV!=="development"||process.env.VOICE_DEMO_LOCAL_ENABLED!=="true")return fail("VOICE_DEMO_DISABLED",403);
+ if(!demoOriginAllowed(req))return fail("FORBIDDEN",403);
  if(process.env.VOICE_REALTIME_ENABLED!=="true"||!process.env.OPENAI_API_KEY)return fail("VOICE_DISABLED",503);
  if(!req.headers.get("content-type")?.startsWith("application/json"))return fail("INVALID_CONTENT_TYPE",415);
  try{
@@ -25,9 +25,9 @@ export async function POST(req:Request){
  const quota=g.__atleta10DemoVoice??={day,count:0,last:0};if(quota.day!==day){quota.day=day;quota.count=0;quota.last=0}
  if(quota.count>=20||now-quota.last<10000)return fail("VOICE_LIMIT",429);
  quota.count++;quota.last=now;
- const fd=new FormData();fd.set("sdp",body.sdp);fd.set("session",JSON.stringify({type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1-mini",instructions:voicePrompt(exercise,body.style,"não informada","não informado",GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10")+" Esta é uma demonstração com eventos de câmera fictícios. Não há câmera, gravação, avaliação ou ferramentas. Explique isso se perguntado. Converse naturalmente sobre o exercício e a etapa; nunca peça dados pessoais.",output_modalities:["audio"],max_output_tokens:256,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}},output:{voice:body.voice}}}));
+ const fd=new FormData();fd.set("sdp",body.sdp);fd.set("session",JSON.stringify({type:"realtime",model:process.env.OPENAI_REALTIME_MODEL||"gpt-realtime-2.1-mini",instructions:voicePrompt(exercise,body.style,"não informada","não informado",GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10")+" Esta é uma demonstração com eventos de câmera fictícios. Não há câmera, gravação, avaliação ou ferramentas. Explique isso se perguntado. Converse naturalmente sobre o exercício e a etapa; nunca peça dados pessoais.",output_modalities:["audio"],max_output_tokens:1024,audio:{input:{noise_reduction:{type:"far_field"},turn_detection:{type:"server_vad",threshold:.6,prefix_padding_ms:300,silence_duration_ms:650,create_response:true,interrupt_response:true}},output:{voice:body.voice}}}));
  const upstream=await fetch("https://api.openai.com/v1/realtime/calls",{method:"POST",headers:{Authorization:"Bearer "+process.env.OPENAI_API_KEY},body:fd,signal:AbortSignal.timeout(20000)});
- if(!upstream.ok)return fail(providerFailure(upstream.status),502);
+ if(!upstream.ok){const code=providerFailure(upstream.status);console.warn("[voice/demo] provider",upstream.status,code);return fail(code,502);}
  return new Response(await upstream.text(),{headers:{"Content-Type":"application/sdp","Cache-Control":"no-store"}});
- }catch{return fail("VOICE_UNAVAILABLE",503)}
+ }catch(e){console.warn("[voice/demo] request failed",e instanceof Error?e.name:"unknown");return fail("VOICE_UNAVAILABLE",503)}
 }

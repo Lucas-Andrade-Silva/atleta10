@@ -12,3 +12,6 @@ Configure NEXT_PUBLIC_SUPABASE_URL/ANON_KEY, SUPABASE_SERVICE_ROLE_KEY e aplique
 Testes de navegador usam síntese simulada; não provam áudio físico nem conversa real. Não foi usada chave exposta na conversa; revogue e gere nova. Sem deploy, alteração remota ou merge. A verificação com chave real fica no localhost do usuário.
 
 QA de desenvolvimento separado: endpoint sem chave e origem inválida, permissões e conexão WebRTC simulada, ativação/encerramento de microfone simulado. Não comprova áudio real do provedor.
+
+## Correção 2 — origem e interface
+O CI de desenvolvimento retornou 403 em origem local legítima. Validar Origin contra Host direto (somente loopback em dev), em vez de depender da normalização de Request.url do Next. Nunca aceitar forwarded host na demo. Nova demo usa tokens originais, Wordmark e LegendBust da branch 1x1, prioriza conversa real e oferece liberação explícita de áudio. Página inicial, perfil, ranking, navegação, colecionáveis e layout seguem os blobs da base. Teste de áudio real segue pendente.
