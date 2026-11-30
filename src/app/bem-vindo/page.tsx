@@ -25,6 +25,6 @@ export default function Welcome() {
         <Link href="/onboarding" className="btn btn-lime">Começar <ArrowRight size={20} weight="bold" /></Link>
         <Link href="/entrar" className="btn btn-ghost" style={{ marginTop: 6 }}>Já tenho conta</Link>
       </div>
-    </main>
+    <Link href="/demo" className="btn btn-ghost">Experimentar demonstração sem conta</Link></main>
   );
 }

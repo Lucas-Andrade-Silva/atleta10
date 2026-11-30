@@ -1,0 +1,13 @@
+"use client";
+import {useEffect,useState} from "react";
+import {useRouter} from "next/navigation";
+import Link from "next/link";
+import Gate from "@/components/gate";import {AppShell} from "@/components/ui";
+import {arenaEnter,arenaHistory,ARENA_LABELS} from "@/lib/arena";
+import type {ArenaSport,ArenaHistory} from "@/contracts/duel";
+import {useAuth} from "@/lib/auth";
+export default function ArenaPage(){const router=useRouter(),{profile}=useAuth();const [sport,setSport]=useState<ArenaSport>("volleyball"),[code,setCode]=useState(""),[busy,setBusy]=useState(false),[err,setErr]=useState(""),[history,setHistory]=useState<ArenaHistory[]>([]);
+ useEffect(()=>{if(profile)void arenaHistory().then(setHistory).catch(()=>setErr("Arena indisponível. Confira as migrações."))},[profile?.id]);
+ async function enter(match:boolean,join:boolean){if(busy)return;setBusy(true);setErr("");try{const id=await arenaEnter(sport,join?code.trim():null,match);router.push("/arena/"+id)}catch{setErr("Não foi possível entrar. Confira o convite ou tente novamente.")}finally{setBusy(false)}}
+ return <Gate>{()=> <AppShell><div className="game-arena-hero"><p className="t-caps">ATLETA10 · ARENA</p><h1>Duelo 1 × 1</h1><p>Convide um amigo ou encontre um parceiro de teste. A partida sincroniza dois jogadores reais, mas os resultados são sintéticos, sem moedas ou troféus reais.</p></div><label className="game-filter">Modalidade<select value={sport} onChange={e=>setSport(e.target.value as ArenaSport)}><option value="volleyball">Vôlei · Bloqueio</option><option value="basketball">Basquete · Rebote</option></select></label><div className="game-card"><button className="btn btn-lime" disabled={busy} onClick={()=>void enter(false,false)}>Criar sala privada</button><button className="btn btn-primary" disabled={busy} onClick={()=>void enter(true,false)}>Encontrar parceiro de teste</button><label htmlFor="arena-code">Código de convite</label><input id="arena-code" className="game-input" value={code} onChange={e=>setCode(e.target.value)} placeholder="Código completo da sala" maxLength={36}/><button className="btn btn-ghost" disabled={busy||!code.trim()} onClick={()=>void enter(false,true)}>Entrar por código</button></div>{err&&<p role="alert" className="error-text">{err}</p>}<Link className="btn btn-ghost" href="/demo">Experimentar sem conta</Link><h2 className="t-title2">Histórico e reconexão</h2>{history.length===0?<p className="muted">Nenhuma partida registrada.</p>:history.map(h=><Link className="game-card" key={h.id} href={"/arena/"+h.id}>{h.sport==="volleyball"?"Bloqueio":"Rebote"} · {ARENA_LABELS[h.state]} · {new Date(h.created_at).toLocaleDateString("pt-BR")}</Link>)}</AppShell>}</Gate>
+}
