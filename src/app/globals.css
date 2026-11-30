@@ -257,7 +257,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .profile-top .avatar { margin: 4px auto 14px; }
 .profile-name { font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 38px; letter-spacing: -1.2px; }
 .profile-sub { color: var(--muted); font-size: 15px; margin-top: 4px; }
-.subtabs { display: grid; grid-template-columns: 1fr 1fr; margin: 22px -20px 0; border-bottom: .5px solid var(--sep); }
+.subtabs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px -20px 0; border-bottom: .5px solid var(--sep); }
 .subtabs button { height: 50px; display: grid; place-items: center; color: #9A9AA0; position: relative; }
 .subtabs button[aria-selected="true"] { color: var(--ink); }
 .subtabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: -1px; height: 3px; border-radius: 3px; background: var(--ink); }
@@ -398,3 +398,21 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .cg-intro .check { background: var(--dark-2); color: #E5E5EA; }
 
 .collectible-art { display: inline-grid; place-items: center; border-radius: 50%; color: var(--ink); }
+
+/* Colecionáveis: subguia do perfil (lista de coleções → grade de itens). */
+.collect-list { display: grid; gap: 14px; margin-top: 18px; }
+.collect-card { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; text-align: left; background: var(--white); border: 1px solid var(--sep); border-radius: var(--radius); padding: 14px; }
+.collect-card .collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.collect-card h3 { font-size: 17px; font-weight: 700; }
+.collect-card p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.collect-hero { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.collect-hero h2 { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -0.35px; }
+.collect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.collect-item { display: grid; justify-items: center; gap: 6px; background: var(--white); border: 1px solid var(--sep); border-radius: 16px; padding: 14px 8px; }
+.collect-item.equipped { border-color: var(--lime); box-shadow: 0 0 0 2px var(--lime) inset; }
+.collect-item:disabled { opacity: .55; }
+.collect-item .collect-name { font-size: 13px; font-weight: 600; text-align: center; }
+.collect-item .collect-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--lilac); }
+.collect-item.equipped .collect-tag { color: var(--lime-deep); }
+.collect-item .price { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.equipped-chip { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--lilac-soft); color: var(--lilac-ink); font-size: 14px; font-weight: 600; }

@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
-  ChartBar, SlidersHorizontal, Fire, LockSimple, Camera, SignOut, SealCheck, CaretLeft, CaretRight,
+  ChartBar, SlidersHorizontal, Sparkle, Fire, LockSimple, Camera, SignOut, SealCheck, CaretLeft, CaretRight,
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import LeagueBadge from "@/components/league-badge";
+import CollectibleArt from "@/components/collectibles/collectible-art";
+import CollectionsTab from "@/components/collectibles/collections-tab";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
   BADGES, EXERCISES, GOAL_LABEL, GROUPS, LEAGUE_TIERS, POSITIONS, SKILLS, SPACE_LABEL, SPORT_LABEL,
@@ -12,6 +14,7 @@ import {
   WEEKLY_LABEL, YEARS_LABEL, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { currentStreak, practiceDays, useAuth, type Activity, type Profile } from "@/lib/auth";
+import { collectiblesOf, loadCatalog, type CollectibleItem } from "@/lib/collectibles";
 import { friendlyError, supabase } from "@/lib/supabase";
 
 function longestStreak(days: Set<string>) {
@@ -259,8 +262,21 @@ function EditData({ profile }: { profile: Profile }) {
 }
 
 function ProfileScreen({ profile }: { profile: Profile }) {
-  const [tab, setTab] = useState<"overview" | "edit">("overview");
+  const [tab, setTab] = useState<"overview" | "edit" | "collect">("overview");
+  const [equippedItem, setEquippedItem] = useState<CollectibleItem | null>(null);
   const position = profile.position?.split(" · ").pop();
+  const equippedId = collectiblesOf(profile).equipped;
+
+  // Chip do item equipado: resolve o catálogo só quando há algo equipado.
+  useEffect(() => {
+    if (!equippedId) { setEquippedItem(null); return; }
+    const sb = supabase();
+    if (!sb) return;
+    let alive = true;
+    void loadCatalog(sb).then(c => { if (alive) setEquippedItem(c.find(i => i.id === equippedId) ?? null); });
+    return () => { alive = false; };
+  }, [equippedId]);
+
   return (
     <AppShell>
       <header className="topbar">
@@ -273,13 +289,20 @@ function ProfileScreen({ profile }: { profile: Profile }) {
         <p className="profile-sub">
           {sportsOf(profile.sport).map(s => SPORT_LABEL[s]).join(" e ")}{position ? ` · ${position}` : ""}
         </p>
+        {equippedItem && (
+          <span className="equipped-chip" title="Item equipado">
+            <CollectibleArt asset={equippedItem.asset} size={26} />
+            {equippedItem.title}
+          </span>
+        )}
         {profile.bio && <p className="t-sub" style={{ marginTop: 8, color: "var(--ink-2)" }}>{profile.bio}</p>}
       </section>
       <div className="subtabs" role="tablist" aria-label="Seções do perfil">
         <button role="tab" aria-selected={tab === "overview"} aria-label="Visão geral" onClick={() => setTab("overview")}><ChartBar size={26} weight={tab === "overview" ? "fill" : "regular"} /></button>
         <button role="tab" aria-selected={tab === "edit"} aria-label="Editar dados" onClick={() => setTab("edit")}><SlidersHorizontal size={26} weight={tab === "edit" ? "fill" : "regular"} /></button>
+        <button role="tab" aria-selected={tab === "collect"} aria-label="Colecionáveis" onClick={() => setTab("collect")}><Sparkle size={26} weight={tab === "collect" ? "fill" : "regular"} /></button>
       </div>
-      {tab === "overview" ? <Overview profile={profile} /> : <EditData profile={profile} />}
+      {tab === "collect" ? <CollectionsTab profile={profile} /> : tab === "overview" ? <Overview profile={profile} /> : <EditData profile={profile} />}
     </AppShell>
   );
 }
