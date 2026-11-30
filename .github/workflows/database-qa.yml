@@ -40,3 +40,5 @@ jobs:
           createdb -h 127.0.0.1 -U postgres atleta10_progressao
           psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f tests/database/progressao.sql
           psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f supabase/migrations/20261129130000_atleta10_rename.sql
+          createdb -h 127.0.0.1 -U postgres atleta10_collectibles
+          psql -h 127.0.0.1 -U postgres -d atleta10_collectibles -v ON_ERROR_STOP=1 -f tests/database/collectibles.sql
