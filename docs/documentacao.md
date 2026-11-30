@@ -461,6 +461,42 @@ Ainda faltam, porém, partes importantes para que o app atenda à lei por comple
 
 ## 5.10 Como rodar o projeto
 
+Para rodar o Atleta10 no próprio computador, é preciso ter o Node.js na versão 22 ou mais recente, que já vem com o npm, o programa que instala as bibliotecas do projeto. Com o repositório baixado, os comandos a seguir, executados na pasta principal, instalam as dependências, rodam os testes de unidade, conferem os tipos do código, montam a versão final e, por último, abrem o app em modo de desenvolvimento no endereço http://localhost:3000.
+
+```bash
+npm install
+npm test
+npm run typecheck
+npm run build
+npm run dev
+```
+
+Sem nenhuma configuração extra, o app abre e a rota de demonstração funciona em modo local, calculando as medidas sem guardar nada. Para usar o login, o perfil, as ligas e os colecionáveis, porém, é preciso ligar o app a um projeto do Supabase. Isso é feito por um arquivo chamado *.env.local*, criado na pasta principal com as variáveis abaixo. As duas primeiras são a chave pública e o endereço que o navegador usa para falar com o Supabase, e as duas seguintes só são necessárias para que a rota de demonstração guarde as sessões no banco, devendo ficar apenas no servidor e nunca ser publicadas.
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://<projeto>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<chave publica do projeto>
+SUPABASE_URL=https://<projeto>.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=<chave secreta, so no servidor>
+ENABLE_PRIVATE_CAPTURE=false
+```
+
+Num projeto novo do Supabase, a estrutura do banco deve ser criada aplicando, nesta ordem, o arquivo *supabase/schema-draft.sql*, o arquivo *supabase/demo-hardening.sql* e, depois, cada arquivo da pasta *supabase/migrations* pela ordem de data, como explica o README dessa pasta. Esses arquivos não devem ser aplicados de novo num banco que já os recebeu, nem num banco de outro produto.
+
+Os testes de navegador e de banco de dados, que rodam automaticamente no GitHub, também podem ser executados no computador. Os de navegador usam o Playwright, que abre o app num navegador automático, e os de banco exigem um PostgreSQL vazio, criado só para o teste. Os comandos abaixo mostram os dois casos. O segundo traz só um exemplo, e a ordem completa, com os bancos e arquivos de cada teste, está na rotina *.github/workflows/database-qa.yml*.
+
+```bash
+npm install --no-save @playwright/test@1.56.1
+npx playwright install chromium
+npm run build
+npx playwright test --config tests/e2e/playwright.config.ts
+
+createdb atleta10_test
+psql -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
+```
+
+Em 30 de novembro de 2026, os 53 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
+
 # <a name="c6"></a>6. Testes e qualidade
 
 ## 6.1 Testes automatizados
