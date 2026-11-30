@@ -23,7 +23,7 @@ export default function Welcome() {
         <h1 className="welcome-title">Salta.<span>Evolui.</span><em>Aparece.</em></h1>
         <p className="t-callout">Treinos de vôlei e basquete medidos pela câmera do celular. Ganhe moedas, suba de divisão e desafie seus amigos.</p>
         <Link href="/onboarding" className="btn btn-lime">Começar <ArrowRight size={20} weight="bold" /></Link>
-        <Link href="/entrar" className="btn btn-ghost" style={{ marginTop: 6 }}>Já tenho conta</Link>
+        <Link href="/entrar" className="btn btn-ghost" style={{ marginTop: 6 }}>Já tenho conta</Link><Link href="/demo-metricas" className="btn btn-ghost" style={{marginTop:6}}>Testar métricas · demo sintética</Link>
       </div>
     </main>
   );

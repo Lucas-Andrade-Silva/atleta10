@@ -16,7 +16,7 @@ export default function ActivityMetric({exercise,clipUrl,synthetic=false}:{exerc
  async function analyze(){
  if(abort.current||!decoder.current)return;const ctrl=new AbortController();abort.current=ctrl;setBusy(true);setResult(null);setError("");setStatus("Lendo quadros do vídeo…");
  const v=decoder.current;
- try{v.pause();v.currentTime=0;const pixels=await decodeClip(v,ctrl.signal,320);if(ctrl.signal.aborted)return;setStatus("Analisando postura…");const {frames}=await inferBuffered(pixels,ctrl.signal,(_,i,total)=>setStatus("Analisando postura · "+i+"/"+total));if(ctrl.signal.aborted)return;const r=scoreActivity(exercise.id,frames) as Result;attempt.current ||=crypto.randomUUID();setResult(r);setStatus("Análise concluída")}
+ try{v.pause();if(v.currentTime>0)v.currentTime=0;const pixels=await decodeClip(v,ctrl.signal,320);if(ctrl.signal.aborted)return;setStatus("Analisando postura…");const {frames}=await inferBuffered(pixels,ctrl.signal,(_,i,total)=>setStatus("Analisando postura · "+i+"/"+total));if(ctrl.signal.aborted)return;const r=scoreActivity(exercise.id,frames) as Result;attempt.current ||=crypto.randomUUID();setResult(r);setStatus("Análise concluída")}
  catch(e){setError(ctrl.signal.aborted?"Análise cancelada.": "Não foi possível analisar o vídeo ("+(e instanceof Error?e.message:"ERRO") +"). Tente novamente com uma gravação curta.");setStatus("")}
  finally{if(abort.current===ctrl)abort.current=null;setBusy(false)}
  }
