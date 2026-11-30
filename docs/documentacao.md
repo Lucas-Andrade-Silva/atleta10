@@ -451,6 +451,14 @@ Na raiz do repositório ficam ainda os arquivos de configuração do projeto, co
 
 ## 5.9 Privacidade e LGPD
 
+Um app que usa a câmera e guarda dados sobre o corpo e o desempenho de pessoas precisa tratar a privacidade como parte do produto, e não como um detalhe. No Brasil, esse cuidado é orientado pela Lei Geral de Proteção de Dados Pessoais, a LGPD, que exige, entre outros princípios, que os dados sejam usados para fins claros e informados ao titular e que se limitem ao mínimo necessário para esses fins ([BRASIL, 2018](#ref-brasil-2018)). O Atleta10 aplica esse princípio de necessidade desde a escolha da arquitetura, já que o dado mais sensível de todo o processo, o vídeo do atleta, nunca sai do celular.
+
+Os dados que o app guarda são os da conta e do perfil, que incluem o e-mail, o nome, a foto, uma descrição opcional, o esporte, a posição, o tempo de prática, a rotina de treinos, o objetivo, o espaço para gravar e, se o atleta quiser informar, a altura e o peso. A eles se somam a confirmação de que a pessoa tem 18 anos ou mais, que é guardada sem a data de nascimento, as tentativas de exercício com nota e moedas, as ligas e os grupos de que o atleta participa e os colecionáveis que possui. Todos esses dados ficam no banco de dados hospedado na região de São Paulo e são protegidos pelas camadas descritas na seção 5.6, de modo que a altura, o peso e as demais informações do perfil só são vistos pelo próprio atleta, enquanto os colegas de liga e de grupo veem apenas o nome, a foto e as moedas.
+
+A decisão de aceitar somente maiores de 18 anos também nasceu da preocupação com a privacidade. A LGPD determina que os dados de crianças e de adolescentes sejam tratados sempre no seu melhor interesse e com cuidados próprios ([BRASIL, 2018](#ref-brasil-2018)), e o público mais jovem é justamente o que mais se interessa por ser descoberto por clubes e universidades. Como a equipe ainda não tem um fluxo seguro de autorização dos responsáveis, a escolha foi começar só com adultos, regra conferida pelo próprio banco de dados no momento do cadastro. Do mesmo modo, os vídeos de demonstração do YouTube são exibidos num modo que não grava cookies antes de o atleta apertar o play, e a demonstração do motor usa apenas movimentos gerados por computador, sem dados de pessoas reais.
+
+Ainda faltam, porém, partes importantes para que o app atenda à lei por completo. A LGPD garante ao titular o direito de acessar, corrigir e pedir a eliminação dos próprios dados ([BRASIL, 2018](#ref-brasil-2018)). Hoje o atleta consegue ver e corrigir o seu perfil dentro do app, mas não há um botão para apagar a conta, embora o banco já esteja preparado para remover das tabelas todos os dados ligados a ela quando a conta for excluída, faltando apenas apagar também a foto, que fica guardada à parte. Também não existe ainda uma política de privacidade publicada no app, nem um termo de uso que explique ao atleta, antes do cadastro, quais dados são guardados e para quê. Essas três entregas, a exclusão da conta pelo próprio atleta, a política de privacidade e o termo de uso, são condições para que o app seja aberto ao público e, mais ainda, para que a parte profissional, que compartilha dados com recrutadores, possa existir.
+
 ## 5.10 Como rodar o projeto
 
 # <a name="c6"></a>6. Testes e qualidade
@@ -470,6 +478,8 @@ Na raiz do repositório ficam ainda os arquivos de configuração do projeto, co
 # <a name="c9"></a>9. Referências
 
 <a name="ref-balsalobre-2015"></a>BALSALOBRE-FERNÁNDEZ, Carlos; GLAISTER, Mark; LOCKEY, Richard Anthony. The validity and reliability of an iPhone app for measuring vertical jump performance. *Journal of Sports Sciences*, [S. l.], v. 33, n. 15, p. 1574-1579, 2015. Disponível em: https://research.stmarys.ac.uk/id/eprint/1715/1/iPhone%20paper.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
 
 <a name="ref-cetic-2025"></a>CETIC.BR. *Pesquisa TIC Domicílios 2024: resumo executivo*. São Paulo: Comitê Gestor da Internet no Brasil, 2025. Disponível em: https://cetic.br/media/docs/publicacoes/2/20250512115624/tic_domicilios_2024_resumo_executivo.pdf. Acesso em: 30 nov. 2026.
 
