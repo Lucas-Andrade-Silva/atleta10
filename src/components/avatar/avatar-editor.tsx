@@ -1,0 +1,10 @@
+"use client";
+import {useEffect,useState} from "react";
+import PlayerAvatar from "./player-avatar";
+import {SKINS,SLOT_LABEL,type Hair,type Item,type Loadout,type Slot} from "@/lib/cosmetics";
+export default function AvatarEditor({avatar,loadout,items,owned,save,equip}:{avatar:{skin:string;hair:Hair};loadout:Loadout;items:Item[];owned:string[];save:(skin:string,hair:Hair)=>Promise<void>;equip:(slot:Slot,id:string|null)=>Promise<void>}){
+ const [skin,setSkin]=useState(avatar.skin),[hair,setHair]=useState(avatar.hair),[busy,setBusy]=useState(false),[message,setMessage]=useState("");
+ useEffect(()=>{setSkin(avatar.skin);setHair(avatar.hair)},[avatar.skin,avatar.hair]);
+ async function run(fn:()=>Promise<void>){if(busy)return;setBusy(true);setMessage("");try{await fn();setMessage("Personalização salva.")}catch(e){setMessage(e instanceof Error?e.message:"Não foi possível salvar")}finally{setBusy(false)}}
+ return <section><h1 className="t-title1">Meu atleta</h1><div className="game-avatar-preview"><PlayerAvatar skin={skin} hair={hair} loadout={loadout} size={225}/></div><p>Identidade básica gratuita.</p><div className="game-swatches" role="group" aria-label="Tom de pele">{SKINS.map((s,i)=><button key={s} aria-label={"Tom "+(i+1)} aria-pressed={s===skin} style={{background:s}} onClick={()=>setSkin(s)}/>)}</div><label className="game-filter">Cabelo <select value={hair} onChange={e=>setHair(e.target.value as Hair)}><option value="short">Curto</option><option value="curly">Cacheado</option><option value="long">Preso</option></select></label><button className="btn btn-lime" disabled={busy} onClick={()=>void run(()=>save(skin,hair))}>Salvar identidade</button><p role="status">{message}</p><h2 className="t-title2">Inventário</h2>{Object.entries(SLOT_LABEL).map(([slot,label])=><label className="game-filter" key={slot}>{label}<select disabled={busy} value={loadout[slot as Slot]?.id??""} onChange={e=>void run(()=>equip(slot as Slot,e.target.value||null))}><option value="">Padrão</option>{items.filter(i=>i.slot===slot&&owned.includes(i.id)).map(i=><option key={i.id} value={i.id}>{i.name}</option>)}</select></label>)}</section>
+}

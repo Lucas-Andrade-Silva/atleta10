@@ -4,6 +4,8 @@ import {
   ChartBar, SlidersHorizontal, Fire, LockSimple, Camera, SignOut, SealCheck, CaretLeft, CaretRight,
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
+import ProfileAvatar from "@/components/avatar/profile-avatar";
+import Link from "next/link";
 import LeagueBadge from "@/components/league-badge";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
@@ -93,7 +95,7 @@ function Overview({ profile }: { profile: Profile }) {
     first: activities.some(a => a.passed),
     streak3: streakMax >= 3,
     streak7: streakMax >= 7,
-    coins100: profile.coins >= 100,
+    coins100: (profile.lifetime_coins??profile.coins) >= 100,
     mission: false,
     allgroups: sportGroups.length > 0 && sportGroups.every(g =>
       activities.some(a => a.passed && EXERCISES.find(e => e.id === a.exercise_id)?.group === g.id)),
@@ -112,7 +114,7 @@ function Overview({ profile }: { profile: Profile }) {
         <div><b>{profile.coins}</b><span>moedas</span></div>
       </div>
 
-      <SectionTitle>Habilidades</SectionTitle>
+      <ProfileAvatar/><Link className="btn btn-ghost" href="/evolucao">Ver evolução completa</Link><SectionTitle>Habilidades</SectionTitle>
       {sports.length > 1 && <div style={{ marginBottom: 14 }}><Segmented label="Esporte" value={sport} onChange={setSport} options={sports.map(s => ({ value: s, label: SPORT_LABEL[s] }))} /></div>}
       <div className="skills">
         {skillScores(sport, activities).map(s => (

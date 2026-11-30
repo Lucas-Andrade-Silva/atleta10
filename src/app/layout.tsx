@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
+import ThemeSync from "@/components/avatar/theme-sync";
 import "./globals.css";
 
 // No iPhone a fonte é a do sistema (SF Pro). Inter cobre Android e desktop.
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider><ThemeSync/>{children}</AuthProvider>
       </body>
     </html>
   );

@@ -3,14 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import {
-  SneakerMove, Ranking, ClockCounterClockwise, IdentificationCard, CoinVertical,
+  SneakerMove, Ranking, ClockCounterClockwise, IdentificationCard, CoinVertical, Sword, Storefront,
 } from "@phosphor-icons/react";
 import { avatarUrl } from "@/lib/supabase";
 
 const TABS = [
   { href: "/", label: "Treinos", Icon: SneakerMove },
   { href: "/ranking", label: "Ranking", Icon: Ranking },
-  { href: "/evolucao", label: "Evolução", Icon: ClockCounterClockwise },
+  { href: "/arena", label: "Arena", Icon: Sword },
+  { href: "/loja", label: "Loja", Icon: Storefront },
   { href: "/perfil", label: "Perfil", Icon: IdentificationCard },
 ];
 
@@ -21,8 +22,8 @@ export function TabBar() {
     <nav className="tabbar" aria-label="Navegação principal">
       {TABS.map(({ href, label, Icon }) => {
         const active = href === "/"
-          ? path === "/" || path.startsWith("/treinos") || path.startsWith("/exercicio")
-          : path.startsWith(href);
+          ? path === "/" || path.startsWith("/treinos") || path.startsWith("/exercicio") || path.startsWith("/gravar")
+          : path.startsWith(href) || (href==="/perfil"&&(path.startsWith("/avatar")||path.startsWith("/inventario")||path.startsWith("/evolucao")));
         return (
           <Link key={href} href={href} aria-label={label} aria-current={active ? "page" : undefined} className="tab">
             <Icon size={28} weight={active ? "fill" : "regular"} />
