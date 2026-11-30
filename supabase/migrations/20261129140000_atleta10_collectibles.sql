@@ -48,18 +48,17 @@ begin
   if uid is null then raise exception 'NOT_AUTHENTICATED'; end if;
   select c.price_coins into price from public.collectible_catalog c where c.id = p_id;
   if price is null then raise exception 'COLLECTIBLE_NOT_FOUND'; end if;
-  if exists (select 1 from public.profiles p
-             where p.id = uid and p.collectibles -> 'owned' ? p_id) then
-    raise exception 'ALREADY_OWNED';
-  end if;
+  -- append atômico: o WHERE re-avalia na versão nova da linha sob READ COMMITTED,
+  -- então um concorrente que já gravou o item vê 0 linhas e cai no erro.
+  update public.profiles p
+    set collectibles = jsonb_set(p.collectibles, '{owned}', p.collectibles -> 'owned' || to_jsonb(p_id))
+    where p.id = uid and not (p.collectibles -> 'owned' ? p_id);
+  if not found then raise exception 'ALREADY_OWNED'; end if;
   -- debita numa linha só: falha se o saldo não cobrir
   update public.profiles p set coins = p.coins - price
     where p.id = uid and p.coins >= price
     returning coins into bal;
   if bal is null then raise exception 'NOT_ENOUGH_COINS'; end if;
-  update public.profiles p
-    set collectibles = jsonb_set(p.collectibles, '{owned}', p.collectibles -> 'owned' || to_jsonb(p_id))
-    where p.id = uid;
   return bal;
 end $$;
 
