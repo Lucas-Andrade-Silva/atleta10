@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Microphone, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { adaptPose, createPoseModel } from "@/engine/pose/mediapipe-adapter";
+import { inferBuffered, snapshot, type PixelFrame } from "@/engine/pose/frame-buffer";
 import { measureJump } from "@/engine/protocols/segment.mjs";
 import type { Measurement, PoseFrame } from "@/contracts/attempt";
 import { useAuth } from "@/lib/auth";
@@ -20,7 +21,7 @@ import {
 } from "@/lib/camera-checks";
 import { TARGET_LABEL, type Exercise, type Target } from "@/lib/catalog";
 
-type Phase = "idle" | "loading" | "live" | "recording" | "done";
+type Phase = "idle" | "loading" | "live" | "recording" | "processing" | "done";
 type Mark = { x: number; y: number; ok: boolean; score: number };
 
 const FLAG_PT: Record<string, string> = {
@@ -76,8 +77,12 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   // -------------------------------------------------------------- medição do salto
   const { refresh } = useAuth();
   const measurable = exercise.needs === "pose" && ["jump", "block", "approach", "rebound", "squat"].includes(exercise.motion);
+  const pixelRing = useRef<PixelFrame[]>([]);
   const poseRing = useRef<PoseFrame[]>([]);
+  const measureCanvas = useRef<HTMLCanvasElement | null>(null);
+  const rvcHandle = useRef(0);
   const recordingPose = useRef(false);
+  const processingJob = useRef<AbortController | null>(null);
   const [measurement, setMeasurement] = useState<Measurement | null>(null);
   const [awarded, setAwarded] = useState<number | null>(null);
 
@@ -99,6 +104,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   // ---------------------------------------------------------------- ciclo de vida
   function stopAll() {
     cancelAnimationFrame(raf.current);
+    recordingPose.current = false;
+    video.current?.cancelVideoFrameCallback?.(rvcHandle.current);
+    processingJob.current?.abort();
     if (recorder.current?.state === "recording") recorder.current.stop();
     stream.current?.getTracks().forEach(t => t.stop());
     stream.current = null;
@@ -256,6 +264,16 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
 
   // ---------------------------------------------------------------- gravação (local)
+  function finishMeasurement(frames: PoseFrame[]) {
+    const { measurement: m } = measureJump(frames, exercise.sport, { source: "authorized_capture" }) as { measurement: Measurement };
+    setMeasurement(m);
+    if (m.status !== "rejected" && m.value != null) {
+      const passed = m.value >= exercise.minScore;
+      void supabase()?.rpc("atleta10_record_activity", { p_exercise: exercise.id, p_score: m.value, p_passed: passed, p_coins: exercise.coins })
+        .then(({ data, error }) => { if (!error) { setAwarded((data as { coins_awarded?: number } | null)?.coins_awarded ?? 0); void refresh(); } });
+    }
+  }
+
   function record() {
     if (!stream.current) return;
     chunks.current = [];
@@ -264,28 +282,48 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
     rec.onstop = () => {
       recordingPose.current = false;
+      video.current?.cancelVideoFrameCallback?.(rvcHandle.current);
       const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
       setClipUrl(URL.createObjectURL(blob));
-      if (measurable) {
-        const { measurement: m } = measureJump(poseRing.current, exercise.sport, { source: "authorized_capture" }) as { measurement: Measurement };
-        poseRing.current = [];
-        setMeasurement(m);
-        if (m.status !== "rejected" && m.value != null) {
-          const passed = m.value >= exercise.minScore;
-          void supabase()?.rpc("atleta10_record_activity", { p_exercise: exercise.id, p_score: m.value, p_passed: passed, p_coins: exercise.coins })
-            .then(({ data, error }) => { if (!error) { setAwarded((data as { coins_awarded?: number } | null)?.coins_awarded ?? 0); void refresh(); } });
-        }
+      const pixels = pixelRing.current; pixelRing.current = [];
+      const livePoses = poseRing.current; poseRing.current = [];
+      if (measurable && (pixels.length || livePoses.length)) {
+        setPhase("processing");
+        stopAll();
+        if (pixels.length) {
+          const job = processingJob.current = new AbortController();
+          inferBuffered(pixels, job.signal)
+            .then(out => { if (!job.signal.aborted) finishMeasurement(out.frames); })
+            .catch(() => { if (!job.signal.aborted && livePoses.length) finishMeasurement(livePoses); })
+            .finally(() => { if (processingJob.current === job) processingJob.current = null; if (!job.signal.aborted) setPhase("done"); });
+        } else { finishMeasurement(livePoses); setPhase("done"); }
+      } else {
+        stopAll();
+        setPhase("done");
       }
-      setPhase("done");
-      stopAll();
     };
     recorder.current = rec;
     poseRing.current = [];
+    pixelRing.current = [];
     setMeasurement(null);
     setAwarded(null);
     recordingPose.current = measurable;
     rec.start(1000);
     setPhase("recording");
+    // Pixels em ritmo de quadro de vídeo real (~30 fps estáveis): a inferência
+    // roda depois do stop, então a cadência de captura não compete com o modelo.
+    if (measurable && video.current?.requestVideoFrameCallback) {
+      const capture = (_t: number, meta?: VideoFrameCallbackMetadata) => {
+        const v = video.current;
+        if (!v || !recordingPose.current) return;
+        try {
+          if (pixelRing.current.length >= 240) pixelRing.current.shift();
+          snapshot(v, (measureCanvas.current ??= document.createElement("canvas")), (meta?.mediaTime ?? v.currentTime) * 1000, pixelRing.current, 320);
+        } catch { /* quadro descartado */ }
+        rvcHandle.current = v.requestVideoFrameCallback(capture);
+      };
+      rvcHandle.current = video.current.requestVideoFrameCallback(capture);
+    }
     const t0 = Date.now();
     const limit = Math.max(20, exercise.minutes * 60) * 1000;
     const tick = setInterval(() => {
@@ -319,6 +357,15 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
           </button>
         </div>
         {error && <p className="notice error" role="alert">{error}</p>}
+      </section>
+    );
+  }
+
+  if (phase === "processing") {
+    return (
+      <section className="cg-intro">
+        <h2 className="t-title2">Analisando vídeo…</h2>
+        <p className="muted">Extraindo a medição do salto no seu aparelho. Leva alguns segundos.</p>
       </section>
     );
   }

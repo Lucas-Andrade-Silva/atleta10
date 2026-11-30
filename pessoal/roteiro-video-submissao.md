@@ -1,90 +1,102 @@
-# Roteiro do vídeo de submissão — Atleta10 (Hack Brasil 2026)
+# Roteiro do vídeo de submissão — Atleta10 (v3)
 
-**Limite do edital:** 3 minutos no máximo, vídeo acessível sem login (Regulamento §7.1–2, conferido em `pessoal/claims-and-pitch.md` e Plano Mestre §11). Prazo de submissão: 30/11/2026 às 23h59 BRT.
-**Meta de duração:** 2:50 (10 s de margem). Publicar como "não listado" no YouTube ou equivalente, sem exigir login.
+**Limite do edital:** até 3 minutos, acessível sem login (Regulamento §7.1–2). Prazo: 30/11/2026, 23h59 BRT. **Meta: 2:45.**
 
-**Estratégia:** abrir na quadra, com gente, som de bola e energia. Depois cortar para o produto real e ficar nele a maior parte do tempo. A banca avalia 4 critérios com o mesmo peso, e o desempate é execução e impacto, então a demo funcionando tem de dominar o vídeo.
+## Conceito: "A quadra não guarda nada"
 
----
+Todo treino some quando a gente sai da quadra. O salto, o esforço e a melhora não ficam registrados em lugar nenhum. O Atleta10 é o que guarda isso.
 
-## Cena 1 — Quadra (0:00–0:20) · GANCHO
-**Imagem:** câmera baixa, quadra vazia, som de bola quicando. Um integrante entra e quica a bola. Corte seco para um salto de bandeja ou arremesso em câmera lenta. Um segundo integrante olha o celular, que está apoiado no chão.
-**Locução (voz firme, sem pressa):**
-> "Toda quadra tem a mesma cena: alguém treina sozinho e ninguém sabe se melhorou. Em 2019, 40,3% dos adultos brasileiros eram insuficientemente ativos (IBGE, PNS). Falta motivo para voltar amanhã."
-
-**Texto na tela:** fonte e ano (IBGE PNS 2019). Sem outro número.
-
-## Cena 2 — A ideia (0:20–0:35)
-**Imagem:** o logo Atleta10 em lima entra sobre a quadra. Corte para a tela de boas-vindas do app, no celular em mãos.
-**Locução:**
-> "Esse é o Atleta10. Desafios de vôlei e basquete no celular, no seu ritmo, com nota, moeda e ranking entre amigos. O jogo que acontece fora da tela."
-
-## Cena 3 — Demo: da missão à nota (0:35–1:25) · NÚCLEO
-**Imagem:** gravação de tela do app real (https://atleta10.vercel.app), dentro de um celular. Intercalar com 2 ou 3 planos curtos de quadra para dar ritmo. Fluxo:
-1. Home com a missão do dia. Toque em uma trilha (ex.: Impulsão).
-2. Níveis da trilha: o 1 é livre e o seguinte está travado pela nota mínima.
-3. Exercício com vídeo de referência. Toque em tentar.
-4. Câmera em tela cheia com o molde de posição, os checks e o Rafa, o treinador por voz, orientando.
-5. Resultado: nota, moedas, marca calculada.
-**Locução:**
-> "Cada trilha tem níveis e só avança com nota mínima. Antes de saltar, a câmera confere o enquadramento, e o Rafa, nosso treinador por voz, guia você em frases curtas. O resultado vem com nota e moedas. E a conta não é confiada ao celular: a API recalcula a métrica, e um score forjado é rejeitado."
-
-> ⚠️ **Honestidade (regra do plano):** na demo pública a medição usa replay sintético com landmarks gerados e cálculo real na API (§6.9). Dizer isso em uma frase ("nesta demo, o movimento é sintético; o cálculo é real"). Mostrar a captura por câmera só como experimental. Ver aviso final.
-
-## Cena 4 — Rejeição e qualidade (1:25–1:40)
-**Imagem:** tentativa inválida (pés cortados) e a tela dizendo que não gerou marca.
-**Locução:**
-> "Quando o vídeo não permite medir direito, o app não inventa número. Prefere dizer que a tentativa não valeu."
-
-## Cena 5 — Social: ranking, 1X1 e colecionáveis (1:40–2:10)
-**Imagem:** ranking da liga, abrir o card de duelo 1X1 com um amigo, grupo por código de 6 caracteres, aba Colecionáveis com compra e item equipado. Corte rápido para dois integrantes na quadra olhando o celular e rindo.
-**Locução:**
-> "Ligas de até 20 pessoas, grupos privados por código e duelo 1X1 contra um amigo. As moedas compram colecionáveis para o seu perfil. Você volta porque tem alguém para vencer."
-
-## Cena 6 — Por dentro (2:10–2:30)
-**Imagem:** diagrama simples e animado (celular → motor de métrica → API → banco). Ao fundo, selos curtos: "Next.js · MediaPipe · Supabase · RLS".
-**Locução:**
-> "Por dentro: MediaPipe roda local, sem enviar pixels ao servidor. A progressão é travada no banco por trigger, e testes cobrem unidade, navegador e banco. A medição por vídeo ainda está em validação: medimos o erro em salto sintético, e isso não é precisão real em atletas."
-
-## Cena 7 — Impacto e próximo passo (2:30–2:43)
-**Imagem:** equipe na quadra, em plano aberto.
-**Locução:**
-> "Nosso próximo passo é validar com atletas amadores e treinadores. A hipótese é que técnicos e atléticas usem o Atleta10 para acompanhar a evolução do grupo."
-
-(Negócio só como hipótese. Sem receita, parceria ou impacto clínico comprovado.)
-
-## Cena 8 — Fechamento (2:43–2:50)
-**Imagem:** volta à quadra. O integrante lança a bola, que cai na cesta. Corte seco para o logo e o link.
-**Locução:**
-> "Atleta10. Todo movimento conta."
-**Texto na tela:** `atleta10.vercel.app` + nome do time.
+**Linguagem de câmera (o fio do vídeo):** a câmera é um personagem. Ela começa **no chão, parada, observando**, como o celular encostado na parede da quadra. Ao longo do vídeo ela levanta, se move e acompanha o atleta. No final, **é a câmera do próprio celular**. A quadra é sempre filmada de perto, em baixo ângulo, com textura (piso, bola, tênis, respiração) e quase sem plano aberto, até o último.
 
 ---
 
-## Tabela de tempo
+## ATO 1 — A QUADRA ESQUECE (0:00–0:25)
 
-| Cena | Tempo | Duração |
+| Tempo | Câmera | Som / Locução |
 |---|---|---|
-| 1 Quadra | 0:00–0:20 | 20 s |
-| 2 Ideia | 0:20–0:35 | 15 s |
-| 3 Demo | 0:35–1:25 | 50 s |
-| 4 Rejeição | 1:25–1:40 | 15 s |
-| 5 Social | 1:40–2:10 | 30 s |
-| 6 Por dentro | 2:10–2:30 | 20 s |
-| 7 Impacto | 2:30–2:43 | 13 s |
-| 8 Fechamento | 2:43–2:50 | 7 s |
+| 0:00–0:04 | **Tela preta.** | Uma bola quica, devagar. Eco de quadra vazia. |
+| 0:04–0:08 | **Câmera no chão, rente ao piso.** Foco na linha da quadra. A bola entra quicando em desfoque e sai. | Quique. Silêncio. |
+| 0:08–0:12 | **Macro:** mão apertando o cadarço. Respiração. | Locução (baixa, perto do microfone): *"Toda semana você volta pra quadra."* |
+| 0:12–0:18 | **Câmera lenta, baixo ângulo:** o atleta salta (bloqueio ou bandeja). A câmera fica parada no chão e o corpo sai do quadro por cima. | *"Salta, treina, cansa…"* |
+| 0:18–0:25 | **Plano fixo da quadra, agora vazia.** Só o eco. Seguro de 3 s. | *"…e quando você vai embora, a quadra esquece tudo."* |
 
-## Dicas de gravação na quadra
-- Grave a locução à parte, em local silencioso, e ponha por cima. O eco da quadra estraga a voz.
-- Capte o som ambiente (bola, tênis no piso) separado para usar como cama sonora sob a locução.
-- Celular na horizontal para as cenas de quadra e vertical (moldura de celular) para as telas do app, mantendo 16:9 no vídeo final.
-- Grave a tela do app em 1080p, sem notificações, com a conta de demonstração já logada.
-- Legendas em português. Muita gente assiste sem som.
-- Ensaie com cronômetro e corte o que passar de 2:50.
+## ATO 2 — A PERGUNTA (0:25–0:40)
 
-## Pontos de atenção (regulamento)
-1. **Dados sintéticos (§6.9):** o vídeo e a demo de saúde devem usar conteúdo sintético. Não exiba vídeo de pessoa real saltando sendo medida pelo app, nem números de saúde de gente real. As imagens de quadra da cena 1, 5, 7 e 8 são só ambientação. Não as apresente como medição. Confirme isso com a organização (a consulta PD02 está pronta e ainda não foi enviada).
-2. **Cenas 3 e 6:** não diga que a medição por câmera está homologada. O README e o plano a tratam como experimental e privada.
-3. **Rafa (voz):** só mostre se estiver funcionando no ambiente publicado. Se a quota de voz acabar na hora de gravar, corte a fala do Rafa e mantenha os checks visuais.
-4. **Direitos de terceiros (§6.5):** use música livre ou nenhuma. Autorização por escrito dos integrantes que aparecem na quadra.
-5. Não afirme "sem concorrentes" nem impacto clínico.
+| Tempo | Câmera | Som / Locução |
+|---|---|---|
+| 0:25–0:32 | **Montagem curta, câmera na mão, cortes de 1 a 2 s:** dois amigos discutindo quem salta mais, um rindo, outro apontando. | Som ambiente das falas. *"Você melhorou desde o mês passado? Quanto?"* |
+| 0:32–0:40 | **Plano detalhe:** o celular apoiado no chão, na beira da quadra, com a tela apagada. A câmera aproxima lentamente (dolly in, ou zoom manual suave). | *"A resposta estava no seu bolso esse tempo todo."* |
+
+## ATO 3 — O ATLETA10 ACORDA (0:40–0:50)
+
+| Tempo | Câmera | Som / Locução |
+|---|---|---|
+| 0:40–0:44 | A tela do celular acende. **Corte seco para o logo em lima**, em tela cheia, com uma batida de som. | Batida. |
+| 0:44–0:50 | **Câmera do ponto de vista do celular:** o atleta, a 2 m, ajeita a posição olhando para a lente. | *"Atleta10. Desafios de vôlei e basquete com a câmera do celular."* |
+
+## ATO 4 — O PRODUTO EM AÇÃO (0:50–1:45) · NÚCLEO
+
+Gravação de tela real do app (https://atleta10.vercel.app), dentro da moldura de celular, intercalada com planos de quadra. **Regra de montagem:** cada tela do app é "respondida" por um plano de quadra de 1 s com a mesma ação, para o vídeo não virar um tutorial.
+
+| Tempo | Tela do app | Plano de quadra | Locução |
+|---|---|---|---|
+| 0:50–1:00 | Home, missão do dia, trilha de exercícios | Atleta amarrando o tênis | *"Todo dia, um desafio novo. Trilhas de exercícios que sobem de nível com você."* |
+| 1:00–1:12 | Câmera em tela cheia, molde de posição, checks, o Rafa falando | Atleta recuando um passo, ajeitando a posição | *"Antes de começar, o Rafa, seu treinador por voz, ajusta seu enquadramento."* |
+| 1:12–1:27 | Replay com esqueleto, fase de voo destacada e resultado | Câmera lenta: o pé saindo do chão | *"O app acompanha seu corpo, marca o salto e transforma o movimento em número. Nesta demo, o movimento é sintético; o cálculo é real."* |
+| 1:27–1:35 | Nota, moedas, próximo nível liberado | Atleta comemorando, com o punho fechado | *"Bateu a nota, sobe de nível."* |
+| 1:35–1:45 | Tentativa rejeitada, "sem marca" | Atleta balançando a cabeça, rindo | *"E se a câmera não viu direito, ela não inventa. Não valeu, tenta de novo."* |
+
+## ATO 5 — A QUADRA LEMBRA (1:45–2:15)
+
+| Tempo | Câmera | Locução |
+|---|---|---|
+| 1:45–1:55 | **Tela:** evolução no perfil, com a curva subindo. | *"Agora cada treino fica guardado. Você vê a sua evolução."* |
+| 1:55–2:08 | **Tela:** ranking da liga e duelo 1X1. **Quadra:** dois amigos ombro a ombro olhando o celular, um provocando o outro. A câmera dá a volta neles (meio arco). | *"Seu resultado entra no ranking. Desafie um amigo, monte um grupo com o seu time."* |
+| 2:08–2:15 | **Tela:** colecionáveis no perfil. | *"E cada conquista vira algo seu."* |
+
+## ATO 6 — POR QUE (2:15–2:35)
+
+| Tempo | Câmera | Locução |
+|---|---|---|
+| 2:15–2:27 | **Plano lento da quadra**, com luz entrando pela janela ou pelo refletor. Sobre a imagem, o texto `3,5 milhões` em lima. | *"No Brasil, três milhões e meio de pessoas já pararam de jogar vôlei, basquete ou handebol (IBGE)."* |
+| 2:27–2:35 | **Câmera na mão, acompanhando:** o atleta entra correndo na quadra. | *"Nossa aposta é simples: quem vê a própria evolução tem motivo para voltar."* |
+
+Legenda pequena no canto: `IBGE · PNAD 2015 · vôlei, basquete e handebol agrupados`
+
+## ATO 7 — FECHAMENTO (2:35–2:45)
+
+| Tempo | Câmera | Som / Locução |
+|---|---|---|
+| 2:35–2:40 | **Rima com a abertura:** câmera no chão, mesmo ângulo do início. O atleta salta, mas agora a câmera **sobe junto** (tilt up) e acompanha o salto até o topo. | *"A quadra pode esquecer."* |
+| 2:40–2:45 | Corte seco: o logo e `atleta10.vercel.app`. | *"O Atleta10, não. Todo movimento conta."* Batida final. |
+
+---
+
+## Lista de planos para levar à quadra (gravar nesta ordem)
+
+1. Quadra vazia, câmera no chão, bola quicando e saindo do quadro (3 takes).
+2. Macro do cadarço e dos tênis no piso.
+3. Salto em câmera lenta, câmera no chão **parada** (abertura).
+4. Salto em câmera lenta, câmera no chão **subindo junto** (fechamento).
+5. Plano fixo da quadra vazia, 10 s.
+6. Dois amigos discutindo e rindo, câmera na mão (deixe a conversa rolar livre).
+7. Celular apoiado no chão, na beira da quadra, com a tela apagada; e o mesmo plano com a tela acendendo.
+8. Ponto de vista do celular: o atleta se posicionando de frente.
+9. Planos de resposta de 1 s: recuar um passo, pé saindo do chão, punho fechado, balançar a cabeça.
+10. Meio arco ao redor de dois amigos olhando o celular.
+11. Atleta entrando correndo na quadra, câmera acompanhando.
+
+**Câmera lenta:** 60 fps ou mais (120 fps, se o celular tiver). **Estabilidade:** apoie no chão ou numa mochila. Na mão, só nos planos marcados como "câmera na mão".
+
+## Direção
+- **Som é metade do vídeo.** Grave o som da quadra separado: quique, tênis rangendo, respiração, eco. Use-o entre as frases.
+- **Locução:** grave em sala silenciosa, em tom de conversa, perto do microfone. Sem voz de apresentador.
+- **Cor:** quadra em tons frios e dessaturados. Lima (a cor do app) só aparece no que o Atleta10 traz: logo, números e telas. O espectador associa a cor ao produto.
+- **Legendas** grandes, em português.
+- Ensaie com cronômetro e corte até 2:45.
+
+## Atenção (regulamento)
+1. **§6.9 (demo sintética):** não sobreponha esqueleto, números ou nota em imagem real do atleta na quadra. Os números aparecem **somente nas telas do app**, que usam o replay sintético. A frase "o movimento é sintético; o cálculo é real" fica no Ato 4.
+2. **Medição por câmera** continua experimental. Não prometa precisão.
+3. **Rafa:** só mostre se funcionar no ambiente publicado.
+4. **§6.5:** autorização de quem aparece e música livre, ou nenhuma.
