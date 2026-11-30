@@ -34,7 +34,7 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
       ? await sb.rpc("atleta10_buy_collectible", { p_id: id })
       : await sb.rpc("atleta10_equip_collectible", { p_id: owned.equipped === id ? null : id });
     setBusy("");
-    if (err) { setError(friendlyError(err.message)); return; }
+    if (err) setError(friendlyError(err.message));
     await refresh();
   };
 
@@ -71,8 +71,8 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
                 {items.slice(0, 4).map(i => <CollectibleArt key={i.id} asset={i.asset} size={40} dim={!ownedSet.has(i.id)} />)}
               </span>
               <span>
-                <h3>{meta(c).title}</h3>
-                <p>{have}/{total} · {meta(c).tagline}</p>
+                <span className="collect-title">{meta(c).title}</span>
+                <span className="collect-sub">{have}/{total} · {meta(c).tagline}</span>
               </span>
             </button>
           );

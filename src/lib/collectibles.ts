@@ -27,8 +27,8 @@ export function collectionProgress(items: CollectibleItem[], owned: string[]) {
 let catalogCache: CollectibleItem[] | null = null;
 export async function loadCatalog(sb: SupabaseClient): Promise<CollectibleItem[]> {
   if (catalogCache) return catalogCache;
-  const { data } = await sb.from("collectible_catalog")
+  const { data, error } = await sb.from("collectible_catalog")
     .select("id,collection,title,price_coins,asset").order("price_coins");
-  catalogCache = (data as CollectibleItem[]) ?? [];
-  return catalogCache;
+  if (!error) catalogCache = (data as CollectibleItem[]) ?? [];
+  return catalogCache ?? [];
 }
