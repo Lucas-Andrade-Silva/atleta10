@@ -2,12 +2,16 @@
 // boca, efeito nos olhos, sobrancelhas, movimento do corpo e gesto do braço) e um
 // ritmo próprio. Tudo gera CSS puro (keyframes) e sempre volta à pose padrão.
 
+// Opções de cada parte da animação: bocas, efeitos nos olhos, sobrancelhas, movimentos do corpo
+// e gestos do braço. A combinação delas forma a assinatura de cada personagem.
 export const MOUTHS = ["grin", "wow", "smirk", "tongue", "laugh", "flat"] as const;
 export const EYE_FX = ["wink-l", "wink-r", "happy", "wide", "look-l", "look-r", "squint"] as const;
 export const BROWS = ["raise", "furrow", "skeptic", "wiggle"] as const;
 export const BODIES = ["sway", "bounce", "nod", "lean", "shimmy"] as const;
 export const ARMS = ["wave", "thumbs", "flex", "pump", "peace"] as const;
 
+// Assinatura de um personagem: duas bocas, efeito nos olhos, sobrancelha, corpo, braço, o lado
+// do gesto, a duração de cada ciclo e o atraso inicial.
 export type Signature = {
   mouthA: (typeof MOUTHS)[number];
   mouthB: (typeof MOUTHS)[number];
@@ -40,8 +44,10 @@ export function signatureOf(i: number): Signature {
   };
 }
 
+// Resume uma assinatura num texto, usado pelos testes para garantir que nenhuma se repete.
 export const signatureKey = (s: Signature) => [s.mouthA, s.mouthB, s.eye, s.brow, s.body, s.arm, s.side].join("|");
 
+// Um trecho da animação: começo e fim, em porcentagem do ciclo, e o estilo aplicado nesse trecho.
 type Beat = { from: number; to: number; css: string };
 
 /** keyframes com `rest` fora dos "beats" e rampas curtas de entrada/saída. */
@@ -69,8 +75,10 @@ function windows(i: number) {
   };
 }
 
+// Posição do braço em repouso, para onde todo gesto volta.
 const ARM_REST = "transform: rotate(112deg)";
 
+// Gera a animação do gesto do braço dentro da janela de tempo do personagem.
 function armKeyframes(name: string, arm: Signature["arm"], w: { from: number; to: number }) {
   const span = w.to - w.from;
   const at = (k: number) => w.from + span * k;
