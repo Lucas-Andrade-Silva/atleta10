@@ -2,8 +2,10 @@
 // inventados para a demonstração: não representam nenhuma pessoa real, e as
 // marcas de referência são metas internas do app, não recordes de atletas.
 
+// Cada lenda tem um apelido, uma pequena história e a façanha que serve de desafio na trilha.
 export type Legend = { nickname: string; story: string; feat: string };
 
+// Uma lenda para cada trilha, identificada pelo código da trilha (v para vôlei, b para basquete).
 export const LEGENDS: Record<string, Legend> = {
   "v-impulsao": { nickname: "O Paredão", story: "Começou bloqueando bola de feijão na quadra do bairro e hoje ninguém passa por ele na rede.", feat: "Bloqueio mais alto da liga fictícia" },
   "v-agilidade": { nickname: "A Ligeira", story: "Chega na bola antes de ela cair. Dizem que treinou correndo atrás de ônibus.", feat: "Cobre a quadra em dois passos" },
@@ -29,4 +31,5 @@ export const LEGENDS: Record<string, Legend> = {
   "b-resistencia": { nickname: "O Fôlego", story: "Quando o jogo aperta, é ele quem ainda está correndo.", feat: "Mesmo ritmo de drible no 60º segundo" },
 };
 
+// Devolve a lenda de uma trilha, ou nada se a trilha não tiver uma.
 export const legendOf = (groupId: string): Legend | undefined => LEGENDS[groupId];
