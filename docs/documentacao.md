@@ -82,6 +82,12 @@ Fora do código, Jéssica ficou responsável pelo plano de negócio, que define 
 
 ## 2.2 Processo de desenvolvimento
 
+O repositório foi criado em 17 de novembro de 2026, e o desenvolvimento seguiu um plano dividido por dias, de 24 a 30 de novembro. Cada dia tinha um ponto de controle com o que precisava estar pronto, começando pela base do projeto, passando por uma primeira versão que funcionasse de ponta a ponta e terminando com a versão candidata à entrega e um dia de reserva para imprevistos. Esse calendário ajudou a equipe a decidir o que cortar quando o tempo apertava, sem perder de vista o que era essencial para a demonstração.
+
+Para organizar o código, cada tarefa grande ganhou a sua própria branch, isto é, uma cópia separada do projeto em que a pessoa trabalha sem mexer na versão principal. O nome de cada branch indica a natureza do trabalho, como *feat* para novas funções, *docs* para documentação, *teste* para experimentos e *chore* para manutenção. Quando a tarefa termina, ela volta para a versão principal por meio de um pull request, um pedido de inclusão que mostra todas as mudanças e permite que elas sejam revisadas antes de entrar. Até 30 de novembro, a equipe havia aberto 16 pedidos desse tipo, dos quais 11 foram incluídos, 3 seguiam em análise e 2 foram fechados sem inclusão, porque deram lugar a versões mais novas. Um desses casos ajuda a entender o processo: a proposta de uma arena com loja e avatar foi recusada por fugir do estilo visual do app, e as ideias aproveitáveis voltaram depois, refeitas, no duelo 1X1 e nos colecionáveis.
+
+A qualidade é conferida de forma automática pelo GitHub Actions, um serviço que roda verificações a cada envio de código. Sempre que alguém envia mudanças para a versão principal ou para uma branch de nova função, e sempre que um pull request é aberto, três rotinas entram em ação. A primeira roda os testes unitários, o teste do cálculo do salto com movimentos gerados por computador, a checagem de tipos do código e a montagem completa do app. A segunda abre o app em um navegador automático, simulando um computador e um celular, e percorre as telas como um usuário faria. A terceira cria um banco de dados temporário, aplica toda a estrutura do projeto e confere as regras de acesso, a trava de progressão e o isolamento entre contas. Assim, um erro que quebre uma dessas partes aparece antes de chegar à versão publicada.
+
 ## 2.3 Histórico das decisões de produto
 
 ## 2.4 Pesquisa de visão computacional
