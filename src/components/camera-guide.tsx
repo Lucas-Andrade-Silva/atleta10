@@ -10,7 +10,7 @@ import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
 import {
   HOOP_MIN_SCORE, LEVEL_MAX_PITCH, LEVEL_MAX_ROLL, NET_MIN_SCORE,
-  detectCourtLines, framingFromPose, hoopColorScore, netTextureScore, tiltFromGravity, type Check,
+  framingFromPose, hoopColorScore, netTextureScore, tiltFromGravity, type Check,
 } from "@/lib/camera-checks";
 import CoachPanel from "@/components/voice/coach-panel";
 import {useVoiceCoach} from "@/hooks/use-voice-coach";
@@ -21,7 +21,6 @@ import { TARGET_LABEL, type Exercise, type Target } from "@/lib/catalog";
 type Phase = "idle" | "loading" | "live" | "countdown" | "recording" | "done";
 type Mark = { x: number; y: number; ok: boolean; score: number };
 
-const LINE_W = 160, LINE_H = 90;
 
 export default function CameraGuide({ exercise, targets }: { exercise: Exercise; targets: Target[] }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -50,6 +49,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const [clipUrl, setClipUrl] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [count,setCount]=useState(3);
+  const [voiceDrawer,setVoiceDrawer]=useState(false);
   const coach=useVoiceCoach(exercise,checks,phase,ready,false,closeCamera);
   const coachRef=useRef(coach);coachRef.current=coach;
   function closeCamera(){discard.current=true;coachRef.current.stop();stopAll();setMarks({});setMarking(null);setChecks([]);setReady(false);setPhase("idle");}
@@ -57,7 +57,6 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   useEffect(()=>{if(phase==="countdown")coachRef.current.countdown(count);if(phase==="recording")coachRef.current.startCue();},[phase,count]);
   function panel(){return <><CoachPanel cue={coach.cue} caption={coach.caption} coachName={coach.coachName} steps={exercise.steps} onExplain={coach.explain} preferences={coach.preferences} onEnable={coach.toggle} onRepeat={coach.repeat} onPreferences={coach.update} mode={coach.mode} naturalState={coach.naturalState} onNatural={()=>void coach.natural()} onTalk={coach.talk} talking={coach.talking} canNatural={phase!=="recording"&&phase!=="countdown"} requestStart={coach.requestStart&&phase==="live"&&ready} onConfirmStart={beginCountdown}/>{coach.notice&&<p className="voice-notice" role="status">{coach.notice}</p>}</>;}
   const marksRef = useRef(marks); marksRef.current = marks;
-  const lastLines = useRef({ at: 0, floor: false });
   const lastMarkCheck = useRef(0);
 
   // ---------------------------------------------------------------- ciclo de vida
@@ -82,7 +81,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
 
   async function start() {
     if(!consent)return;
-    const gen=++generation.current;discard.current=false;gravity.current=null;lastLines.current={at:0,floor:false};lastMarkCheck.current=0;lastMediaTime.current=-1;okSince.current=0;observation.current={checks:[],ready:false,at:-Infinity};setReady(false);setChecks([]);setError(""); setPhase("loading");
+    const gen=++generation.current;discard.current=false;gravity.current=null;lastMarkCheck.current=0;lastMediaTime.current=-1;okSince.current=0;observation.current={checks:[],ready:false,at:-Infinity};setReady(false);setChecks([]);setError(""); setPhase("loading");
     try {
       // iOS pede permissão para o acelerômetro, e só a partir de um toque
       const DM = (window as unknown as { DeviceMotionEvent?: { requestPermission?: () => Promise<string> } }).DeviceMotionEvent;
@@ -182,15 +181,6 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     list.push({ id: "centro", label: "Atleta na mira", ok: f.people === 1 && f.centered, hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
     list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && f.sizeOk, hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
 
-    // 4. linhas da quadra (a cada 0,5 s)
-    if (targets.includes("linhas")) {
-      if (now - lastLines.current.at > 500) {
-        const gray = toGray(grab(LINE_W, LINE_H));
-        lastLines.current = { at: now, floor: detectCourtLines(gray, LINE_W, LINE_H).floorLine };
-      }
-      list.push({ id: "linhas", label: TARGET_LABEL.linhas, ok: lastLines.current.floor, hint: "Mostre a linha ou as marcas no chão" });
-    }
-
     // 5. aro, rede, alvo marcados com toque (reconfere a cada 1 s: se a câmera mexer, cai)
     const recheck = now - lastMarkCheck.current > 1000;
     if (recheck) lastMarkCheck.current = now;
@@ -227,6 +217,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   // ---------------------------------------------------------------- marcação por toque
   function onTap(e: React.PointerEvent<HTMLDivElement>) {
     if (!marking || !video.current) return;
+    if ((e.target as HTMLElement).closest("button, input, select, summary, .cg-voice-drawer")) return;
     const r = e.currentTarget.getBoundingClientRect();
     const tx = (e.clientX - r.left) / r.width;
     // com a câmera frontal a imagem aparece espelhada: guarda a posição em coordenadas do vídeo
@@ -274,7 +265,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
 
   // ---------------------------------------------------------------- tela
-  const okCount = checks.filter(c => c.ok).length;
+  const moldOk = ["pessoa","corpo","centro","tamanho"].every(id=>checks.find(c=>c.id===id)?.ok===true);
   const firstProblem = checks.find(c => c.ok === false);
   const markable = targets.filter(t => t !== "linhas");
   useEffect(()=>{const hide=()=>{if(document.hidden&&["loading","live","countdown","recording"].includes(phase))closeCamera()};document.addEventListener("visibilitychange",hide);return()=>document.removeEventListener("visibilitychange",hide)},[phase]);
@@ -325,6 +316,17 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         {/* grade de terços e mira no centro */}
         <div className="cg-grid" aria-hidden />
         <div className="cg-cross" aria-hidden><i /><b /></div>
+        {/* molde de posição: silhueta de onde o atleta deve ficar */}
+        <svg className={`cg-mold${moldOk ? " ok" : ""}`} viewBox="0 0 120 300" aria-hidden>
+          <g className="cg-mold-shape">
+            <circle cx="60" cy="30" r="17" />
+            <rect x="40" y="52" width="40" height="76" rx="20" />
+            <rect x="24" y="58" width="11" height="58" rx="5.5" />
+            <rect x="85" y="58" width="11" height="58" rx="5.5" />
+            <rect x="41" y="128" width="16" height="142" rx="8" />
+            <rect x="63" y="128" width="16" height="142" rx="8" />
+          </g>
+        </svg>
         {/* horizonte: gira com a inclinação real do celular */}
         {roll !== null && (
           <div className={`cg-horizon${roll <= LEVEL_MAX_ROLL ? " ok" : ""}`} aria-hidden
@@ -333,41 +335,33 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         {Object.entries(marks).map(([t, m]) => m && (
           <span key={t} className={`cg-mark${m.ok ? " ok" : ""}`} style={{ left: `${(facing === "user" ? 1 - m.x : m.x) * 100}%`, top: `${m.y * 100}%` }}>{t}</span>
         ))}
+        {/* conferências ao vivo na lateral: círculo verde = ok, cinza = pendente */}
+        <ul className="cg-live" aria-label="Conferências da câmera">
+          {checks.map(c => (
+            <li key={c.id} className={c.ok === true ? "ok" : "off"}>
+              <i aria-hidden />{c.label}
+            </li>
+          ))}
+        </ul>
+
         <div className="cg-status" role="status" aria-live="polite">
           {phase === "loading" ? "Abrindo câmera e modelo…"
             : phase === "countdown" ? "Começando em "+count : phase === "recording" ? (ready ? `● Gravando ${elapsed}s · posição OK` : `● Gravando ${elapsed}s · ${firstProblem?.hint ?? "ajuste a câmera"}`)
               : marking ? `Toque em cima do ${marking}`
                 : ready ? "✓ Tudo certo. Pode gravar." : firstProblem ? firstProblem.hint : "Conferindo…"}
         </div>
-      </div>
-
-      {phase==="countdown"?<div className="voice-countdown" role="status"><b>{count}</b><p>Prepare-se. A gravação inicia se a posição continuar adequada.</p></div>:phase==="recording"?<p className="voice-notice">Gravação em andamento. O treinador e o microfone conversacional estão desligados.</p>:panel()}
-      <details className="voice-check-details"><summary>Ver verificações da câmera ({okCount}/{checks.length})</summary>
-      <ul className="cg-checks" aria-label={`Conferência da câmera: ${okCount} de ${checks.length} itens OK`}>
-        {checks.map(c => (
-          <li key={c.id} className={c.ok === true ? "ok" : c.ok === false ? "bad" : "na"}>
-            <span aria-hidden>{c.ok === true ? "✓" : c.ok === false ? "!" : "–"}</span>{c.label}
-          </li>
-        ))}
-      </ul></details>
-
-      {markable.length > 0 && phase === "live" && (
-        <div className="cg-row">
-          {markable.map(t => (
-            <button key={t} className={`btn btn-ghost-dark${marking === t ? " active" : ""}`} onClick={() => setMarking(m => (m === t ? null : t))}>
-              {marks[t] ? `Remarcar ${t}` : `Marcar ${t}`}
-            </button>
-          ))}
+        {phase==="live"&&voiceDrawer&&<aside className="cg-voice-drawer"><button className="btn btn-ghost-dark" onClick={()=>setVoiceDrawer(false)}>Fechar painel de voz</button>{panel()}</aside>}
+        <div className="cg-controls">
+          {phase==="live"&&<><p className="voice-live-caption" aria-live="polite">{coach.caption||coach.cue?.text}</p><div className="voice-live-tools"><button className="btn btn-ghost-dark" onClick={()=>setVoiceDrawer(v=>!v)}>Treinador por voz</button>{coach.naturalState==="connected"&&<button className="btn btn-ghost-dark" onClick={coach.talk}>{coach.talking?"Silenciar microfone":"Conversar"}</button>}{coach.requestStart&&ready&&<button className="btn btn-lime" onClick={beginCountdown}>Confirmar início</button>}</div></>}
+          {markable.length>0&&phase==="live"&&<div className="cg-row">{markable.map(t=><button key={t} className={`btn btn-ghost-dark${marking===t?" active":""}`} onClick={()=>setMarking(m=>m===t?null:t)}>{marks[t]?`Remarcar ${t}`:`Marcar ${t}`}</button>)}</div>}
+          <div className="cg-row">
+            {phase==="live"&&<button className="btn btn-lime" disabled={!ready} onClick={beginCountdown}>● Gravar</button>}
+            {phase==="countdown"&&<button className="btn btn-ghost-dark" onClick={cancelCountdown}>Cancelar contagem</button>}
+            {phase==="recording"&&<button className="btn btn-lime" onClick={()=>recorder.current?.stop()}>■ Parar</button>}
+            <button className="btn btn-ghost-dark" onClick={closeCamera}>Fechar</button>
+          </div>{error&&<p className="notice error" role="alert">{error}</p>}
         </div>
-      )}
-
-      <div className="cg-row">
-        {phase === "live" && <button className="btn btn-lime" disabled={!ready} onClick={beginCountdown}>Iniciar gravação</button>}
-        {phase === "countdown" && <button className="btn btn-ghost-dark" onClick={cancelCountdown}>Cancelar contagem</button>}
-        {phase === "recording" && <button className="btn btn-lime" onClick={() => recorder.current?.stop()}>■ Parar</button>}
-        <button className="btn btn-ghost-dark" onClick={closeCamera}>Fechar câmera</button>
       </div>
-      {error&&<p className="notice error" role="alert">{error}</p>}
     </section>
   );
 }
