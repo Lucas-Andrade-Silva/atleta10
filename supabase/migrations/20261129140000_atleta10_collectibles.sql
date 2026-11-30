@@ -78,5 +78,7 @@ end $$;
 
 revoke all on function public.atleta10_buy_collectible(text) from public;
 revoke all on function public.atleta10_equip_collectible(text) from public;
+revoke execute on function public.atleta10_buy_collectible(text) from anon;
+revoke execute on function public.atleta10_equip_collectible(text) from anon;
 grant execute on function public.atleta10_buy_collectible(text) to authenticated;
 grant execute on function public.atleta10_equip_collectible(text) to authenticated;
