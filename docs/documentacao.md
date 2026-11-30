@@ -194,6 +194,14 @@ Por fim, as Figuras 5 e 6 mostram as abas de evolução e de perfil. A primeira 
 
 ## 4.3 Gamificação
 
+A gamificação é o que transforma o treino em um hábito. Como a seção de contexto mostrou, a falta de tempo e de motivação está entre os principais motivos para que as pessoas abandonem o esporte, e por isso o Atleta10 usa elementos de jogo para dar ao atleta uma razão para voltar todos os dias. Esses elementos giram em torno de uma única moeda, ganha apenas com treino. Cada exercício aprovado rende uma quantidade de moedas que cresce com o nível, começando em 30 ou 35 no primeiro e subindo 5 a cada nível seguinte, e a missão do dia multiplica essa recompensa por 1,5. Para evitar excessos, cada exercício aceita no máximo três tentativas por dia, e as moedas não podem ser compradas com dinheiro nem alteradas pelo aparelho, já que só o servidor tem permissão para mudá-las.
+
+As moedas definem a posição do atleta nas ligas, que funcionam em seis divisões, Bronze, Prata, Ouro, Platina, Diamante e Elite, alcançadas com 0, 100, 300, 600, 1.000 e 1.500 moedas. Quem decide participar entra num grupo de até 20 pessoas da mesma divisão e muda de grupo ao subir de divisão, de modo que cada um compete com quem está num nível parecido, e não com atletas muito mais avançados. Para quem prefere disputar com conhecidos, existem os grupos de amigos, criados por qualquer atleta e acessados por um código de seis caracteres. Nos dois casos, o nome, a foto e as moedas de outra pessoa só aparecem para quem está no mesmo grupo ou na mesma liga.
+
+Ao lado da competição, o app valoriza a constância. O perfil mostra a sequência de dias seguidos de treino e sete conquistas, que vão de *Primeiro treino* e *3 dias seguidos* até *Semana cheia*, *Atleta completo*, para quem treina em todas as trilhas do seu esporte, e *Trilha completa*, para quem libera o último nível de uma trilha. Cada trilha também tem o seu personagem fictício, cuja marca de referência funciona como um adversário a ser superado.
+
+Por fim, as moedas acumuladas podem ser trocadas por colecionáveis, itens digitais organizados em quatro coleções, de pins, camisas, tênis e uma coleção exclusiva de fundador, com preços entre 100 e 5.000 moedas. O atleta pode escolher um item para exibir no perfil e no cartão do duelo 1X1, e também pode abrir um pacote surpresa, que custa o preço do item mais barato que ele ainda não tem e entrega um item aleatório que ele também não tem, às vezes mais valioso. Como as moedas vêm só do treino e não existe compra com dinheiro, esse sorteio funciona como um prêmio pelo esforço, e o preço de cada item é sempre conferido pelo servidor, para que ninguém consiga pagar menos do que deve.
+
 # <a name="c5"></a>5. Solução técnica
 
 ## 5.1 Requisitos funcionais
