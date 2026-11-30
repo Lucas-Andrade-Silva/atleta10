@@ -15,12 +15,12 @@ function cue(i:number){const s=scenarios[i];return instruction(s.checks,s.phase,
 export default function CoachDemo({allowNatural}:{allowNatural:boolean}){
  const [step,setStep]=useState(0),[enabled,setEnabled]=useState(false),[remote,setRemote]=useState(false),[note,setNote]=useState(""),[state,setState]=useState("idle"),[talking,setTalking]=useState(false),[caption,setCaption]=useState(""),[voice,setVoice]=useState<"marin"|"cedar">("marin"),[engine,setEngine]=useState<VoiceEngine>("full"),[style,setStyle]=useState<VoiceStyle>("calm");
  const rtc=useRef<RealtimeCoach|null>(null),current=useRef(0);
- useEffect(()=>{const hide=()=>{if(document.hidden){rtc.current?.close();rtc.current=null;stopLocal();setEnabled(false);setState("idle")}};document.addEventListener("visibilitychange",hide);return()=>{document.removeEventListener("visibilitychange",hide);const r=rtc.current;rtc.current=null;r?.close();stopLocal()}},[]);
+ useEffect(()=>{const hide=()=>{if(document.hidden){rtc.current?.close();rtc.current=null;stopLocal();setEnabled(false);setState("idle");setTalking(false);setCaption("")}};document.addEventListener("visibilitychange",hide);return()=>{document.removeEventListener("visibilitychange",hide);const r=rtc.current;rtc.current=null;r?.close();stopLocal()}},[]);
  function say(c:VoiceCue){setNote("");if(!speakLocal(c.text,1,undefined,{allowRemote:remote,onError:code=>setNote("Não foi possível reproduzir a voz do navegador ("+code+"). "+(allowNatural?"Experimente a voz natural abaixo.":"Confira as vozes em português do aparelho."))}))setNote("Síntese de voz não suportada. A legenda continua disponível.")}
  function advance(i:number){current.current=i;setStep(i);const c=cue(i);if(rtc.current)rtc.current.cue(c,true);else if(enabled)say(c)}
  function connect(){
  if(rtc.current){const old=rtc.current;rtc.current=null;old.close();setState("idle");setTalking(false);setCaption("");return}
- stopLocal();setEnabled(false);setState("connecting");setNote("");let client:RealtimeCoach;
+ stopLocal();setEnabled(false);setState("connecting");setNote("");setCaption("");let client:RealtimeCoach;
  client=new RealtimeCoach({onCaption:s=>{if(rtc.current===client)setCaption(s)},onTalking:s=>{if(rtc.current===client)setTalking(s)},onNotice:code=>{if(rtc.current===client)setNote(voiceMessage(code)+" ["+code+"]")},onCommand:()=>false,onState:(s,code)=>{if(rtc.current!==client)return;setState(s);if(s==="connected")client.cue(cue(current.current));if(s==="failed"||s==="expired"){rtc.current=null;setTalking(false);setNote(s==="expired"?"Sessão de teste encerrada.":voiceMessage(code)+" ["+(code??"VOICE_UNAVAILABLE")+"]")}}});rtc.current=client;void client.connect("","v-salto-parado",{...DEFAULT_VOICE,voice,engine,style,enabled:true},true);
  }
  return <section className="voice-demo" aria-label="Treinador por voz">
