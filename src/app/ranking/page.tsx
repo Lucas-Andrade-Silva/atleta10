@@ -4,13 +4,15 @@ import {
   GlobeHemisphereWest, UsersThree, CoinVertical, ShareNetwork, SignOut, Plus, ArrowRight, Medal,
 } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
+import PlayerAvatar from "@/components/avatar/player-avatar";
+import type {Hair,Loadout} from "@/lib/cosmetics";
 import { AppShell, Avatar, Coins, Segmented } from "@/components/ui";
 import LeagueBadge from "@/components/league-badge";
 import { LEAGUE_TIERS } from "@/lib/catalog";
 import { friendlyError, supabase } from "@/lib/supabase";
 import type { Profile } from "@/lib/auth";
 
-type Row = { rank: number; display_name: string; avatar_path: string | null; coins: number; is_me: boolean; tier?: number };
+type Row = { rank: number; display_name: string; avatar_path: string | null; coins: number; is_me: boolean; tier?: number; avatar?: {skin:string;hair:Hair;loadout:Loadout}|null };
 type Group = { id: string; name: string; code: string; member_count: number; is_owner: boolean };
 
 function RankList({ rows }: { rows: Row[] }) {
@@ -19,7 +21,7 @@ function RankList({ rows }: { rows: Row[] }) {
       {rows.map(r => (
         <div key={r.rank} className={`rank-row ${r.is_me ? "me" : ""}`}>
           <span className="rank-pos">{r.rank}</span>
-          <Avatar name={r.display_name || "Atleta"} path={r.avatar_path} size={40} />
+          {r.avatar?<span className="rank-game-avatar"><PlayerAvatar {...r.avatar} size={42}/></span>:<Avatar name={r.display_name || "Atleta"} path={r.avatar_path} size={40} />}
           <span className="rank-name">{r.display_name || "Atleta"}{r.is_me && <span className="muted"> · você</span>}</span>
           <span className="rank-coins"><CoinVertical size={16} weight="fill" className="lilac" />{r.coins.toLocaleString("pt-BR")}</span>
         </div>
@@ -36,10 +38,10 @@ function League({ profile }: { profile: Profile }) {
 
   const load = useCallback(async (rebalance: boolean) => {
     if (!sb) { setRows([]); return; }
-    let { data, error: err } = await sb.rpc("league_ranking");
+    let { data, error: err } = await sb.rpc("league_ranking_cosmetics");
     if (!err && rebalance && data?.length) {
       await sb.rpc("join_league");
-      ({ data, error: err } = await sb.rpc("league_ranking"));
+      ({ data, error: err } = await sb.rpc("league_ranking_cosmetics"));
     }
     if (err) setError(friendlyError(err.message));
     setRows((data as Row[]) ?? []);
@@ -113,7 +115,7 @@ function Friends() {
   useEffect(() => { void loadGroups(); }, [loadGroups]);
   useEffect(() => {
     if (!sb || !active) { setRows([]); return; }
-    sb.rpc("friend_group_ranking", { p_group: active }).then(({ data }) => setRows((data as Row[]) ?? []));
+    sb.rpc("friend_group_ranking_cosmetics", { p_group: active }).then(({ data }) => setRows((data as Row[]) ?? []));
   }, [sb, active]);
 
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(""), 2200); };

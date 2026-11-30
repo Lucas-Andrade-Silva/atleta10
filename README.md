@@ -44,7 +44,7 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
-- **19 exercícios em 8 grupos** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
+- **106 exercícios em 22 grupos** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
 - **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
 - **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, foto e moedas de terceiros só saem pelas funções de ranking.
 - **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
@@ -72,7 +72,7 @@ Node 22+, npm. Na raiz:
 
 ```bash
 npm install
-npm test        # 47 testes unitários (node --test)
+npm test        # testes unitários (node --test)
 npm run typecheck
 npm run build
 npm run dev     # http://localhost:3000
@@ -97,7 +97,7 @@ pessoal/        Documentos internos: plano, divisão de tarefas e decisões
 
 ## Fluxo demonstrável
 
-O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O botão "Iniciar" dos exercícios mostra "em breve" até o sistema de vídeo existir.
+O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. Quatro exercícios de salto têm análise local experimental após gravação; ainda não concedem nota, moedas ou progressão. A rota /demo tem duelo sintético, loja e avatar sem login. Arena autenticada sincroniza salas de teste com fixtures, não disputa esportiva real.
 
 Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
 
@@ -122,3 +122,6 @@ Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas rea
 ## Dependências e atribuições
 
 Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Arena e cosméticos (branch de revisão)
+Veja [plano e estado](docs/decisions/arena-loja-avatar.md). Os SQLs incrementais ainda não foram aplicados ao Supabase remoto. A demo pública não depende de conta nem de banco e não credita moedas reais. A loja autenticada usa saldo real apenas de atividades futuras verificadas; comprar não reduz a classificação histórica.
