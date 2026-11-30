@@ -5,11 +5,14 @@ import { thumb, watchUrl, type Clip } from "@/lib/clips";
 // Player oficial do YouTube tocando só o trecho [start, end] em loop, sem som.
 // Usa a IFrame API e o domínio youtube-nocookie (sem cookies antes do play).
 
+// Partes da API do player do YouTube que o app usa.
 type YTPlayer = { playVideo(): void; pauseVideo(): void; seekTo(s: number, a: boolean): void; mute(): void; destroy(): void; getPlayerState(): number; getCurrentTime(): number };
 type YTNamespace = { Player: new (el: HTMLElement, opts: object) => YTPlayer; PlayerState: { ENDED: number; PLAYING: number } };
 declare global { interface Window { YT?: YTNamespace; onYouTubeIframeAPIReady?: () => void } }
 
 let apiPromise: Promise<YTNamespace> | null = null;
+// Carrega o script oficial do player do YouTube uma única vez, mesmo com vários vídeos na tela,
+// e avisa quando ele está pronto.
 function loadApi(): Promise<YTNamespace> {
   if (window.YT?.Player) return Promise.resolve(window.YT);
   apiPromise ??= new Promise(resolve => {
@@ -22,6 +25,7 @@ function loadApi(): Promise<YTNamespace> {
   return apiPromise;
 }
 
+// Comandos que a tela pode dar ao player: tocar e pausar.
 export type ClipHandle = { play(): void; pause(): void };
 
 export const YouTubeClip = forwardRef<ClipHandle, { clip: Clip; label: string; autoPlay?: boolean; onPlaying?: (p: boolean) => void }>(
@@ -77,6 +81,7 @@ export const YouTubeClip = forwardRef<ClipHandle, { clip: Clip; label: string; a
   },
 );
 
+// Crédito do vídeo, com o nome do canal e o link para o vídeo original no YouTube.
 export function ClipCredit({ clip }: { clip: Clip }) {
   return (
     <a className="credit credit-dark" href={watchUrl(clip)} target="_blank" rel="noopener noreferrer">
