@@ -251,7 +251,7 @@ Enquanto os requisitos funcionais dizem o que o sistema faz, as regras de negóc
 | RN07 | A divisão do atleta é definida pelas moedas acumuladas, sendo Bronze a partir de 0, Prata a partir de 100, Ouro a partir de 300, Platina a partir de 600, Diamante a partir de 1.000 e Elite a partir de 1.500. | Banco de dados |
 | RN08 | Cada liga reúne no máximo 20 atletas da mesma divisão. Quando o atleta muda de divisão, ele é colocado numa liga da nova divisão ao voltar para o ranking. | Banco de dados |
 | RN09 | Cada atleta pode criar até 10 grupos de amigos, e cada grupo aceita até 50 pessoas. O código de entrada tem seis caracteres e não usa letras e números fáceis de confundir, como O e 0. | Banco de dados |
-| RN10 | O nome, a foto e as moedas de outro atleta só podem ser vistos por quem está na mesma liga ou no mesmo grupo de amigos. | Banco de dados |
+| RN10 | O nome, as moedas e o endereço da foto de outro atleta só são entregues a quem está na mesma liga ou no mesmo grupo de amigos. A foto em si fica num espaço de leitura aberta, como explicado na seção 5.6. | Banco de dados |
 | RN11 | O preço de um colecionável é sempre lido do catálogo no servidor, e a compra só acontece se o atleta tiver saldo e ainda não tiver o item, tudo numa única operação, para que o mesmo valor não seja descontado duas vezes. | Banco de dados |
 | RN12 | Só é possível equipar um colecionável que o atleta já possui. | Banco de dados |
 | RN13 | O pacote surpresa custa o preço do item mais barato que o atleta ainda não tem e sempre entrega um item que ele também não tem. | Banco de dados |
