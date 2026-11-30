@@ -265,6 +265,28 @@ As regras RN02, RN04 e RN05 ainda são aplicadas só pelo app, porque dependem d
 
 ## 5.3 Requisitos não funcionais
 
+Os requisitos não funcionais tratam da qualidade com que o sistema entrega as suas funções, como a velocidade, a segurança, a privacidade e a facilidade de uso. No caso do Atleta10, eles nascem principalmente do perfil do público descrito na justificativa, formado por pessoas que usam a internet sobretudo pelo celular, muitas vezes com aparelhos simples e pacotes de dados limitados. O Quadro 3 apresenta esses requisitos, como cada um é atendido hoje e, quando for o caso, o que ainda falta comprovar.
+
+<p align="center">Quadro 3 - Requisitos não funcionais do Atleta10</p>
+
+| Código | Categoria | Requisito | Como é atendido |
+|---|---|---|---|
+| RNF01 | Compatibilidade | O app deve funcionar no navegador de celulares Android e iPhone, sem depender de loja de aplicativos, e poder ser instalado na tela inicial. | O app é um site com manifesto de instalação, que abre em tela cheia quando instalado. Ainda não foi testado em um Android de entrada real. |
+| RNF02 | Desempenho | A identificação dos pontos do corpo deve rodar no próprio celular, em tempo real, durante o posicionamento da câmera. | É usada a versão mais leve do MediaPipe, e cada gravação guarda no máximo 64 MB de quadros na memória. A velocidade em aparelhos simples ainda precisa ser medida. |
+| RNF03 | Consumo de dados | O app deve gastar pouco do pacote de dados do atleta. | O vídeo não é enviado ao servidor, e só os resultados viajam pela internet. O modelo de visão computacional é baixado na primeira vez em que a câmera é usada. |
+| RNF04 | Privacidade | Nenhum vídeo ou imagem da câmera deve sair do aparelho. | A gravação fica só na memória do celular e é apagada quando o atleta grava de novo ou fecha o app. |
+| RNF05 | Privacidade | Os dados pessoais devem ficar guardados no Brasil. | O banco de dados está hospedado na região de São Paulo do Supabase. |
+| RNF06 | Segurança | Cada atleta só pode ler e alterar os próprios dados. | O banco usa regras de acesso por linha em todas as tabelas, e as ações que mexem em dados de outras pessoas, como entrar numa liga, só acontecem por funções do servidor. |
+| RNF07 | Segurança | O servidor deve recusar pedidos estranhos ou excessivos. | A rota de demonstração só aceita pedidos vindos do próprio site, com no máximo 2 KB, e limita o número de tentativas por minuto e por sessão. |
+| RNF08 | Usabilidade | As telas devem ser fáceis de ler e de tocar em celulares pequenos. | O layout tem largura máxima pensada para celular, os textos seguem a escala de tamanhos da Apple e os botões de ícone têm área de toque de 44 pixels. |
+| RNF09 | Acessibilidade | O app deve poder ser usado com leitores de tela e com teclado. | Botões e ícones têm descrições para leitores de tela, e o foco do teclado aparece com um contorno lilás bem visível. Ainda não houve teste com usuários de leitores de tela. |
+| RNF10 | Confiabilidade da medida | Uma medida só deve ser mostrada quando a gravação tiver qualidade suficiente. | O guia de câmera só libera a gravação com o celular nivelado, com até 3 graus de inclinação lateral, e com o atleta inteiro no quadro, e o motor rejeita tentativas com quadros irregulares ou pés fora da imagem. |
+| RNF11 | Manutenção | O código deve ser fácil de verificar e de manter pela equipe. | O projeto usa TypeScript, testes automáticos de várias camadas e verificação automática a cada envio de código, descritos na seção 6. |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Alguns desses requisitos só serão totalmente comprovados com testes em aparelhos reais. É o caso da compatibilidade com celulares simples, da velocidade do modelo de visão computacional e da acessibilidade com leitores de tela, que foram pensadas desde o início, mas ainda não foram medidas fora do ambiente de desenvolvimento. Esses testes estão entre as primeiras tarefas previstas na seção de próximos passos.
+
 ## 5.4 Arquitetura
 
 ## 5.5 Motor de medição
