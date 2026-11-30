@@ -394,6 +394,61 @@ Todas essas trocas seguem contratos de dados escritos em TypeScript, que definem
 
 ## 5.8 Estrutura de pastas
 
+O repositório foi organizado para que cada tipo de conteúdo tenha o seu lugar, separando o código do app, o banco de dados, os testes, a documentação e os materiais internos da equipe. A árvore a seguir mostra essa organização, e o Quadro 6, logo depois, explica o que cada pasta reúne.
+
+```
+atleta10/
+├── .github/workflows/   verificações automáticas
+├── benchmarks/          teste do salto com movimentos gerados por computador
+├── docs/                documentação técnica e esta documentação geral
+│   ├── decisions/
+│   ├── images/
+│   ├── protocols/
+│   ├── research/
+│   └── validation/
+├── pessoal/             documentos internos e código de pesquisa (legacy/)
+├── public/              marca, ícones e fotos das trilhas
+├── scripts/             programas auxiliares
+├── src/
+│   ├── app/             telas e rota de demonstração
+│   ├── components/      partes reutilizáveis das telas
+│   ├── contracts/       contratos de dados
+│   ├── engine/          motor de medição
+│   │   ├── pose/
+│   │   ├── protocols/
+│   │   └── replay/
+│   └── lib/             catálogo, login, Supabase e funções de apoio
+├── supabase/            estrutura do banco e migrações
+│   └── migrations/
+└── tests/
+    ├── database/
+    ├── e2e/
+    ├── integration/
+    └── unit/
+```
+
+<p align="center">Quadro 6 - Pastas principais do repositório</p>
+
+| Pasta | O que contém |
+|---|---|
+| src/app | As telas do app, uma pasta para cada endereço, como a tela inicial, o cadastro, as trilhas, os exercícios, a gravação, o ranking, a evolução e o perfil, além da rota de demonstração e de duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo. |
+| src/components | As partes reutilizáveis das telas, como o guia de câmera, os vídeos de demonstração, os personagens ilustrados, o duelo 1X1 e a aba de colecionáveis. |
+| src/engine | O motor de medição, dividido entre a adaptação dos pontos do MediaPipe, o protocolo do salto e a geração e comparação de saltos de demonstração. |
+| src/contracts | Os contratos de dados que definem o formato de cada quadro, medida e tentativa. |
+| src/lib | As funções de apoio, como o catálogo de exercícios, as regras de liberação de níveis, a conexão com o Supabase, o login, as respostas iniciais e os colecionáveis. |
+| public | Os arquivos públicos, como o ícone, a marca e as fotos de capa das trilhas. |
+| supabase | A estrutura do banco de dados, com as migrações e os arquivos da demonstração. |
+| tests | Os testes automáticos, separados em testes de unidade, de integração, de navegador e de banco de dados. |
+| benchmarks | O teste do cálculo do salto com movimentos gerados por computador. |
+| scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo. |
+| docs | A documentação técnica, com o protocolo do salto, as pesquisas de visão computacional, os registros de decisão, as imagens e esta documentação geral. |
+| pessoal | Os documentos internos da equipe, como o plano mestre, o projeto completo, o guia de design, os registros diários e a pasta *legacy*, com o código de pesquisa sobre a bola, que não é usado pelo app. |
+| .github/workflows | As três rotinas de verificação automática descritas na seção 2.2. |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Na raiz do repositório ficam ainda os arquivos de configuração do projeto, como a lista de dependências e as configurações do Next.js e do TypeScript, um modelo das variáveis de ambiente necessárias para ligar o app ao Supabase, o README com a apresentação do projeto e o inventário das bibliotecas de terceiros usadas, com as suas licenças. Essa separação permite que quem chega ao projeto encontre rapidamente o que procura e saiba quais pastas fazem parte do produto e quais guardam apenas o histórico de pesquisa.
+
 ## 5.9 Privacidade e LGPD
 
 ## 5.10 Como rodar o projeto
