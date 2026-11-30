@@ -54,6 +54,14 @@ Por fim, a quinta meta é preparar o caminho para a parte profissional do produt
 
 ## 1.3 Proposta da solução
 
+A proposta é um aplicativo que funciona no navegador do celular e pode ser instalado na tela inicial, sem passar por uma loja de aplicativos. Ao entrar, a pessoa cria uma conta, informa em um breve cadastro inicial qual esporte joga, o que quer melhorar e quanto espaço tem para treinar, e a partir dessas respostas o app sugere por onde começar. O treino é organizado em 22 trilhas, onze de vôlei e onze de basquete, que somam 106 exercícios. Cada trilha reúne uma habilidade, como impulsão, toque, saque, drible ou arremesso, e cada exercício traz um vídeo de referência, os passos para executá-lo e o que será medido.
+
+Os exercícios seguem uma ordem de níveis. O primeiro de cada trilha está sempre liberado, e os seguintes só abrem quando o atleta alcança a nota mínima no nível anterior, regra que o próprio banco de dados confere para que ninguém pule etapas. Cada tentativa aprovada rende moedas, que movimentam o lado de jogo do app. Com elas, o atleta sobe nas ligas de ranking, que reúnem até vinte pessoas de nível parecido, compete em grupos privados com os amigos e monta coleções de itens que aparecem no seu perfil, e há ainda o duelo 1X1, cuja tela já existe, mas cuja busca por adversários continua em construção. Ao lado disso, a tela de evolução mostra o histórico de cada atleta e os dias em que ele treinou.
+
+Por trás dessa experiência está o motor de medição, que usa a câmera do celular e um modelo de visão computacional para localizar os pontos do corpo, como ombros, quadril, joelhos e tornozelos, em cada quadro do vídeo. Antes da gravação, um guia confere ao vivo se o celular está nivelado e se o atleta aparece inteiro e centralizado. O vídeo é processado no próprio aparelho e não é enviado para nenhum servidor. A primeira medida implementada é a altura do salto, calculada pelo tempo em que o atleta fica no ar, porque o salto é o gesto que vôlei e basquete têm em comum. Para que ninguém altere o próprio resultado, o servidor recalcula a medida a partir dos pontos do corpo e não aceita uma nota pronta enviada pelo aparelho.
+
+Essa medição, no entanto, ainda está em fase de testes. O método foi conferido com movimentos gerados por computador, mas ainda não com atletas reais. Por isso, as marcas tiradas da câmera aparecem como experimentais e não contam para o ranking, e a gravação feita nas trilhas ainda não se transforma em nota. As regras para registrar tentativas, moedas e progresso já estão prontas no banco de dados e esperam essa ligação para funcionar de ponta a ponta. Quando essa validação estiver concluída, a proposta se completa com o plano profissional, em que o atleta que quiser seguir carreira poderá mostrar os seus números verificados a clubes, universidades e agências, sempre com a própria autorização.
+
 ## 1.4 Justificativa
 
 # <a name="c2"></a>2. Metodologia
