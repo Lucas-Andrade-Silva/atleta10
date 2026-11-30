@@ -532,6 +532,28 @@ Na última versão incluída na branch principal até 30 de novembro de 2026, as
 
 ## 6.3 Benchmark sintético
 
+Antes de testar o motor com pessoas, a equipe precisava saber se o próprio cálculo estava certo, e para isso criou um benchmark sintético, isto é, um teste com saltos gerados por computador cuja altura verdadeira é conhecida de antemão. O programa monta 36 saltos, combinando seis tempos de voo, de 300 a 600 milésimos de segundo, o que corresponde a alturas entre cerca de 11 e 44 centímetros, com três taxas de quadros, de 30, 60 e 120 quadros por segundo, e com pequenas variações no horário de cada quadro, que imitam a imprecisão de uma câmera real. Cada salto passa pelo motor, e a altura calculada é comparada com a altura verdadeira. A Tabela 1 mostra o resultado, reproduzido pela equipe em 30 de novembro de 2026.
+
+<p align="center">Tabela 1 - Resultado do benchmark sintético por taxa de quadros</p>
+
+| Quadros por segundo | Saltos | Aceitos | Erro médio | Erro mediano | Desvio médio |
+|---|---|---|---|---|---|
+| 30 | 12 | 12 | 0,71 cm | 0,05 cm | +0,65 cm |
+| 60 | 12 | 12 | 0,04 cm | 0,04 cm | 0,00 cm |
+| 120 | 12 | 12 | 0,03 cm | 0,03 cm | -0,01 cm |
+
+<p align="center">Fonte: os autores (2026).</p>
+
+Os números mostram que o cálculo funciona como esperado e confirmam, em pequena escala, o que a pesquisa da seção 2.4 já indicava. A 60 e a 120 quadros por segundo, o erro fica abaixo de meio milímetro. A 30 quadros por segundo, a maior parte dos saltos continua precisa, como mostra o erro mediano de meio milímetro, mas alguns deles se afastam mais, porque o instante exato em que o pé sai do chão pode cair entre dois quadros, e isso faz o erro médio subir para 0,71 cm, sempre para cima. Como muitos celulares simples gravam justamente a 30 quadros por segundo, esse é o primeiro ponto a acompanhar nos testes com pessoas.
+
+O benchmark também confere se o motor sabe dizer não. Para isso, ele gera dez casos com defeito, que são os pés cortados da imagem, duas pessoas no quadro, um vídeo sem ninguém, um vídeo sem salto, um salto duplo, quadros com horário repetido, uma falha longa entre quadros, pontos do corpo estimados em vez de vistos, pontos com pouca confiança e a câmera se movendo. Nove deles foram rejeitados, e o caso da câmera em movimento foi marcado como experimental, de modo que nenhum dos dez recebeu uma medida aceita.
+
+É importante deixar claro o limite desse teste. Os saltos foram gerados pelo mesmo modelo de física que o motor usa para calcular a altura, o que significa que o benchmark prova que o cálculo está correto, mas não que a medida feita a partir de um vídeo de verdade será precisa. Ele não envolve o MediaPipe, uma câmera real, um celular simples nem um atleta, e por isso não substitui os testes com pessoas descritos na próxima seção. O benchmark roda a cada envio de código e pode ser reproduzido com o comando abaixo.
+
+```bash
+node benchmarks/synthetic-jump.mjs
+```
+
 ## 6.4 Validação pendente
 
 # <a name="c7"></a>7. Resultados
