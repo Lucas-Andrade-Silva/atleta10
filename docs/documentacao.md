@@ -100,6 +100,14 @@ A última decisão importante mostra como a equipe filtrou as ideias. Uma propos
 
 ## 2.4 Pesquisa de visão computacional
 
+Antes de escolher as ferramentas de medição, a equipe estudou os modelos de visão computacional disponíveis e testou os mais promissores com vídeos públicos de vôlei e de basquete. Esses vídeos vieram de bases criadas para pesquisa, cujas licenças não permitem uso comercial, e por isso serviram apenas para os testes internos e nunca aparecem no app. Os detalhes, com tabelas e scripts, estão na pasta *docs/research* do repositório.
+
+Para localizar o corpo do atleta, a escolha foi o MediaPipe Pose Landmarker, do Google, que identifica 33 pontos do corpo em imagens e vídeos e funciona direto no navegador ([GOOGLE, [s. d.]](#ref-google-mediapipe)). Entre os modelos leves o bastante para rodar em um celular, ele foi o único que também marca o calcanhar e a ponta do pé, pontos essenciais para saber o momento exato em que o atleta sai do chão e volta a tocá-lo. Nos testes da equipe com vídeos de jogos de basquete, o MediaPipe foi preciso sempre que encontrou o jogador, mas deixou de encontrá-lo em cerca de 29% das imagens, quase sempre quando a pessoa aparecia pequena, de costas ou atrás de outra. No app, em que um único atleta aparece grande e de frente para a câmera, esse problema deve ser menor, embora isso ainda não tenha sido medido. Um modelo mais pesado, o RTMPose, encontrou os pés com mais frequência, mas exige um servidor para rodar, e por isso ficou como opção para uma conferência mais precisa no futuro.
+
+Para medir o salto, a pesquisa apoiou o uso do tempo de voo, que é o tempo entre a saída do chão e o retorno a ele. Esse método dispensa saber quantos centímetros cada pixel da imagem representa e já foi validado por estudos anteriores. Um deles comparou um aplicativo de celular que usa o tempo de voo com uma plataforma de força, aparelho de laboratório que mede o salto com alta precisão, e encontrou concordância quase perfeita entre os dois ([BALSALOBRE-FERNÁNDEZ; GLAISTER; LOCKEY, 2015](#ref-balsalobre-2015)). Outro estudo mostrou, porém, que essa precisão depende da quantidade de quadros por segundo do vídeo, já que o erro é grande a 120 quadros por segundo e só se torna desprezível a partir de 240 ([PUEO et al., 2022](#ref-pueo-2022)). Como muitos celulares simples gravam a apenas 30 quadros por segundo, esse é o maior risco técnico do projeto, e é por isso que o motor também acompanha a subida do quadril como forma de conferência e marca as medidas como experimentais até que sejam testadas com atletas reais.
+
+Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior, mostrou que o problema tem soluções boas no vôlei, mas ainda pede dados próprios no basquete. Esse conhecimento ficou registrado para as próximas versões, quando o app passar a medir fundamentos como o saque, o passe e o arremesso, que dependem de saber onde a bola está.
+
 # <a name="c3"></a>3. Negócio
 
 ## 3.1 Modelo de negócios
@@ -180,9 +188,13 @@ A última decisão importante mostra como a equipe filtrou as ideias. Uma propos
 
 # <a name="c9"></a>9. Referências
 
+<a name="ref-balsalobre-2015"></a>BALSALOBRE-FERNÁNDEZ, Carlos; GLAISTER, Mark; LOCKEY, Richard Anthony. The validity and reliability of an iPhone app for measuring vertical jump performance. *Journal of Sports Sciences*, [S. l.], v. 33, n. 15, p. 1574-1579, 2015. Disponível em: https://research.stmarys.ac.uk/id/eprint/1715/1/iPhone%20paper.pdf. Acesso em: 30 nov. 2026.
+
 <a name="ref-cetic-2025"></a>CETIC.BR. *Pesquisa TIC Domicílios 2024: resumo executivo*. São Paulo: Comitê Gestor da Internet no Brasil, 2025. Disponível em: https://cetic.br/media/docs/publicacoes/2/20250512115624/tic_domicilios_2024_resumo_executivo.pdf. Acesso em: 30 nov. 2026.
 
 <a name="ref-lance-2019"></a>EQUIPES universitárias dos EUA usarão tecnologia brasileira. *Lance!*, Rio de Janeiro, 27 fev. 2019. Disponível em: https://www.lance.com.br/volei/equipes-universitarias-dos-eua-usarao-tecnologia-brasileira.html. Acesso em: 30 nov. 2026.
+
+<a name="ref-google-mediapipe"></a>GOOGLE. *Pose landmark detection guide*. Google AI Edge, [s. d.]. Disponível em: https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker. Acesso em: 30 nov. 2026.
 
 <a name="ref-homecourt-appstore-2022"></a>HOMECOURT. *HomeCourt: Basketball Training*. App Store Brasil. [S. l.]: NEX Team, 2022. Disponível em: https://apps.apple.com/BR/app/id1258520424. Acesso em: 30 nov. 2026.
 
@@ -191,6 +203,8 @@ A última decisão importante mostra como a equipe filtrou as ideias. Uma propos
 <a name="ref-ibge-2017"></a>IBGE. *Práticas de esporte e atividade física: 2015*. Rio de Janeiro: IBGE, 2017. (Pesquisa Nacional por Amostra de Domicílios). Disponível em: https://biblioteca.ibge.gov.br/visualizacao/livros/liv100364.pdf. Acesso em: 30 nov. 2026.
 
 <a name="ref-istoe-2019"></a>JOVENS atletas do Brasil aproveitam habilidades para conseguir bolsa e morar fora. *IstoÉ*, São Paulo, 31 mar. 2019. Disponível em: https://istoe.com.br/jovens-atletas-do-brasil-aproveitam-habilidades-para-conseguir-bolsa-e-morar-fora/. Acesso em: 30 nov. 2026.
+
+<a name="ref-pueo-2022"></a>PUEO, Basilio; HOPKINS, Will G.; PENICHET-TOMAS, Alfonso; JIMENEZ-OLMEDO, Jose M. Accuracy of flight time and countermovement-jump height estimated from videos at different frame rates with MyJump. *Biology of Sport*, [S. l.], 2022. Disponível em: https://pmc.ncbi.nlm.nih.gov/articles/PMC10108745/. Acesso em: 30 nov. 2026.
 
 # <a name="c10"></a>10. Anexos
 
