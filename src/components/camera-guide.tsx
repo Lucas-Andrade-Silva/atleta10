@@ -221,7 +221,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   function record() {
     if(!stream.current||!consent||phase!=="live"||!fresh.current.ready||performance.now()-fresh.current.at>1200||recorder.current?.state==="recording")return;
     discarded.current=false;coach.stop();chunks.current = [];
-    const type = ["video/webm;codecs=vp9", "video/webm", "video/mp4"].find(t => MediaRecorder.isTypeSupported?.(t)) ?? "";
+    const type = ["video/webm;codecs=vp8", "video/mp4", "video/webm"].find(t => MediaRecorder.isTypeSupported?.(t)) ?? "";
     let rec:MediaRecorder;try{rec=new MediaRecorder(stream.current, type ? { mimeType: type } : undefined)}catch{setError("Gravação indisponível neste navegador.");return;}
     rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
     rec.onstop = () => {
@@ -233,6 +233,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     };
     recorder.current = rec;
     try{rec.start(1000)}catch{setError("Não foi possível iniciar a gravação.");return;}
+    // Avoid CPU contention and dropped capture frames: stop live inference while recording.
+    cancelAnimationFrame(raf.current);
     setPhase("recording");
     const t0 = Date.now();
     const limit = Math.max(20, exercise.minutes * 60) * 1000;

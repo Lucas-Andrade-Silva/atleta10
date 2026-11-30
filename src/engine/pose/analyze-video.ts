@@ -6,13 +6,13 @@ export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSi
  if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback)throw Error("VIDEO_CALLBACK_UNAVAILABLE");
  if(signal.aborted)throw Error("CANCELLED");
  onProgress("Carregando modelo de postura…");
- const model=await createPoseModel();let detector:ObjectDetector|null=null;
+ let poseQuality="full";const model=await createPoseModel("full").catch(()=>{poseQuality="lite";return createPoseModel("lite")});let detector:ObjectDetector|null=null;
  const frames:PoseFrame[]=[],balls:BallSample[]=[],canvas=document.createElement("canvas");let incomplete=false,ballUnavailable=false,lastBall=-Infinity;
  try{
  if(signal.aborted)throw Error("CANCELLED");
  if(needsBall){onProgress("Carregando detector de bola…");try{const {FilesetResolver,ObjectDetector}=await import("@mediapipe/tasks-vision");const resolver=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm");detector=await ObjectDetector.createFromOptions(resolver,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"CPU"},runningMode:"VIDEO",categoryAllowlist:["sports ball"],scoreThreshold:.35,maxResults:3})}catch{ballUnavailable=true}}
  if(signal.aborted)throw Error("CANCELLED");
- video.pause();video.playbackRate=.5;if(video.currentTime>0){video.currentTime=0}
+ video.pause();video.playbackRate=.25;if(video.currentTime>0){video.currentTime=0}
  const maxFrames=18000;const batch:{timestampMs:number;pixels:ImageData}[]=[];
  const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("CANVAS_UNAVAILABLE");
  async function infer(){
@@ -28,10 +28,10 @@ export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSi
  const abort=()=>{if(!processing)finish(Error("CANCELLED"))};const error=()=>finish(Error("VIDEO_DECODE_FAILED"));
  async function flush(){if(processing||done)return;processing=true;video.pause();video.cancelVideoFrameCallback(handle);clearTimeout(timer);try{await infer();if(signal.aborted)throw Error("CANCELLED");if(ended||video.ended||incomplete){finish();return}processing=false;reset();handle=video.requestVideoFrameCallback(next);await video.play()}catch(e){finish(e instanceof Error?e:Error("INFERENCE_FAILED"))}}
  const end=()=>{ended=true;void flush()};
- const next:VideoFrameRequestCallback=(_now,meta)=>{if(done||processing)return;try{const t=meta.mediaTime*1000;if(t>last&&video.videoWidth&&video.videoHeight){last=t;const scale=Math.min(1,(needsBall?640:480)/Math.max(video.videoWidth,video.videoHeight));const w=Math.max(1,Math.round(video.videoWidth*scale)),h=Math.max(1,Math.round(video.videoHeight*scale));canvas.width=w;canvas.height=h;ctx!.drawImage(video,0,0,w,h);batch.push({timestampMs:t,pixels:ctx!.getImageData(0,0,w,h)});if(frames.length+batch.length>=maxFrames){incomplete=true;void flush();return}if(batch.length>=48){void flush();return}}reset();handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("VIDEO_FRAME_FAILED"))}};
+ const next:VideoFrameRequestCallback=(_now,meta)=>{if(done||processing)return;try{const t=meta.mediaTime*1000;if(t>last&&video.videoWidth&&video.videoHeight){last=t;const scale=Math.min(1,(needsBall?960:720)/Math.max(video.videoWidth,video.videoHeight));const w=Math.max(1,Math.round(video.videoWidth*scale)),h=Math.max(1,Math.round(video.videoHeight*scale));canvas.width=w;canvas.height=h;ctx!.drawImage(video,0,0,w,h);batch.push({timestampMs:t,pixels:ctx!.getImageData(0,0,w,h)});if(frames.length+batch.length>=maxFrames){incomplete=true;void flush();return}if(batch.length>=24){void flush();return}}reset();handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("VIDEO_FRAME_FAILED"))}};
  video.addEventListener("ended",end);video.addEventListener("error",error);signal.addEventListener("abort",abort,{once:true});reset();handle=video.requestVideoFrameCallback(next);video.play().catch(()=>finish(Error("PLAYBACK_FAILED")));
  });
  if(!frames.length)throw Error("NO_DECODED_FRAMES");
- return {frames,balls,incomplete,ballUnavailable};
+ return {frames,balls,incomplete,ballUnavailable,poseQuality,videoWidth:video.videoWidth,videoHeight:video.videoHeight};
  }finally{model.close();detector?.close();canvas.width=1;canvas.height=1;video.pause()}
 }
