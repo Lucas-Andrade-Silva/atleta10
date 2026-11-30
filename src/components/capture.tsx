@@ -1,3 +1,7 @@
+// Captura experimental e privada do salto pela câmera real, da primeira versão do app.
+// Nenhuma tela da versão atual usa este componente. Ele pede o consentimento de um adulto, mostra
+// o esqueleto ao vivo, conta 3 segundos, grava 5 segundos de quadros na memória, analisa tudo no
+// aparelho e mostra a medida como experimental, sem enviar nada e sem entrar no ranking.
 "use client";
 import {useEffect,useRef,useState} from "react";
 import Link from "next/link";
@@ -6,14 +10,18 @@ import {evaluateJump} from "@/engine/protocols/jump.mjs";
 import type {Measurement,Sport} from "@/contracts/attempt";
 import {createPoseModel} from "@/engine/pose/mediapipe-adapter";
 import {captureBuffered,inferBuffered,type PixelFrame} from "@/engine/pose/frame-buffer";
+// Pares de pontos do MediaPipe que são ligados por uma linha para desenhar o esqueleto na tela.
 const edges=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[27,29],[29,31],[24,26],[26,28],[28,30],[30,32]];
 export default function Capture({sport}:{sport:Sport}){
  const video=useRef<HTMLVideoElement>(null),canvas=useRef<HTMLCanvasElement>(null);
  const stream=useRef<MediaStream|null>(null),model=useRef<PoseLandmarker|null>(null),raf=useRef(0),generation=useRef(0),frames=useRef<PixelFrame[]>([]),processing=useRef<AbortController|null>(null),recording=useRef(false),started=useRef(0),countdownEnd=useRef(0);
  const [measurement,setMeasurement]=useState<Measurement|null>(null);
  const [consent,setConsent]=useState(false),[phase,setPhase]=useState<"idle"|"loading"|"ready"|"countdown"|"recording"|"processing"|"done">("idle"),[message,setMessage]=useState(""),[count,setCount]=useState(3),[seen,setSeen]=useState(0),[frameCount,setFrameCount]=useState(0);
+ // Desliga tudo: cancela a análise, para o desenho, a câmera e o modelo. generation aumenta a
+ // cada parada para que tarefas antigas, ainda em andamento, percebam que foram canceladas.
  function stop(){processing.current?.abort();generation.current++;cancelAnimationFrame(raf.current);recording.current=false;countdownEnd.current=0;stream.current?.getTracks().forEach(t=>t.stop());stream.current=null;model.current?.close();model.current=null;if(video.current)video.current.srcObject=null;}
  useEffect(()=>()=>{stop();frames.current=[]},[]);
+ // Liga a câmera frontal a até 30 quadros por segundo, carrega o modelo e começa o desenho ao vivo.
  async function start(){
   stop();const g=generation.current;frames.current=[];setMessage("");setMeasurement(null);setPhase("loading");
   let acquired:MediaStream|null=null;let pose:PoseLandmarker|null=null;
@@ -27,12 +35,15 @@ export default function Capture({sport}:{sport:Sport}){
     pose=await createPoseModel();
     if(g!==generation.current){pose.close();return}
     model.current=pose;setPhase("ready");let last=-1;
+    // Repete a cada quadro da tela: controla a contagem regressiva e desenha o esqueleto ao vivo.
     const loop=()=>{
       if(g!==generation.current)return;
       const v=video.current,c=canvas.current,p=model.current;
       const now=performance.now();
       if(countdownEnd.current){
         const n=Math.ceil((countdownEnd.current-now)/1000);
+        // Quando a contagem termina, fecha o modelo ao vivo, grava os quadros, desliga a câmera e só
+        // então analisa a gravação e calcula o salto como captura real, que nunca é aceita no ranking.
         if(n>0)setCount(n);else{
           countdownEnd.current=0;recording.current=true;setPhase("recording");
           model.current?.close();model.current=null;
@@ -47,6 +58,8 @@ export default function Capture({sport}:{sport:Sport}){
           return;
         }
       }
+      // Antes da contagem, detecta a pose no quadro atual para mostrar quantas pessoas aparecem e
+      // desenhar o esqueleto quando há exatamente uma.
       if(v&&c&&p&&v.readyState>=2&&v.currentTime!==last){
         last=v.currentTime;
         try{
