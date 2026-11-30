@@ -17,3 +17,6 @@ https://elevenlabs.io/docs/eleven-agents/customization/events/client-events
 Direct documented WebSocket API rather than SDK to avoid dependency changes and preserve lockfile. No agent created from this chat, no paid call and no ElevenLabs credentials available. Real voice quality and actual API contract require local account test. Do not expose dev server. No authenticated camera integration until demo sound validated.
 
 Browser QA dedicated: mocked session endpoint and WebSocket, real Chrome AudioContext/AudioWorklet with fake microphone, PCM playback scheduling, ping/pong, context, interruption and cleanup. No actual ElevenLabs connection, no credentials or credit usage. Unit tests verify configuration and PCM decoding.
+
+## HTTP 400 durante criação
+Retirado `tts.speed`: controle de velocidade não é suportado pelo Eleven v4 Turbo (https://elevenlabs.io/docs/eleven-agents/customization/voice/speed-control). Mantidos V4 Turbo, Expressive, agente privado e formatos PCM. O script apresenta status e mensagem/campos de validação retornados pelo provedor, omitindo valores de entrada, URLs e credenciais conhecidas. Se ainda falhar, verifique a mensagem específica; não há confirmação de que speed seja a única causa sem resposta real da API. Não repita criação se um agente já tiver sido criado: use o ID existente.

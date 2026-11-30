@@ -4,7 +4,7 @@ Este laboratório usa exclusivamente situações simuladas de câmera e exercíc
 export function agentIdValid(id){return typeof id==="string"&&/^[A-Za-z0-9_-]{8,128}$/.test(id)}
 export function agentConfiguration(voiceId){
  if(!agentIdValid(voiceId))throw Error("INVALID_VOICE_ID");
- return {name:"Atleta10 Rafa — Expressive Lab",conversation_config:{agent:{language:"pt",first_message:"Oi! Eu sou o Rafa, treinador virtual do Atleta10. Bora preparar o salto? Pode falar comigo à vontade.",disable_first_message_interruptions:false,prompt:{prompt:ELEVEN_PROMPT}},tts:{model_id:ELEVEN_MODEL,expressive_mode:true,voice_id:voiceId,agent_output_audio_format:"pcm_44100",speed:1},asr:{user_input_audio_format:"pcm_16000"},turn:{turn_eagerness:"normal"},conversation:{max_duration_seconds:180,client_events:["audio","interruption","agent_response","agent_response_correction","user_transcript"]}},platform_settings:{auth:{enable_auth:true}}};
+ return {name:"Atleta10 Rafa — Expressive Lab",conversation_config:{agent:{language:"pt",first_message:"Oi! Eu sou o Rafa, treinador virtual do Atleta10. Bora preparar o salto? Pode falar comigo à vontade.",disable_first_message_interruptions:false,prompt:{prompt:ELEVEN_PROMPT}},tts:{model_id:ELEVEN_MODEL,expressive_mode:true,voice_id:voiceId,agent_output_audio_format:"pcm_44100"},asr:{user_input_audio_format:"pcm_16000"},turn:{turn_eagerness:"normal"},conversation:{max_duration_seconds:180,client_events:["audio","interruption","agent_response","agent_response_correction","user_transcript"]}},platform_settings:{auth:{enable_auth:true}}};
 }
 export function validateAgent(agent){
  const c=agent?.conversation_config;
