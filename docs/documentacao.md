@@ -156,6 +156,42 @@ Fora do treino, o atleta circula por mais três abas. Na aba de ranking, ele pod
 
 ## 4.2 Telas e identidade visual
 
+A identidade visual do Atleta10 parte de uma base branca e limpa, em que duas cores aparecem só nos detalhes que merecem atenção, um verde-limão vivo, usado nos botões principais, nas moedas e nos destaques, e um lilás, usado no nome do atleta e nos estados de foco. Quando o atleta entra em uma trilha ou em um exercício, o fundo passa a ser escuro, o que concentra a atenção no treino e aproxima a tela da sensação de estar em uma quadra. A tipografia acompanha o aparelho, usando a fonte do próprio sistema no iPhone e a fonte Inter nos demais, com tamanhos de texto inspirados nas orientações de interface da Apple, para que a leitura seja confortável em telas pequenas.
+
+A navegação fica numa barra fixa na parte de baixo da tela, com quatro ícones que levam a Treinos, Ranking, Evolução e Perfil. As trilhas aparecem como cartões com fotos de atletas, retiradas de um banco de imagens gratuito, e cada trilha tem um personagem ilustrado próprio, uma espécie de lenda fictícia que serve de referência e de adversário nos desafios. As figuras a seguir mostram as principais telas do app, capturadas em 29 de novembro de 2026, antes da chegada do duelo 1X1 e dos colecionáveis. Para que as telas aparecessem preenchidas, elas foram capturadas com uma atleta fictícia, *Ana Demo*, e com tentativas de exemplo, que não vieram de medições reais.
+
+<p align="center">Figura 1 - Tela inicial com a missão do dia e as trilhas de treino</p>
+<p align="center"><img src="images/screens/05-home.webp" alt="Tela inicial do Atleta10 com saudação ao atleta, cartão da missão do dia e cartões das trilhas de treino" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+A tela inicial, mostrada na Figura 1, reúne o saldo de moedas, a missão do dia em destaque e, logo abaixo, as trilhas do esporte do atleta, cada uma com o número de níveis já liberados. Ao tocar em uma trilha, o atleta chega à lista de níveis, mostrada na Figura 2, que começa com o progresso na trilha e com a apresentação do personagem que a representa e, em seguida, lista os exercícios em ordem, cada um com o tempo estimado e as moedas que rende.
+
+<p align="center">Figura 2 - Trilha de impulsão com os níveis em sequência</p>
+<p align="center"><img src="images/screens/06-trilha-impulsao.webp" alt="Tela da trilha de impulsão com o progresso, o personagem da trilha e a lista de níveis" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+A Figura 3 mostra a tela de um exercício, já com o fundo escuro. Nela aparecem o esporte, a trilha e o nível, o tempo estimado, as moedas em jogo, os passos para executar o movimento e o vídeo de demonstração com o crédito do canal de origem.
+
+<p align="center">Figura 3 - Tela do exercício Bloqueio parado</p>
+<p align="center"><img src="images/screens/07-exercicio-bloqueio.webp" alt="Tela escura do exercício Bloqueio parado com passos numerados e vídeo de demonstração" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+Já a Figura 4 apresenta a aba de ranking, com a escolha entre a liga e os grupos de amigos e um convite para entrar numa liga de até 20 pessoas com pontuação parecida.
+
+<p align="center">Figura 4 - Aba de ranking com o convite para a liga</p>
+<p align="center"><img src="images/screens/08-ranking.webp" alt="Aba de ranking com as opções Liga e Amigos e o botão para entrar na liga" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+Por fim, as Figuras 5 e 6 mostram as abas de evolução e de perfil. A primeira resume quantas atividades o atleta fez, quantas foram aprovadas e em quantos dias ele treinou, e lista cada tentativa com a nota e as moedas ganhas. A segunda reúne os dados do atleta, como altura, peso, dias treinados e moedas, e uma nota de 0 a 100 para cada habilidade, calculada em comparação com a marca de referência de cada exercício.
+
+<p align="center">Figura 5 - Aba de evolução com o resumo e o histórico de tentativas</p>
+<p align="center"><img src="images/screens/09-evolucao.webp" alt="Aba de evolução com o histórico de treinos do atleta" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+<p align="center">Figura 6 - Aba de perfil com dados do atleta e habilidades</p>
+<p align="center"><img src="images/screens/10-perfil.webp" alt="Aba de perfil com dados do atleta e notas de habilidade" width="30%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
 ## 4.3 Gamificação
 
 # <a name="c5"></a>5. Solução técnica
