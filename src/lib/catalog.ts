@@ -3,16 +3,21 @@
 // referência são metas internas do Atleta10 para motivar, não recordes de
 // atletas reais. Desenho: docs/research/catalogo-progressao-exercicios.md
 
+// Esporte de um exercício, e a escolha do atleta, que pode incluir os dois esportes.
 export type Sport = "volleyball" | "basketball";
 export type SportChoice = Sport | "both";
+// Tipo de movimento de cada exercício, usado para escolher a animação de referência.
 export type Motion =
   | "jump" | "block" | "approach" | "lateral" | "sprint" | "dribble"
   | "shot" | "set" | "bump" | "serve" | "squat" | "spike" | "dig"
   | "pass" | "rebound" | "plank" | "balance" | "layup";
+// Espaço que o exercício exige: pequeno, como em casa, ou amplo, como uma quadra.
 export type Space = "small" | "large";
 /** O que o app precisa enxergar para dar nota: corpo, bola, aro/zona, ou só treino guiado. */
 export type Needs = "pose" | "ball" | "target" | "guided";
 
+// Um exercício do catálogo, com a trilha e o nível, os textos, o que é medido, o tempo, a nota
+// mínima para a tentativa valer, a marca de referência, as moedas, o espaço e a habilidade treinada.
 export type Exercise = {
   id: string;
   sport: Sport;
@@ -41,16 +46,20 @@ export type Coach = {
   hair: "short" | "bun" | "curly" | "buzz" | "braids" | "ponytail";
 };
 
+// Uma trilha de exercícios, com o personagem fictício que a representa.
 export type ExerciseGroup = { id: string; sport: Sport; title: string; tagline: string; motion: Motion; coach: Coach };
 
+// Nome de cada esporte em português.
 export const SPORT_LABEL: Record<Sport, string> = { volleyball: "Vôlei", basketball: "Basquete" };
 
+// Tentativas permitidas por exercício a cada dia.
 export const ATTEMPTS_PER_DAY = 3;
 /** Nota padrão para liberar o próximo nível. */
 export const DEFAULT_UNLOCK = 60;
 
 const SKIN = ["#F2C9A5", "#D9A27A", "#B87A52", "#8D5A3B", "#5E3B26"] as const;
 
+// As 22 trilhas do app, onze de vôlei e onze de basquete, cada uma com o seu personagem.
 export const GROUPS: ExerciseGroup[] = [
   { id: "v-impulsao", sport: "volleyball", title: "Impulsão", tagline: "Salto, bloqueio e ataque", motion: "block",
     coach: { name: "Rafa", role: "O Paredão", skin: SKIN[3], hair: "buzz", hairColor: "#1B1B1F" } },
@@ -99,11 +108,13 @@ export const GROUPS: ExerciseGroup[] = [
     coach: { name: "Noah", role: "O Fôlego", skin: SKIN[2], hair: "buzz", hairColor: "#17100C" } },
 ];
 
+// Um exercício como é escrito no catálogo. Os campos opcionais herdam o padrão da trilha.
 type Item = {
   id: string; title: string; summary: string; steps: string[]; measures: string;
   motion?: Motion; minutes?: number; minScore?: number; referenceScore?: number; unlockScore?: number;
   coins?: number; space?: Space; skill?: string; needs?: Needs;
 };
+// Valores padrão de uma trilha, aplicados a todos os seus exercícios.
 type TrackDefaults = {
   motion: Motion; minutes: number; space: Space; skill: string; needs: Needs;
   coins: number; minScore: number; referenceScore: number;
@@ -123,9 +134,11 @@ function track(sport: Sport, group: string, d: TrackDefaults, items: Item[]): Ex
 /** Padrões de trilha medida só com o corpo (P) ou com bola (B). */
 const P = (motion: Motion, skill: string, space: Space = "small", minutes = 1): TrackDefaults =>
   ({ motion, skill, space, minutes, needs: "pose", coins: 30, minScore: 40, referenceScore: 120 });
+// Padrão para trilhas medidas com bola: nota mínima de 30 e moedas a partir de 35.
 const B = (motion: Motion, skill: string, space: Space = "small", minutes = 2): TrackDefaults =>
   ({ motion, skill, space, minutes, needs: "ball", coins: 35, minScore: 30, referenceScore: 100 });
 
+// Todos os exercícios do app, trilha por trilha, na ordem dos níveis.
 export const EXERCISES: Exercise[] = [
   // ===================== VÔLEI =====================
   ...track("volleyball", "v-impulsao", P("jump", "impulsao"), [
@@ -624,6 +637,7 @@ export function exercisesOf(groupId: string) {
   return EXERCISES.filter(e => e.group === groupId).sort((a, b) => a.level - b.level);
 }
 
+// Texto que explica ao atleta como cada exercício é avaliado.
 export const NEEDS_LABEL: Record<Needs, string> = {
   pose: "Mede pelo corpo",
   ball: "Mede corpo e bola",
@@ -634,10 +648,12 @@ export const NEEDS_LABEL: Record<Needs, string> = {
 /** Objeto ou marcação que precisa aparecer na câmera para o exercício valer. */
 export type Target = "aro" | "rede" | "linhas" | "alvo";
 
+// Nome de cada objeto que a câmera precisa encontrar, como aparece no guia de câmera.
 export const TARGET_LABEL: Record<Target, string> = {
   aro: "Aro de basquete", rede: "Rede de vôlei", linhas: "Linhas ou marcas no chão", alvo: "Alvo marcado",
 };
 
+// Objetos que a câmera precisa encontrar em cada exercício, além do atleta.
 const TARGETS: Record<string, Target[]> = {
   // vôlei
   "v-deslocamento": ["linhas"], "v-sprint": ["linhas"], "v-deslocamento-m": ["linhas"], "v-salto-lateral": ["linhas"],
@@ -656,6 +672,7 @@ const TARGETS: Record<string, Target[]> = {
 /** O que a câmera precisa enxergar além do atleta. */
 export const targetsOf = (exerciseId: string): Target[] => TARGETS[exerciseId] ?? [];
 
+// Habilidades exibidas no perfil de cada esporte.
 export const SKILLS: Record<Sport, { id: string; label: string }[]> = {
   volleyball: [
     { id: "impulsao", label: "Impulsão" }, { id: "agilidade", label: "Agilidade" },
@@ -673,6 +690,7 @@ export const SKILLS: Record<Sport, { id: string; label: string }[]> = {
   ],
 };
 
+// Divisões da liga e o mínimo de moedas para chegar a cada uma.
 export const LEAGUE_TIERS = [
   { name: "Bronze", min: 0, color: "#B87333" },
   { name: "Prata", min: 100, color: "#9CA3AF" },
@@ -682,17 +700,20 @@ export const LEAGUE_TIERS = [
   { name: "Elite", min: 1500, color: "#0B0B0F" },
 ];
 
+// Descobre a divisão de um atleta pelo saldo de moedas.
 export function tierFor(coins: number) {
   let tier = 0;
   LEAGUE_TIERS.forEach((t, i) => { if (coins >= t.min) tier = i; });
   return tier;
 }
 
+// Posições em quadra que o atleta pode escolher em cada esporte.
 export const POSITIONS: Record<Sport, string[]> = {
   volleyball: ["Levantador(a)", "Ponteiro(a)", "Oposto(a)", "Central", "Líbero"],
   basketball: ["Armador(a)", "Ala", "Ala-pivô", "Pivô"],
 };
 
+// Respostas das perguntas iniciais, guardadas no aparelho até o cadastro.
 export type Answers = {
   sport?: SportChoice;
   position?: string;
@@ -703,6 +724,7 @@ export type Answers = {
   adult_confirmed?: boolean;
 };
 
+// Textos em português de cada resposta possível das perguntas iniciais.
 export const YEARS_LABEL = { lt1: "Menos de 1 ano", "1to3": "1 a 3 anos", gt3: "Mais de 3 anos" } as const;
 export const WEEKLY_LABEL = { "0to1": "0 a 1 treino", "2to3": "2 a 3 treinos", "4plus": "4 ou mais" } as const;
 export const GOAL_LABEL = {
@@ -711,11 +733,13 @@ export const GOAL_LABEL = {
 } as const;
 export const SPACE_LABEL = { small: "Espaço pequeno, em casa", large: "Quadra ou espaço amplo" } as const;
 
+// Lista os esportes de um atleta. Quem joga os dois recebe vôlei e basquete.
 export function sportsOf(choice: SportChoice | undefined): Sport[] {
   if (choice === "both") return ["volleyball", "basketball"];
   return [choice ?? "volleyball"];
 }
 
+// Habilidades ligadas a cada objetivo, usadas para mostrar primeiro as trilhas mais úteis.
 const GOAL_SKILLS: Record<string, string[]> = {
   jump: ["impulsao", "explosao"], agility: ["agilidade", "defesa"],
   skills: ["toque", "manchete", "saque", "ataque", "bloqueio", "drible", "passe", "arremesso", "finalizacao", "rebote"],
@@ -730,6 +754,8 @@ export function groupsFor(sport: Sport, goal?: string) {
   return GROUPS.filter(g => g.sport === sport).sort((a, b) => score(a) - score(b));
 }
 
+// Transforma um texto num número sempre igual para o mesmo texto (hash FNV-1a). Serve para
+// sortear a missão do dia de forma estável para cada pessoa.
 function hash(text: string) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -754,11 +780,14 @@ export function dailyMission(userId: string, choice: SportChoice | undefined, sp
   return pool[hash(userId + day) % pool.length];
 }
 
+// A missão do dia rende 50% a mais de moedas.
 export const MISSION_BONUS = 1.5;
 
+// Procura um exercício ou uma trilha pelo código.
 export function findExercise(id: string) { return EXERCISES.find(e => e.id === id); }
 export function findGroup(id: string) { return GROUPS.find(g => g.id === id); }
 
+// Conquistas que aparecem no perfil e o que é preciso para ganhar cada uma.
 export const BADGES = [
   { id: "first", title: "Primeiro treino", hint: "Complete um exercício" },
   { id: "streak3", title: "3 dias seguidos", hint: "Treine três dias seguidos" },
@@ -781,4 +810,5 @@ export const CATEGORY_PHOTO_SOURCE: Record<string, number> = {
   "b-passe": 20615481, "b-arremesso": 1905009, "b-finalizacao": 5274485, "b-rebote": 5274822,
   "b-defesa": 5274994, "b-preparo": 2247179, "b-resistencia": 27948294,
 };
+// Endereço da foto de capa de uma trilha.
 export const categoryPhoto = (groupId: string) => `/categorias/${groupId}.webp`;
