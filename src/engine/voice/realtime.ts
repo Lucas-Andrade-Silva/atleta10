@@ -1,0 +1,61 @@
+import type {VoicePreferences,VoiceCue} from "@/contracts/voice";
+type Callbacks={onCaption:(s:string)=>void;onState:(s:string)=>void;onCommand:(command:string)=>boolean;onTalking:(s:boolean)=>void};
+export class RealtimeCoach{
+ private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private abort=new AbortController();private calls=new Set<string>();
+ constructor(private cb:Callbacks){}
+ private send(e:object){if(this.dc?.readyState!=="open")return false;this.dc.send(JSON.stringify(e));return true}
+ async connect(token:string,exerciseId:string,p:VoicePreferences){
+ try{
+ const pc=this.pc=new RTCPeerConnection();const audio=this.audio=document.createElement("audio");audio.autoplay=true;audio.playsInline=true;
+ pc.ontrack=e=>{audio.srcObject=e.streams[0]??new MediaStream([e.track]);void audio.play().catch(()=>this.close("failed"))};
+ pc.onconnectionstatechange=()=>{if(["failed","disconnected","closed"].includes(pc.connectionState)&&!this.closed)this.close("failed")};
+ // Audio transceiver starts with no input track. Mic permission is separate and only on user action.
+ pc.addTransceiver("audio",{direction:"sendrecv"});const dc=this.dc=pc.createDataChannel("oai-events");
+ dc.onopen=()=>{if(this.closed)return;this.cb.onState("connected");if(this.pending){const c=this.pending;this.pending=null;this.cue(c)}};
+ dc.onclose=()=>{if(!this.closed)this.close("failed")};dc.onerror=()=>this.close("failed");
+ dc.onmessage=e=>{try{this.event(JSON.parse(e.data))}catch{/* unknown provider event */}};
+ const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+ const r=await fetch("/api/voice/session",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({exerciseId,sdp:offer.sdp,style:p.style,voice:p.voice}),signal:this.abort.signal});
+ if(!r.ok)throw Error("VOICE_UNAVAILABLE");const sdp=await r.text();if(this.closed)return;await pc.setRemoteDescription({type:"answer",sdp});
+ this.timer=setTimeout(()=>this.close("expired"),180000);
+ if(dc.readyState!=="open")this.watchdog=setTimeout(()=>{if(dc.readyState!=="open")this.close("failed")},12000);
+ }catch{if(!this.closed)this.close("failed")}
+ }
+ cue(c:VoiceCue){
+ if(this.closed)return false;
+ this.pending=c;if(this.dc?.readyState!=="open"||this.response||this.talking)return true;
+ this.pending=null;this.transcript="";
+ if(!this.send({type:"conversation.item.create",item:{type:"message",role:"user",content:[{type:"input_text",text:"ATLETA10_CONTEXT: "+JSON.stringify({cue:c.id,orientation:c.text,ready:c.id==="ready"})}]}}))return false;
+ this.response=true;this.send({type:"response.create",response:{instructions:"Fale a orientação indicada em português brasileiro natural, uma frase curta, sem acrescentar fatos ou ações."}});
+ if(this.watchdog)clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>this.close("failed"),15000);return true;
+ }
+ private event(e:any){
+ if(e.type==="response.created"){this.response=true;this.transcript=""}
+ if(e.type==="response.output_audio_transcript.delta"&&typeof e.delta==="string"){this.transcript=(this.transcript+e.delta).slice(0,600);this.cb.onCaption(this.transcript)}
+ if(e.type==="response.output_audio_transcript.done"&&typeof e.transcript==="string")this.cb.onCaption(e.transcript.slice(0,600));
+ if(e.type==="response.function_call_arguments.done"&&e.name==="coach_command"&&typeof e.call_id==="string"&&!this.calls.has(e.call_id)){
+ this.calls.add(e.call_id);let accepted=false;try{const a=JSON.parse(e.arguments);if(Object.keys(a).join(",")==="command"&&typeof a.command==="string")accepted=this.cb.onCommand(a.command)}catch{}
+ this.send({type:"conversation.item.create",item:{type:"function_call_output",call_id:e.call_id,output:JSON.stringify({accepted,recording_started:false})}});
+ // The UI provides the authoritative action confirmation, not an extra overlapping model response.
+ }
+ if(e.type==="response.done"){this.response=false;if(this.watchdog)clearTimeout(this.watchdog);this.watchdog=null;if(e.response?.status==="failed"){this.close("failed");return}if(this.pending&&!this.talking){const next=this.pending;this.pending=null;setTimeout(()=>{if(!this.closed)this.cue(next)},250)}}
+ if(e.type==="error")this.close("failed");
+ }
+ async toggleTalk(){
+ if(this.closed||!this.pc||this.dc?.readyState!=="open")return;
+ if(this.talking){this.stopMic();return}
+ try{
+ const mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+ if(this.closed){mic.getTracks().forEach(t=>t.stop());return}
+ this.mic=mic;this.talking=true;this.cb.onTalking(true);
+ const sender=this.pc.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(!sender)throw Error("NO_AUDIO_SENDER");
+ await sender.replaceTrack(mic.getAudioTracks()[0]);
+ }catch{this.stopMic();this.cb.onState("connected")}
+ }
+ stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false)}
+ close(state="idle"){
+ if(this.closed)return;this.closed=true;this.abort.abort();if(this.timer)clearTimeout(this.timer);if(this.watchdog)clearTimeout(this.watchdog);
+ this.stopMic();try{this.dc?.close()}catch{}try{this.pc?.close()}catch{}if(this.audio){this.audio.pause();this.audio.srcObject=null}
+ this.cb.onState(state);
+ }
+}

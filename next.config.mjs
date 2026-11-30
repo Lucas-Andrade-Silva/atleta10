@@ -6,7 +6,7 @@ const config = {
       {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
       {key:"Permissions-Policy",value:"camera=(self), microphone=(), geolocation=()"},
       {key:"X-Frame-Options",value:"DENY"}
-    ]}];
+    ]},{source:"/gravar/:id",headers:[{key:"Permissions-Policy",value:"camera=(self), microphone=(self), geolocation=()"}]}];
   }
 };
 export default config;

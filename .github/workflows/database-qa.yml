@@ -45,3 +45,4 @@ jobs:
           psql -h 127.0.0.1 -U postgres -d atleta10_app_v2 -v ON_ERROR_STOP=1 -f tests/database/arena-ranking.sql
           psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f supabase/arena-economy.sql
           psql -h 127.0.0.1 -U postgres -d atleta10_progressao -v ON_ERROR_STOP=1 -f tests/database/arena-verified-activity.sql
+          psql -h 127.0.0.1 -U postgres -d atleta10_app_v2 -v ON_ERROR_STOP=1 -f tests/database/voice-quota.sql
