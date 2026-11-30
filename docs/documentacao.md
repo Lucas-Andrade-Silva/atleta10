@@ -30,6 +30,14 @@
 
 ## 1.1 Contexto e problema
 
+O vôlei e o basquete têm um peso especial entre os jovens brasileiros. Segundo a pesquisa do IBGE sobre práticas de esporte, feita em 2015, 38,8 milhões de pessoas com 15 anos ou mais praticavam algum esporte no país, e o grupo formado por vôlei, basquete e handebol reunia 2,9% delas. Entre quem tinha de 15 a 17 anos, porém, essa parcela subia para 8,8%, três vezes a média. Além disso, enquanto as mulheres eram só 5,5% de quem jogava futebol, nessas modalidades elas eram a maioria, com 57% dos praticantes ([IBGE, 2017](#ref-ibge-2017)).
+
+Mesmo com esse público, muita gente abandona a prática. A mesma pesquisa estimou que 3,5 milhões de pessoas tinham deixado de jogar vôlei, basquete ou handebol, 84,4% delas mulheres, e o motivo mais citado por quem parou de praticar esporte foi a falta de tempo, lembrada por 51% ([IBGE, 2017](#ref-ibge-2017)). Para quem joga por conta própria, em quadras públicas, atléticas ou times de amigos, o treino costuma acontecer sem um treinador por perto e sem nenhuma forma simples de medir o próprio desempenho. Assim, a pessoa não sabe se está evoluindo, e a vontade de continuar depende quase só da própria disciplina.
+
+O problema fica maior para quem quer transformar o esporte em carreira. Para ser visto por um clube, uma universidade ou uma agência, o atleta costuma depender de peneiras presenciais, que exigem viagem e dinheiro, ou de vídeos gravados sem nenhum padrão, que dificilmente permitem comparar um jogador com outro. O caminho das bolsas de estudo no exterior mostra o tamanho dessa oportunidade e também o seu custo: em 2018, cerca de 3 mil adolescentes brasileiros conseguiram bolsa graças às habilidades esportivas, segundo a associação das agências de intercâmbio do país, e essas agências costumam cobrar do aluno uma taxa única entre R$ 8 mil e R$ 10 mil ([JOVENS..., 2019](#ref-istoe-2019)). Quem mora longe dos grandes centros, ou não tem como pagar por esse apoio, acaba ficando de fora.
+
+Existem, portanto, duas faltas que se somam. De um lado, o atleta amador não tem uma maneira acessível de treinar com orientação e de acompanhar a própria evolução com números confiáveis. Do outro, o atleta que sonha em se profissionalizar não tem uma vitrine que mostre o seu nível de forma padronizada para quem recruta. É desse cenário que parte o Atleta10, e os objetivos apresentados a seguir mostram como o projeto pretende responder a cada uma dessas faltas.
+
 ## 1.2 Objetivos
 
 ### Objetivo geral
@@ -129,6 +137,10 @@
 # <a name="c8"></a>8. Conclusões, expectativas e próximos passos
 
 # <a name="c9"></a>9. Referências
+
+<a name="ref-ibge-2017"></a>IBGE. *Práticas de esporte e atividade física: 2015*. Rio de Janeiro: IBGE, 2017. (Pesquisa Nacional por Amostra de Domicílios). Disponível em: https://biblioteca.ibge.gov.br/visualizacao/livros/liv100364.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-istoe-2019"></a>JOVENS atletas do Brasil aproveitam habilidades para conseguir bolsa e morar fora. *IstoÉ*, São Paulo, 31 mar. 2019. Disponível em: https://istoe.com.br/jovens-atletas-do-brasil-aproveitam-habilidades-para-conseguir-bolsa-e-morar-fora/. Acesso em: 30 nov. 2026.
 
 # <a name="c10"></a>10. Anexos
 
