@@ -56,15 +56,21 @@ begin
   begin
     perform public.atleta10_buy_collectible('pin-raio');
     raise exception 'compra duplicada deveria falhar';
-  exception when raise_exception then null; end;
+  exception when others then
+    if sqlerrm <> 'ALREADY_OWNED' then raise; end if;
+  end;
   begin
     perform public.atleta10_buy_collectible('tenis-elite');
     raise exception 'saldo insuficiente deveria falhar';
-  exception when raise_exception then null; end;
+  exception when others then
+    if sqlerrm <> 'NOT_ENOUGH_COINS' then raise; end if;
+  end;
   begin
     perform public.atleta10_buy_collectible('inexistente');
     raise exception 'item inexistente deveria falhar';
-  exception when raise_exception then null; end;
+  exception when others then
+    if sqlerrm <> 'COLLECTIBLE_NOT_FOUND' then raise; end if;
+  end;
 
   -- Equipar: só o que possui.
   perform public.atleta10_equip_collectible('pin-raio');
@@ -73,7 +79,9 @@ begin
   begin
     perform public.atleta10_equip_collectible('pin-coroa');
     raise exception 'equipar item não possuído deveria falhar';
-  exception when raise_exception then null; end;
+  exception when others then
+    if sqlerrm <> 'NOT_OWNED' then raise; end if;
+  end;
   perform public.atleta10_equip_collectible(null);
   if (select collectibles ->> 'equipped' from public.profiles
       where id = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa') is not null then raise exception 'desequipar não limpou'; end if;
