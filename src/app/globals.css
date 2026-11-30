@@ -445,3 +445,5 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .voice-natural{display:grid;gap:8px;border-top:1px solid #506077;padding-top:10px}.voice-natural .btn{min-height:44px}.voice-natural-caption{display:grid;gap:3px;font-size:14px;line-height:1.5;background:#111D2D;padding:10px;border-radius:9px;color:#F5F7FA}.voice-natural-caption small{color:#BDCBDC;font-size:11px}
 
 .demo-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}@media(max-width:359px){.demo-navigation{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.voice-steps{display:grid;gap:10px;padding-left:20px}.voice-steps li{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.5}.voice-steps .voice-icon{flex:none}

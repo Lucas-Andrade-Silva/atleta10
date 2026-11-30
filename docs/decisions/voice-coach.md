@@ -15,3 +15,5 @@ https://developers.openai.com/api/docs/guides/voice-webrtc
 https://developers.openai.com/api/docs/models/gpt-realtime-2.1-mini
 https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create
 https://supabase.com/docs/reference/javascript/auth-getuser
+
+Revisão de naturalidade: atualizações de contexto também durante conversa, fila espera eventos de término do áudio, personagem da trilha aparece no painel, passos do catálogo podem ser ouvidos individualmente. Contexto local adapta objetivo e experiência; não transmite nome do atleta. Sessão natural depende da API e deve ser testada em voz real.

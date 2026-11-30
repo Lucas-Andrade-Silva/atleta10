@@ -1,7 +1,7 @@
 import type {VoicePreferences,VoiceCue} from "@/contracts/voice";
 type Callbacks={onCaption:(s:string)=>void;onState:(s:string)=>void;onCommand:(command:string)=>boolean;onTalking:(s:boolean)=>void};
 export class RealtimeCoach{
- private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private pending:VoiceCue|null=null;private transcript="";private talking=false;private micPending=false;private abort=new AbortController();private calls=new Set<string>();
+ private pc:RTCPeerConnection|null=null;private dc:RTCDataChannel|null=null;private audio:HTMLAudioElement|null=null;private mic:MediaStream|null=null;private closed=false;private timer:ReturnType<typeof setTimeout>|null=null;private watchdog:ReturnType<typeof setTimeout>|null=null;private response=false;private playing=false;private context="";private pending:VoiceCue|null=null;private transcript="";private talking=false;private micPending=false;private abort=new AbortController();private calls=new Set<string>();
  constructor(private cb:Callbacks){}
  private send(e:object){if(this.dc?.readyState!=="open")return false;this.dc.send(JSON.stringify(e));return true}
  async connect(token:string,exerciseId:string,p:VoicePreferences){
@@ -23,10 +23,13 @@ export class RealtimeCoach{
  }
  cue(c:VoiceCue){
  if(this.closed)return false;
- this.pending=c;if(this.dc?.readyState!=="open"||this.response||this.talking)return true;
+ this.pending=c;if(this.dc?.readyState!=="open")return true;
+ const context=JSON.stringify({cue:c.id,orientation:c.text,ready:c.id==="ready"});
+ if(context!==this.context){if(!this.send({type:"conversation.item.create",item:{type:"message",role:"system",content:[{type:"input_text",text:"ATLETA10_CONTEXT: "+context}]}}))return false;this.context=context;}
+ if(this.talking){this.pending=null;return true}
+ if(this.response||this.playing)return true;
  this.pending=null;this.transcript="";
- if(!this.send({type:"conversation.item.create",item:{type:"message",role:"user",content:[{type:"input_text",text:"ATLETA10_CONTEXT: "+JSON.stringify({cue:c.id,orientation:c.text,ready:c.id==="ready"})}]}}))return false;
- this.response=true;this.send({type:"response.create",response:{instructions:"Fale a orientação indicada em português brasileiro natural, uma frase curta, sem acrescentar fatos ou ações."}});
+ this.response=true;this.send({type:"response.create"});
  if(this.watchdog)clearTimeout(this.watchdog);this.watchdog=setTimeout(()=>this.close("failed"),15000);return true;
  }
  private event(e:any){
@@ -38,9 +41,12 @@ export class RealtimeCoach{
  this.send({type:"conversation.item.create",item:{type:"function_call_output",call_id:e.call_id,output:JSON.stringify({accepted,recording_started:false})}});
  // The UI provides the authoritative action confirmation, not an extra overlapping model response.
  }
- if(e.type==="response.done"){this.response=false;if(this.watchdog)clearTimeout(this.watchdog);this.watchdog=null;if(e.response?.status==="failed"){this.close("failed");return}if(this.pending&&!this.talking){const next=this.pending;this.pending=null;setTimeout(()=>{if(!this.closed)this.cue(next)},250)}}
+ if(e.type==="output_audio_buffer.started")this.playing=true;
+ if(e.type==="output_audio_buffer.stopped"||e.type==="output_audio_buffer.cleared"){this.playing=false;this.flush()}
+ if(e.type==="response.done"){this.response=false;if(this.watchdog)clearTimeout(this.watchdog);this.watchdog=null;if(e.response?.status==="failed"){this.close("failed");return}this.flush()}
  if(e.type==="error")this.close("failed");
  }
+ private flush(){if(this.closed||this.response||this.playing||this.talking||!this.pending)return;const next=this.pending;this.pending=null;this.cue(next)}
  async toggleTalk(){
  if(this.closed||!this.pc||this.dc?.readyState!=="open"||this.micPending)return;
  if(this.talking){this.stopMic();return}
@@ -52,7 +58,7 @@ export class RealtimeCoach{
  await sender.replaceTrack(mic.getAudioTracks()[0]);
  }catch{this.stopMic();this.cb.onCaption("Microfone indisponível. As instruções por voz continuam disponíveis.")}finally{this.micPending=false}
  }
- stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false);if(!this.closed&&this.pending&&!this.response){const c=this.pending;this.pending=null;this.cue(c)}}
+ stopMic(){this.talking=false;this.mic?.getTracks().forEach(t=>t.stop());this.mic=null;const sender=this.pc?.getTransceivers().find(t=>t.receiver.track.kind==="audio")?.sender;if(sender)void sender.replaceTrack(null).catch(()=>{});this.cb.onTalking(false);this.flush()}
  close(state="idle"){
  if(this.closed)return;this.closed=true;this.pending=null;this.abort.abort();if(this.timer)clearTimeout(this.timer);if(this.watchdog)clearTimeout(this.watchdog);
  this.stopMic();try{this.dc?.close()}catch{}try{this.pc?.close()}catch{}if(this.audio){this.audio.pause();this.audio.srcObject=null}

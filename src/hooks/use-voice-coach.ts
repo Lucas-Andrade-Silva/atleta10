@@ -4,14 +4,16 @@ import {instruction,createPolicy,commandAllowed} from "@/engine/voice/coach.mjs"
 import {speakLocal,stopLocal} from "@/engine/voice/local";
 import {RealtimeCoach} from "@/engine/voice/realtime";
 import {DEFAULT_VOICE,type VoiceCue,type VoicePreferences} from "@/contracts/voice";
-import type {Exercise} from "@/lib/catalog";
+import {GROUPS,type Exercise} from "@/lib/catalog";
+import {useAuth} from "@/lib/auth";
 import type {Check} from "@/lib/camera-checks";
 import {supabase} from "@/lib/supabase";
 export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,ready:boolean,shortJump:boolean,onCancel:()=>void){
+ const {profile}=useAuth();const coachName=GROUPS.find(g=>g.id===exercise.group)?.coach.name??"Atleta10";
  const [preferences,setPreferences]=useState<VoicePreferences>(DEFAULT_VOICE),[naturalState,setNaturalState]=useState("idle"),[talking,setTalking]=useState(false),[caption,setCaption]=useState(""),[requestStart,setRequestStart]=useState(false),[notice,setNotice]=useState("");
  const controller=useRef<RealtimeCoach|null>(null),policy=useRef(createPolicy()),latest=useRef({phase,ready,preferences,onCancel}),mounted=useRef(false);
  latest.current={phase,ready,preferences,onCancel};
- const cue=instruction(checks,phase,{title:exercise.title,shortJump,ready}) as VoiceCue|null;
+ const cue=instruction(checks,phase,{title:exercise.title,shortJump,ready,goal:profile?.goal,experience:profile?.years_playing}) as VoiceCue|null;
  const current=useRef(cue);current.current=cue;
  const speaking=useRef(false),connectionPending=useRef(false);
  useEffect(()=>{mounted.current=true;try{const p=JSON.parse(localStorage.getItem("atleta10-voice-preferences")??"null");if(p&&["calm","technical","motivating"].includes(p.style)&&["marin","cedar"].includes(p.voice)&&[.85,1,1.1].includes(p.rate))setPreferences({...p,enabled:false})}catch{}return()=>{mounted.current=false;controller.current?.close();controller.current=null;stopLocal()}},[]);
@@ -51,5 +53,5 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  controller.current=client;await client.connect(token,exercise.id,p);
  }catch{connectionPending.current=false;setNaturalState("failed");setNotice("Voz natural indisponível. Entre em sua conta e confira a conexão.");if(current.current)speak(current.current,true)}
  }
- return {cue,caption,preferences,update,toggle,repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",silence:()=>{stopLocal();speaking.current=false},countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};
+ return {cue,caption,coachName,preferences,update,toggle,explain:(text:string)=>{if(phase==="recording"||phase==="countdown")return;if(!latest.current.preferences.enabled)update({...latest.current.preferences,enabled:true});speak({id:"exercise-step",text,stage:1})},repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",silence:()=>{stopLocal();speaking.current=false},countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};
 }
