@@ -1,3 +1,5 @@
+// Peças de interface usadas por várias telas: barra de abas, moldura das telas, foto de perfil,
+// moedas, seletor de opções, logo, tela de abertura e títulos de seção.
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -7,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { avatarUrl } from "@/lib/supabase";
 
+// As quatro abas do app, com o endereço e o ícone de cada uma.
 const TABS = [
   { href: "/", label: "Treinos", Icon: SneakerMove },
   { href: "/ranking", label: "Ranking", Icon: Ranking },
@@ -34,6 +37,7 @@ export function TabBar() {
   );
 }
 
+// Moldura comum das telas com abas, com o conteúdo e a barra inferior.
 export function AppShell({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <>
@@ -43,12 +47,14 @@ export function AppShell({ children, wide = false }: { children: ReactNode; wide
   );
 }
 
+// Iniciais do nome, usadas quando o atleta ainda não tem foto.
 export function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "M";
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
+// Foto de perfil redonda, ou as iniciais quando não há foto.
 export function Avatar({ name, path, version, size = 40 }: { name: string; path?: string | null; version?: string; size?: number }) {
   const url = avatarUrl(path, version);
   return (
@@ -58,6 +64,7 @@ export function Avatar({ name, path, version, size = 40 }: { name: string; path?
   );
 }
 
+// Saldo de moedas com o ícone da moeda, em versão clara ou escura.
 export function Coins({ value, dark = false }: { value: number; dark?: boolean }) {
   return (
     <span className={`coins ${dark ? "coins-dark" : ""}`} aria-label={`${value} moedas`}>
@@ -67,6 +74,7 @@ export function Coins({ value, dark = false }: { value: number; dark?: boolean }
   );
 }
 
+// Seletor de opções lado a lado, como Liga e Amigos no ranking.
 export function Segmented<T extends string>({ value, options, onChange, label, dark = false }: {
   value: T; options: { value: T; label: ReactNode; aria?: string }[]; onChange: (v: T) => void; label: string; dark?: boolean;
 }) {
@@ -82,7 +90,7 @@ export function Segmented<T extends string>({ value, options, onChange, label, d
   );
 }
 
-/** Logo atleta10. `light` usa o "atleta" em branco, para fundos escuros. */
+/** Logo atleta10. A opção light usa o "atleta" em branco, para fundos escuros. */
 export function Wordmark({ light = false, height = 26 }: { light?: boolean; height?: number }) {
   return (
     <img className="wordmark" src={light ? "/brand/wordmark-white.png" : "/brand/wordmark.png"}
@@ -90,6 +98,7 @@ export function Wordmark({ light = false, height = 26 }: { light?: boolean; heig
   );
 }
 
+// Tela de abertura exibida enquanto o app carrega a sessão.
 export function Splash() {
   return (
     <div className="splash" aria-busy="true" aria-label="Carregando">
@@ -98,6 +107,7 @@ export function Splash() {
   );
 }
 
+// Aviso exibido quando o app roda sem as variáveis do Supabase configuradas.
 export function SetupNotice() {
   return (
     <div className="notice">
@@ -107,6 +117,7 @@ export function SetupNotice() {
   );
 }
 
+// Título de seção, com uma ação opcional à direita, como um link.
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return <div className="section-title"><h2>{children}</h2>{action}</div>;
 }
