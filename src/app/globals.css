@@ -403,3 +403,5 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 :root[data-game-theme="theme-midnight"] .game-card{background:#202735;color:#fff}
 
 .game-arena-hero{background:#201839;color:#fff;border-radius:22px;padding:22px;margin:15px 0}.game-arena-hero h1{font-size:32px;margin:10px 0}.game-arena-hero p{line-height:1.5}.game-clock{font-size:42px;font-weight:800;color:#CFF500;font-variant-numeric:tabular-nums}.game-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}.game-tabs .btn{flex:1;min-width:65px}.game-tabs button[aria-pressed=true]{background:#CFF500;color:#151515}.game-input{max-width:100%;width:100%}
+
+:root[data-game-theme="theme-midnight"]{--bg:#141926;--ink:#F5F7FA;--ink-2:#E1E6F0;--grouped:#202735;--muted:#B8C1D1;--sep:#475569;--white:#202735;--lilac-ink:#C4B5FD;--lilac-soft:#302A47;color-scheme:dark}:root[data-game-theme="theme-violet"]{--lime-deep:#8B5CF6;--lilac-ink:#5B21B6;--lilac-soft:#F1EAFF}:root[data-game-theme="theme-ocean"]{--lime-deep:#0EA5E9;--lilac-ink:#1D4ED8;--lilac-soft:#E0F2FE}

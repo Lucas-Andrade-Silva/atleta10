@@ -7,7 +7,7 @@ export function useCosmetics(){
  const {profile,refresh}=useAuth(); const uid=profile?.id;
  const [items,setItems]=useState<Item[]>([]),[owned,setOwned]=useState<string[]>([]),[loadout,setLoadout]=useState<Loadout>({}),[avatar,setAvatar]=useState(DEFAULT_AVATAR),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const reload=useCallback(async()=>{
- const sb=supabase();if(!sb||!uid){setLoading(false);return}
+ const sb=supabase();if(!sb||!uid){setItems([]);setOwned([]);setLoadout({});setAvatar(DEFAULT_AVATAR);setError("");setLoading(false);return}
  const [a,b,c,d]=await Promise.all([sb.from("shop_items").select("*").order("price"),sb.from("user_inventory").select("item_id").eq("user_id",uid),sb.from("user_loadout").select("slot,item_id").eq("user_id",uid),sb.from("avatar_preferences").select("skin,hair").eq("user_id",uid).maybeSingle()]);
  if(a.error||b.error||c.error||d.error){setError("Loja indisponível. Confira a migração do banco.");setLoading(false);return}
  const list=(a.data??[]) as Item[],byId=new Map(list.map(x=>[x.id,x]));const next:Loadout={};

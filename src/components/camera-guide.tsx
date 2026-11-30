@@ -12,6 +12,7 @@ import {
   HOOP_MIN_SCORE, LEVEL_MAX_PITCH, LEVEL_MAX_ROLL, NET_MIN_SCORE,
   detectCourtLines, framingFromPose, hoopColorScore, netTextureScore, tiltFromGravity, type Check,
 } from "@/lib/camera-checks";
+import ExperimentalJump,{SUPPORTED_JUMPS} from "@/components/experimental-jump";
 import { TARGET_LABEL, type Exercise, type Target } from "@/lib/catalog";
 
 type Phase = "idle" | "loading" | "live" | "recording" | "done";
@@ -28,6 +29,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const raf = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
+  const clipRef=useRef("");const recordingTimer=useRef<ReturnType<typeof setInterval>|null>(null);const mounted=useRef(true);
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
 
@@ -49,6 +51,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   // ---------------------------------------------------------------- ciclo de vida
   function stopAll() {
     cancelAnimationFrame(raf.current);
+    if(recordingTimer.current){clearInterval(recordingTimer.current);recordingTimer.current=null;}
     if (recorder.current?.state === "recording") recorder.current.stop();
     stream.current?.getTracks().forEach(t => t.stop());
     stream.current = null;
@@ -56,7 +59,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     model.current = null;
     window.removeEventListener("devicemotion", onMotion);
   }
-  useEffect(() => () => { stopAll(); if (clipUrl) URL.revokeObjectURL(clipUrl); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {mounted.current=true;return()=>{mounted.current=false;stopAll();if(clipRef.current)URL.revokeObjectURL(clipRef.current)}}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   function onMotion(e: DeviceMotionEvent) {
     const g = e.accelerationIncludingGravity;
@@ -70,7 +73,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       const DM = (window as unknown as { DeviceMotionEvent?: { requestPermission?: () => Promise<string> } }).DeviceMotionEvent;
       if (DM?.requestPermission) { try { await DM.requestPermission(); } catch { /* segue sem sensor */ } }
       window.addEventListener("devicemotion", onMotion);
-      const v = video.current!;
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));
+      if(!mounted.current||!video.current)return;
+      const v = video.current;
       // Só em desenvolvimento: ?fonte=/arquivo.mp4 usa um vídeo no lugar da câmera (testes e demo sintética)
       const fonte = process.env.NODE_ENV !== "production" ? new URLSearchParams(window.location.search).get("fonte") : null;
       if (fonte) {
@@ -83,10 +88,11 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         const s = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false,
         });
+        if(!mounted.current){s.getTracks().forEach(t=>t.stop());return}
         stream.current = s;
         v.srcObject = s; await v.play();
       }
-      model.current = await createPoseModel();
+      const pose=await createPoseModel();if(!mounted.current){pose.close();stopAll();return}model.current=pose;
       setPhase("live");
       loop();
     } catch (e) {
@@ -217,7 +223,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
     rec.onstop = () => {
       const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
-      setClipUrl(URL.createObjectURL(blob));
+      if(!mounted.current)return;
+      if(clipRef.current)URL.revokeObjectURL(clipRef.current);clipRef.current=URL.createObjectURL(blob);setClipUrl(clipRef.current);
       setPhase("done");
       stopAll();
     };
@@ -225,12 +232,12 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     rec.start(1000);
     setPhase("recording");
     const t0 = Date.now();
-    const limit = Math.max(20, exercise.minutes * 60) * 1000;
+    const limit = SUPPORTED_JUMPS.includes(exercise.id)?5000:Math.min(120,Math.max(20,exercise.minutes*60))*1000;
     const tick = setInterval(() => {
       const ms = Date.now() - t0;
       setElapsed(Math.floor(ms / 1000));
       if (ms >= limit || rec.state !== "recording") { clearInterval(tick); if (rec.state === "recording") rec.stop(); }
-    }, 250);
+    }, 250);recordingTimer.current=tick;
   }
 
   // ---------------------------------------------------------------- tela
@@ -265,10 +272,10 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       <section className="cg-intro">
         <h2 className="t-title2">Vídeo gravado</h2>
         <video className="cg-review" src={clipUrl} controls playsInline />
-        <p className="muted">O vídeo ficou só no seu aparelho. A nota automática deste exercício chega na próxima versão.</p>
+        <p className="muted">O vídeo ficou só no seu aparelho. {SUPPORTED_JUMPS.includes(exercise.id)?"Você pode testar a análise de salto abaixo.":"A nota automática deste exercício chega na próxima versão."}</p>{SUPPORTED_JUMPS.includes(exercise.id)&&<ExperimentalJump url={clipUrl} sport={exercise.sport}/>}
         <div className="cg-row">
           <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.webm`}>Salvar vídeo</a>
-          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
+          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl);clipRef.current=""; setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>
     );
