@@ -96,7 +96,7 @@ benchmarks/     Runner do benchmark sintético de salto
 
 ## Fluxo demonstrável
 
-O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O botão "Iniciar" dos exercícios mostra "em breve" até o sistema de vídeo existir.
+O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O fluxo normal de gravação aciona análise local experimental 0.2: métricas específicas, rejeição por qualidade e histórico pessoal no dispositivo. Não gera moedas, atividades oficiais ou ranking.
 
 Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
 
@@ -120,3 +120,7 @@ Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas rea
 ## Dependências e atribuições
 
 Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Treinador por voz e análise de treinos
+
+Veja [docs/recuperacao-voz-metricas.md](docs/recuperacao-voz-metricas.md) para configuração dos provedores, quotas e critérios de homologação. Voz natural requer credenciais, migrações e consentimento; a orientação local funciona sem chamadas pagas. A análise usa vídeo local e não foi homologada fisicamente.

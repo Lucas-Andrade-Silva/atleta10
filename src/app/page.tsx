@@ -8,18 +8,18 @@ import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
+  MISSION_BONUS, SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
-import { useAuth, type Profile } from "@/lib/auth";
+import { type Profile } from "@/lib/auth";
+import { useTrainingScores } from "@/hooks/use-training-scores";
 
 // Tela inicial: cumprimenta o atleta pelo primeiro nome, mostra a missão do dia e as trilhas do
 // esporte escolhido, ordenadas pelo objetivo dele. Quem joga os dois esportes alterna entre eles.
 function Home({ profile }: { profile: Profile }) {
   const sports = sportsOf(profile.sport);
   const [sport, setSport] = useState<Sport>(sports[0]);
-  const { activities } = useAuth();
   // As melhores notas definem quais exercícios estão liberados e entram no sorteio da missão do dia.
-  const best = bestScores(activities);
+  const best = useTrainingScores();
   const mission = dailyMission(profile.id, profile.sport, profile.recording_space ?? undefined, profile.goal ?? undefined, best);
   const missionClip = clipFor(mission.id);
   const firstName = profile.display_name.split(" ")[0] || "atleta";

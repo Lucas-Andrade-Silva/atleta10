@@ -4,21 +4,21 @@ import { useParams } from "next/navigation";
 import { CaretLeft, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import CameraGuide from "@/components/camera-guide";
-import { bestScores, findExercise, isUnlocked, prerequisiteOf, targetsOf } from "@/lib/catalog";
-import { useAuth } from "@/lib/auth";
+import { findExercise, isUnlocked, prerequisiteOf, targetsOf } from "@/lib/catalog";
+import { useTrainingScores } from "@/hooks/use-training-scores";
 
 // Tela de gravação de um exercício. Confere se o nível está liberado pelas melhores notas do
 // atleta e, se estiver, abre o guia de câmera com os objetos que a câmera precisa encontrar.
-// Exercícios só guiados não têm gravação. A gravação ainda não gera nota nesta versão.
+// Exercícios só guiados não têm gravação. A gravação pode gerar nota experimental, sem crédito competitivo.
 export default function RecordPage() {
   const { id } = useParams<{ id: string }>();
-  const { activities } = useAuth();
+  const practiceScores = useTrainingScores();
   const exercise = findExercise(id);
   return (
     <Gate>{() => {
       if (!exercise) return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p></div></main>;
       // A liberação também é conferida pelo banco quando uma tentativa for registrada.
-      const unlocked = isUnlocked(exercise, bestScores(activities));
+      const unlocked = isUnlocked(exercise, practiceScores);
       const prev = prerequisiteOf(exercise);
       return (
         <div className="dark">

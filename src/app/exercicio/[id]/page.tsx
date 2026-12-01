@@ -11,9 +11,11 @@ import { ClipCredit, YouTubeClip, type ClipHandle } from "@/components/youtube-c
 import { clipFor } from "@/lib/clips";
 import { Avatar, Coins, initials } from "@/components/ui";
 import {
-  ATTEMPTS_PER_DAY, MISSION_BONUS, bestScores, findExercise, findGroup, isUnlocked, prerequisiteOf,
+  ATTEMPTS_PER_DAY, MISSION_BONUS, findExercise, findGroup, isUnlocked, prerequisiteOf,
 } from "@/lib/catalog";
 import { attemptsToday, useAuth } from "@/lib/auth";
+import { useTrainingScores } from "@/hooks/use-training-scores";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
 
 // Tela de um exercício: explicação, passos, vídeo de demonstração, regras do desafio e duelo
 // com a marca de referência do personagem da trilha. Aberta pela missão do dia, mostra a
@@ -22,6 +24,7 @@ export default function ExercisePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { activities } = useAuth();
+  const scores = useTrainingScores();
   const exercise = findExercise(id);
   const [playing, setPlaying] = useState(true);
   const [mission, setMission] = useState(false);
@@ -40,7 +43,6 @@ export default function ExercisePage() {
   const clip = clipFor(exercise.id);
   const reward = mission ? Math.round(exercise.coins * MISSION_BONUS) : exercise.coins;
   const used = attemptsToday(activities, exercise.id);
-  const scores = bestScores(activities);
   const best = scores[exercise.id] ?? 0;
   const unlocked = isUnlocked(exercise, scores);
   const prev = prerequisiteOf(exercise);
@@ -64,7 +66,7 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p>
+          <p className="ex-summary">{exercise.summary}</p><p className="notice">{guided ? "Treino guiado, sem análise." : protocolFor(exercise.id).scorable ? "Nota experimental: pode liberar níveis de prática neste aparelho." : "Métricas descritivas, sem nota automática."} Moedas, tentativas e ranking oficiais não são alterados pela análise experimental.</p>
           <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (
