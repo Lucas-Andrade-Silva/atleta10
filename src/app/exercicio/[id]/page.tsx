@@ -1,4 +1,5 @@
 "use client";
+import {useTrainingScores} from "@/hooks/use-training-scores";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -11,7 +12,7 @@ import { ClipCredit, YouTubeClip, type ClipHandle } from "@/components/youtube-c
 import { clipFor } from "@/lib/clips";
 import { Avatar, Coins, initials } from "@/components/ui";
 import {
-  ATTEMPTS_PER_DAY, MISSION_BONUS, bestScores, findExercise, findGroup, isUnlocked, prerequisiteOf,
+  ATTEMPTS_PER_DAY, MISSION_BONUS, findExercise, findGroup, isUnlocked, prerequisiteOf,
 } from "@/lib/catalog";
 import { attemptsToday, useAuth } from "@/lib/auth";
 
@@ -19,6 +20,7 @@ export default function ExercisePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { activities } = useAuth();
+  const scores = useTrainingScores();
   const exercise = findExercise(id);
   const [playing, setPlaying] = useState(true);
   const [mission, setMission] = useState(false);
@@ -35,7 +37,6 @@ export default function ExercisePage() {
   const clip = clipFor(exercise.id);
   const reward = mission ? Math.round(exercise.coins * MISSION_BONUS) : exercise.coins;
   const used = attemptsToday(activities, exercise.id);
-  const scores = bestScores(activities);
   const best = scores[exercise.id] ?? 0;
   const unlocked = isUnlocked(exercise, scores);
   const prev = prerequisiteOf(exercise);
@@ -59,7 +60,7 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p>
+          <p className="ex-summary">{exercise.summary}</p><p className="notice">Treino experimental: notas locais podem liberar níveis de prática; não alteram moedas ou ranking oficial.</p>
           <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (
@@ -79,7 +80,7 @@ export default function ExercisePage() {
             <div className="locked-banner" role="status">
               <LockSimple size={20} weight="fill" style={{ flex: "none", marginTop: 1 }} />
               <span>Este é o nível {exercise.level} da trilha. Faça <b>{prev.unlockScore} pontos</b> em{" "}
-                <Link href={`/exercicio/${prev.id}`}>{prev.title}</Link> para liberar a gravação e o envio de vídeo.</span>
+                <Link href={`/exercicio/${prev.id}`}>{prev.title}</Link> para liberar o treino experimental neste aparelho.</span>
             </div>
           )}
 
@@ -100,9 +101,9 @@ export default function ExercisePage() {
           )}
 
           <div className="rules">
-            <div className="rule"><b>{exercise.minScore}</b><span>mínimo para valer</span></div>
-            <div className="rule"><b>{Math.max(0, ATTEMPTS_PER_DAY - used)}/{ATTEMPTS_PER_DAY}</b><span>tentativas hoje</span></div>
-            <div className="rule"><b style={{ color: "var(--lime)" }}>+{reward}</b><span>moedas ao passar</span></div>
+            <div className="rule"><b>{exercise.minScore}</b><span>meta experimental</span></div>
+            <div className="rule"><b>{Math.max(0, ATTEMPTS_PER_DAY - used)}/{ATTEMPTS_PER_DAY}</b><span>tentativas oficiais restantes</span></div>
+            <div className="rule"><b style={{ color: "var(--lime)" }}>+{reward}</b><span>recompensa oficial futura</span></div>
           </div>
 
           <section className="battle" aria-label="Desafio de pontuação">

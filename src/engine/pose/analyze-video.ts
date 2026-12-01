@@ -2,7 +2,7 @@ import type {PoseFrame} from "@/contracts/attempt";
 import {adaptPose,createPoseModel} from "./mediapipe-adapter";
 import type {ObjectDetector} from "@mediapipe/tasks-vision";
 export type BallSample={timestampMs:number;ball:{x:number;y:number;confidence:number}|null};
-export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSignal,needsBall:boolean,onProgress:(text:string)=>void){
+export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSignal,needsBall:boolean,onProgress:(text:string)=>void,playbackRate=.25){
  if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback)throw Error("VIDEO_CALLBACK_UNAVAILABLE");
  if(signal.aborted)throw Error("CANCELLED");
  onProgress("Carregando modelo de postura…");
@@ -12,7 +12,7 @@ export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSi
  if(signal.aborted)throw Error("CANCELLED");
  if(needsBall){onProgress("Carregando detector de bola…");try{const {FilesetResolver,ObjectDetector}=await import("@mediapipe/tasks-vision");const resolver=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm");detector=await ObjectDetector.createFromOptions(resolver,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"CPU"},runningMode:"VIDEO",categoryAllowlist:["sports ball"],scoreThreshold:.35,maxResults:3})}catch{ballUnavailable=true}}
  if(signal.aborted)throw Error("CANCELLED");
- video.pause();video.playbackRate=.25;if(video.currentTime>0){video.currentTime=0}
+ video.pause();video.playbackRate=playbackRate;if(video.currentTime>0){await new Promise<void>((resolve,reject)=>{const finish=(err?:Error)=>{clearTimeout(timer);video.removeEventListener("seeked",seeked);signal.removeEventListener("abort",abort);err?reject(err):resolve()};const seeked=()=>finish();const abort=()=>finish(Error("CANCELLED"));const timer=setTimeout(()=>finish(Error("VIDEO_SEEK_TIMEOUT")),10000);video.addEventListener("seeked",seeked,{once:true});signal.addEventListener("abort",abort,{once:true});try{video.currentTime=0}catch{finish(Error("VIDEO_SEEK_FAILED"))}})}
  const maxFrames=18000;const batch:{timestampMs:number;pixels:ImageData}[]=[];
  const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("CANVAS_UNAVAILABLE");
  async function infer(){

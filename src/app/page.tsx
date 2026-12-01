@@ -1,4 +1,5 @@
 "use client";
+import {useTrainingScores} from "@/hooks/use-training-scores";
 import Link from "next/link";
 import { useState } from "react";
 import { Lightning, CoinVertical, Timer } from "@phosphor-icons/react";
@@ -8,15 +9,14 @@ import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
+  MISSION_BONUS, SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { useAuth, type Profile } from "@/lib/auth";
 
 function Home({ profile }: { profile: Profile }) {
   const sports = sportsOf(profile.sport);
   const [sport, setSport] = useState<Sport>(sports[0]);
-  const { activities } = useAuth();
-  const best = bestScores(activities);
+  const best = useTrainingScores();
   const mission = dailyMission(profile.id, profile.sport, profile.recording_space ?? undefined, profile.goal ?? undefined, best);
   const missionClip = clipFor(mission.id);
   const firstName = profile.display_name.split(" ")[0] || "atleta";

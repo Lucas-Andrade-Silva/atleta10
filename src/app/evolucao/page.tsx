@@ -11,7 +11,7 @@ import { SPORT_LABEL, findExercise } from "@/lib/catalog";
 import { practiceDays, useAuth, type Profile } from "@/lib/auth";
 
 function Evolution({ profile }: { profile: Profile }) {
-  const { activities } = useAuth();const [training,setTraining]=useState<TrainingRecord[]>([]);useEffect(()=>setTraining(trainingHistory(profile.id)),[profile.id]);
+  const { activities } = useAuth();const [training,setTraining]=useState<TrainingRecord[]>([]);useEffect(()=>{const read=()=>setTraining(trainingHistory(profile.id));read();window.addEventListener("atleta10-training-changed",read);return()=>window.removeEventListener("atleta10-training-changed",read)},[profile.id]);
   const days = practiceDays(activities);
   const passed = activities.filter(a => a.passed).length;
 
@@ -23,17 +23,17 @@ function Evolution({ profile }: { profile: Profile }) {
       </header>
 
       <div className="quick" style={{ gridTemplateColumns: "repeat(3, 1fr)", marginTop: 8 }}>
-        <div><b>{activities.length}</b><span>atividades</span></div>
+        <div><b>{activities.length}</b><span>atividades oficiais</span></div>
         <div><b>{passed}</b><span>aprovadas</span></div>
         <div><b>{days.size}</b><span>dias treinados</span></div>
       </div>
 
-      {training.length>0&&<section className="training-history"><h2 className="t-title2">Resultados dos meus treinos</h2><p className="t-foot muted">Análises experimentais salvas neste aparelho, separadas do ranking.</p>{training.map(a=><details key={a.id} className="training-history-entry"><summary><b>{findExercise(a.exerciseId)?.title??a.exerciseId}</b> · {a.result.score===null?"Parcial":a.result.score+" pts"} · {new Date(a.createdAt).toLocaleDateString("pt-BR")}</summary>{a.result.metrics.map(m=><p key={m.id}>{m.label}: <b>{m.value} {m.unit}</b></p>)}{a.result.warnings.map((w,i)=><p className="muted" key={i}>{w}</p>)}</details>)}<button className="btn btn-ghost" onClick={()=>{if(window.confirm("Apagar análises locais deste aparelho?")){clearTraining(profile.id);setTraining([])}}}>Limpar análises locais</button></section>}
-      {!activities.length ? (
+      {training.length>0&&<section className="training-history"><h2 className="t-title2">Resultados dos meus treinos</h2><p className="t-foot muted">{training.length} análises experimentais salvas neste aparelho, separadas do ranking. As notas da versão atual podem liberar níveis de prática.</p>{training.map(a=><details key={a.id} className="training-history-entry"><summary><b>{findExercise(a.exerciseId)?.title??a.exerciseId}</b> · {a.result.score===null?"Parcial":a.result.score+" pts"} · {new Date(a.createdAt).toLocaleDateString("pt-BR")}</summary>{a.result.metrics.map(m=><p key={m.id}>{m.label}: <b>{m.value===null?"Não observado":m.value+" "+m.unit}</b></p>)}{a.result.warnings.map((w,i)=><p className="muted" key={i}>{w}</p>)}</details>)}<button className="btn btn-ghost" onClick={()=>{if(window.confirm("Apagar análises locais deste aparelho?")){clearTraining(profile.id);setTraining([])}}}>Limpar análises locais</button></section>}
+      {!activities.length && training.length===0 ? (
         <section className="empty">
           <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
           <h2>Sua história começa no primeiro treino</h2>
-          <p>Cada exercício que você fizer aparece aqui, com a pontuação, se passou e as moedas que ganhou.</p>
+          <p>Faça um treino para ver suas métricas experimentais aqui. As atividades oficiais são separadas.</p>
           <Link href="/" className="btn btn-primary">Ver treinos</Link>
         </section>
       ) : (

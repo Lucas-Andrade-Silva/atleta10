@@ -1,20 +1,21 @@
 "use client";
+import {useTrainingScores} from "@/hooks/use-training-scores";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CaretLeft, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import CameraGuide from "@/components/camera-guide";
-import { bestScores, findExercise, isUnlocked, prerequisiteOf, targetsOf } from "@/lib/catalog";
-import { useAuth } from "@/lib/auth";
+import { findExercise, isUnlocked, prerequisiteOf, targetsOf } from "@/lib/catalog";
+
 
 export default function RecordPage() {
   const { id } = useParams<{ id: string }>();
-  const { activities } = useAuth();
+  const scores=useTrainingScores();
   const exercise = findExercise(id);
   return (
     <Gate>{() => {
       if (!exercise) return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p></div></main>;
-      const unlocked = isUnlocked(exercise, bestScores(activities));
+      const unlocked = isUnlocked(exercise, scores);
       const prev = prerequisiteOf(exercise);
       return (
         <div className="dark">

@@ -97,9 +97,9 @@ pessoal/        Documentos internos: plano, divisão de tarefas e decisões
 
 ## Fluxo demonstrável
 
-O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O botão "Iniciar" dos exercícios mostra "em breve" até o sistema de vídeo existir.
+O fluxo normal permite gravar ou selecionar vídeo no aparelho e calcular métricas experimentais com MediaPipe. Saltos, agachamentos, deslocamentos com zonas marcadas, extensão e prancha têm protocolos específicos em desenvolvimento. Outros exercícios retornam métricas descritivas. Resultados parciais não recebem nota final; histórico e progressão de prática são locais, separados de moedas e ranking oficial. O replay sintético permanece distinto da análise real.
 
-Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
+A análise de vídeo é experimental, sem upload de pixels ou landmarks e sem homologação empírica. Requer navegador compatível, HTTPS para câmera e acesso aos modelos MediaPipe por CDN. Os resultados locais não são prova de desempenho competitivo.
 
 ## CI e qualidade
 

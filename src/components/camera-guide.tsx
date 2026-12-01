@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { Microphone, SpeakerHigh, SpeakerSlash } from "@phosphor-icons/react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import TrainingResultPanel from "@/components/training-result";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
 import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
 import { useVoiceCoach } from "@/hooks/use-voice-coach";
 import {
@@ -21,6 +22,7 @@ type Phase = "idle" | "loading" | "live" | "recording" | "done";
 type Mark = { x: number; y: number; ok: boolean; score: number };
 
 export default function CameraGuide({ exercise, targets }: { exercise: Exercise; targets: Target[] }) {
+  const protocol=protocolFor(exercise.id);
   const video = useRef<HTMLVideoElement>(null);
   const clipRef=useRef("");const discarded=useRef(false);const mounted=useRef(true);const recordTimer=useRef<ReturnType<typeof setInterval>|null>(null);const [synthetic,setSynthetic]=useState(false);const fresh=useRef({ready:false,at:0});
   const overlay = useRef<HTMLCanvasElement>(null);
@@ -44,6 +46,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const [marks, setMarks] = useState<Partial<Record<Target, Mark>>>({});
   const [clipUrl, setClipUrl] = useState("");
   const [elapsed, setElapsed] = useState(0);
+  const [clipName,setClipName]=useState(exercise.id+".webm");
   const marksRef = useRef(marks); marksRef.current = marks;
   const lastMarkCheck = useRef(0);
 
@@ -170,8 +173,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     const f = framingFromPose(people);
     list.push({ id: "pessoa", label: "Uma pessoa no quadro", ok: f.people === 1, hint: f.people > 1 ? "Só o atleta no quadro" : "Entre no quadro" });
     list.push({ id: "corpo", label: "Corpo inteiro, pés visíveis", ok: f.people === 1 && f.fullBody, hint: "Afaste o celular ou mostre os pés" });
-    list.push({ id: "centro", label: "Atleta na mira", ok: f.people === 1 && f.centered, hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
-    list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && f.sizeOk, hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
+    list.push({ id: "centro", label: protocol.requiresCalibration ? "Atleta visível no percurso" : "Atleta na mira", ok: f.people === 1 && (protocol.requiresCalibration || f.centered), hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
+    list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && (protocol.requiresCalibration ? f.height>=.2&&f.height<=.85 : f.sizeOk), hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
 
     // 4. aro, rede, alvo marcados com toque (reconfere a cada 1 s: se a câmera mexer, cai)
     const recheck = now - lastMarkCheck.current > 1000;
@@ -228,6 +231,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
       if(discarded.current||!mounted.current){stopAll();return;}if(!blob.size){stopAll();setError("Vídeo vazio. Tente gravar novamente.");setPhase("idle");return;}
       if(clipRef.current)URL.revokeObjectURL(clipRef.current);clipRef.current=URL.createObjectURL(blob);setClipUrl(clipRef.current);
+      setClipName(exercise.id+(blob.type.includes("mp4")?".mp4":".webm"));
       setPhase("done");
       stopAll();
     };
@@ -237,7 +241,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     cancelAnimationFrame(raf.current);
     setPhase("recording");
     const t0 = Date.now();
-    const limit = Math.max(20, exercise.minutes * 60) * 1000;
+    const limit = protocol.durationSeconds * 1000;
     const tick = recordTimer.current=setInterval(() => {
       const ms = Date.now() - t0;
       setElapsed(Math.floor(ms / 1000));
@@ -255,6 +259,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     return (
       <section className="cg-intro">
         <h2 className="t-title2">Antes de gravar</h2>
+        <p className="t-foot muted">Janela de avaliação: {protocol.durationSeconds} s. Prepare-se antes de iniciar.{protocol.requiresCalibration?" Mostre as duas marcas do percurso na câmera fixa e comece em uma extremidade.":""}</p>
         <ul className="cg-tips">
           <li>Apoie o celular <b>na horizontal</b>, parado, na altura da cintura.</li>
           <li>Afaste até aparecer o <b>corpo inteiro</b>, com os pés.</li>
@@ -264,6 +269,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
           Tenho 18 anos ou mais e autorizo o uso da câmera. O vídeo fica só neste aparelho.</label>
         <div className="cg-row">
           <button className="btn btn-lime" disabled={!consent} onClick={start}>Abrir câmera</button>
+          <label className="btn btn-ghost-dark">Selecionar vídeo local<input aria-label="Selecionar vídeo local" type="file" accept="video/*" disabled={!consent} style={{maxWidth:"100%"}} onChange={e=>{const file=e.currentTarget.files?.[0];if(!file||!consent)return;if(!file.type.startsWith("video/")&& !/\.(mp4|webm|mov|m4v)$/i.test(file.name)){setError("Selecione um arquivo de vídeo.");return}if(file.size>150*1024*1024){setError("Selecione um vídeo de até 150 MB.");return}stopAll();if(clipRef.current)URL.revokeObjectURL(clipRef.current);clipRef.current=URL.createObjectURL(file);setClipName(file.name);setClipUrl(clipRef.current);setSynthetic(false);setError("");setPhase("done")}}/></label>
           <button className="btn btn-ghost-dark" onClick={() => setFacing(f => (f === "environment" ? "user" : "environment"))}>
             Câmera {facing === "environment" ? "traseira" : "frontal"}
           </button>
@@ -278,9 +284,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       <section className="cg-intro">
         <h2 className="t-title2">Vídeo gravado</h2>
         <video className="cg-review" src={clipUrl} controls playsInline />
-        <p className="muted">O vídeo ficou só no seu aparelho. A análise começa automaticamente.</p><TrainingResultPanel key={clipUrl} exercise={exercise} clipUrl={clipUrl} synthetic={synthetic}/>
+        <p className="muted">O vídeo fica só no seu aparelho. A análise é experimental.</p><TrainingResultPanel key={clipUrl} exercise={exercise} clipUrl={clipUrl} synthetic={synthetic}/>
         <div className="cg-row">
-          <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.webm`}>Salvar vídeo</a>
+          <a className="btn btn-lime" href={clipUrl} download={clipName}>Salvar vídeo</a>
           <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl);clipRef.current="";setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>
@@ -327,7 +333,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         <div className="cg-status" role="status" aria-live="polite">
           {coach.notice || coach.caption
             || (phase === "loading" ? "Abrindo câmera e modelo…"
-            : phase === "recording" ? (ready ? `● Gravando ${elapsed}s · posição OK` : `● Gravando ${elapsed}s · ${firstProblem?.hint ?? "ajuste a câmera"}`)
+            : phase === "recording" ? (ready ? `● Gravando ${elapsed}/${protocol.durationSeconds}s` : `● Gravando ${elapsed}s · ${firstProblem?.hint ?? "ajuste a câmera"}`)
               : marking ? `Toque em cima do ${marking}`
                 : ready ? "✓ Tudo certo. Pode gravar." : firstProblem ? firstProblem.hint : "Conferindo…")}
         </div>

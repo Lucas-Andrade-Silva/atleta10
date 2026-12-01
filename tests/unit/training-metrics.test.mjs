@@ -8,3 +8,24 @@ test("a long clip with one full standing jump is analyzed rather than rejected f
 
 test("isolated lost foot point and athlete entering outside jump no longer discard valid event",()=>{const frames=makeJumpFrames({durationMs:500,fps:30});delete frames[13].landmarks.left_heel;const padded=[...Array.from({length:50},(_,i)=>({...frames[0],athleteCount:0,landmarks:{},timestampMs:i*1000/30})),...frames.map(f=>({...f,timestampMs:f.timestampMs+1700}))];const r=analyzeTraining(ex("v-salto-parado"),padded);assert.ok(r.score!==null,JSON.stringify(r.warnings));assert.ok(r.metrics.some(m=>m.id==="footCoverage"));});
 test("fully missing feet still cannot invent height",()=>{const r=analyzeTraining(ex("v-salto-parado"),makeJumpFrames({invalid:"feet-cut"}));assert.equal(r.score,null);assert.ok(r.metrics.some(m=>m.id==="footCoverage"&&m.value===0))});
+
+import {lateralPassages,validCourse} from "../../src/engine/protocols/lateral.mjs";
+import {protocolFor} from "../../src/engine/protocols/training-protocol.mjs";
+const course={a:.2,b:.8};
+function trajectory(zones){return zones.flatMap((x,i)=>Array.from({length:5},(_,j)=>({x,t:(i*5+j)*34,gap:false})))}
+test("lateral zones: stationary, one crossing, one round trip and five round trips",()=>{
+ for(const [seq,crossings,cycles] of [[[.2],0,0],[[.2,.8],1,0],[[.2,.8,.2],2,1],[[.2,.8,.2,.8,.2,.8,.2,.8,.2,.8,.2],10,5]]){
+ const r=lateralPassages(trajectory(seq),course);assert.equal(r.traversals,crossings);assert.equal(r.cycles,cycles)}
+});
+test("lateral unavailable without calibration or arrival; gaps do not connect cycles",()=>{
+ assert.equal(validCourse({a:.2,b:.25}),false);assert.equal(lateralPassages(trajectory([.2,.8]),null).cycles,null);
+ assert.equal(lateralPassages(trajectory([.45,.5,.48]),course).cycles,null);
+ const a=trajectory([.2,.8]),b=trajectory([.2]).map(r=>({...r,t:r.t+1000}));assert.equal(lateralPassages([...a,null,...b],course).cycles,0);
+ assert.equal(lateralPassages(trajectory([.2,.21,.19,.22]),course).cycles,0);
+});
+test("protocol windows and unavailable lateral metric are explicit",()=>{
+ assert.equal(protocolFor("b-deslize").durationSeconds,20);assert.equal(protocolFor("b-perto").scorable,false);
+ const frames=makeJumpFrames({durationMs:500,fps:30});
+ const r=analyzeTraining(ex("b-deslize"),frames);assert.equal(r.score,null);assert.ok(r.reasonCodes.includes("UNCALIBRATED_COURSE")||r.status==="rejected");
+ if(r.status!=="rejected")assert.equal(r.metrics.find(m=>m.id==="traversals").value,null);
+});
