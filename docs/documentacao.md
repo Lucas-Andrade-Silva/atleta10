@@ -258,7 +258,37 @@ A análise SWOT organiza forças e fraquezas internas e oportunidades e ameaças
 <p align="center"><img src="imagens/10_swot.png" alt="Quatro quadrantes de forças, fraquezas, oportunidades e ameaças ao redor de um círculo com as letras S, W, O e T" width="70%"></p>
 <p align="center">Fonte: elaborado pelos autores (2026).</p>
 
+#### 3.1.9.1 Forças e fraquezas
+
+Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto encontrado no vôlei brasileiro, um servidor que recalcula toda métrica e recusa números enviados pelo celular, 47 testes automáticos com verificação contínua do código e uma nuvem barata, já que o vídeo fica no aparelho (ATLETA10, 2026). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
+
+#### 3.1.9.2 Oportunidades e ameaças
+
+As oportunidades incluem universidades dos Estados Unidos que recrutam atletas estrangeiros, as cerca de 3 mil bolsas esportivas conquistadas por brasileiros em 2018 (ISTOÉ, 2019), clubes de futebol que também mantêm vôlei e basquete e podem virar parceiros de marca, e o fato de 57% dos praticantes de vôlei, basquete e handebol serem mulheres (IBGE, 2017), um público pouco atendido pelos aplicativos de futebol. Soma-se a isso o próprio benefício de praticar esporte. A Sociedade Brasileira de Medicina do Esporte afirma que pessoas ativas têm menor chance de morrer cedo, melhor qualidade de vida e menos doenças crônicas, como hipertensão, diabetes tipo 2, obesidade e osteoporose, além de menos ansiedade e depressão, e que aumentar a atividade física da população reduz gastos com tratamento e traz ganhos sociais (CARVALHO et al., 1996). Isso dá ao Atleta10 um argumento que vai além da carreira esportiva, porque cada pessoa que mantém o hábito de treinar ganha saúde, o que abre portas para parcerias com escolas, empresas e programas públicos de saúde. As ameaças são a entrada de concorrentes globais no vôlei, o risco de o Pro ser visto como peneira paga, os limites do ECA Digital para o público de 14 a 17 anos, a baixa retenção típica de aplicativos de exercício e um funil profissional pequeno, com 24 times na elite do vôlei na temporada 2026/27 (GAZETA ESPORTIVA, 2026) e 18 na principal liga de basquete masculino (FINALSKORE, 2026).
+
+#### 3.1.9.3 Estratégias que saem do cruzamento
+
+Ao cruzar forças e oportunidades, a estratégia é lançar o Pro pelo vôlei feminino, com agências de bolsas como primeiros recrutadores. Ao cruzar fraquezas e oportunidades, a ideia é usar clubes e agências parceiras para fazer os testes de precisão e as entrevistas, ganhando validação e rede ao mesmo tempo. Ao cruzar forças e ameaças, a resposta é publicar protocolos, margem de erro e taxa de convites, uma transparência que afasta a imagem de peneira paga. Ao cruzar fraquezas e ameaças, a regra é manter o Pro só para maiores de 18 até existir um fluxo de consentimento dos responsáveis e não vender o Pro onde ainda não houver recrutadores ativos.
+
 ### 3.1.10 Matriz de riscos
+
+A matriz cruza a probabilidade de cada evento, de muito improvável a muito provável, com o impacto que ele teria, de muito baixo a extremamente alto. O nível de cada risco é a multiplicação das duas notas, de 1 a 5, e o mesmo raciocínio vale para as oportunidades, que aparecem espelhadas do lado direito. A planilha que acompanha este documento traz a matriz completa e, numa segunda aba, a resposta, o responsável e o sinal de alerta de cada item.
+
+<p align="center">Figura 11 — Matriz de riscos e oportunidades do Atleta10</p>
+<p align="center"><img src="imagens/11_matriz_de_riscos.png" alt="Duas matrizes de probabilidade por impacto, uma de riscos de R01 a R11 e outra de oportunidades de O01 a O05, com legenda" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.10.1 Riscos críticos
+
+Cinco riscos estão na faixa crítica. Os dois mais graves são a medição imprecisa com câmeras de 30 quadros por segundo e a falta de recrutadores ativos, porque, se qualquer um falhar, o Pro não tem o que vender. A resposta ao primeiro é testar a medição contra fita métrica antes de lançar o Pro e só conceder o selo de verificado com erro médio de até 3 cm. A resposta ao segundo é oferecer o primeiro ano grátis aos recrutadores, buscar vinte parceiros e só vender o Pro onde eles já estiverem ativos. Também são críticos a baixa retenção no plano gratuito, enfrentada com ligas, grupos e desafios semanais, a imagem de peneira paga, enfrentada com a regra de nunca prometer contratação e com reembolso no primeiro mês, e a exposição de menores, enfrentada com o Pro restrito a maiores de 18 anos e contato sempre intermediado.
+
+#### 3.1.10.2 Demais riscos
+
+Na faixa alta estão a conversão para o Pro abaixo de 2%, a fraude nas métricas, o vazamento de dados, a dependência dos quatro fundadores e a chegada de um concorrente global ao vôlei brasileiro. Na faixa moderada está a mudança de taxas ou regras das lojas de aplicativos, contornada com pagamento pela web. Cada um desses riscos tem um responsável e um sinal de alerta definido, como uma conversão abaixo de 1% depois de três meses ou acessos fora do padrão nos registros do sistema.
+
+#### 3.1.10.3 Oportunidades
+
+A oportunidade mais forte é o recrutamento de atletas estrangeiros por universidades americanas, que é provável e de impacto muito alto. Em seguida vêm a força do vôlei feminino brasileiro, o patrocínio de marcas nos campeonatos, a parceria com clubes de futebol que mantêm vôlei e basquete e a possibilidade de usar o mesmo motor de medição em outros esportes de salto e corrida, que só deve ser explorada depois de validar vôlei e basquete. Com a mesma força do vôlei feminino aparece o benefício da prática de esporte para a saúde, já reconhecido pela medicina do esporte (CARVALHO et al., 1996). Ele é provável porque não depende de convencer ninguém de algo novo, e tem impacto alto porque justifica o plano gratuito como um serviço de saúde e não só como porta de entrada para o Pro. A resposta é mostrar no app o ganho de saúde que vem do treino regular e procurar parcerias com escolas, empresas e programas de saúde, e o sinal de que a oportunidade se confirmou é a primeira dessas parcerias fechada.
 
 ### 3.1.11 Validação
 
