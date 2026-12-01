@@ -8,9 +8,12 @@ import { AppShell, Coins } from "@/components/ui";
 import { SPORT_LABEL, findExercise } from "@/lib/catalog";
 import { practiceDays, useAuth, type Profile } from "@/lib/auth";
 
+// Aba de evolução: resume quantas tentativas o atleta fez, quantas foram aprovadas e em quantos
+// dias ele treinou, e lista cada tentativa com a nota, o resultado e as moedas ganhas.
 function Evolution({ profile }: { profile: Profile }) {
   const { activities } = useAuth();
   const days = practiceDays(activities);
+  // Aprovada é a tentativa que alcançou a nota mínima do exercício.
   const passed = activities.filter(a => a.passed).length;
 
   return (
