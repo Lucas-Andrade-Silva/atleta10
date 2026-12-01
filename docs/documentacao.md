@@ -26,6 +26,8 @@ João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jessica Ferreira Alves,
 
 [10. Anexos](#c10)
 
+[11. Declaração do uso de IA](#c11)
+
 <br>
 
 # <a name="c1"></a>1. Introdução
@@ -56,7 +58,7 @@ Por fim, a quinta meta é preparar o caminho para a parte profissional do produt
 
 ## 1.3 Proposta da solução
 
-A proposta é um aplicativo que funciona no navegador do celular e pode ser instalado na tela inicial, sem passar por uma loja de aplicativos. Ao entrar, a pessoa cria uma conta, informa em um breve cadastro inicial qual esporte joga, o que quer melhorar e quanto espaço tem para treinar, e a partir dessas respostas o app sugere por onde começar. O treino é organizado em 22 trilhas, onze de vôlei e onze de basquete, que somam 106 exercícios. Cada trilha reúne uma habilidade, como impulsão, toque, saque, drible ou arremesso, e cada exercício traz um vídeo de referência, os passos para executá-lo e o que será medido.
+A proposta é um aplicativo que funciona no navegador do celular e pode ser instalado na tela inicial, sem passar por uma loja de aplicativos. Para quem usa Android, existe também um aplicativo instalável, publicado na página de versões do repositório, que abre o mesmo app em tela cheia. Ao entrar, a pessoa cria uma conta, informa em um breve cadastro inicial qual esporte joga, o que quer melhorar e quanto espaço tem para treinar, e a partir dessas respostas o app sugere por onde começar. O treino é organizado em 22 trilhas, onze de vôlei e onze de basquete, que somam 106 exercícios. Cada trilha reúne uma habilidade, como impulsão, toque, saque, drible ou arremesso, e cada exercício traz um vídeo de referência, os passos para executá-lo e o que será medido.
 
 Os exercícios seguem uma ordem de níveis. O primeiro de cada trilha está sempre liberado, e os seguintes só abrem quando o atleta alcança a nota mínima no nível anterior, regra que o próprio banco de dados confere para que ninguém pule etapas. Cada tentativa aprovada rende moedas, que movimentam o lado de jogo do app. Com elas, o atleta sobe nas ligas de ranking, que reúnem até vinte pessoas de nível parecido, compete em grupos privados com os amigos e monta coleções de itens que aparecem no seu perfil, e há ainda o duelo 1X1, cuja tela já existe, mas cuja busca por adversários continua em construção. Ao lado disso, a tela de evolução mostra o histórico de cada atleta e os dias em que ele treinou.
 
@@ -78,17 +80,17 @@ A terceira razão é a confiança, sem a qual uma vitrine de atletas perde o sen
 
 O Atleta10 foi construído por uma equipe de quatro pessoas, João Paulo, Jéssica, Lucas e Pablo, que dividiram o trabalho em frentes complementares em vez de cargos fixos. Logo no início, o plano de desenvolvimento separou o projeto em quatro frentes, a de visão computacional e medição, a de interface, a de servidor e banco de dados e a de produto, testes e apresentação, e deixou claro que essas frentes eram papéis de trabalho, que uma mesma pessoa poderia acumular.
 
-Na prática, a parte de código ficou concentrada em Lucas e Pablo. Pablo montou o plano de desenvolvimento e a primeira versão funcional do app, incluindo o motor que calcula a altura do salto, a demonstração com movimentos gerados por computador, a comparação entre tentativas e os primeiros testes automáticos do banco de dados e da interface. Lucas, por sua vez, escreveu o documento de fundação da ideia, pesquisou modelos para acompanhar a bola em vídeos de vôlei e basquete e construiu a segunda versão do app, com cadastro, trilhas de exercícios, ranking, perfil, guia de câmera, duelo 1X1 e colecionáveis, além de cuidar da publicação do app e da organização do repositório.
+Na prática, a parte de código ficou concentrada em Lucas e Pablo. Pablo montou o plano de desenvolvimento e a primeira versão funcional do app, incluindo o motor que calcula a altura do salto, a demonstração com movimentos gerados por computador, a comparação entre tentativas e os primeiros testes automáticos do banco de dados e da interface. Na reta final, ele também levou para o motor as métricas experimentais de treino e preparou a versão do app para Android. Lucas, por sua vez, escreveu o documento de fundação da ideia, pesquisou modelos para acompanhar a bola em vídeos de vôlei e basquete e construiu a segunda versão do app, com cadastro, trilhas de exercícios, ranking, perfil, guia de câmera, duelo 1X1 e colecionáveis, além de cuidar da publicação do app e da organização do repositório.
 
-Fora do código, Jéssica ficou responsável pelo plano de negócio, que define o modelo de receita, os públicos, os riscos e as metas de validação, e João Paulo ficou responsável por esta documentação geral e pelos comentários que explicam o código. Essa divisão permitiu que o produto e o negócio avançassem ao mesmo tempo, e as decisões de um lado foram usadas para ajustar o outro, como mostram as seções seguintes.
+Fora do código, Jéssica ficou responsável pelo plano de negócio, que define o modelo de receita, os públicos, os riscos e as metas de validação, e pelas personas, que formam o capítulo 3 desta documentação, e João Paulo ficou responsável por esta documentação geral e pelos comentários que explicam o código. Essa divisão permitiu que o produto e o negócio avançassem ao mesmo tempo, e as decisões de um lado foram usadas para ajustar o outro, como mostram as seções seguintes.
 
 ## 2.2 Processo de desenvolvimento
 
 O repositório foi criado em 17 de novembro de 2026, e o desenvolvimento seguiu um plano dividido por dias, de 24 a 30 de novembro. Cada dia tinha um ponto de controle com o que precisava estar pronto, começando pela base do projeto, passando por uma primeira versão que funcionasse de ponta a ponta e terminando com a versão candidata à entrega e um dia de reserva para imprevistos. Esse calendário ajudou a equipe a decidir o que cortar quando o tempo apertava, sem perder de vista o que era essencial para a demonstração.
 
-Para organizar o código, cada tarefa grande ganhou a sua própria branch, isto é, uma cópia separada do projeto em que a pessoa trabalha sem mexer na versão principal. O nome de cada branch indica a natureza do trabalho, como *feat* para novas funções, *docs* para documentação, *teste* para experimentos e *chore* para manutenção. Quando a tarefa termina, ela volta para a versão principal por meio de um pull request, um pedido de inclusão que mostra todas as mudanças e permite que elas sejam revisadas antes de entrar. Até 30 de novembro, a equipe havia aberto 16 pedidos desse tipo, dos quais 11 foram incluídos, 3 seguiam em análise e 2 foram fechados sem inclusão, porque deram lugar a versões mais novas. Um desses casos ajuda a entender o processo: a proposta de uma arena com loja e avatar foi recusada por fugir do estilo visual do app, e as ideias aproveitáveis voltaram depois, refeitas, no duelo 1X1 e nos colecionáveis.
+Para organizar o código, cada tarefa grande ganhou a sua própria branch, isto é, uma cópia separada do projeto em que a pessoa trabalha sem mexer na versão principal. O nome de cada branch indica a natureza do trabalho, como *feat* para novas funções, *docs* para documentação, *teste* para experimentos e *chore* para manutenção. Quando a tarefa termina, ela volta para a versão principal por meio de um pull request, um pedido de inclusão que mostra todas as mudanças e permite que elas sejam revisadas antes de entrar. Até a entrega, a equipe havia aberto 24 pedidos desse tipo, dos quais 18 foram incluídos e 6 foram fechados sem inclusão, em geral porque deram lugar a versões mais novas ou foram incorporados de forma seletiva por outro pedido. Um desses casos ajuda a entender o processo: a proposta de uma arena com loja e avatar foi recusada por fugir do estilo visual do app, e as ideias aproveitáveis voltaram depois, refeitas, no duelo 1X1 e nos colecionáveis.
 
-A qualidade é conferida de forma automática pelo GitHub Actions, um serviço que roda verificações a cada envio de código. Sempre que alguém envia mudanças para a versão principal ou para uma branch de nova função, e sempre que um pull request é aberto, três rotinas entram em ação. A primeira roda os testes unitários, o teste do cálculo do salto com movimentos gerados por computador, a checagem de tipos do código e a montagem completa do app. A segunda abre o app em um navegador automático, simulando um computador e um celular, e percorre as telas como um usuário faria. A terceira cria um banco de dados temporário, aplica toda a estrutura do projeto e confere as regras de acesso, a trava de progressão e o isolamento entre contas. Assim, um erro que quebre uma dessas partes aparece antes de chegar à versão publicada.
+A qualidade é conferida de forma automática pelo GitHub Actions, um serviço que roda verificações a cada envio de código. Sempre que alguém envia mudanças para a versão principal ou para uma branch de nova função, e sempre que um pull request é aberto, três rotinas entram em ação, e uma quarta pode ser acionada à mão na versão principal para gerar o app Android. A primeira roda os testes unitários, o teste do cálculo do salto com movimentos gerados por computador, a checagem de tipos do código e a montagem completa do app. A segunda abre o app em um navegador automático, simulando um computador e um celular, e percorre as telas como um usuário faria. A terceira cria um banco de dados temporário, aplica toda a estrutura do projeto e confere as regras de acesso, a trava de progressão e o isolamento entre contas. Assim, um erro que quebre uma dessas partes aparece antes de chegar à versão publicada.
 
 ## 2.3 Histórico das decisões de produto
 
@@ -99,6 +101,8 @@ Nos primeiros dias, a equipe também pesquisou modelos capazes de acompanhar a b
 Em 28 de novembro, a interface foi refeita do zero, tomando como referência a organização do HomeCourt. Essa segunda versão passou a exigir conta para todos, criou um cadastro inicial com perguntas sobre esporte, posição, rotina de treino, objetivo e espaço disponível, e limitou o uso a maiores de 18 anos, regra conferida pelo próprio banco de dados. A navegação foi reduzida a quatro abas, Treinos, Ranking, Evolução e Perfil, e o laboratório que explicava a medição saiu do app para ficar só na documentação técnica. No dia seguinte vieram as trilhas com níveis, os personagens ilustrados que servem de referência em cada trilha, os vídeos de apoio para cada exercício e o guia que ajuda a posicionar a câmera, além da reorganização do repositório e da troca de nome.
 
 A última decisão importante mostra como a equipe filtrou as ideias. Uma proposta de arena com loja de roupas e avatar foi recusada em 30 de novembro por destoar do estilo visual e de produto do app. Em vez de descartá-la por inteiro, a equipe refez as partes que combinavam com o restante, o que deu origem ao duelo 1X1, que fica dentro da tela de ranking, e aos colecionáveis, que ficam no perfil e são comprados com moedas, com o preço sempre conferido pelo servidor. Ainda em 30 de novembro, a equipe analisou três propostas que estavam em aberto, a de um treinador por voz e duas que ligavam a gravação ao cálculo automático das notas, e decidiu incluí-las de forma seletiva. Entraram no app os novos cálculos experimentais do motor e as proteções da câmera, que encerram com segurança as gravações, os temporizadores e os arquivos temporários. Ficaram de fora, até que sejam validados, a nota automática no fluxo de gravação, o registro paralelo de tentativas e moedas e o treinador por voz, que dependeria de microfone, de serviços pagos e de um consentimento próprio.
+
+As últimas decisões vieram na noite de 30 de novembro. A primeira foi preparar o app para Android sem reescrevê-lo, empacotando o próprio site num aplicativo instalável, com uma página de instalação e um modo offline mínimo, que mostra apenas um aviso de falta de conexão e nunca guarda telas logadas nem dados do atleta. A segunda foi reunir toda a documentação neste documento, retirando do repositório os planos, registros e pesquisas antigos depois de incorporar o que eles tinham de relevante, junto com o código de pesquisa sobre a bola. A terceira foi completar o capítulo de negócio, com o modelo de receita, a validação e as personas.
 
 ## 2.4 Pesquisa de visão computacional
 
@@ -256,7 +260,7 @@ A análise SWOT organiza forças e fraquezas internas e oportunidades e ameaças
 
 #### 3.1.8.1 Forças e fraquezas
 
-Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto voltado ao atleta encontrado no vôlei brasileiro, uma rota de demonstração em que o servidor calcula a medida e não aceita notas enviadas pelo celular, 64 testes de unidade, 7 de integração e 4 de navegador, que rodam a cada envio de código e uma nuvem barata, já que o vídeo fica no aparelho ([ATLETA10, 2026](#ref-atleta10-2026)). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
+Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto voltado ao atleta encontrado no vôlei brasileiro, uma rota de demonstração em que o servidor calcula a medida e não aceita notas enviadas pelo celular, 68 testes de unidade, 7 de integração e 4 de navegador, que rodam a cada envio de código e uma nuvem barata, já que o vídeo fica no aparelho ([ATLETA10, 2026](#ref-atleta10-2026)). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
 
 #### 3.1.8.2 Oportunidades e ameaças
 
@@ -362,13 +366,13 @@ As três personas formam o ciclo que sustenta o Atleta10. Camila e outros amador
 
 ## 4.1 Jornada do usuário
 
-A jornada começa antes mesmo do cadastro. Quem abre o app pela primeira vez responde a sete perguntas rápidas, que tratam do esporte praticado, que pode ser vôlei, basquete ou os dois, da posição em quadra, do tempo de prática, de quantas vezes a pessoa treina por semana, do principal objetivo, do espaço disponível para gravar e, por fim, da confirmação de que tem 18 anos ou mais. Os objetivos possíveis são saltar mais alto, ganhar agilidade, melhorar fundamentos, competir com amigos ou ser visto, e essas respostas ficam guardadas no próprio aparelho até que a pessoa crie a conta com e-mail e senha, quando então seguem para o banco de dados e passam a orientar tudo o que o app sugere.
+A jornada começa antes mesmo do cadastro. Quem abre o app pela primeira vez chega a uma tela de boas-vindas, que leva às perguntas iniciais, à entrada de quem já tem conta ou à página que ensina a instalar o app no celular. Em seguida, a pessoa responde a sete perguntas rápidas, que tratam do esporte praticado, que pode ser vôlei, basquete ou os dois, da posição em quadra, do tempo de prática, de quantas vezes a pessoa treina por semana, do principal objetivo, do espaço disponível para gravar e, por fim, da confirmação de que tem 18 anos ou mais. Os objetivos possíveis são saltar mais alto, ganhar agilidade, melhorar fundamentos, competir com amigos ou ser visto, e essas respostas ficam guardadas no próprio aparelho até que a pessoa crie a conta com e-mail e senha, quando então seguem para o banco de dados e passam a orientar tudo o que o app sugere.
 
 Depois de entrar, o atleta chega à tela inicial, que o cumprimenta pelo nome e mostra a missão do dia, um exercício escolhido de acordo com o seu esporte, o seu objetivo e o espaço que ele tem, e que rende 50% a mais de moedas quando cumprido. Logo abaixo aparecem as trilhas do esporte escolhido, ordenadas para que as mais ligadas ao objetivo da pessoa venham primeiro. Ao abrir uma trilha, o atleta vê os níveis em sequência, com o primeiro liberado e os demais trancados até que ele alcance 60 pontos no nível anterior.
 
 A tela de cada exercício reúne tudo o que o atleta precisa para executá-lo. Ela traz uma explicação curta, os passos numerados, um vídeo de demonstração com o crédito do autor original e três informações que resumem as regras do desafio, a nota mínima para a tentativa valer, quantas das três tentativas diárias ainda restam e quantas moedas o atleta ganha se passar. Há ainda um pequeno duelo com o personagem ilustrado da trilha, que exibe a marca de referência a ser superada ao lado da melhor marca do próprio atleta. Ao tocar em iniciar, o atleta segue para a gravação, em que o guia de câmera o ajuda a posicionar o celular antes de gravar. Neste momento, como explicado na proposta da solução, a gravação ainda não gera uma nota, e é esse o passo que falta para a jornada se fechar por completo.
 
-Fora do treino, o atleta circula por mais três abas. Na aba de ranking, ele pode entrar numa liga com pessoas de nível parecido, criar ou entrar em grupos de amigos por meio de um código de seis caracteres e acessar o duelo 1X1. Na aba de evolução, acompanha o histórico das tentativas e os dias em que treinou. Na aba de perfil, vê as suas habilidades, a sequência de dias seguidos de treino, as conquistas, como *Primeiro treino*, *Semana cheia* ou *Trilha completa*, e a sua coleção de itens, além de poder editar informações como altura, peso e posição, que ficam visíveis só para ele. Assim, a jornada foi pensada como um ciclo, em que o atleta treina, ganha moedas, compara-se com os outros e volta no dia seguinte para uma nova missão.
+Fora do treino, o atleta circula por mais três abas. Na aba de ranking, ele pode entrar numa liga com pessoas de nível parecido, criar ou entrar em grupos de amigos por meio de um código de seis caracteres e acessar o duelo 1X1. Na aba de evolução, acompanha o histórico das tentativas e os dias em que treinou. Na aba de perfil, vê as suas habilidades, a sequência de dias seguidos de treino, as conquistas, como *Primeiro treino*, *Semana cheia* ou *Trilha completa*, e a sua coleção de itens, além de poder editar informações como altura, peso e posição, que ficam visíveis só para ele, e encontrar o caminho para instalar o app. Assim, a jornada foi pensada como um ciclo, em que o atleta treina, ganha moedas, compara-se com os outros e volta no dia seguinte para uma nova missão.
 
 ## 4.2 Telas e identidade visual
 
@@ -491,7 +495,7 @@ Os requisitos não funcionais tratam da qualidade com que o sistema entrega as s
 
 | Código | Categoria | Requisito | Como é atendido |
 |---|---|---|---|
-| RNF01 | Compatibilidade | O app deve funcionar no navegador de celulares Android e iPhone, sem depender de loja de aplicativos, e poder ser instalado na tela inicial. | O app é um site com manifesto de instalação, que abre em tela cheia quando instalado. Ainda não foi testado em um Android de entrada real. |
+| RNF01 | Compatibilidade | O app deve funcionar no navegador de celulares Android e iPhone, sem depender de loja de aplicativos, e poder ser instalado na tela inicial. | O app é um site com manifesto de instalação, que abre em tela cheia quando instalado. No Android, também há um aplicativo que empacota o mesmo site, publicado com o seu código de conferência na página de versões do repositório. Quando falta conexão, aparece só uma página de aviso. Ainda não foi testado em um Android de entrada real. |
 | RNF02 | Desempenho | A identificação dos pontos do corpo deve rodar no próprio celular, em tempo real, durante o posicionamento da câmera. | É usada a versão mais leve do MediaPipe, e cada gravação guarda no máximo 64 MB de quadros na memória. A velocidade em aparelhos simples ainda precisa ser medida. |
 | RNF03 | Consumo de dados | O app deve gastar pouco do pacote de dados do atleta. | O vídeo não é enviado ao servidor, e só os resultados viajam pela internet. O modelo de visão computacional é baixado na primeira vez em que a câmera é usada. |
 | RNF04 | Privacidade | Nenhum vídeo ou imagem da câmera deve sair do aparelho. | A gravação fica só na memória do celular e é apagada quando o atleta grava de novo ou fecha o app. |
@@ -516,7 +520,8 @@ A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a anális
 ```mermaid
 flowchart LR
   subgraph Celular["Celular do atleta"]
-    App["App no navegador<br/>Next.js e React"]
+    App["App no navegador ou no app Android<br/>Next.js e React"]
+    Offline["Página offline<br/>guardada pelo service worker"]
     Camera["Câmera e sensores<br/>de movimento"]
     Pose["MediaPipe<br/>pontos do corpo"]
     Camera --> Pose --> App
@@ -524,7 +529,9 @@ flowchart LR
   subgraph Vercel["Servidor da aplicação na Vercel"]
     Paginas["Páginas do app"]
     API["Rota de demonstração<br/>motor de medição"]
+    Links["Associação com o app Android<br/>assetlinks.json"]
   end
+  Releases["Versões no GitHub<br/>APK assinado do Android"]
   subgraph Supabase["Supabase, região de São Paulo"]
     Auth["Contas e login"]
     Banco["Banco de dados<br/>regras de acesso e funções"]
@@ -538,6 +545,8 @@ flowchart LR
   App --> Fotos
   API -- "guarda sessões de demonstração" --> Banco
   App -- "baixa o modelo e os vídeos" --> Externos
+  App -. "sem conexão" .-> Offline
+  Releases -. "instala o app, que confere a associação" .-> Links
 ```
 
 <p align="center">Fonte: os autores (2026).</p>
@@ -545,6 +554,8 @@ flowchart LR
 A primeira parte é o aplicativo que roda no navegador do celular, construído com Next.js e React, duas ferramentas bastante usadas para criar sites que se comportam como aplicativos. É nele que ficam as telas, a lógica das trilhas e o guia de câmera, que combina a imagem da câmera, os sensores de movimento do celular, usados para saber se ele está nivelado, e o MediaPipe, que localiza os pontos do corpo em cada quadro. Como tudo isso acontece no próprio aparelho, o vídeo não precisa viajar pela internet.
 
 A segunda parte é o servidor da aplicação, hospedado na Vercel, um serviço que publica e mantém o app no ar. Ele entrega as telas ao navegador e também abriga a rota de demonstração, que recebe apenas a identificação de um dos saltos de demonstração gerados por computador, monta no próprio servidor os pontos do corpo desse salto e calcula a medida com o mesmo motor usado nos testes, sem aceitar do aparelho nem uma nota pronta nem pontos do corpo prontos. Essa rota nasceu na primeira versão do app, que tinha uma tela de demonstração sem login, e foi mantida quando a interface foi refeita, mas hoje é usada apenas pelos testes automáticos, que conferem a cada envio de código se o motor continua calculando o salto corretamente. A terceira parte é o Supabase, um serviço que reúne login, banco de dados e armazenamento de arquivos, hospedado na região de São Paulo. O app conversa com ele de forma direta para criar contas, salvar o perfil, entrar em ligas e grupos e comprar colecionáveis, mas cada uma dessas ações passa pelas regras de acesso e pelas funções do próprio banco, descritas na seção 5.6, o que impede que um atleta veja ou altere o que não deve.
+
+Na mesma camada do app entram ainda duas peças ligadas à instalação. A primeira é o service worker, um pequeno programa que o navegador roda em segundo plano e que, aqui, guarda apenas uma página de aviso para quando falta conexão, sem nunca guardar telas logadas, respostas da API, vídeos ou dados do atleta. A segunda é o app Android, que não é um app separado, e sim o próprio site empacotado num aplicativo instalável. Ele é gerado por uma rotina do GitHub Actions acionada à mão, publicado na página de versões do repositório com um código de conferência, e se liga ao site por meio de um arquivo de associação servido pelo próprio servidor, que prova que o app e o site pertencem ao mesmo dono.
 
 Por fim, dois serviços externos completam a arquitetura. O modelo do MediaPipe é baixado dos servidores do Google na primeira vez em que a câmera é usada, e os vídeos de demonstração dos exercícios vêm do YouTube, exibidos num modo que não grava cookies antes de o atleta apertar o play. Essa divisão mantém o custo do servidor baixo, já que ele não processa vídeo, e faz com que o app possa crescer para muitos atletas sem que o gasto com servidores cresça no mesmo ritmo.
 
@@ -560,7 +571,7 @@ Cada resultado sai, portanto, com um de três estados. O estado *aceito* fica re
 
 O motor também traz um recurso para comparar duas tentativas do mesmo atleta, alinhando os dois saltos a partir do momento em que ele sai do chão e mostrando a diferença de altura entre eles. Essa comparação só é feita entre tentativas aceitas, do mesmo esporte e calculadas pela mesma versão do motor, e ainda não aparece nas telas da versão atual. Todos os limites usados nessas regras são iniciais e foram escolhidos com base em movimentos gerados por computador, e por isso precisam ser ajustados quando a medição for testada com atletas reais, como mostra a seção 6.
 
-O salto é só o começo, e o catálogo de exercícios já indica o que o motor vai precisar enxergar para medir cada um. Dos 106 exercícios, 53 dependem apenas dos pontos do corpo, como os saltos, os agachamentos, os deslocamentos e as pranchas, e podem ser medidos com novas regras sobre esses pontos, sem treinar nenhum modelo novo, como a contagem de passos laterais ou a profundidade de um agachamento. Outros 29 precisam também acompanhar a bola, como os toques, as manchetes e os dribles, e dependem de levar para o app o rastreamento de bola pesquisado pela equipe. Mais 21 exigem, além da bola, encontrar um objeto ou uma marca na quadra, como o aro de basquete, a rede de vôlei ou um alvo no chão, para dizer, por exemplo, se o arremesso foi cesta, e esse reconhecimento ainda precisa ser criado e treinado. Por fim, 3 exercícios não podem ser medidos com confiança por um celular parado e ficam como treinos guiados, sem nota. Assim, cerca de metade do catálogo está ao alcance do motor atual com trabalho apenas de regras, enquanto a outra metade depende das próximas etapas descritas na seção 8. Um primeiro passo nesse caminho entrou no motor em 30 de novembro de 2026, um módulo de métricas experimentais que, a partir dos pontos do corpo, já estima a quantidade e a altura de saltos seguidos, o tempo entre eles e a queda de rendimento do primeiro ao último, os ciclos e a profundidade de um agachamento, a amplitude dos deslocamentos e o alinhamento do corpo numa prancha, além de registrar se a bola foi vista nos exercícios que a usam. Esses números ainda não viram nota nem entram no ranking, e cada resultado traz avisos que explicam o que ele não consegue comprovar, como contatos com a bola ou cestas.
+O salto é só o começo, e o catálogo de exercícios já indica o que o motor vai precisar enxergar para medir cada um. Dos 106 exercícios, 53 dependem apenas dos pontos do corpo, como os saltos, os agachamentos, os deslocamentos e as pranchas, e podem ser medidos com novas regras sobre esses pontos, sem treinar nenhum modelo novo, como a contagem de passos laterais ou a profundidade de um agachamento. Outros 29 precisam também acompanhar a bola, como os toques, as manchetes e os dribles, e dependem de levar para o app o rastreamento de bola pesquisado pela equipe. Mais 21 exigem, além da bola, encontrar um objeto ou uma marca na quadra, como o aro de basquete, a rede de vôlei ou um alvo no chão, para dizer, por exemplo, se o arremesso foi cesta, e esse reconhecimento ainda precisa ser criado e treinado. Por fim, 3 exercícios não podem ser medidos com confiança por um celular parado e ficam como treinos guiados, sem nota. Assim, cerca de metade do catálogo está ao alcance do motor atual com trabalho apenas de regras, enquanto a outra metade depende das próximas etapas descritas na seção 8. Um primeiro passo nesse caminho entrou no motor em 30 de novembro de 2026, um módulo de métricas experimentais que, a partir dos pontos do corpo, já estima a quantidade e a altura de saltos seguidos, o tempo entre eles e a queda de rendimento do primeiro ao último, os ciclos e a profundidade de um agachamento, as passagens do quadril entre duas zonas que o atleta marca na tela nos deslocamentos laterais, sem medir distâncias reais, e o alinhamento do corpo numa prancha, além de registrar se a bola foi vista nos exercícios que a usam. Esses números ainda não viram nota nem entram no ranking, e cada resultado traz avisos que explicam o que ele não consegue comprovar, como contatos com a bola ou cestas.
 
 ## 5.6 Banco de dados
 
@@ -608,9 +619,11 @@ O Atleta10 tem dois caminhos de comunicação entre o app e o servidor. O primei
 
 <p align="center">Fonte: os autores (2026).</p>
 
-O segundo caminho é a rota de demonstração, a única API escrita pela própria equipe, que fica no endereço */api/demo* do servidor da aplicação. Ela aceita três tipos de pedido. O pedido de consulta devolve as tentativas já feitas na sessão de demonstração. O pedido de envio recebe apenas dois dados, a identificação de um dos saltos de demonstração e uma chave única criada pelo app, que garante que, se o mesmo pedido chegar duas vezes por uma falha de conexão, a tentativa seja registrada uma só vez. Com isso, o servidor calcula a medida pelo motor descrito na seção 5.5 e devolve o resultado completo. Por fim, o pedido de apagar encerra a sessão e descarta as tentativas.
+O segundo caminho é a rota de demonstração, a principal API escrita pela própria equipe, que fica no endereço */api/demo* do servidor da aplicação. Ela aceita três tipos de pedido. O pedido de consulta devolve as tentativas já feitas na sessão de demonstração. O pedido de envio recebe apenas dois dados, a identificação de um dos saltos de demonstração e uma chave única criada pelo app, que garante que, se o mesmo pedido chegar duas vezes por uma falha de conexão, a tentativa seja registrada uma só vez. Com isso, o servidor calcula a medida pelo motor descrito na seção 5.5 e devolve o resultado completo. Por fim, o pedido de apagar encerra a sessão e descarta as tentativas.
 
 Essa rota se protege de várias formas. Ela só aceita pedidos de envio e de apagar vindos do próprio site, recusa mensagens com mais de 2 KB ou fora do formato esperado e identifica cada sessão por um cookie que o código da página não consegue ler, válido por um dia. Quando o banco de dados está configurado, as próprias funções do banco limitam cada sessão a 12 tentativas por minuto e a 100 no total, e o sistema inteiro a 60 novas sessões por minuto e a 2 mil sessões ativas. Sem essa configuração, como nos testes automáticos, a rota funciona em modo local, calculando a medida sem guardar nada.
+
+Além dela, o servidor tem uma rota pública e somente de leitura, no endereço */.well-known/assetlinks.json*, usada pelo Android para confirmar que o app instalado pertence ao mesmo dono do site. Ela devolve o nome do pacote do app e as impressões digitais do certificado que o assinou, lidas de uma variável de ambiente, e fica vazia quando essa variável não está configurada ou tem um formato inválido.
 
 Todas essas trocas seguem contratos de dados escritos em TypeScript, que definem com precisão o formato de cada informação. O contrato de um quadro do vídeo traz o momento da captura, o tamanho da imagem, quantas pessoas apareceram e a posição e a confiança de cada ponto do corpo. O contrato da medida traz o protocolo e a versão do algoritmo usados, o esporte, o valor e a unidade, o estado da tentativa, a taxa de quadros efetiva, os motivos de alerta e os momentos de saída do chão, ponto mais alto e volta ao chão. Como o app, o servidor e os testes usam os mesmos contratos, qualquer mudança no formato de um dado aparece como erro antes mesmo de o código ser publicado.
 
@@ -620,16 +633,17 @@ O repositório foi organizado para que cada tipo de conteúdo tenha o seu lugar,
 
 ```
 atleta10/
-├── .github/workflows/   verificações automáticas
+├── .github/workflows/   verificações automáticas e geração do app Android
+├── android/             configuração do app Android
 ├── benchmarks/          teste do salto com movimentos gerados por computador
 ├── docs/                esta documentação geral
 │   ├── images/          capturas de tela e mapa de funcionalidades
 │   └── research/
 │       └── cv-benchmark/  scripts da pesquisa de visão computacional
-├── public/              marca, ícones e fotos das trilhas
+├── public/              marca, ícones, fotos das trilhas e página offline
 ├── scripts/             programas auxiliares
 ├── src/
-│   ├── app/             telas e rota de demonstração
+│   ├── app/             telas, rota de demonstração e associação com o Android
 │   ├── components/      partes reutilizáveis das telas
 │   ├── contracts/       contratos de dados
 │   ├── engine/          motor de medição
@@ -650,18 +664,19 @@ atleta10/
 
 | Pasta | O que contém |
 |---|---|
-| src/app | As telas do app, uma pasta para cada endereço, como a tela inicial, o cadastro, as trilhas, os exercícios, a gravação, o ranking, a evolução e o perfil, além da rota de demonstração e de duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo. |
+| src/app | As telas do app, uma pasta para cada endereço, como a tela inicial, o cadastro, as trilhas, os exercícios, a gravação, o ranking, a evolução, o perfil e a página de instalação, além da rota de demonstração, da rota de associação com o app Android e de duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo. |
 | src/components | As partes reutilizáveis das telas, como o guia de câmera, os vídeos de demonstração, os personagens ilustrados, o duelo 1X1 e a aba de colecionáveis. |
 | src/engine | O motor de medição, dividido entre a adaptação dos pontos do MediaPipe, o protocolo do salto e a geração e comparação de saltos de demonstração. |
 | src/contracts | Os contratos de dados que definem o formato de cada quadro, medida e tentativa. |
 | src/lib | As funções de apoio, como o catálogo de exercícios, as regras de liberação de níveis, a conexão com o Supabase, o login, as respostas iniciais e os colecionáveis. |
-| public | Os arquivos públicos, como o ícone, a marca e as fotos de capa das trilhas. |
+| public | Os arquivos públicos, como o ícone, a marca, as fotos de capa das trilhas, a página exibida sem conexão e o service worker que a guarda. |
+| android | A configuração usada para empacotar o site como app Android, com o nome do pacote, os ícones e a versão. |
 | supabase | A estrutura do banco de dados, com as migrações e os arquivos da demonstração. |
 | tests | Os testes automáticos, separados em testes de unidade, de integração, de navegador e de banco de dados. |
 | benchmarks | O teste do cálculo do salto com movimentos gerados por computador. |
-| scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo. |
+| scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo e o que confere a associação entre o app Android e o site. |
 | docs | Esta documentação geral, as imagens usadas nela e no README e os scripts que reproduzem os testes de visão computacional da seção 2.4. |
-| .github/workflows | As três rotinas de verificação automática descritas na seção 2.2. |
+| .github/workflows | As três rotinas de verificação automática descritas na seção 2.2 e a rotina, acionada à mão, que gera e publica o app Android. |
 
 <p align="center">Fonte: os autores (2026).</p>
 
@@ -689,7 +704,7 @@ npm run build
 npm run dev
 ```
 
-Sem nenhuma configuração extra, o app abre e a rota de demonstração funciona em modo local, calculando as medidas sem guardar nada. Para usar o login, o perfil, as ligas e os colecionáveis, porém, é preciso ligar o app a um projeto do Supabase. Isso é feito por um arquivo chamado *.env.local*, criado na pasta principal com as variáveis abaixo. As duas primeiras são a chave pública e o endereço que o navegador usa para falar com o Supabase, e as duas seguintes só são necessárias para que a rota de demonstração guarde as sessões no banco, devendo ficar apenas no servidor e nunca ser publicadas.
+Sem nenhuma configuração extra, o app abre e a rota de demonstração funciona em modo local, calculando as medidas sem guardar nada. Para usar o login, o perfil, as ligas e os colecionáveis, porém, é preciso ligar o app a um projeto do Supabase. Isso é feito por um arquivo chamado *.env.local*, criado na pasta principal com as variáveis abaixo. As duas primeiras são a chave pública e o endereço que o navegador usa para falar com o Supabase, e as duas seguintes só são necessárias para que a rota de demonstração guarde as sessões no banco, devendo ficar apenas no servidor e nunca ser publicadas. As duas últimas só importam para o app Android: a primeira alimenta o arquivo de associação descrito na seção 5.7, e a segunda faz a página de instalação mostrar o link de download do APK da versão indicada.
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://<projeto>.supabase.co
@@ -697,6 +712,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<chave publica do projeto>
 SUPABASE_URL=https://<projeto>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<chave secreta, so no servidor>
 ENABLE_PRIVATE_CAPTURE=false
+ANDROID_CERT_SHA256=<impressao digital do certificado do app>
+ANDROID_APK_VERSION=<versao publicada, como 1.0.0>
 ```
 
 Num projeto novo do Supabase, a estrutura do banco deve ser criada aplicando, nesta ordem, o arquivo *supabase/schema-draft.sql*, o arquivo *supabase/demo-hardening.sql* e, depois, cada arquivo da pasta *supabase/migrations* pela ordem de data, como explica o README dessa pasta. Esses arquivos não devem ser aplicados de novo num banco que já os recebeu, nem num banco de outro produto.
@@ -713,7 +730,7 @@ createdb atleta10_test
 psql -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
 ```
 
-Em 30 de novembro de 2026, os 64 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
+Na versão entregue, os 68 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
 
 # <a name="c6"></a>6. Testes e qualidade
 
@@ -725,7 +742,7 @@ O Atleta10 é conferido por quatro tipos de teste automático, cada um olhando o
 
 | Tipo | Quantidade | O que confere |
 |---|---|---|
-| Unidade | 64 testes em 8 arquivos | O cálculo do salto e as regras de rejeição, as métricas experimentais de treino, os saltos de demonstração, a comparação entre tentativas, a liberação de níveis e a missão do dia, a coerência do catálogo de exercícios com o banco, as checagens do guia de câmera, os colecionáveis e os movimentos dos personagens. |
+| Unidade | 68 testes em 9 arquivos | O cálculo do salto e as regras de rejeição, as métricas experimentais de treino, o arquivo de associação e o link de download do app Android, os saltos de demonstração, a comparação entre tentativas, a liberação de níveis e a missão do dia, a coerência do catálogo de exercícios com o banco, as checagens do guia de câmera, os colecionáveis e os movimentos dos personagens. |
 | Integração | 7 testes | O app rodando de verdade, com as páginas principais e o manifesto abrindo, e a rota de demonstração calculando a medida no servidor, ignorando notas inventadas e recusando pedidos vindos de outros sites ou grandes demais. |
 | Navegador | 4 testes, rodados como computador e como celular | A jornada inicial, como o envio para as boas-vindas de quem não entrou, as sete perguntas com a exigência de 18 anos, a volta às perguntas para quem tenta se cadastrar sem respondê-las e a preservação das respostas ao voltar uma tela. |
 | Banco de dados | 5 roteiros | As regras de acesso por linha, as permissões de cada coluna, o isolamento entre contas, a trava de progressão, a compra de colecionáveis sem desconto duplo, os limites da demonstração e a troca de nomes internos. |
@@ -746,7 +763,7 @@ A primeira rotina, chamada *Atleta10 CI*, instala as dependências, roda os test
 
 As rotinas também foram escritas com cuidados de segurança. Elas só têm permissão para ler o repositório, não guardam as credenciais de acesso depois de baixar o código e usam versões fixas das ferramentas externas, identificadas por um código único, para que uma mudança feita por terceiros nessas ferramentas não altere o comportamento das verificações sem que a equipe perceba. Além disso, os testes rodam sem nenhuma chave do banco de dados real, e por isso nunca tocam nos dados de atletas.
 
-Na última versão incluída na branch principal até 30 de novembro de 2026, as três rotinas terminaram com sucesso, assim como em todas as execuções anteriores registradas naquele dia e no dia 29. Esse histórico mostra que as mudanças feitas na reta final, como a segunda versão do app, os colecionáveis e o duelo 1X1, entraram sem quebrar o que já funcionava.
+Na versão entregue, as três rotinas terminaram com sucesso, assim como em todas as 48 execuções registradas na versão principal desde 29 de novembro de 2026. Há ainda uma quarta rotina, que não roda sozinha: ela é acionada à mão na versão principal para gerar o app Android, assinar o arquivo e, quando autorizado, publicá-lo na página de versões do repositório. Das suas quatro primeiras execuções, duas falharam enquanto a configuração do Android era ajustada e duas terminaram com sucesso. Esse histórico mostra que as mudanças feitas na reta final, como a segunda versão do app, os colecionáveis e o duelo 1X1, entraram sem quebrar o que já funcionava.
 
 ## 6.3 Benchmark sintético
 
@@ -784,13 +801,13 @@ Todos esses passos seguem as mesmas regras de cuidado. Só participam adultos, a
 
 # <a name="c7"></a>7. Resultados
 
-Em 30 de novembro de 2026, o Atleta10 estava publicado e funcionando no endereço https://atleta10.vercel.app, com a segunda versão da interface e as funções incluídas até aquela data. Quem acessa o app consegue responder às perguntas iniciais, criar uma conta, receber a missão do dia, navegar pelas 22 trilhas e pelos 106 exercícios de vôlei e de basquete, assistir aos vídeos de demonstração, usar o guia de câmera, entrar numa liga ou num grupo de amigos, acompanhar a própria evolução, editar o perfil e comprar, equipar e sortear colecionáveis. Todas essas funções se apoiam num banco de dados que confere sozinho as regras mais sensíveis, como a idade mínima, a liberação de níveis, o saldo de moedas e o preço dos colecionáveis.
+Em 30 de novembro de 2026, o Atleta10 estava publicado e funcionando no endereço https://atleta10.vercel.app, com a segunda versão da interface e as funções incluídas até aquela data. Quem acessa o app consegue responder às perguntas iniciais, criar uma conta, receber a missão do dia, navegar pelas 22 trilhas e pelos 106 exercícios de vôlei e de basquete, assistir aos vídeos de demonstração, usar o guia de câmera, entrar numa liga ou num grupo de amigos, acompanhar a própria evolução, editar o perfil e comprar, equipar e sortear colecionáveis. Na mesma noite, a primeira versão do app Android, a 1.0.0, foi publicada na página de versões do repositório, com o arquivo assinado e o código de conferência de cada arquivo. Todas essas funções se apoiam num banco de dados que confere sozinho as regras mais sensíveis, como a idade mínima, a liberação de níveis, o saldo de moedas e o preço dos colecionáveis.
 
-Do lado técnico, o resultado mais importante é o motor de medição do salto, que calcula a altura pelo tempo de voo, confere a qualidade da gravação e explica cada decisão que toma. No benchmark sintético, ele aceitou os 36 saltos gerados por computador, com erro médio absoluto abaixo de 1 centímetro, e não aceitou nenhum dos 10 casos com defeito, dos quais 9 foram rejeitados e 1 ficou como experimental, como mostra a seção 6.3. Esse motor é protegido por 64 testes de unidade, 7 de integração, 4 de navegador e 5 roteiros de banco de dados, que rodam a cada envio de código e terminaram com sucesso em todas as 27 execuções registradas na versão principal entre 29 e 30 de novembro.
+Do lado técnico, o resultado mais importante é o motor de medição do salto, que calcula a altura pelo tempo de voo, confere a qualidade da gravação e explica cada decisão que toma. No benchmark sintético, ele aceitou os 36 saltos gerados por computador, com erro médio absoluto abaixo de 1 centímetro, e não aceitou nenhum dos 10 casos com defeito, dos quais 9 foram rejeitados e 1 ficou como experimental, como mostra a seção 6.3. Esse motor é protegido por 68 testes de unidade, 7 de integração, 4 de navegador e 5 roteiros de banco de dados, que rodam a cada envio de código e terminaram com sucesso em todas as 48 execuções registradas na versão principal desde 29 de novembro.
 
 Alguns resultados, porém, ainda são parciais. A medição pela câmera real existe, mas continua experimental, porque não foi comparada com um método de referência, e a gravação feita nas trilhas ainda não se transforma em nota, o que significa que, na versão publicada, as tentativas, as moedas e a liberação de níveis ainda não avançam pelo uso normal do app. Do mesmo modo, o duelo 1X1 mostra o cartão do atleta e a busca por adversários, mas ainda não escolhe um oponente de verdade, e a parte profissional, que levaria os resultados até recrutadores, ainda não começou a ser construída. Na mesma data, a equipe incluiu no motor os cálculos experimentais dessas propostas, mas preferiu não ativar a nota no fluxo de gravação antes de validá-la, de modo que essa continua sendo a principal lacuna do app.
 
-Por fim, há limitações que vão além do código. Nenhum teste com atletas, nenhuma entrevista e nenhum teste de uso tinham sido realizados até essa data, e por isso os resultados aqui descritos mostram que o produto funciona, mas não ainda que ele resolve o problema das pessoas. O app também não tem, por enquanto, política de privacidade, termo de uso nem opção para o atleta apagar a própria conta, como descrito na seção 5.9, e duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo, continuam acessíveis no endereço publicado. Esses pontos formam a base dos próximos passos apresentados na seção seguinte.
+Por fim, há limitações que vão além do código. Nenhum teste com atletas, nenhuma entrevista e nenhum teste de uso tinham sido realizados até essa data, e por isso os resultados aqui descritos mostram que o produto funciona, mas não ainda que ele resolve o problema das pessoas. O app também não tem, por enquanto, política de privacidade, termo de uso nem opção para o atleta apagar a própria conta, como descrito na seção 5.9, e duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo, continuam acessíveis no endereço publicado. Além disso, embora o APK da versão 1.0.0 já esteja publicado, a página de instalação do app ainda diz que ele não foi disponibilizado, porque a variável que indica a versão publicada não foi configurada no servidor. Esses pontos formam a base dos próximos passos apresentados na seção seguinte.
 
 # <a name="c8"></a>8. Conclusões, expectativas e próximos passos
 
@@ -802,7 +819,7 @@ Para medir exercícios tão diferentes, a pesquisa da equipe propõe que o motor
 
 A mesma pesquisa ajudou a separar o que exige treinar modelos novos do que não exige. A maior parte dos cálculos que faltam, como o alcance da mão, a profundidade do agachamento, o tempo num percurso, a contagem de dribles e de toques ou os ângulos do arremesso, são regras sobre os pontos do corpo e a posição da bola, e podem ser escritas sem treinar nada. O treino, chamado de ajuste fino, só vale a pena em três casos. O primeiro é um detector de bola e aro de basquete com licença livre, que permitiria dizer se o arremesso foi cesta e substituir a biblioteca atual, de licença restritiva, e que levaria de três a cinco dias depois de a equipe ter vídeos próprios. O segundo é um detector de bola de vôlei ajustado a quadras amadoras, que levaria de uma a duas semanas. O terceiro é um classificador que reconheça o fundamento executado, como toque ou manchete, e que só faz sentido depois que o app tiver usuários e centenas de vídeos de cada movimento. Nos três casos, o passo anterior é o mesmo, gravar vídeos próprios no cenário real do app, com autorização de quem aparece neles.
 
-Para chegar lá, os próximos passos foram organizados por prioridade. O primeiro é ligar a gravação ao cálculo da nota e criar a função do servidor que registra cada tentativa conferindo a nota mínima, o limite de três tentativas por dia e as moedas, trabalho que já começou nas propostas em análise pela equipe. Em seguida, vem o teste físico da medição e o teste de uso descritos na seção 6.4, que dirão se os limites do motor precisam ser ajustados e se as telas são entendidas sem ajuda. Em paralelo, o app precisa ganhar uma política de privacidade, um termo de uso e a opção de apagar a conta, além de esconder as telas de apoio ao desenvolvimento, tornar privado o espaço das fotos de perfil, escolher uma licença para o código do projeto e atualizar o README, o modelo de variáveis de ambiente e o inventário de terceiros, que ficaram para trás em relação ao código. Essas são pendências do produto, registradas aqui para que nenhuma delas se perca.
+Para chegar lá, os próximos passos foram organizados por prioridade. O primeiro é ligar a gravação ao cálculo da nota e criar a função do servidor que registra cada tentativa conferindo a nota mínima, o limite de três tentativas por dia e as moedas, trabalho que já começou nas propostas em análise pela equipe. Em seguida, vem o teste físico da medição e o teste de uso descritos na seção 6.4, que dirão se os limites do motor precisam ser ajustados e se as telas são entendidas sem ajuda. Em paralelo, o app precisa ganhar uma política de privacidade, um termo de uso e a opção de apagar a conta, além de esconder as telas de apoio ao desenvolvimento, tornar privado o espaço das fotos de perfil, configurar a versão publicada do app Android para que a página de instalação mostre o download e testar esse app em aparelhos reais, escolher uma licença para o código do projeto e atualizar o README, o modelo de variáveis de ambiente e o inventário de terceiros, que ficaram para trás em relação ao código. Essas são pendências do produto, registradas aqui para que nenhuma delas se perca.
 
 Depois dessas etapas, os passos seguintes são concluir a escolha de adversários no duelo 1X1, ampliar os testes de navegador para as telas criadas na reta final, como o ranking, o perfil e os colecionáveis, e só então começar a construir a parte profissional, com o perfil verificado e o acesso controlado para recrutadores. Essa sequência reflete o aprendizado mais importante do projeto, o de que a confiança é o que sustenta o Atleta10, e por isso cada passo só deve avançar quando o anterior estiver firme.
 
@@ -869,6 +886,7 @@ O Atleta10 foi construído sobre ferramentas de código aberto e usa conteúdos 
 | Phosphor Icons | Ícones da interface | MIT |
 | Inter | Fonte usada fora do iPhone | SIL Open Font License 1.1 |
 | Playwright | Testes de navegador, fora do app publicado | Apache 2.0 |
+| Bubblewrap | Geração do app Android a partir do site, fora do app publicado | Apache 2.0 |
 
 <p align="center">Fonte: os autores (2026).</p>
 
@@ -876,4 +894,11 @@ Além das bibliotecas, o app usa dois tipos de conteúdo de terceiros. As fotos 
 
 Também fazem parte do inventário os itens usados apenas na pesquisa, como os modelos de rastreamento de bola descritos na seção 10.1 e as bases de vídeos de vôlei e de basquete usadas nos testes da seção 2.4, que não podem ser usadas comercialmente e por isso ficam fora do app. Os saltos de demonstração do motor, por sua vez, são gerados pelo próprio código do projeto, sem imagens nem dados de pessoas reais.
 
-Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
+Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, o arquivo ainda não cita o Bubblewrap, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
+
+# <a name="c11"></a>11. Declaração do uso de IA
+
+A inteligência artificial foi usada como ferramenta de apoio ao desenvolvimento, em duas formas, o Claude, da Anthropic, e o Devin, da Cognition, sempre sob a condução de um integrante da equipe, que decidia o que pedir, revisava o resultado e fazia o envio para o repositório. O registro mais objetivo desse uso está no próprio histórico do repositório, em que muitos commits trazem a ferramenta como coautora.
+
+As decisões do projeto ficaram com a equipe. A escolha do problema e do público, o modelo de negócio, as regras do produto, a aprovação de cada pull request, o merge na versão principal e a conferência do que é apresentado como resultado foram feitos pelos integrantes. Os números de desempenho citados nesta documentação vêm de testes que podem ser repetidos com os comandos descritos nas seções 5.10 e 6.3, e não de afirmações geradas pelas ferramentas.
+

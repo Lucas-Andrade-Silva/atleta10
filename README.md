@@ -38,14 +38,14 @@
 
 ## Overview
 
-Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → tentativa → resultado com moedas → ranking por liga ou grupo de amigos → evolução no perfil.
+Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → gravação com guia de câmera → ranking por liga ou grupo de amigos → evolução no perfil. A gravação ainda não gera nota nem moedas: a medição por vídeo está em validação.
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
-- **19 exercícios em 8 grupos** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
+- **106 exercícios em 22 trilhas** (vôlei e basquete): a maioria com nota mínima, limite de 3 tentativas por dia, moedas de recompensa e marca de referência interna; 3 são treinos guiados, sem nota.
 - **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
-- **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, foto e moedas de terceiros só saem pelas funções de ranking.
-- **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
+- **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, moedas e endereço da foto de terceiros só saem pelas funções de ranking (as fotos ficam em bucket de leitura pública).
+- **A API de demo recalcula, nunca confia**: na rota de demonstração, score ou landmarks enviados pelo cliente são rejeitados; o servidor gera o salto sintético e calcula a métrica com o motor compartilhado. A captura real é processada no aparelho e ainda é experimental.
 
 ## Aplicação
 
@@ -70,13 +70,13 @@ Node 22+, npm. Na raiz:
 
 ```bash
 npm install
-npm test        # 47 testes unitários (node --test)
+npm test        # 68 testes unitários (node --test)
 npm run typecheck
 npm run build
 npm run dev     # http://localhost:3000
 ```
 
-Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md).
+Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). O `.env.example` ainda não traz `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, necessárias para o login; a lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
 
 ## Instalar no celular
 
@@ -86,19 +86,20 @@ Acesse [/download](https://atleta10.vercel.app/download) para as opções de ins
 
 ```
 src/            App Next.js (rotas, componentes, motor JS em src/engine/, lib)
-public/         Marca e imagens de categorias
+public/         Marca, imagens de categorias, página offline e service worker
+android/        Configuração da Trusted Web Activity (Bubblewrap)
 docs/           documentacao.md (documentação geral), images/ e research/cv-benchmark/ (scripts da pesquisa)
 supabase/       Schema, hardening e migrations do banco dedicado
 tests/          unit (node --test), integration, e2e (Playwright), database (SQL)
-scripts/        Geradores auxiliares (ex.: SQL da progressão)
+scripts/        Geradores auxiliares (ex.: SQL da progressão) e checagem da associação Android
 benchmarks/     Runner do benchmark sintético de salto
 ```
 
 ## Fluxo demonstrável
 
-O replay da demo usa landmarks gerados matematicamente e o motor compartilhado calcula a métrica na API — **sem inferência de vídeo na demo principal**. Caso inválido (ex.: pés cortados) não recebe marca. O fluxo normal de gravação aciona análise local experimental 0.2: métricas específicas, rejeição por qualidade e histórico pessoal no dispositivo. Não gera moedas, atividades oficiais ou ranking.
+O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação **ainda não gera nota**. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
 
-Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
+Os protocolos de medição em gravação real (salto, agachamento, deslocamento lateral, postura) existem no motor como **experimentais**: MediaPipe processa localmente, sem upload de pixels, e nenhum resultado entra no ranking. Não homologados em aparelho real.
 
 ## CI e qualidade
 
@@ -107,10 +108,13 @@ Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIV
 | `ci.yml` | testes unitários, benchmark sintético, typecheck, build, smoke da API e páginas |
 | `browser-qa.yml` | Playwright em Chromium desktop + emulação Pixel 7 |
 | `database-qa.yml` | schema, hardening e migrations (incluindo rename idempotente) em Postgres 17 descartável: RLS, grants, idempotência, isolamento entre contas e trava de progressão |
+| `android-release.yml` | acionado manualmente na `main`: gera APK e AAB assinados com Bubblewrap e, quando autorizado, publica a release com checksums |
 
 ## Documentação
 
-- Geral: [`docs/documentacao.md`](docs/documentacao.md) — problema, proposta, metodologia, experiência do usuário, solução técnica, testes, resultados e próximos passos.
+A documentação completa do projeto está em **[`docs/documentacao.md`](docs/documentacao.md)**, o documento central do Atleta10. Ela reúne contexto e problema, objetivos e justificativa, metodologia e histórico de decisões, modelo de negócios e personas, jornada e telas, requisitos e regras de negócio, arquitetura, motor de medição, banco de dados, API, privacidade e LGPD, como rodar o projeto, testes e validação, resultados, próximos passos, referências, anexos e a declaração do uso de IA.
+
+- Geral: [`docs/documentacao.md`](docs/documentacao.md) — documento central, descrito acima.
 - Banco: [`supabase/README.md`](supabase/README.md) — estado aplicado no projeto dedicado e exceções conhecidas.
 
 ## Status e limitações
