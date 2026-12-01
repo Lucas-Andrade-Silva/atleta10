@@ -761,7 +761,7 @@ A primeira rotina, chamada *Atleta10 CI*, instala as dependências, roda os test
 
 As rotinas também foram escritas com cuidados de segurança. Elas só têm permissão para ler o repositório, não guardam as credenciais de acesso depois de baixar o código e usam versões fixas das ferramentas externas, identificadas por um código único, para que uma mudança feita por terceiros nessas ferramentas não altere o comportamento das verificações sem que a equipe perceba. Além disso, os testes rodam sem nenhuma chave do banco de dados real, e por isso nunca tocam nos dados de atletas.
 
-Na última versão incluída na branch principal até 30 de novembro de 2026, as três rotinas terminaram com sucesso, assim como em todas as execuções anteriores registradas naquele dia e no dia 29. Esse histórico mostra que as mudanças feitas na reta final, como a segunda versão do app, os colecionáveis e o duelo 1X1, entraram sem quebrar o que já funcionava.
+Na versão entregue, as três rotinas terminaram com sucesso, assim como em todas as 48 execuções registradas na versão principal desde 29 de novembro de 2026. Há ainda uma quarta rotina, que não roda sozinha: ela é acionada à mão na versão principal para gerar o app Android, assinar o arquivo e, quando autorizado, publicá-lo na página de versões do repositório. Das suas quatro primeiras execuções, duas falharam enquanto a configuração do Android era ajustada e duas terminaram com sucesso. Esse histórico mostra que as mudanças feitas na reta final, como a segunda versão do app, os colecionáveis e o duelo 1X1, entraram sem quebrar o que já funcionava.
 
 ## 6.3 Benchmark sintético
 
