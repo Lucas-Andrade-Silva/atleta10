@@ -9,6 +9,7 @@ import { clearAnswers, isComplete, loadAnswers } from "@/lib/onboarding";
 import { SetupNotice } from "@/components/ui";
 import type { Answers } from "@/lib/catalog";
 
+// Tela de cadastro, a última etapa depois das perguntas iniciais. Pede nome, e-mail e senha.
 export default function SignUp() {
   const router = useRouter();
   const { session, configured } = useAuth();
@@ -20,6 +21,7 @@ export default function SignUp() {
   const [error, setError] = useState("");
   const [sentTo, setSentTo] = useState("");
 
+  // Sem as perguntas iniciais completas, a pessoa volta para elas.
   useEffect(() => {
     const a = loadAnswers();
     if (!isComplete(a)) { router.replace("/onboarding"); return; }
@@ -27,6 +29,9 @@ export default function SignUp() {
   }, [router]);
   useEffect(() => { if (session) router.replace("/"); }, [session, router]);
 
+  // Cria a conta no Supabase enviando junto as respostas iniciais e o nome. O banco cria o perfil
+  // a partir desses dados e recusa a conta sem a confirmação de 18 anos. Se o Supabase exigir
+  // confirmação por e-mail, a tela avisa para onde o link foi enviado.
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const sb = supabase();
