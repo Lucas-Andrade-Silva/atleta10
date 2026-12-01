@@ -135,7 +135,7 @@ export function evaluateJump(frames,sport,options={}){
  // Preenche o valor, os momentos de saída, topo e volta e os dados de diagnóstico do cálculo.
  result.value=round(nominal);events.push({name:"takeoff",timestampMs:takeoff},{name:"apex",timestampMs:apex.t},{name:"landing",timestampMs:landing});
  result.diagnostics={flightDurationMs:round(duration,2),timingBracketCm:[round(lower,2),round(nominal,2)],parabolaHeightCm:complementary===null?null:round(complementary,2),fitR2:fit?round(fit.r2,4):null,fitRmseNormalized:fit?round(fit.rmse,5):null,contactMethod:"outer-sampled-contact-bracket",sampleCount:frames.length};
- // Só um salto gerado por computador e sem nenhum alerta de qualidade é aceito. Todo o resto é experimental.
+ // Saltos gerados por computador que chegam até aqui são aceitos quando não têm nenhum dos alertas que\n // impedem a aceitação, listados abaixo. O alerta de falta de calibração aparece em todos, inclusive nos\n // aceitos, porque aceitar não significa que a medida foi calibrada com pessoas. Os demais resultados que\n // chegam até aqui são experimentais; os que falharam antes já foram rejeitados.
  result.status=synthetic&&!flags.some(f=>["LOW_OR_IRREGULAR_FPS","APEX_UNCERTAIN","PERSPECTIVE_OR_BODY_CHANGE","TRAJECTORY_FIT_UNRELIABLE","ESTIMATORS_DIVERGE","NO_INDEPENDENT_SPATIAL_SCALE"].includes(f))?"accepted":"experimental";
  return result;
 }
