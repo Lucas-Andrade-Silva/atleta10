@@ -8,9 +8,12 @@ import { CLIPS } from "@/lib/clips";
 import { useAuth } from "@/lib/auth";
 import { Wordmark } from "@/components/ui";
 
+// Tela de boas-vindas de quem ainda não entrou, com um vídeo de fundo e os botões para começar
+// as perguntas iniciais ou entrar numa conta que já existe.
 export default function Welcome() {
   const { session, loading } = useAuth();
   const router = useRouter();
+  // Quem já tem sessão vai direto para a tela inicial.
   useEffect(() => { if (!loading && session) router.replace("/"); }, [loading, session, router]);
 
   return (
