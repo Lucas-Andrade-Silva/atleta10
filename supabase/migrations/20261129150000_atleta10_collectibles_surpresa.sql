@@ -1,6 +1,7 @@
 -- Colecionáveis v2: itens secretos (arte só revela a quem possui), séries
 -- dentro de cada coleção e o Pacote Surpresa (resgate aleatório estilo gacha).
 
+-- Novas colunas do catálogo: se o item é secreto e a série a que pertence dentro da coleção.
 alter table public.collectible_catalog
   add column if not exists secret boolean not null default false,
   add column if not exists series text;
@@ -57,6 +58,7 @@ begin
   return pick;
 end $$;
 
+-- Só pessoas logadas podem abrir pacotes.
 revoke all on function public.atleta10_open_pack(text) from public;
 revoke execute on function public.atleta10_open_pack(text) from anon;
 grant execute on function public.atleta10_open_pack(text) to authenticated;
