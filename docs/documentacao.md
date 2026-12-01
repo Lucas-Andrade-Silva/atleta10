@@ -884,6 +884,7 @@ O Atleta10 foi construído sobre ferramentas de código aberto e usa conteúdos 
 | Phosphor Icons | Ícones da interface | MIT |
 | Inter | Fonte usada fora do iPhone | SIL Open Font License 1.1 |
 | Playwright | Testes de navegador, fora do app publicado | Apache 2.0 |
+| Bubblewrap | Geração do app Android a partir do site, fora do app publicado | Apache 2.0 |
 
 <p align="center">Fonte: os autores (2026).</p>
 
@@ -891,4 +892,4 @@ Além das bibliotecas, o app usa dois tipos de conteúdo de terceiros. As fotos 
 
 Também fazem parte do inventário os itens usados apenas na pesquisa, como os modelos de rastreamento de bola descritos na seção 10.1 e as bases de vídeos de vôlei e de basquete usadas nos testes da seção 2.4, que não podem ser usadas comercialmente e por isso ficam fora do app. Os saltos de demonstração do motor, por sua vez, são gerados pelo próprio código do projeto, sem imagens nem dados de pessoas reais.
 
-Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
+Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, o arquivo ainda não cita o Bubblewrap, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
