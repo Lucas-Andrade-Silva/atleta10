@@ -12,10 +12,13 @@ import {
 } from "@/lib/catalog";
 import { useAuth, type Profile } from "@/lib/auth";
 
+// Tela inicial: cumprimenta o atleta pelo primeiro nome, mostra a missão do dia e as trilhas do
+// esporte escolhido, ordenadas pelo objetivo dele. Quem joga os dois esportes alterna entre eles.
 function Home({ profile }: { profile: Profile }) {
   const sports = sportsOf(profile.sport);
   const [sport, setSport] = useState<Sport>(sports[0]);
   const { activities } = useAuth();
+  // As melhores notas definem quais exercícios estão liberados e entram no sorteio da missão do dia.
   const best = bestScores(activities);
   const mission = dailyMission(profile.id, profile.sport, profile.recording_space ?? undefined, profile.goal ?? undefined, best);
   const missionClip = clipFor(mission.id);
@@ -72,6 +75,7 @@ function Home({ profile }: { profile: Profile }) {
   );
 }
 
+// A tela só aparece com o atleta logado e o perfil carregado.
 export default function Page() {
   return <Gate>{profile => <Home profile={profile} />}</Gate>;
 }
