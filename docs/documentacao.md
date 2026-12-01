@@ -2,7 +2,7 @@
 
 ## Equipe FilasOff
 
-João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jéssica Ferreira Alves, Lucas Andrade e Pablo Marchina.
+João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jessica Ferreira Alves, Lucas Andrade e Pablo Marchina.
 
 ## Sumário
 
@@ -114,39 +114,249 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 
 ## 3.1 Modelo de negócios
 
-*Seção em elaboração pela equipe de negócio. O plano de negócio, com o modelo de receita, os públicos, os riscos e as metas de validação, será incorporado aos subtópicos abaixo.*
-
 ### 3.1.1 Resumo executivo
+
+O Atleta10 usa a câmera do celular para medir movimentos como o salto de atletas de vôlei e basquete, transformando essas medidas em treino, evolução e vitrine para recrutadores. Ele ataca um problema antigo: quem joga longe dos grandes centros quase não é visto, e as peneiras custam viagem e dinheiro. Do outro lado, clubes, universidades e agências viajam para avaliar atletas sem nenhum dado confiável.
+
+O negócio é um marketplace de talentos de dois lados. Treinar e evoluir é gratuito para todos. Quem quer carreira ou bolsa assina o Pro, por R$ 19,90 por mês ou R$ 179 por ano, e passa a ser visto por recrutadores verificados. Os recrutadores usam de graça no primeiro ano e depois pagam R$ 490 por mês, e marcas patrocinam os campeonatos.
+
+O mercado reúne cerca de 4,6 milhões de praticantes e ex-praticantes, segundo o IBGE, dos quais 110 mil a 220 mil querem carreira ou bolsa. A meta para três anos é de 2.200 a 8.800 assinantes, com receita de R$ 540 mil a R$ 2,0 milhões por ano. O negócio se paga com cerca de 2.700 assinantes, e a nuvem custa pouco porque o vídeo é processado no próprio celular.
+
+A defesa está na rede entre atletas verificados e recrutadores, não na tecnologia. Não foi encontrado concorrente direto voltado ao atleta no vôlei brasileiro, e o benefício do esporte para a saúde e o recrutamento por universidades dos Estados Unidos ampliam as oportunidades.
+
+Os riscos decisivos são a precisão da medição e a presença de recrutadores. Por isso as primeiras metas, em noventa dias, são erro médio de até 3 cm, quinze recrutadores ativos, mil usuários ativos e trinta assinaturas antecipadas. O app está publicado e testado, mas a medição ainda é experimental e o modelo de negócio ainda é uma hipótese, e essas metas existem para prová-los ou corrigi-los rapidamente.
 
 ### 3.1.2 Tipo de negócio
 
+O Atleta10 é um *marketplace de talentos esportivos de dois lados*. De um lado estão os atletas de vôlei e basquete, que treinam, medem o próprio desempenho e acompanham a evolução pelo celular. Do outro lado estão os recrutadores, ou seja, clubes de base, universidades e agências de bolsas de estudo, que procuram atletas com dados confiáveis. As marcas esportivas entram como patrocinadoras dos campeonatos que acontecem dentro do app.
+
+Treinar, medir e ver a evolução é gratuito para qualquer pessoa, e é isso que forma a base de usuários. Quem quer seguir carreira ou conseguir uma bolsa assina o Atleta10 Pro, por R$ 19,90 por mês ou R$ 179 por ano, e passa a ter o perfil visto por recrutadores verificados, além de acesso aos Campeonatos Pro. Os recrutadores usam a plataforma de graça nos primeiros doze meses e depois podem assinar um plano próprio, de R$ 490 por mês. As marcas pagam para patrocinar os campeonatos, o que também financia prêmios e seletivas presenciais para os atletas.
+
+<p align="center">Figura 1 - Modelo de negócio de dois lados do Atleta10</p>
+<p align="center"><img src="images/01_tipo_de_negocio.png" alt="Diagrama com atletas grátis e atletas Pro à esquerda, o Atleta10 no centro e recrutadores e marcas à direita, com setas de valor e de dinheiro" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+O público principal tem pouco dinheiro, e cobrar pelo treino travaria o crescimento logo no começo. Por isso a cobrança recai apenas sobre quem tem um objetivo de alto valor, que é a carreira ou a bolsa, e sobre quem economiza dinheiro com o produto, que são os recrutadores que deixam de viajar para peneiras sem saber o que vão encontrar. Com o tempo, o negócio ganha força pelo *efeito de rede*: cada atleta verificado torna a plataforma mais útil para os recrutadores, e cada recrutador ativo torna o plano Pro mais valioso para os atletas.
+
 ### 3.1.3 Business Model Canvas
+
+O Business Model Canvas reúne em uma só página os nove blocos que descrevem o negócio. A Figura 2 mostra esses blocos, e as subseções a seguir explicam como eles se ligam.
+
+<p align="center">Figura 2 - Business Model Canvas do Atleta10</p>
+<p align="center"><img src="images/02_business_model_canvas.png" alt="Quadro com os nove blocos do Business Model Canvas preenchidos para o Atleta10" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.3.1 Clientes e proposta de valor
+
+São quatro grupos de clientes. Os atletas de 18 a 24 anos que querem carreira ou bolsa são os que pagam. Os amadores, que só querem treinar e evoluir, usam de graça e formam a maior parte da base. Os recrutadores de clubes, universidades e agências usam primeiro e pagam depois. As marcas esportivas patrocinam. Para o atleta que quer ser profissional, a promessa é ser visto com dados confiáveis sem precisar viajar para peneiras. Para o amador, é ter treino guiado e evolução medida sem custo. Para o recrutador, é encontrar talentos fora do eixo Rio–São Paulo com medidas feitas sempre do mesmo jeito.
+
+#### 3.1.3.2 Canais e relacionamento
+
+O app funciona como página web instalável no celular, o que dispensa as lojas de aplicativos no começo e reduz custos. O crescimento vem principalmente de convites entre amigos, das ligas e grupos dentro do app, de atléticas e projetos sociais que levam turmas inteiras e dos próprios Campeonatos Pro, que geram conteúdo para redes sociais. O relacionamento com o atleta é feito pelo próprio app, com comunidade e contato sempre intermediado com recrutadores. Os recrutadores parceiros recebem atendimento dedicado.
+
+#### 3.1.3.3 Recursos, atividades e parcerias
+
+O recurso mais importante é o motor de medição com seus protocolos, junto com a base de métricas verificadas, a rede de recrutadores e a reputação de confiança. As atividades centrais são validar a medição, verificar atletas, organizar campeonatos, atrair recrutadores e proteger dados. As parcerias que sustentam isso envolvem clubes de base, agências de bolsas e universidades, atléticas e projetos sociais, marcas esportivas e treinadores certificados que fazem a verificação presencial.
+
+#### 3.1.3.4 Custos e receitas
+
+O maior custo é a equipe. A nuvem custa pouco, cerca de R$ 350 por mês, porque o vídeo é processado no próprio celular e o servidor recebe apenas pontos do corpo e números. Somam-se taxas de pagamento, impostos, serviços jurídicos e contábeis e as seletivas presenciais. As receitas vêm da assinatura Pro, do plano para recrutadores e do patrocínio dos campeonatos, este último estimado entre R$ 20 mil e R$ 80 mil por temporada, valor que ainda é hipótese.
 
 ### 3.1.4 Canvas de Proposta de Valor
 
+O canvas de proposta de valor compara o que o cliente precisa, no círculo, com o que o produto oferece, no quadrado. Ele foi feito para os três públicos principais, e o encaixe mais forte aparece no atleta que quer virar profissional.
+
 #### 3.1.4.1 Atleta que quer virar profissional
+
+Esse atleta quer ser visto por clubes e universidades, provar o próprio nível e saber onde há seletivas. As dores são fortes e frequentes, porque as peneiras exigem viagem e dinheiro, quase ninguém observa quem joga fora do Sudeste, as agências cobram caro sem garantia e um vídeo editado não convence quem recruta. O Atleta10 responde com um perfil visível para recrutadores verificados, relatório de métricas, Campeonatos Pro e selo de verificação, o que permite aparecer sem viajar e com medidas que seguem um protocolo e mostram a margem de erro. O ganho esperado é um convite para treino ou seletiva e, no fim, uma bolsa ou um contrato. Em 2018, cerca de 3 mil adolescentes brasileiros conseguiram bolsas esportivas no exterior, segundo a associação das agências de intercâmbio citada pela IstoÉ, o que mostra que esse caminho existe e é procurado ([JOVENS..., 2019](#ref-istoe-2019)).
+
+<p align="center">Figura 3 - Canvas de proposta de valor do atleta que quer virar profissional</p>
+<p align="center"><img src="images/03_vpc_atleta_pro.png" alt="Canvas de proposta de valor com produtos, aliviadores de dor e criadores de ganho de um lado e tarefas, dores e ganhos do atleta do outro" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
 
 #### 3.1.4.2 Recrutador de clube, universidade ou agência
 
+O recrutador precisa montar listas de atletas por posição e tipo físico e justificar cada viagem para a diretoria do clube. Hoje ele recebe vídeos sem padrão, viaja para peneiras que muitas vezes não revelam ninguém e não consegue comparar atletas de regiões diferentes. O Atleta10 vai oferecer busca com filtros por posição, idade, altura e medidas, sempre pelo mesmo protocolo em todo o país, apenas com atletas que autorizaram o contato e com o histórico de evolução de cada um, e não só a melhor marca. O ganho é revelar talentos antes dos concorrentes e gastar menos para encontrar cada atleta.
+
+<p align="center">Figura 4 - Canvas de proposta de valor do recrutador</p>
+<p align="center"><img src="images/04_vpc_recrutador.png" alt="Canvas de proposta de valor do recrutador de clube, universidade ou agência" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
 #### 3.1.4.3 Amador que quer treinar e evoluir
+
+O amador quer treinar com regularidade e jogar melhor com os amigos, mas tem pouco tempo, não sabe se está melhorando e tem medo de se machucar ao voltar a treinar. O app entrega trilhas curtas com vídeo e respeita dias de descanso sem punição, e a proposta é mostrar a evolução apenas quando ela superar a margem de erro, que ainda será medida. Ligas por nível, moedas e grupos de amigos mantêm a motivação. Esse público não paga, mas sustenta o negócio, porque traz volume, convida outras pessoas e cria o histórico de onde vêm os futuros assinantes Pro.
+
+<p align="center">Figura 5 - Canvas de proposta de valor do amador</p>
+<p align="center"><img src="images/05_vpc_amador.png" alt="Canvas de proposta de valor do amador que quer treinar e evoluir" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
 
 ### 3.1.5 Unit economics e ponto de equilíbrio
 
-### 3.1.6 Cadeia de comando
+#### 3.1.5.1 Planos e preços
+
+O Pro custa R$ 19,90 por mês ou R$ 179 por ano. O valor foi escolhido para ficar abaixo do principal aplicativo de treino de basquete vendido no Brasil, o HomeCourt, que cobra R$ 23,90 por mês e R$ 204,90 por ano na loja brasileira ([HOMECOURT, 2022](#ref-homecourt-appstore-2022)). Para recrutadores, o plano de R$ 490 por mês é bem mais barato que ferramentas profissionais de observação de atletas, como o Scouting4U, que cobra 2.000 euros por temporada no plano de equipe mais simples ([SCOUTING4U, [s. d.]](#ref-scouting4u)).
+
+#### 3.1.5.2 Margem por assinante
+
+Cada assinante Pro gera, em média, R$ 16,91 por mês, considerando que 60% escolham o plano anual e 40% o mensal. Desse valor saem cerca de R$ 2,54 de taxa de pagamento ou de loja, calculada no pior caso de 15%, cerca de R$ 1,01 de impostos, R$ 0,50 de custo variável com verificação e suporte e R$ 2,45 para cobrir os usuários gratuitos que cada assinante sustenta, supondo que 2% da base assine. Sobram cerca de R$ 10,41 por mês, a chamada margem de contribuição. Com um tempo médio de assinatura estimado em catorze meses, cada assinante vale cerca de R$ 146 ao longo da vida, o que se chama LTV. Se o custo para conquistar cada assinante, o CAC, ficar em até R$ 45, a relação entre os dois será de 3,2, e esse custo se paga em pouco mais de quatro meses. Todos esses números são hipóteses de trabalho e serão medidos no piloto.
+
+<p align="center">Figura 6 - Margem por assinante e ponto de equilíbrio</p>
+<p align="center"><img src="images/06_unit_economics.png" alt="Gráfico em cascata que parte de R$ 16,91 e chega a R$ 10,41 de margem, ao lado de indicadores de LTV, CAC, payback e ponto de equilíbrio" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.5.3 Ponto de equilíbrio e crescimento
+
+Com um custo fixo estimado em R$ 28 mil por mês, que inclui quatro pessoas, nuvem, serviços jurídicos e contábeis e seletivas, o negócio se paga com cerca de 2.700 assinantes Pro. Se vinte recrutadores pagarem o plano deles, esse número cai para cerca de 1.750. Para chegar a 2.700 assinantes, é preciso ter algo entre 67 mil e 135 mil usuários ativos, dependendo de a conversão ficar em 4% ou em 2%. Como o vídeo não sai do celular, o custo de nuvem cresce bem mais devagar do que a base de usuários. O custo que cresce de verdade é o das seletivas presenciais, e por isso elas devem ser financiadas por patrocínio.
+
+### 3.1.6 Tamanho do mercado
+
+O plano gratuito mira toda a base de pessoas que praticam ou já praticaram vôlei, basquete ou handebol a partir dos 15 anos, cerca de 4,6 milhões segundo a pesquisa do IBGE sobre práticas esportivas, que reúne essas três modalidades num só grupo ([IBGE, 2017](#ref-ibge-2017)). Esse é o TAM. O Pro mira apenas quem compete e quer carreira ou bolsa, estimado entre 10% e 20% dos cerca de 1,1 milhão de praticantes, o que dá de 110 mil a 220 mil pessoas. Esse é o SAM, e ele é uma hipótese, porque o número de atletas federados de vôlei e basquete não foi encontrado. O SOM, que é a parte alcançável em três anos, fica entre 2.200 e 8.800 assinantes, ou de 2% a 4% do SAM.
+
+<p align="center">Figura 7 - TAM, SAM e SOM do Atleta10</p>
+<p align="center"><img src="images/07_tam_sam_som.png" alt="Três círculos concêntricos com TAM de 4,6 milhões, SAM de 110 a 220 mil e SOM de 2.200 a 8.800 assinantes, com os valores de receita ao lado" width="70%"></p>
+<p align="center">Fonte: os autores (2026), com dados do IBGE (2017).</p>
+
+Em receita, o teto teórico seria de cerca de R$ 197 milhões por ano se todos os praticantes assinassem, o que não é realista. O SAM equivale a algo entre R$ 19,7 milhões e R$ 39,4 milhões por ano. A receita alcançável em três anos fica entre R$ 540 mil e R$ 2,0 milhões por ano, somando o Pro, os recrutadores e o patrocínio. É um valor pequeno perto do teto, como se espera de um mercado que ainda está se formando, e suficiente para cobrir o ponto de equilíbrio descrito na seção anterior.
 
 ### 3.1.7 Cinco Forças de Porter
 
+A análise das cinco forças de Porter mostra que o setor tem atratividade média. Entrar é barato e existem muitos substitutos, então a defesa do Atleta10 não está na tecnologia, e sim na rede formada por atletas verificados e recrutadores.
+
+<p align="center">Figura 8 - As cinco forças de Porter aplicadas ao Atleta10</p>
+<p align="center"><img src="images/09_cinco_forcas_porter.png" alt="Diagrama das cinco forças com quatro cartões ao redor de um círculo central de rivalidade, cada um com intensidade e resposta" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.7.1 Rivalidade entre concorrentes
+
+A rivalidade é média. No basquete existem aplicativos globais de treino por câmera, como o HomeCourt, e no futebol há plataformas de descoberta de talentos por inteligência artificial. No vôlei brasileiro não foi encontrado um concorrente direto voltado ao atleta. A resposta é começar pelo vôlei, falar português, funcionar em celulares Android de entrada e focar no recrutamento local.
+
+#### 3.1.7.2 Ameaça de novos entrantes
+
+A ameaça é alta, porque os modelos que reconhecem o corpo no vídeo são abertos e a nuvem é barata, de modo que qualquer equipe consegue montar uma medição básica. A barreira que o Atleta10 constrói está no que não se copia rápido, que é a rede de recrutadores, o histórico verificado dos atletas e os protocolos publicados.
+
+#### 3.1.7.3 Poder dos clientes
+
+O poder dos clientes é alto. Os atletas são muito sensíveis a preço e têm alternativas gratuitas, como redes sociais e vídeos. Os recrutadores são poucos e só entram se houver bons atletas. Por isso todo o treino é gratuito, só o acesso aos recrutadores é cobrado, e os recrutadores não pagam nada no primeiro ano.
+
+#### 3.1.7.4 Poder dos fornecedores
+
+O poder dos fornecedores é médio. As lojas de aplicativos ficam com 15% a 30% das vendas e definem regras, e o principal modelo de reconhecimento de corpo é mantido pelo Google. A resposta é usar o app como página web, com pagamento direto, e manter a possibilidade de trocar o modelo por outro de código aberto.
+
+#### 3.1.7.5 Ameaça de substitutos
+
+A ameaça de substitutos é alta, porque peneiras presenciais, olheiros, agências de intercâmbio e vídeos em redes sociais cumprem parte do mesmo papel. A saída é ser complemento e não substituto: a seletiva presencial continua existindo, e o app ajuda a decidir quem vale a viagem.
+
 ### 3.1.8 Análise SWOT
+
+A análise SWOT organiza forças e fraquezas internas e oportunidades e ameaças externas. A maior força do Atleta10 é o espaço vazio no vôlei, e a maior fraqueza é que nem a medição nem o interesse dos recrutadores foram validados ainda.
+
+<p align="center">Figura 9 - Análise SWOT do Atleta10</p>
+<p align="center"><img src="images/10_swot.png" alt="Quatro quadrantes de forças, fraquezas, oportunidades e ameaças ao redor de um círculo com as letras S, W, O e T" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.8.1 Forças e fraquezas
+
+Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto voltado ao atleta encontrado no vôlei brasileiro, uma rota de demonstração em que o servidor calcula a medida e não aceita notas enviadas pelo celular, 64 testes de unidade, 7 de integração e 4 de navegador, que rodam a cada envio de código e uma nuvem barata, já que o vídeo fica no aparelho ([ATLETA10, 2026](#ref-atleta10-2026)). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
+
+#### 3.1.8.2 Oportunidades e ameaças
+
+As oportunidades incluem universidades dos Estados Unidos que recrutam atletas estrangeiros, as cerca de 3 mil bolsas esportivas conquistadas por brasileiros em 2018 ([JOVENS..., 2019](#ref-istoe-2019)), clubes de futebol que também mantêm vôlei e basquete e podem virar parceiros de marca, e o fato de 57% dos praticantes de vôlei, basquete e handebol serem mulheres ([IBGE, 2017](#ref-ibge-2017)), um público pouco atendido pelos aplicativos de futebol. Soma-se a isso o próprio benefício de praticar esporte. A Sociedade Brasileira de Medicina do Esporte afirma que pessoas ativas têm menor chance de morrer cedo, melhor qualidade de vida e menos doenças crônicas, como hipertensão, diabetes tipo 2, obesidade e osteoporose, além de menos ansiedade e depressão, e que aumentar a atividade física da população reduz gastos com tratamento e traz ganhos sociais ([CARVALHO et al., 1996](#ref-carvalho-1996)). Isso dá ao Atleta10 um argumento que vai além da carreira esportiva, porque cada pessoa que mantém o hábito de treinar ganha saúde, o que abre portas para parcerias com escolas, empresas e programas públicos de saúde. As ameaças são a entrada de concorrentes globais no vôlei, o risco de o Pro ser visto como peneira paga, os limites do ECA Digital para o público de 14 a 17 anos, a baixa retenção típica de aplicativos de exercício e um funil profissional pequeno, com 24 times na elite do vôlei na temporada 2026/27 ([CBV..., 2026](#ref-gazeta-2026)) e 18 na principal liga de basquete masculino ([NBB..., 2026](#ref-finalskore-2026)).
+
+#### 3.1.8.3 Estratégias que saem do cruzamento
+
+Ao cruzar forças e oportunidades, a estratégia é lançar o Pro pelo vôlei feminino, com agências de bolsas como primeiros recrutadores. Ao cruzar fraquezas e oportunidades, a ideia é usar clubes e agências parceiras para fazer os testes de precisão e as entrevistas, ganhando validação e rede ao mesmo tempo. Ao cruzar forças e ameaças, a resposta é publicar protocolos, margem de erro e taxa de convites, uma transparência que afasta a imagem de peneira paga. Ao cruzar fraquezas e ameaças, a regra é manter o Pro só para maiores de 18 até existir um fluxo de consentimento dos responsáveis e não vender o Pro onde ainda não houver recrutadores ativos.
 
 ### 3.1.9 Matriz de riscos
 
+A matriz cruza a probabilidade de cada evento, de muito improvável a muito provável, com o impacto que ele teria, de muito baixo a extremamente alto. O nível de cada risco é a multiplicação das duas notas, de 1 a 5, e o mesmo raciocínio vale para as oportunidades, que aparecem espelhadas do lado direito.
+
+<p align="center">Figura 10 - Matriz de riscos e oportunidades do Atleta10</p>
+<p align="center"><img src="images/11_matriz_de_riscos.png" alt="Duas matrizes de probabilidade por impacto, uma de riscos de R01 a R11 e outra de oportunidades de O01 a O05, com legenda" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.9.1 Riscos críticos
+
+Cinco riscos estão na faixa crítica. Os dois mais graves são a medição imprecisa com câmeras de 30 quadros por segundo e a falta de recrutadores ativos, porque, se qualquer um falhar, o Pro não tem o que vender. A resposta ao primeiro é testar a medição contra um método de referência, como uma plataforma de força ou um vídeo de alta velocidade analisado às cegas, antes de lançar o Pro e só conceder o selo de verificado com erro médio de até 3 cm. A resposta ao segundo é oferecer o primeiro ano grátis aos recrutadores, buscar vinte parceiros e só vender o Pro onde eles já estiverem ativos. Também são críticos a baixa retenção no plano gratuito, enfrentada com ligas, grupos e desafios semanais, a imagem de peneira paga, enfrentada com a regra de nunca prometer contratação e com reembolso no primeiro mês, e a exposição de menores, enfrentada com o Pro restrito a maiores de 18 anos e contato sempre intermediado.
+
+#### 3.1.9.2 Demais riscos
+
+Na faixa alta estão a conversão para o Pro abaixo de 2%, a fraude nas métricas, o vazamento de dados, a dependência dos quatro fundadores e a chegada de um concorrente global ao vôlei brasileiro. Na faixa moderada está a mudança de taxas ou regras das lojas de aplicativos, contornada com pagamento pela web. Cada um desses riscos tem um responsável e um sinal de alerta definido, como uma conversão abaixo de 1% depois de três meses ou acessos fora do padrão nos registros do sistema.
+
+#### 3.1.9.3 Oportunidades
+
+A oportunidade mais forte é o recrutamento de atletas estrangeiros por universidades americanas, que é provável e de impacto muito alto. Em seguida vêm a força do vôlei feminino brasileiro, o patrocínio de marcas nos campeonatos, a parceria com clubes de futebol que mantêm vôlei e basquete e a possibilidade de usar o mesmo motor de medição em outros esportes de salto e corrida, que só deve ser explorada depois de validar vôlei e basquete. Com a mesma força do vôlei feminino aparece o benefício da prática de esporte para a saúde, já reconhecido pela medicina do esporte ([CARVALHO et al., 1996](#ref-carvalho-1996)). Ele é provável porque não depende de convencer ninguém de algo novo, e tem impacto alto porque justifica o plano gratuito como um serviço de saúde e não só como porta de entrada para o Pro. A resposta é mostrar no app o ganho de saúde que vem do treino regular e procurar parcerias com escolas, empresas e programas de saúde, e o sinal de que a oportunidade se confirmou é a primeira dessas parcerias fechada.
+
 ### 3.1.10 Validação
 
-### 3.1.11 Perguntas difíceis sobre o negócio
+As metas dizem, com número e prazo, se o negócio segue, muda ou para. A métrica principal é a quantidade de atletas que treinam em pelo menos dois dias diferentes por semana, porque ela mostra hábito, e o hábito é o que sustenta tanto o plano gratuito quanto a conversão para o Pro.
+
+<p align="center">Figura 11 - Metas de avaliação do Atleta10</p>
+<p align="center"><img src="images/12_metas_de_avaliacao.png" alt="Quatro quadros de metas com indicador, meta e prazo para produto, engajamento, os dois lados do mercado e receita" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+#### 3.1.10.1 Produto e medição
+
+Em noventa dias, a medição do salto precisa ter erro médio de até 3 cm quando comparada com uma plataforma de força ou com um vídeo de alta velocidade analisado às cegas, como prevê a seção 6.4, testada em três aparelhos, sendo um deles um Android de entrada. No mesmo prazo, a primeira missão deve ser concluída em menos de dois minutos, e toda tentativa recusada precisa vir com um motivo claro para o atleta.
+
+#### 3.1.10.2 Engajamento
+
+Também em noventa dias, a meta é chegar a mil usuários ativos no mês, com pelo menos 25% deles ainda ativos na quarta semana. Em seis meses, pelo menos 30% dos ativos devem treinar em dois dias ou mais por semana, e a nota média dada pelos usuários deve ser de pelo menos 4.
+
+#### 3.1.10.3 Os dois lados do mercado
+
+Do lado dos recrutadores, a meta de noventa dias é ter quinze recrutadores ativos por mês e ouvir de pelo menos cinco em cada dez que eles gastam um valor relevante com viagens para encontrar atletas. Em doze meses, a meta é ter vinte recrutadores parceiros. Em seis meses, o app deve medir e publicar quantos convites os atletas Pro recebem a cada cem assinantes, para que todos saibam o que estão comprando.
+
+#### 3.1.10.4 Receita e eficiência
+
+A primeira prova de receita é vender trinta assinaturas anuais antecipadas em noventa dias. Em seis meses, a conversão do plano gratuito para o Pro deve chegar a 2%. Em doze meses, o custo para conquistar cada assinante deve ficar em até R$ 45, com relação entre valor do cliente e custo de aquisição de pelo menos 3. Em até três anos, o objetivo é alcançar o ponto de equilíbrio, com 2.700 assinantes Pro, ou 1.750 se vinte recrutadores estiverem pagando.
 
 ## 3.2 Personas
 
-*Seção em elaboração pela equipe de negócio. As personas do atleta que quer seguir carreira, do recrutador e do atleta amador serão incorporadas aqui.*
+Personas são personagens fictícios criados para representar os grupos de pessoas que usam um produto. Elas ajudam a equipe a lembrar, em cada decisão, para quem o produto está sendo feito, o que essas pessoas precisam e o que as faria desistir dele. Cada persona reúne em um rosto só as características mais comuns de um grupo: idade, formação, contexto de vida, objetivo principal, dores, necessidades, expectativas e desejos, além de cenários concretos de uso.
+
+O Atleta10 funciona como um *marketplace de dois lados*, em que atletas treinam, medem o desempenho e acompanham a evolução, enquanto recrutadores procuram talentos com dados confiáveis. Por isso foram criadas três personas, uma para cada papel que sustenta o modelo de negócio. A primeira é a atleta que quer virar profissional, que é quem paga o plano Pro. A segunda é o recrutador, que dá sentido ao Pro, porque é ele quem vê o perfil dos atletas. A terceira é a amadora, que usa o plano gratuito e forma a maior parte da base, trazendo volume, convidando amigos e criando o hábito de onde saem os futuros assinantes.
+
+As três foram construídas a partir das dores identificadas no estudo do negócio e de dados públicos sobre a prática esportiva no Brasil. Segundo o IBGE, cerca de 57% de quem pratica vôlei, basquete ou handebol no país são mulheres, o que ajudou a definir duas das três personas como mulheres e a escolher o vôlei feminino como porta de entrada ([IBGE, 2017](#ref-ibge-2017)). A busca por bolsas esportivas no exterior, que levou cerca de 3 mil jovens brasileiros a estudar fora em 2018, também orientou o desejo da atleta e o papel do recrutador ([JOVENS..., 2019](#ref-istoe-2019)). As personas são ilustrativas: os nomes e as histórias foram inventados, e as fotos servem apenas para dar rosto aos perfis. Elas ainda precisam ser confirmadas em entrevistas com atletas e recrutadores reais.
+
+### 3.2.1 Bianca Alves, a atleta que quer virar profissional
+
+Bianca tem 18 anos, terminou o ensino médio e joga como oposta num projeto social de vôlei de base em Teresina, no Piauí, longe dos grandes clubes. Ela tem bom domínio do celular, mas usa um Android de entrada, o que torna importante que o app funcione bem em aparelhos simples. Joga desde os 12 anos e já viajou para uma peneira em São Paulo com o dinheiro da família, sem conseguir passar. As agências de bolsa cobram caro, e ela não sabe se vale a pena. Seu objetivo principal é ser vista por clubes e universidades e transformar o vôlei em carreira ou em bolsa de estudos.
+
+<p align="center">Figura 12 - Persona da atleta que quer virar profissional</p>
+<p align="center"><img src="images/pro_1_bianca.png" alt="Ficha da persona Bianca Alves, oposta de vôlei de 18 anos de Teresina, com objetivo, cenários de uso, expectativas, dores, necessidades e desejos" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+As dores de Bianca explicam por que ela é quem paga o Pro. As peneiras exigem viagem e dinheiro, quase ninguém observa quem joga fora do Sudeste e as agências cobram caro sem dar garantia. Por isso ela precisa de métricas verificadas por um protocolo, de uma vitrine para clubes e universidades, de um plano de treino para a sua posição e de um calendário de seletivas e campeonatos. No uso do dia a dia, ela envia o relatório verificado de salto e alcance para três clubes de base do Sudeste sem sair de casa, disputa a etapa online do Campeonato Pro do mês e, ao ficar entre as dez melhores opostas, ganha vaga numa seletiva presencial. Quando um recrutador pede contato, o app mostra quem ele é e só libera a conversa depois que ela aceita.
+
+O que Bianca espera do app é saber quem viu seu perfil e quando, ter métricas que um técnico leve a sério e pagar um preço que caiba no bolso da família, o que justifica o plano anual de R$ 179. Seus desejos vão além do esporte: jogar a Superliga ou ganhar uma bolsa nos Estados Unidos e, com isso, ajudar a família com o que conquistar.
+
+### 3.2.2 Rodrigo Mendes, o recrutador
+
+Rodrigo tem 43 anos, é formado em Educação Física, com pós-graduação em Ciência do Esporte, e coordena a captação das categorias de base de um clube de basquete do NBB em São Paulo. Trabalha com dois olheiros e uma verba de viagem curta, e tem um domínio intermediário de tecnologia. Toda semana recebe dezenas de vídeos editados, sem nenhum padrão de medida, viaja para peneiras que muitas vezes não revelam ninguém e não consegue comparar atletas de regiões diferentes. Seu objetivo principal é achar talentos fora do eixo Rio–São Paulo sem gastar a verba em peneiras às cegas.
+
+<p align="center">Figura 13 - Persona do recrutador</p>
+<p align="center"><img src="images/pro_2_rodrigo.png" alt="Ficha da persona Rodrigo Mendes, coordenador de captação de 43 anos de um clube de basquete, com objetivo, cenários de uso, expectativas, dores, necessidades e desejos" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+A principal dor de Rodrigo é a falta de dados confiáveis. Vídeos editados escondem as fraquezas dos atletas, as viagens custam caro e dão pouco retorno, e não há como comparar quem joga em lugares diferentes. Ele precisa de filtros por posição e medida física, de um selo de verificação em que possa confiar, de uma forma de exportar listas para a comissão técnica e do histórico de evolução de cada atleta. Na prática, ele filtra atletas Pro por posição, idade, altura e alcance verificado e salva doze nomes numa lista para a comissão. Também acompanha o ranking do Campeonato Pro do mês e convida os cinco melhores alas para um treino no clube. Quando pede contato pelo app e o atleta aceita, o histórico de evolução chega junto, e não apenas a melhor marca.
+
+Rodrigo espera dados com protocolo e margem de erro, atletas que realmente querem ser contatados e a possibilidade de achar bons nomes em poucos minutos. Ele deseja revelar um atleta que ninguém tinha visto e justificar cada viagem à diretoria com dados. É por isso que o recrutador usa o Atleta10 de graça no primeiro ano: a plataforma precisa provar que economiza tempo e dinheiro antes de cobrar por isso.
+
+### 3.2.3 Camila Torres, a amadora
+
+Camila tem 29 anos, é formada em Administração e trabalha com recursos humanos em Curitiba, no Paraná. Voltou ao vôlei depois de anos parada e joga às terças e quintas com um grupo de amigos. Tem bom domínio do celular e quer melhorar o salto e o saque sem precisar de técnico nem pagar academia. Seu objetivo principal é treinar com regularidade e ver a própria evolução, sem nenhum compromisso de competir.
+
+<p align="center">Figura 14 - Persona da amadora</p>
+<p align="center"><img src="images/pro_3_camila.png" alt="Ficha da persona Camila Torres, amadora de vôlei de 29 anos de Curitiba, com objetivo, cenários de uso, expectativas, dores, necessidades e desejos" width="70%"></p>
+<p align="center">Fonte: os autores (2026).</p>
+
+As dores de Camila são as de muita gente que pratica esporte por prazer: pouco tempo depois do trabalho, dúvida sobre se está melhorando e medo de se machucar ao voltar a treinar. Ela precisa de treinos guiados por vídeo, de métricas e evolução fáceis de entender, de dias de descanso respeitados e de um grupo que mantenha a motivação. No dia a dia, faz a trilha de impulsão em quinze minutos na sala de casa, seguindo o vídeo de referência. Com os amigos, cria um grupo pelo código e disputa quem acumula mais moedas. Depois de dois meses, vê no perfil que o salto subiu 4 cm, acima da margem de erro, e manda o print para o grupo.
+
+Camila espera ter tudo o que precisa sem pagar nada, treinos curtos que caibam na rotina e nenhuma pressão para virar atleta. Seus desejos são jogar melhor nas partidas com os amigos e manter o hábito de se exercitar. Ela não paga, mas é peça central do negócio, porque traz volume, convida outras pessoas e mostra que o plano gratuito, sozinho, já entrega valor de verdade.
+
+### 3.2.4 Como as personas se ligam
+
+As três personas formam o ciclo que sustenta o Atleta10. Camila e outros amadores enchem a plataforma de usuários e criam o hábito de treinar. Entre eles surgem atletas como Bianca, que querem ir além e passam a pagar o Pro para serem vistos. Recrutadores como Rodrigo entram porque encontram atletas medidos sempre do mesmo jeito, e a presença deles é o que dá valor à assinatura de Bianca. Se qualquer uma dessas pontas falhar, o ciclo para, e é por isso que as metas do negócio acompanham, ao mesmo tempo, os usuários ativos, a conversão para o Pro e o número de recrutadores ativos.
 
 # <a name="c4"></a>4. Experiência do usuário
 
@@ -168,35 +378,35 @@ Por trás dessas escolhas há alguns princípios de interface que acompanham o p
 
 A navegação fica numa barra fixa na parte de baixo da tela, com quatro ícones que levam a Treinos, Ranking, Evolução e Perfil. As trilhas aparecem como cartões com fotos de atletas, retiradas de um banco de imagens gratuito, e cada trilha tem um personagem ilustrado próprio, uma espécie de lenda fictícia que serve de referência e de adversário nos desafios. As figuras a seguir mostram as principais telas do app, capturadas em 29 de novembro de 2026, antes da chegada do duelo 1X1 e dos colecionáveis. Para que as telas aparecessem preenchidas, elas foram capturadas com uma atleta fictícia, *Ana Demo*, e com tentativas de exemplo, que não vieram de medições reais.
 
-<p align="center">Figura 1 - Tela inicial com a missão do dia e as trilhas de treino</p>
+<p align="center">Figura 15 - Tela inicial com a missão do dia e as trilhas de treino</p>
 <p align="center"><img src="images/screens/05-home.webp" alt="Tela inicial do Atleta10 com saudação ao atleta, cartão da missão do dia e cartões das trilhas de treino" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-A tela inicial, mostrada na Figura 1, reúne o saldo de moedas, a missão do dia em destaque e, logo abaixo, as trilhas do esporte do atleta, cada uma com o número de níveis já liberados. Ao tocar em uma trilha, o atleta chega à lista de níveis, mostrada na Figura 2, que começa com o progresso na trilha e com a apresentação do personagem que a representa e, em seguida, lista os exercícios em ordem, cada um com o tempo estimado e as moedas que rende.
+A tela inicial, mostrada na Figura 15, reúne o saldo de moedas, a missão do dia em destaque e, logo abaixo, as trilhas do esporte do atleta, cada uma com o número de níveis já liberados. Ao tocar em uma trilha, o atleta chega à lista de níveis, mostrada na Figura 16, que começa com o progresso na trilha e com a apresentação do personagem que a representa e, em seguida, lista os exercícios em ordem, cada um com o tempo estimado e as moedas que rende.
 
-<p align="center">Figura 2 - Trilha de impulsão com os níveis em sequência</p>
+<p align="center">Figura 16 - Trilha de impulsão com os níveis em sequência</p>
 <p align="center"><img src="images/screens/06-trilha-impulsao.webp" alt="Tela da trilha de impulsão com o progresso, o personagem da trilha e a lista de níveis" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-A Figura 3 mostra a tela de um exercício, já com o fundo escuro. Nela aparecem o esporte, a trilha e o nível, o tempo estimado, as moedas em jogo, os passos para executar o movimento e o vídeo de demonstração com o crédito do canal de origem.
+A Figura 17 mostra a tela de um exercício, já com o fundo escuro. Nela aparecem o esporte, a trilha e o nível, o tempo estimado, as moedas em jogo, os passos para executar o movimento e o vídeo de demonstração com o crédito do canal de origem.
 
-<p align="center">Figura 3 - Tela do exercício Bloqueio parado</p>
+<p align="center">Figura 17 - Tela do exercício Bloqueio parado</p>
 <p align="center"><img src="images/screens/07-exercicio-bloqueio.webp" alt="Tela escura do exercício Bloqueio parado com passos numerados e vídeo de demonstração" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-Já a Figura 4 apresenta a aba de ranking, com a escolha entre a liga e os grupos de amigos e um convite para entrar numa liga de até 20 pessoas com pontuação parecida.
+Já a Figura 18 apresenta a aba de ranking, com a escolha entre a liga e os grupos de amigos e um convite para entrar numa liga de até 20 pessoas com pontuação parecida.
 
-<p align="center">Figura 4 - Aba de ranking com o convite para a liga</p>
+<p align="center">Figura 18 - Aba de ranking com o convite para a liga</p>
 <p align="center"><img src="images/screens/08-ranking.webp" alt="Aba de ranking com as opções Liga e Amigos e o botão para entrar na liga" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-Por fim, as Figuras 5 e 6 mostram as abas de evolução e de perfil. A primeira resume quantas atividades o atleta fez, quantas foram aprovadas e em quantos dias ele treinou, e lista cada tentativa com a nota e as moedas ganhas. A segunda reúne os dados do atleta, como altura, peso, dias treinados e moedas, e uma nota de 0 a 100 para cada habilidade, calculada em comparação com a marca de referência de cada exercício.
+Por fim, as Figuras 19 e 20 mostram as abas de evolução e de perfil. A primeira resume quantas atividades o atleta fez, quantas foram aprovadas e em quantos dias ele treinou, e lista cada tentativa com a nota e as moedas ganhas. A segunda reúne os dados do atleta, como altura, peso, dias treinados e moedas, e uma nota de 0 a 100 para cada habilidade, calculada em comparação com a marca de referência de cada exercício.
 
-<p align="center">Figura 5 - Aba de evolução com o resumo e o histórico de tentativas</p>
+<p align="center">Figura 19 - Aba de evolução com o resumo e o histórico de tentativas</p>
 <p align="center"><img src="images/screens/09-evolucao.webp" alt="Aba de evolução com o histórico de treinos do atleta" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-<p align="center">Figura 6 - Aba de perfil com dados do atleta e habilidades</p>
+<p align="center">Figura 20 - Aba de perfil com dados do atleta e habilidades</p>
 <p align="center"><img src="images/screens/10-perfil.webp" alt="Aba de perfil com dados do atleta e notas de habilidade" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
@@ -299,9 +509,9 @@ Alguns desses requisitos só serão totalmente comprovados com testes em aparelh
 
 ## 5.4 Arquitetura
 
-A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a análise do vídeo, aconteça no celular do atleta, enquanto o servidor cuida apenas do que precisa ser confiável e compartilhado, como contas, moedas e rankings. Ela se divide em três partes principais, o aplicativo no navegador, o servidor da aplicação e o banco de dados, além de alguns serviços externos que fornecem o modelo de visão computacional e os vídeos de demonstração. A Figura 7 mostra como essas partes se ligam.
+A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a análise do vídeo, aconteça no celular do atleta, enquanto o servidor cuida apenas do que precisa ser confiável e compartilhado, como contas, moedas e rankings. Ela se divide em três partes principais, o aplicativo no navegador, o servidor da aplicação e o banco de dados, além de alguns serviços externos que fornecem o modelo de visão computacional e os vídeos de demonstração. A Figura 21 mostra como essas partes se ligam.
 
-<p align="center">Figura 7 - Arquitetura do Atleta10</p>
+<p align="center">Figura 21 - Arquitetura do Atleta10</p>
 
 ```mermaid
 flowchart LR
@@ -598,13 +808,19 @@ Depois dessas etapas, os passos seguintes são concluir a escolha de adversário
 
 # <a name="c9"></a>9. Referências
 
+<a name="ref-atleta10-2026"></a>ATLETA10. *Repositório do projeto Atleta10*. [S. l.]: GitHub, 2026. Disponível em: https://github.com/Lucas-Andrade-Silva/atleta10. Acesso em: 30 nov. 2026.
+
 <a name="ref-balsalobre-2015"></a>BALSALOBRE-FERNÁNDEZ, Carlos; GLAISTER, Mark; LOCKEY, Richard Anthony. The validity and reliability of an iPhone app for measuring vertical jump performance. *Journal of Sports Sciences*, [S. l.], v. 33, n. 15, p. 1574-1579, 2015. Disponível em: https://research.stmarys.ac.uk/id/eprint/1715/1/iPhone%20paper.pdf. Acesso em: 30 nov. 2026.
 
 <a name="ref-brasil-2002"></a>BRASIL. Lei nº 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Câmara dos Deputados, 2002. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-publicacaooriginal-1-pl.html. Acesso em: 30 nov. 2026.
 
+<a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
+
 <a name="ref-stj-2009"></a>BRASIL. Superior Tribunal de Justiça. Súmula nº 403. Independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais. Brasília, DF: STJ, 2009. Disponível em: https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2014_38_capSumula403.pdf. Acesso em: 30 nov. 2026.
 
-<a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
+<a name="ref-carvalho-1996"></a>CARVALHO, Tales de; NÓBREGA, Antonio Claudio Lucas da; LAZZOLI, José Kawazoe; MAGNI, João Ricardo Turra; REZENDE, Luciano; DRUMMOND, Félix Albuquerque; OLIVEIRA, Marcos Aurélio Brazão de; DE ROSE, Eduardo Henrique; ARAÚJO, Claudio Gil Soares de; TEIXEIRA, José Antônio Caldas. Posição oficial da Sociedade Brasileira de Medicina do Esporte: atividade física e saúde. *Revista Brasileira de Medicina do Esporte*, [S. l.], v. 2, n. 4, p. 79-81, out./dez. 1996. Disponível em: https://cev.org.br/media/biblioteca/4035532.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-gazeta-2026"></a>CBV lança Superliga 2026/27 com mudanças nas regras e volta do Nordeste. *Gazeta Esportiva*, São Paulo, 1 out. 2026. Disponível em: https://www.gazetaesportiva.com/?p=3865053. Acesso em: 30 nov. 2026.
 
 <a name="ref-cetic-2025"></a>CETIC.BR. *Pesquisa TIC Domicílios 2024: resumo executivo*. São Paulo: Comitê Gestor da Internet no Brasil, 2025. Disponível em: https://cetic.br/media/docs/publicacoes/2/20250512115624/tic_domicilios_2024_resumo_executivo.pdf. Acesso em: 30 nov. 2026.
 
@@ -620,7 +836,11 @@ Depois dessas etapas, os passos seguintes são concluir a escolha de adversário
 
 <a name="ref-istoe-2019"></a>JOVENS atletas do Brasil aproveitam habilidades para conseguir bolsa e morar fora. *IstoÉ*, São Paulo, 31 mar. 2019. Disponível em: https://istoe.com.br/jovens-atletas-do-brasil-aproveitam-habilidades-para-conseguir-bolsa-e-morar-fora/. Acesso em: 30 nov. 2026.
 
+<a name="ref-finalskore-2026"></a>NBB confirma 18 clubes e mantém Osasco na elite para 2026/27. *Finalskore*, [S. l.], [2026]. Disponível em: https://www.finalskore.com/pt/news/basketball-pt-nbb-confirma-18-clubes-e-osasco-segue-na-elite-para-2026-27-20260813. Acesso em: 30 nov. 2026.
+
 <a name="ref-pueo-2022"></a>PUEO, Basilio; HOPKINS, Will G.; PENICHET-TOMAS, Alfonso; JIMENEZ-OLMEDO, Jose M. Accuracy of flight time and countermovement-jump height estimated from videos at different frame rates with MyJump. *Biology of Sport*, [S. l.], 2022. Disponível em: https://pmc.ncbi.nlm.nih.gov/articles/PMC10108745/. Acesso em: 30 nov. 2026.
+
+<a name="ref-scouting4u"></a>SCOUTING4U. *Basketball analytics pricing*. [S. l.]: Scouting4U, [s. d.]. Disponível em: https://basketball.scouting4u.com/pricing. Acesso em: 30 nov. 2026.
 
 <a name="ref-ultralytics"></a>ULTRALYTICS. *Ultralytics licensing*. [S. l.]: Ultralytics, [s. d.]. Disponível em: https://www.ultralytics.com/license. Acesso em: 30 nov. 2026.
 
