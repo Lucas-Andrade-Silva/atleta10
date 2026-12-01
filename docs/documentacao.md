@@ -252,6 +252,12 @@ A ameaça de substitutos é alta, porque peneiras presenciais, olheiros, agênci
 
 ### 3.1.9 Análise SWOT
 
+A análise SWOT organiza forças e fraquezas internas e oportunidades e ameaças externas. A maior força do Atleta10 é o espaço vazio no vôlei, e a maior fraqueza é que nem a medição nem o interesse dos recrutadores foram validados ainda.
+
+<p align="center">Figura 10 — Análise SWOT do Atleta10</p>
+<p align="center"><img src="imagens/10_swot.png" alt="Quatro quadrantes de forças, fraquezas, oportunidades e ameaças ao redor de um círculo com as letras S, W, O e T" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
 ### 3.1.10 Matriz de riscos
 
 ### 3.1.11 Validação
