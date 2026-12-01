@@ -224,6 +224,32 @@ Em receita, o teto teórico seria de cerca de R$ 197 milhões por ano se todos o
 
 ### 3.1.8 Cinco Forças de Porter
 
+A análise das cinco forças de Porter mostra que o setor tem atratividade média. Entrar é barato e existem muitos substitutos, então a defesa do Atleta10 não está na tecnologia, e sim na rede formada por atletas verificados e recrutadores.
+
+<p align="center">Figura 9 — As cinco forças de Porter aplicadas ao Atleta10</p>
+<p align="center"><img src="imagens/09_cinco_forcas_porter.png" alt="Diagrama das cinco forças com quatro cartões ao redor de um círculo central de rivalidade, cada um com intensidade e resposta" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.8.1 Rivalidade entre concorrentes
+
+A rivalidade é média. No basquete existem aplicativos globais de treino por câmera, como o HomeCourt, e no futebol há plataformas de descoberta de talentos por inteligência artificial. No vôlei brasileiro não foi encontrado um concorrente direto. A resposta é começar pelo vôlei, falar português, funcionar em celulares Android de entrada e focar no recrutamento local.
+
+#### 3.1.8.2 Ameaça de novos entrantes
+
+A ameaça é alta, porque os modelos que reconhecem o corpo no vídeo são abertos e a nuvem é barata, de modo que qualquer equipe consegue montar uma medição básica. A barreira que o Atleta10 constrói está no que não se copia rápido, que é a rede de recrutadores, o histórico verificado dos atletas e os protocolos publicados.
+
+#### 3.1.8.3 Poder dos clientes
+
+O poder dos clientes é alto. Os atletas são muito sensíveis a preço e têm alternativas gratuitas, como redes sociais e vídeos. Os recrutadores são poucos e só entram se houver bons atletas. Por isso todo o treino é gratuito, só o acesso aos recrutadores é cobrado, e os recrutadores não pagam nada no primeiro ano.
+
+#### 3.1.8.4 Poder dos fornecedores
+
+O poder dos fornecedores é médio. As lojas de aplicativos ficam com 15% a 30% das vendas e definem regras, e o principal modelo de reconhecimento de corpo é mantido pelo Google. A resposta é usar o app como página web, com pagamento direto, e manter a possibilidade de trocar o modelo por outro de código aberto.
+
+#### 3.1.8.5 Ameaça de substitutos
+
+A ameaça de substitutos é alta, porque peneiras presenciais, olheiros, agências de intercâmbio e vídeos em redes sociais cumprem parte do mesmo papel. A saída é ser complemento e não substituto: a seletiva presencial continua existindo, e o app ajuda a decidir quem vale a viagem.
+
 ### 3.1.9 Análise SWOT
 
 ### 3.1.10 Matriz de riscos
