@@ -809,13 +809,19 @@ Depois dessas etapas, os passos seguintes são concluir a escolha de adversário
 
 # <a name="c9"></a>9. Referências
 
+<a name="ref-atleta10-2026"></a>ATLETA10. *Repositório do projeto Atleta10*. [S. l.]: GitHub, 2026. Disponível em: https://github.com/Lucas-Andrade-Silva/atleta10. Acesso em: 30 nov. 2026.
+
 <a name="ref-balsalobre-2015"></a>BALSALOBRE-FERNÁNDEZ, Carlos; GLAISTER, Mark; LOCKEY, Richard Anthony. The validity and reliability of an iPhone app for measuring vertical jump performance. *Journal of Sports Sciences*, [S. l.], v. 33, n. 15, p. 1574-1579, 2015. Disponível em: https://research.stmarys.ac.uk/id/eprint/1715/1/iPhone%20paper.pdf. Acesso em: 30 nov. 2026.
 
 <a name="ref-brasil-2002"></a>BRASIL. Lei nº 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Câmara dos Deputados, 2002. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-publicacaooriginal-1-pl.html. Acesso em: 30 nov. 2026.
 
+<a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
+
 <a name="ref-stj-2009"></a>BRASIL. Superior Tribunal de Justiça. Súmula nº 403. Independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais. Brasília, DF: STJ, 2009. Disponível em: https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2014_38_capSumula403.pdf. Acesso em: 30 nov. 2026.
 
-<a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
+<a name="ref-carvalho-1996"></a>CARVALHO, Tales de; NÓBREGA, Antonio Claudio Lucas da; LAZZOLI, José Kawazoe; MAGNI, João Ricardo Turra; REZENDE, Luciano; DRUMMOND, Félix Albuquerque; OLIVEIRA, Marcos Aurélio Brazão de; DE ROSE, Eduardo Henrique; ARAÚJO, Claudio Gil Soares de; TEIXEIRA, José Antônio Caldas. Posição oficial da Sociedade Brasileira de Medicina do Esporte: atividade física e saúde. *Revista Brasileira de Medicina do Esporte*, [S. l.], v. 2, n. 4, p. 79-81, out./dez. 1996. Disponível em: https://cev.org.br/media/biblioteca/4035532.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-gazeta-2026"></a>CBV lança Superliga 2026/27 com mudanças nas regras e volta do Nordeste. *Gazeta Esportiva*, São Paulo, 1 out. 2026. Disponível em: https://www.gazetaesportiva.com/?p=3865053. Acesso em: 30 nov. 2026.
 
 <a name="ref-cetic-2025"></a>CETIC.BR. *Pesquisa TIC Domicílios 2024: resumo executivo*. São Paulo: Comitê Gestor da Internet no Brasil, 2025. Disponível em: https://cetic.br/media/docs/publicacoes/2/20250512115624/tic_domicilios_2024_resumo_executivo.pdf. Acesso em: 30 nov. 2026.
 
@@ -831,7 +837,11 @@ Depois dessas etapas, os passos seguintes são concluir a escolha de adversário
 
 <a name="ref-istoe-2019"></a>JOVENS atletas do Brasil aproveitam habilidades para conseguir bolsa e morar fora. *IstoÉ*, São Paulo, 31 mar. 2019. Disponível em: https://istoe.com.br/jovens-atletas-do-brasil-aproveitam-habilidades-para-conseguir-bolsa-e-morar-fora/. Acesso em: 30 nov. 2026.
 
+<a name="ref-finalskore-2026"></a>NBB confirma 18 clubes e mantém Osasco na elite para 2026/27. *Finalskore*, [S. l.], [2026]. Disponível em: https://www.finalskore.com/pt/news/basketball-pt-nbb-confirma-18-clubes-e-osasco-segue-na-elite-para-2026-27-20260813. Acesso em: 30 nov. 2026.
+
 <a name="ref-pueo-2022"></a>PUEO, Basilio; HOPKINS, Will G.; PENICHET-TOMAS, Alfonso; JIMENEZ-OLMEDO, Jose M. Accuracy of flight time and countermovement-jump height estimated from videos at different frame rates with MyJump. *Biology of Sport*, [S. l.], 2022. Disponível em: https://pmc.ncbi.nlm.nih.gov/articles/PMC10108745/. Acesso em: 30 nov. 2026.
+
+<a name="ref-scouting4u"></a>SCOUTING4U. *Basketball analytics pricing*. [S. l.]: Scouting4U, [s. d.]. Disponível em: https://basketball.scouting4u.com/pricing. Acesso em: 30 nov. 2026.
 
 <a name="ref-ultralytics"></a>ULTRALYTICS. *Ultralytics licensing*. [S. l.]: Ultralytics, [s. d.]. Disponível em: https://www.ultralytics.com/license. Acesso em: 30 nov. 2026.
 
