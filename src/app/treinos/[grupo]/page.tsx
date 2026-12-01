@@ -2,7 +2,7 @@
 import {useTrainingScores} from "@/hooks/use-training-scores";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { CaretLeft, CoinVertical, Timer, LockSimple } from "@phosphor-icons/react";
+import { CaretLeft, Timer, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";
@@ -10,7 +10,7 @@ import { MediaOrArt } from "@/components/exercise-media";
 import { clipFor } from "@/lib/clips";
 import { Coins, TabBar } from "@/components/ui";
 import { exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
-import { useAuth } from "@/lib/auth";
+import {protocolFor} from "@/engine/protocols/training-protocol.mjs";
 
 export default function GroupPage() {
   const { grupo } = useParams<{ grupo: string }>();
@@ -62,7 +62,7 @@ export default function GroupPage() {
                         {unlocked ? (
                           <div className="ex-tags">
                             <span><Timer size={13} /> {e.minutes} min</span>
-                            <span className="tag-coins"><CoinVertical size={13} weight="fill" /> +{e.coins}</span>
+                            <span>{e.needs==="guided"?"Guiado":protocolFor(e.id).scorable&&e.needs==="pose"?"Nota experimental":"Métricas parciais"}</span>
                           </div>
                         ) : prev && (
                           <span className="unlock-hint"><LockSimple size={13} weight="bold" /> Faça {prev.unlockScore} pontos em {prev.title}</span>

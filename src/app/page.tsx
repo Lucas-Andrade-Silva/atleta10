@@ -11,7 +11,7 @@ import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/co
 import {
   MISSION_BONUS, SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
-import { useAuth, type Profile } from "@/lib/auth";
+import type { Profile } from "@/lib/auth";
 
 function Home({ profile }: { profile: Profile }) {
   const sports = sportsOf(profile.sport);
@@ -48,7 +48,7 @@ function Home({ profile }: { profile: Profile }) {
           <p className="t-foot" style={{ color: "#C7C7CC" }}>{SPORT_LABEL[mission.sport]} · {mission.measures}</p>
           <div className="mission-meta">
             <span className="row" style={{ gap: 4 }}><Timer size={16} /> {mission.minutes} min</span>
-            <b className="row" style={{ gap: 4 }}><CoinVertical size={16} weight="fill" /> +{Math.round(mission.coins * MISSION_BONUS)}</b>
+            <b className="row" style={{ gap: 4 }}><CoinVertical size={16} weight="fill" /> +{Math.round(mission.coins * MISSION_BONUS)} (oficial, indisponível)</b>
           </div>
         </div>
       </Link>

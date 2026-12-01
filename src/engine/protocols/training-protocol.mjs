@@ -11,5 +11,6 @@ export function protocolFor(id) {
  const type=Object.keys(groups).find(k=>groups[k].includes(id))??"descriptive";
  const repeated=type==="jump" && /repetidos|continuos|^v-saltos$|agachamento/.test(id);
  const durationSeconds=type==="jump"?(repeated?20:8):type==="extension"?10:20;
- return {type,durationSeconds,minFps:type==="jump"?18:12,minCoverage:.7,requiresCalibration:type==="lateral",scorable:["jump","squat","lateral","extension","plank"].includes(type),playbackRate:type==="jump"?.25:.5};
+ const minJumps=/repetidos/.test(id)?5:/continuos|^v-saltos$/.test(id)?10:repeated?2:1;
+ return {type,durationSeconds,minJumps,minFps:type==="jump"?18:12,minCoverage:.7,requiresCalibration:type==="lateral",scorable:["jump","squat","lateral","extension","plank"].includes(type),playbackRate:type==="jump"?.25:.5};
 }

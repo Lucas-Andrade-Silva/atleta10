@@ -1,5 +1,6 @@
 "use client";
 import {useTrainingScores} from "@/hooks/use-training-scores";
+import {protocolFor} from "@/engine/protocols/training-protocol.mjs";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -60,7 +61,7 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p><p className="notice">Treino experimental: notas locais podem liberar níveis de prática; não alteram moedas ou ranking oficial.</p>
+          <p className="ex-summary">{exercise.summary}</p><p className="notice">{guided?"Treino guiado, sem análise.":protocolFor(exercise.id).scorable&&exercise.needs==="pose"?"Nota experimental: pode liberar níveis de prática neste aparelho.":"Métricas descritivas: sem nota específica ou desbloqueio automático."} Moedas e ranking oficiais não são alterados.</p>
           <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (

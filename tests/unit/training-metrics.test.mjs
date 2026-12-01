@@ -29,3 +29,24 @@ test("protocol windows and unavailable lateral metric are explicit",()=>{
  const r=analyzeTraining(ex("b-deslize"),frames);assert.equal(r.score,null);assert.ok(r.reasonCodes.includes("UNCALIBRATED_COURSE")||r.status==="rejected");
  if(r.status!=="rejected")assert.equal(r.metrics.find(m=>m.id==="traversals").value,null);
 });
+
+function lateralFrames(seconds, positions){
+ const base=makeJumpFrames({invalid:"no-jump",fps:30})[0];
+ return Array.from({length:seconds*30+1},(_,i)=>{
+ const t=i/30,slot=Math.min(positions.length-1,Math.floor(t/2)),x=positions[slot];
+ return {...base,timestampMs:i*1000/30,landmarks:Object.fromEntries(Object.entries(base.landmarks).map(([k,v])=>[k,{...v,x:v.x+x-.5}]))};
+ });
+}
+test("20 s lateral recording scores one cycle, 8 s remains partial",()=>{
+ const e=ex("b-deslize","pose","lateral");
+ const r=analyzeTraining(e,lateralFrames(20,[.2,.8,.2]),[],{course});
+ assert.equal(r.status,"experimental");assert.equal(r.score,20);assert.equal(r.metrics.find(m=>m.id==="traversals").value,1);
+ const short=analyzeTraining(e,lateralFrames(8,[.2,.8,.2]),[],{course});assert.equal(short.score,null);assert.ok(short.reasonCodes.includes("INSUFFICIENT_DURATION"));assert.equal(short.metrics.find(m=>m.id==="traversals").value,1);
+});
+test("a valid stationary start receives zero, while mid-course or gaps cannot receive a score",()=>{
+ const e=ex("b-deslize","pose","lateral");
+ assert.equal(analyzeTraining(e,lateralFrames(20,[.2]),[],{course}).score,0);
+ assert.equal(analyzeTraining(e,lateralFrames(20,[.5,.8,.2]),[],{course}).score,null);
+ const frames=lateralFrames(20,[.2,.8,.2]);frames[100]={...frames[100],athleteCount:0,landmarks:{}};
+ const r=analyzeTraining(e,frames,[],{course});assert.equal(r.score,null);assert.ok(r.reasonCodes.includes("TRACKING_GAP"));
+});

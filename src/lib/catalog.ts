@@ -1,3 +1,5 @@
+import {protocolFor} from "@/engine/protocols/training-protocol.mjs";
+
 // Catálogo do app: esportes, trilhas (categorias) de exercícios com níveis,
 // perguntas do onboarding, divisões da liga e conquistas. Pontuações de
 // referência são metas internas do Atleta10 para motivar, não recordes de
@@ -724,6 +726,7 @@ const GOAL_SKILLS: Record<string, string[]> = {
 
 /** Grupos na ordem do objetivo da pessoa. */
 export function groupsFor(sport: Sport, goal?: string) {
+  const scorable=pool.filter(e=>e.needs==="pose"&&protocolFor(e.id).scorable);if(scorable.length)pool=scorable;
   const wanted = GOAL_SKILLS[goal ?? ""] ?? [];
   const score = (g: ExerciseGroup) =>
     EXERCISES.some(e => e.group === g.id && wanted.includes(e.skill)) ? 0 : 1;
