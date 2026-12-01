@@ -58,7 +58,7 @@ export function evaluateJump(frames,sport,options={}){
  if(!["volleyball","basketball"].includes(sport)||!Array.isArray(frames)||frames.length<10||frames.length>1200)return reject("INVALID_SEQUENCE");
  // Confere se cada quadro está completo e se o tempo sempre avança, guardando o intervalo entre quadros.
  const gaps=[];for(let i=0;i<frames.length;i++){const f=frames[i];if(!f||!Number.isFinite(f.timestampMs)||!Number.isInteger(f.width)||!Number.isInteger(f.height)||f.width<=0||f.height<=0||!Number.isInteger(f.athleteCount)||!f.landmarks)return reject("INVALID_FRAME");if(i){const d=f.timestampMs-frames[i-1].timestampMs;if(!(d>0))return reject("INVALID_TIMESTAMP");gaps.push(d)}}
- // Calcula a taxa de quadros real a partir do intervalo mais comum entre eles.
+ // Calcula a taxa de quadros real a partir da mediana dos intervalos entre quadros.
  const step=median(gaps),fps=1000/step;result.effectiveFps=round(fps);
  // Regras de qualidade da gravação: até 12 segundos, uma só pessoa e imagem do mesmo tamanho do começo ao fim.
  if(frames.at(-1).timestampMs-frames[0].timestampMs>12000)return reject("CLIP_TOO_LONG");
