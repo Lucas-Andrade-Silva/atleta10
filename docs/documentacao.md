@@ -631,16 +631,17 @@ O repositório foi organizado para que cada tipo de conteúdo tenha o seu lugar,
 
 ```
 atleta10/
-├── .github/workflows/   verificações automáticas
+├── .github/workflows/   verificações automáticas e geração do app Android
+├── android/             configuração do app Android
 ├── benchmarks/          teste do salto com movimentos gerados por computador
 ├── docs/                esta documentação geral
 │   ├── images/          capturas de tela e mapa de funcionalidades
 │   └── research/
 │       └── cv-benchmark/  scripts da pesquisa de visão computacional
-├── public/              marca, ícones e fotos das trilhas
+├── public/              marca, ícones, fotos das trilhas e página offline
 ├── scripts/             programas auxiliares
 ├── src/
-│   ├── app/             telas e rota de demonstração
+│   ├── app/             telas, rota de demonstração e associação com o Android
 │   ├── components/      partes reutilizáveis das telas
 │   ├── contracts/       contratos de dados
 │   ├── engine/          motor de medição
@@ -661,18 +662,19 @@ atleta10/
 
 | Pasta | O que contém |
 |---|---|
-| src/app | As telas do app, uma pasta para cada endereço, como a tela inicial, o cadastro, as trilhas, os exercícios, a gravação, o ranking, a evolução e o perfil, além da rota de demonstração e de duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo. |
+| src/app | As telas do app, uma pasta para cada endereço, como a tela inicial, o cadastro, as trilhas, os exercícios, a gravação, o ranking, a evolução, o perfil e a página de instalação, além da rota de demonstração, da rota de associação com o app Android e de duas telas de apoio ao desenvolvimento, que mostram os personagens e os cortes de vídeo. |
 | src/components | As partes reutilizáveis das telas, como o guia de câmera, os vídeos de demonstração, os personagens ilustrados, o duelo 1X1 e a aba de colecionáveis. |
 | src/engine | O motor de medição, dividido entre a adaptação dos pontos do MediaPipe, o protocolo do salto e a geração e comparação de saltos de demonstração. |
 | src/contracts | Os contratos de dados que definem o formato de cada quadro, medida e tentativa. |
 | src/lib | As funções de apoio, como o catálogo de exercícios, as regras de liberação de níveis, a conexão com o Supabase, o login, as respostas iniciais e os colecionáveis. |
-| public | Os arquivos públicos, como o ícone, a marca e as fotos de capa das trilhas. |
+| public | Os arquivos públicos, como o ícone, a marca, as fotos de capa das trilhas, a página exibida sem conexão e o service worker que a guarda. |
+| android | A configuração usada para empacotar o site como app Android, com o nome do pacote, os ícones e a versão. |
 | supabase | A estrutura do banco de dados, com as migrações e os arquivos da demonstração. |
 | tests | Os testes automáticos, separados em testes de unidade, de integração, de navegador e de banco de dados. |
 | benchmarks | O teste do cálculo do salto com movimentos gerados por computador. |
-| scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo. |
+| scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo e o que confere a associação entre o app Android e o site. |
 | docs | Esta documentação geral, as imagens usadas nela e no README e os scripts que reproduzem os testes de visão computacional da seção 2.4. |
-| .github/workflows | As três rotinas de verificação automática descritas na seção 2.2. |
+| .github/workflows | As três rotinas de verificação automática descritas na seção 2.2 e a rotina, acionada à mão, que gera e publica o app Android. |
 
 <p align="center">Fonte: os autores (2026).</p>
 
