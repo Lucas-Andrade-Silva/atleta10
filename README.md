@@ -27,9 +27,7 @@
   &nbsp;&middot;&nbsp;
   <a href="#quick-start"><strong>Quick Start</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="docs/"><strong>Docs</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="pessoal/"><strong>Docs internos</strong></a>
+  <a href="docs/documentacao.md"><strong>Documentação</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/Lucas-Andrade-Silva/atleta10/issues"><strong>Issues</strong></a>
 </p>
@@ -85,14 +83,11 @@ Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistên
 ```
 src/            App Next.js (rotas, componentes, motor JS em src/engine/, lib)
 public/         Marca e imagens de categorias
-docs/           Documentação técnica: protocols/, research/, validation/, decisions/, images/
+docs/           documentacao.md (documentação geral), images/ e research/cv-benchmark/ (scripts da pesquisa)
 supabase/       Schema, hardening e migrations do banco dedicado
 tests/          unit (node --test), integration, e2e (Playwright), database (SQL)
 scripts/        Geradores auxiliares (ex.: SQL da progressão)
 benchmarks/     Runner do benchmark sintético de salto
-pessoal/        Documentos internos: plano, divisão de tarefas e decisões
-                (pessoal/decisions/) + pessoal/legacy/ com os engines
-                experimentais em Python (não usados pelo app)
 ```
 
 ## Fluxo demonstrável
@@ -111,13 +106,12 @@ Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIV
 
 ## Documentação
 
-- Técnica: [`docs/`](docs/) — protocolo de salto, pesquisa de modelos de CV, validação e decisões do produto.
-- Interna da equipe: [`pessoal/`](pessoal/) — plano mestre, projeto completo, design, divisão de tarefas e `legacy/` com os engines de pesquisa.
+- Geral: [`docs/documentacao.md`](docs/documentacao.md) — problema, proposta, metodologia, experiência do usuário, solução técnica, testes, resultados e próximos passos.
 - Banco: [`supabase/README.md`](supabase/README.md) — estado aplicado no projeto dedicado e exceções conhecidas.
 
 ## Status e limitações
 
-Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas reais, medição por vídeo não homologada, sem entrevistas de validação. O que existe, está testado; o que está pendente, está documentado — ver [`pessoal/decisions/`](pessoal/decisions/) e [`docs/validation/`](docs/validation/).
+Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas reais, medição por vídeo não homologada, sem entrevistas de validação. O que existe, está testado; o que está pendente, está documentado — ver as seções 6.4 e 7 de [`docs/documentacao.md`](docs/documentacao.md).
 
 ## Dependências e atribuições
 
