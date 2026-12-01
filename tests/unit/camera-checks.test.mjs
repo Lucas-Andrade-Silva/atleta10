@@ -1,3 +1,5 @@
+// Testes das checagens do guia de câmera: nível do celular pelos sensores, enquadramento do
+// atleta pela pose, linhas da quadra e reconhecimento do aro pela cor e da rede pela textura.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
