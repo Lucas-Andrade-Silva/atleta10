@@ -518,7 +518,8 @@ A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a anális
 ```mermaid
 flowchart LR
   subgraph Celular["Celular do atleta"]
-    App["App no navegador<br/>Next.js e React"]
+    App["App no navegador ou no app Android<br/>Next.js e React"]
+    Offline["Página offline<br/>guardada pelo service worker"]
     Camera["Câmera e sensores<br/>de movimento"]
     Pose["MediaPipe<br/>pontos do corpo"]
     Camera --> Pose --> App
@@ -526,7 +527,9 @@ flowchart LR
   subgraph Vercel["Servidor da aplicação na Vercel"]
     Paginas["Páginas do app"]
     API["Rota de demonstração<br/>motor de medição"]
+    Links["Associação com o app Android<br/>assetlinks.json"]
   end
+  Releases["Versões no GitHub<br/>APK assinado do Android"]
   subgraph Supabase["Supabase, região de São Paulo"]
     Auth["Contas e login"]
     Banco["Banco de dados<br/>regras de acesso e funções"]
@@ -540,6 +543,8 @@ flowchart LR
   App --> Fotos
   API -- "guarda sessões de demonstração" --> Banco
   App -- "baixa o modelo e os vídeos" --> Externos
+  App -. "sem conexão" .-> Offline
+  Releases -. "instala o app, que confere a associação" .-> Links
 ```
 
 <p align="center">Fonte: os autores (2026).</p>
@@ -547,6 +552,8 @@ flowchart LR
 A primeira parte é o aplicativo que roda no navegador do celular, construído com Next.js e React, duas ferramentas bastante usadas para criar sites que se comportam como aplicativos. É nele que ficam as telas, a lógica das trilhas e o guia de câmera, que combina a imagem da câmera, os sensores de movimento do celular, usados para saber se ele está nivelado, e o MediaPipe, que localiza os pontos do corpo em cada quadro. Como tudo isso acontece no próprio aparelho, o vídeo não precisa viajar pela internet.
 
 A segunda parte é o servidor da aplicação, hospedado na Vercel, um serviço que publica e mantém o app no ar. Ele entrega as telas ao navegador e também abriga a rota de demonstração, que recebe apenas a identificação de um dos saltos de demonstração gerados por computador, monta no próprio servidor os pontos do corpo desse salto e calcula a medida com o mesmo motor usado nos testes, sem aceitar do aparelho nem uma nota pronta nem pontos do corpo prontos. Essa rota nasceu na primeira versão do app, que tinha uma tela de demonstração sem login, e foi mantida quando a interface foi refeita, mas hoje é usada apenas pelos testes automáticos, que conferem a cada envio de código se o motor continua calculando o salto corretamente. A terceira parte é o Supabase, um serviço que reúne login, banco de dados e armazenamento de arquivos, hospedado na região de São Paulo. O app conversa com ele de forma direta para criar contas, salvar o perfil, entrar em ligas e grupos e comprar colecionáveis, mas cada uma dessas ações passa pelas regras de acesso e pelas funções do próprio banco, descritas na seção 5.6, o que impede que um atleta veja ou altere o que não deve.
+
+Na mesma camada do app entram ainda duas peças ligadas à instalação. A primeira é o service worker, um pequeno programa que o navegador roda em segundo plano e que, aqui, guarda apenas uma página de aviso para quando falta conexão, sem nunca guardar telas logadas, respostas da API, vídeos ou dados do atleta. A segunda é o app Android, que não é um app separado, e sim o próprio site empacotado num aplicativo instalável. Ele é gerado por uma rotina do GitHub Actions acionada à mão, publicado na página de versões do repositório com um código de conferência, e se liga ao site por meio de um arquivo de associação servido pelo próprio servidor, que prova que o app e o site pertencem ao mesmo dono.
 
 Por fim, dois serviços externos completam a arquitetura. O modelo do MediaPipe é baixado dos servidores do Google na primeira vez em que a câmera é usada, e os vídeos de demonstração dos exercícios vêm do YouTube, exibidos num modo que não grava cookies antes de o atleta apertar o play. Essa divisão mantém o custo do servidor baixo, já que ele não processa vídeo, e faz com que o app possa crescer para muitos atletas sem que o gasto com servidores cresça no mesmo ritmo.
 
