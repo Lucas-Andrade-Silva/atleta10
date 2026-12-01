@@ -1,3 +1,5 @@
+-- Executado só em PostgreSQL descartável. Prova as funções da rota de demonstração: criação de
+-- sessões, gravação, repetição e conflito pela chave única, separação entre sessões e limites.
 \set ON_ERROR_STOP on
 \ir ../../supabase/demo-hardening.sql
 begin;

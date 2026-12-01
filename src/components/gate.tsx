@@ -6,7 +6,10 @@ import { Splash } from "./ui";
 /** Só renderiza a tela com sessão e perfil carregados. */
 export default function Gate({ children }: { children: (profile: Profile) => ReactNode }) {
   const auth = useRequireAuth();
+  // Enquanto a sessão carrega, mostra a tela de abertura. Sem sessão, o useRequireAuth já levou
+  // a pessoa para as boas-vindas.
   if (auth.loading || !auth.session) return <Splash />;
+  // Com sessão, mas sem perfil, normalmente por falha de conexão: oferece tentar de novo ou sair.
   if (!auth.profile) {
     return (
       <main className="flow">
@@ -19,5 +22,6 @@ export default function Gate({ children }: { children: (profile: Profile) => Rea
       </main>
     );
   }
+  // Com tudo carregado, entrega o perfil para a tela montar o seu conteúdo.
   return <>{children(auth.profile)}</>;
 }

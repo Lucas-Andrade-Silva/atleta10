@@ -1,3 +1,6 @@
+// Experimento que testa o modelo de pose de verdade sem usar a câmera: desenha um atleta
+// a partir de um salto gerado por computador, grava isso como vídeo no navegador, decodifica o
+// vídeo e passa cada quadro pelo MediaPipe. Nenhuma tela da versão atual usa este componente.
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {fixtureFrames} from "@/engine/replay/synthetic.mjs";
@@ -5,6 +8,7 @@ import {evaluateJump} from "@/engine/protocols/jump.mjs";
 import {decodeClip,inferBuffered} from "@/engine/pose/frame-buffer";
 import type {PoseFrame,Measurement} from "@/contracts/attempt";
 type P={x:number;y:number};
+// Desenha um atleta simples no quadro, com pernas, braços, tronco e cabeça, a partir dos pontos do corpo.
 function render(c:HTMLCanvasElement,f:PoseFrame){
  const ctx=c.getContext("2d");if(!ctx)return;const w=c.width,h=c.height;
  ctx.fillStyle="#e4daca";ctx.fillRect(0,0,w,h);ctx.fillStyle="#5b7083";ctx.fillRect(0,h*.93,w,h*.07);
@@ -15,8 +19,8 @@ function render(c:HTMLCanvasElement,f:PoseFrame){
  ctx.fillStyle=shirt;ctx.beginPath();for(const [i,k] of ["left_shoulder","right_shoulder","right_hip","left_hip"].entries()){const a=p(k);if(i===0)ctx.moveTo(a.x,a.y);else ctx.lineTo(a.x,a.y)}ctx.closePath();ctx.fill();
  const n=p("nose");ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(n.x,n.y-h*.028,w*.045,h*.055,0,0,Math.PI*2);ctx.fill();ctx.fillStyle="#352820";ctx.beginPath();ctx.ellipse(n.x,n.y-h*.061,w*.047,h*.025,0,Math.PI,2*Math.PI);ctx.fill();ctx.fillStyle="#202020";for(const x of [-.015,.015]){ctx.beginPath();ctx.arc(n.x+x*w,n.y-h*.032,w*.004,0,Math.PI*2);ctx.fill()}
 }
-// Browser-encoded synthetic clip, no camera access. Recording timing is observed,
-// not asserted to be the mathematical generator's exact reference timeline.
+// Grava os quadros desenhados como um vídeo do navegador, a 30 quadros por segundo, sem câmera.
+// O tempo real da gravação é medido e pode não ser idêntico ao do salto gerado.
 async function encodeClip(canvas:HTMLCanvasElement,frames:PoseFrame[]){
  if(!canvas.captureStream||typeof MediaRecorder==="undefined")throw Error("BROWSER_ENCODER_UNAVAILABLE");
  const stream=canvas.captureStream(30);
@@ -32,6 +36,8 @@ async function encodeClip(canvas:HTMLCanvasElement,frames:PoseFrame[]){
   const clip=await ended;if(!clip.size)throw Error("EMPTY_CLIP");return clip;
  }finally{if(recorder.state!=="inactive")recorder.stop();stream.getTracks().forEach(t=>t.stop())}
 }
+// Botão que roda o experimento e mostra quantos quadros tiveram uma pose, o tempo médio do
+// modelo por quadro e a medida calculada, sempre como experimental.
 export default function SyntheticInference(){
  const canvas=useRef<HTMLCanvasElement>(null),video=useRef<HTMLVideoElement>(null),running=useRef(false),controller=useRef<AbortController|null>(null);
  const [busy,setBusy]=useState(false),[summary,setSummary]=useState(""),[result,setResult]=useState<Measurement|null>(null);

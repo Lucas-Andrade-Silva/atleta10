@@ -1,24 +1,35 @@
+// Métricas experimentais de treino calculadas a partir dos pontos do corpo de uma gravação real.
+// Cada tipo de exercício tem a sua análise, e o resultado nunca entra no ranking.
 import {captureJumps} from "./jump-capture.mjs";
 import {protocolFor} from "./training-protocol.mjs";
 import {lateralPassages,validCourse} from "./lateral.mjs";
+// Versão das métricas e grupos de exercícios de cada tipo de análise.
 export const VERSION="training-metrics-0.2";
 const standing=new Set(["v-salto-parado","v-bloqueio","b-salto-parado","b-rebote","v-bloqueios-repetidos","b-rebotes-repetidos","v-saltos","b-saltos-continuos","v-agachamento","b-agachamento-salto"]);
 const squats=new Set(["v-agachamento-livre","b-agachamento"]);
 const lateral=new Set(["v-deslocamento","b-deslize","b-deslize-bracos"]);
 const extensions=new Set(["b-mecanica","v-ataque-sem-bola","v-mobilidade-ombro","v-maos-bloqueio"]);
 const posture=new Set(["v-prancha","b-prancha","v-base-defesa","b-base-def","v-equilibrio","b-equilibrio","b-box-out"]);
+// Funções de apoio: limitar um valor, arredondar, média, percentil e amplitude entre os percentis
+// 5 e 95, que ignora valores extremos isolados.
 const clamp=(v,min=0,max=200)=>Math.min(max,Math.max(min,v));
 const round=(v,d=1)=>Number.isFinite(v)?Number(v.toFixed(d)):null;
 const avg=a=>a.length?a.reduce((s,n)=>s+n,0)/a.length:NaN;
 const quant=(a,p)=>a.length?[...a].sort((a,b)=>a-b)[Math.round((a.length-1)*p)]:NaN;
 const span=a=>a.length?quant(a,.95)-quant(a,.05):NaN;
 const valid=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&p.confidence>=.5&&!p.estimated;
+// Posição de um ponto do corpo corrigida pela proporção da imagem, para que os ângulos fiquem certos.
 function point(f,k){const p=f.landmarks?.[k];return valid(p)?[p.x*f.width/f.height,p.y]:null}
+// Ângulo, em graus, formado em b pelos pontos a e c, como o ângulo do joelho entre quadril e tornozelo.
 function angle(a,b,c){if(!a||!b||!c)return NaN;const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]],n=Math.hypot(...u)*Math.hypot(...v);return n>1e-7?Math.acos(clamp((u[0]*v[0]+u[1]*v[1])/n,-1,1))*180/Math.PI:NaN}
 function sides(f,keys){return ["left","right"].map(s=>angle(...keys.map(k=>point(f,s+"_"+k)))).filter(Number.isFinite)}
 function center(f,k){const a=point(f,"left_"+k),b=point(f,"right_"+k);return a&&b?[(a[0]+b[0])/2,(a[1]+b[1])/2]:null}
 function pose(f){if(f.athleteCount!==1)return null;const h=center(f,"hip"),s=center(f,"shoulder"),a=center(f,"ankle"),k=sides(f,["hip","knee","ankle"]),e=sides(f,["shoulder","elbow","wrist"]),body=sides(f,["shoulder","hip","ankle"]),shoulder=sides(f,["hip","shoulder","elbow"]),ankle=sides(f,["knee","ankle","foot_index"]);const scale=h&&s?Math.hypot(h[0]-s[0],h[1]-s[1]):NaN;const hands=["left","right"].map(x=>{const w=point(f,x+"_wrist"),sh=point(f,x+"_shoulder");return w&&sh&&scale>.03?(sh[1]-w[1])/scale:NaN}).filter(Number.isFinite);return {t:f.timestampMs,x:h?h[0]*f.height/f.width:NaN,h,s,a,k:avg(k),e:avg(e),body:avg(body),shoulder:avg(shoulder),ankle:avg(ankle),hands:Math.max(...hands),scale}}
+// Conta agachamentos completos: o joelho precisa descer a 105 graus ou menos e voltar a 155 graus ou
+// mais. Guarda também o ângulo mais baixo de cada ciclo, que indica a profundidade.
 function squatCycles(rows){let state="waiting",n=0,min=180,depth=[];for(const r of rows){if(!r||!Number.isFinite(r.k)||r.gap){state="waiting";continue}if(r.k>=155){if(state==="down"){n++;depth.push(min)}state="up";min=180}else if(state==="up"&&r.k<=105){state="down";min=r.k}else if(state==="down")min=Math.min(min,r.k)}return {n,depth:avg(depth)}}
+// Analisa uma gravação de um exercício e devolve as métricas, as notas parciais, uma nota experimental
+// quando houver base para ela e os avisos sobre o que não pôde ser comprovado.
 export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
  const protocol=protocolFor(exercise.id),reasonCodes=[],metrics=[],scores=[],warnings=[],add=(id,label,value,unit,note="")=>{const v=round(value);if(v!==null)metrics.push({id,label,value:v,unit,note})},score=(id,label,value,note)=>{if(Number.isFinite(value))scores.push({id,label,value:Math.round(clamp(value)),note})};
  const duration=frames.length>1?(frames.at(-1).timestampMs-frames[0].timestampMs)/1000:0;

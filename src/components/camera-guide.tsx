@@ -14,7 +14,9 @@ import {
 } from "@/lib/camera-checks";
 import { TARGET_LABEL, type Exercise, type Target } from "@/lib/catalog";
 
+// Etapas do guia: parado, carregando, câmera ao vivo, gravando e gravação pronta.
 type Phase = "idle" | "loading" | "live" | "recording" | "done";
+// Ponto marcado pelo atleta com um toque, como o aro ou a rede, e se ele foi encontrado na imagem.
 type Mark = { x: number; y: number; ok: boolean; score: number };
 
 export default function CameraGuide({ exercise, targets }: { exercise: Exercise; targets: Target[] }) {
@@ -48,6 +50,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const lastMarkCheck = useRef(0);
 
   // ---------------------------------------------------------------- ciclo de vida
+  // Guarda a direção da gravidade lida pelo acelerômetro, usada para saber se o celular está nivelado.
   const onMotion = useCallback((e: DeviceMotionEvent) => {
     const g = e.accelerationIncludingGravity;
     if (g && g.x != null && g.y != null && g.z != null) gravity.current = { x: g.x, y: g.y, z: g.z };
@@ -125,6 +128,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
 
   // ---------------------------------------------------------------- análise ao vivo
+  // Copia um pedaço da imagem atual da câmera para analisar os pixels.
   function grab(w: number, h: number, sx = 0, sy = 0, sw?: number, sh?: number) {
     const v = video.current!;
     if (!work.current) work.current = document.createElement("canvas");
@@ -139,6 +143,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     return g;
   };
 
+  // Confere se o objeto marcado aparece no ponto tocado: o aro pela cor, a rede pela textura.
   function scoreMark(t: Target, m: { x: number; y: number }) {
     const v = video.current!;
     const size = Math.round(Math.min(v.videoWidth, v.videoHeight) * 0.09);
@@ -150,6 +155,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     return { score: 1, ok: true }; // alvo: basta estar marcado e dentro do quadro
   }
 
+  // Roda a cada quadro e atualiza todas as checagens e o desenho por cima da câmera.
   function loop() {
     const v = video.current, c = overlay.current, p = model.current;
     if (!v || !c || !p || !stream.current) return;

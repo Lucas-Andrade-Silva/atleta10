@@ -14,6 +14,7 @@ import type { Profile } from "@/lib/auth";
 type Row = { rank: number; display_name: string; avatar_path: string | null; coins: number; is_me: boolean; tier?: number };
 type Group = { id: string; name: string; code: string; member_count: number; is_owner: boolean };
 
+// Lista de classificação, com posição, foto, nome e moedas, destacando o próprio atleta.
 function RankList({ rows }: { rows: Row[] }) {
   return (
     <div className="rank-list">
@@ -29,12 +30,15 @@ function RankList({ rows }: { rows: Row[] }) {
   );
 }
 
+// Modo liga: mostra o convite para entrar ou a classificação da liga do atleta.
 function League({ profile }: { profile: Profile }) {
   const sb = supabase();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  // Carrega a classificação. Ao abrir a tela, se o atleta já está numa liga, chama join_league de
+  // novo, que o muda para uma liga da nova divisão caso as moedas dele tenham mudado de faixa.
   const load = useCallback(async (rebalance: boolean) => {
     if (!sb) { setRows([]); return; }
     let { data, error: err } = await sb.rpc("league_ranking");
@@ -47,6 +51,7 @@ function League({ profile }: { profile: Profile }) {
   }, [sb]);
   useEffect(() => { void load(true); }, [load]);
 
+  // Entra numa liga da divisão do atleta, ou sai dela.
   const join = async () => {
     if (!sb) return;
     setBusy(true); setError("");
@@ -94,6 +99,8 @@ function League({ profile }: { profile: Profile }) {
   );
 }
 
+// Modo amigos: cria grupos, entra por código, compartilha o convite, sai de um grupo e mostra
+// a classificação do grupo escolhido.
 function Friends() {
   const sb = supabase();
   const [groups, setGroups] = useState<Group[] | null>(null);
@@ -112,6 +119,7 @@ function Friends() {
     setActive(a => select ?? (a && list.some(g => g.id === a) ? a : list[0]?.id ?? null));
   }, [sb]);
   useEffect(() => { void loadGroups(); }, [loadGroups]);
+  // Carrega a classificação do grupo escolhido. O banco só a entrega a quem participa dele.
   useEffect(() => {
     if (!sb || !active) { setRows([]); return; }
     sb.rpc("friend_group_ranking", { p_group: active }).then(({ data }) => setRows((data as Row[]) ?? []));
@@ -140,6 +148,7 @@ function Friends() {
     await loadGroups(data as string);
     flash("Você entrou no grupo");
   };
+  // Compartilha o convite pelo menu do celular ou, sem esse recurso, copia o texto do convite.
   const share = async (g: Group) => {
     const text = `Entra no meu grupo "${g.name}" no Atleta10 com o código ${g.code}`;
     if (navigator.share) { try { await navigator.share({ title: "Atleta10", text, url: window.location.origin }); } catch { /* cancelado */ } }
@@ -210,6 +219,7 @@ function Friends() {
   );
 }
 
+// Aba de ranking com três modos: Liga, Amigos e 1X1. No modo 1X1 a tela fica escura.
 function RankingScreen({ profile }: { profile: Profile }) {
   const [tab, setTab] = useState<"league" | "friends" | "duel">("league");
 

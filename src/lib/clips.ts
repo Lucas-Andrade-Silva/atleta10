@@ -3,8 +3,10 @@
 // vídeo continua no canal de origem, com o crédito dele. Uso temporário no MVP,
 // até o time gravar os próprios vídeos.
 
+// Um corte de vídeo: código do vídeo no YouTube, segundo de início e de fim, canal e título.
 export type Clip = { id: string; start: number; end: number; channel: string; title: string };
 
+// Um corte para cada exercício, identificado pelo código do exercício.
 export const CLIPS: Record<string, Clip> = {
   "v-bloqueio": { id: "fadS1Cjg58k", start: 9, end: 17, channel: "Elevate Yourself", title: "Blocking Fundamentals for Volleyball Beginners" },
   "v-ataque": { id: "w6IevIgUfxY", start: 7, end: 47, channel: "TORQVB", title: "The Approach" },
@@ -128,10 +130,13 @@ export const GROUP_CLIP: Record<string, string> = {
   "b-finalizacao": "b-bandeja",
 };
 
+// Imagem de capa do vídeo, gerada pelo próprio YouTube.
 export const thumb = (c: Clip) => `https://i.ytimg.com/vi/${c.id}/hqdefault.jpg`;
 /** Quadro real do meio do vídeo (gerado pelo YouTube), sem os letreiros da capa. */
 export const frame = (c: Clip) => `https://i.ytimg.com/vi/${c.id}/hq2.jpg`;
 /** Vídeo de demonstração do exercício; undefined quando ainda não há corte. */
 export const clipFor = (exerciseId: string): Clip | undefined => CLIPS[exerciseId];
+// Corte que representa uma trilha, ou nada se ela não tiver um.
 export const groupClip = (groupId: string): Clip | undefined => CLIPS[GROUP_CLIP[groupId]];
+// Endereço para assistir ao vídeo completo no YouTube, já no trecho usado pelo exercício.
 export const watchUrl = (c: Clip) => `https://www.youtube.com/watch?v=${c.id}&t=${c.start}s`;

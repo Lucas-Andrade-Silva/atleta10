@@ -3,12 +3,16 @@
 // Uso: node scripts/gen-progression-sql.mjs > supabase/migrations/20261129120000_atleta10_progressao.sql
 import { EXERCISES, prerequisiteOf } from "../src/lib/catalog.ts";
 
+// Coloca um texto entre aspas simples, no formato do SQL, dobrando as aspas internas.
 const q = s => `'${String(s).replace(/'/g, "''")}'`;
+// Uma linha da tabela para cada exercício: o código, o exercício anterior da trilha e a nota
+// que precisa ser alcançada nele. O primeiro nível de cada trilha não tem pré-requisito.
 const rows = EXERCISES.map(e => {
   const prev = prerequisiteOf(e);
   return `  (${q(e.id)}, ${prev ? q(prev.id) : "null"}, ${prev ? prev.unlockScore : "null"})`;
 });
 
+// Escreve a migration completa na saída. O texto abaixo é o próprio SQL gerado.
 process.stdout.write(`-- Atleta10: progressão de exercícios (gerado por scripts/gen-progression-sql.mjs; não editar à mão).
 -- Regra: o nível 1 de cada trilha está sempre liberado; os seguintes exigem, no
 -- exercício anterior, uma melhor nota >= unlock_score. O gatilho em activities

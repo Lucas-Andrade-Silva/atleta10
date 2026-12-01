@@ -4,6 +4,8 @@ import { findGroup, type Motion } from "@/lib/catalog";
 import { frame, thumb, type Clip } from "@/lib/clips";
 
 /** Imagem de card: um quadro real do vídeo; se o YouTube não tiver esse quadro, usa a capa. */
+// Quando o YouTube não tem o quadro do meio, ele devolve uma imagem minúscula ou dá erro.
+// Nos dois casos, a imagem é trocada pela capa do vídeo.
 export function ClipFrame({ clip, alt = "", className = "" }: { clip: Clip; alt?: string; className?: string }) {
   return (
     <img className={`media-fill yt-frame ${className}`} src={frame(clip)} alt={alt} decoding="async"

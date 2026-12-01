@@ -3,9 +3,11 @@
 import { GROUPS, type Coach } from "@/lib/catalog";
 import { ARMS, MOUTHS, motionCss, signatureOf } from "@/lib/legend-motion";
 
+// Cores da camisa do Atleta10 usadas no busto.
 const LILAC = "#7B3FF2";
 const LIME = "#CFF500";
 
+// Desenha o cabelo da lenda conforme o estilo e a cor definidos na trilha.
 function Hair({ c }: { c: Coach }) {
   const f = c.hairColor;
   switch (c.hair) {
@@ -46,6 +48,7 @@ function Hair({ c }: { c: Coach }) {
   }
 }
 
+// Cor escura usada nos traços do rosto, como olhos e boca.
 const DARK = "#16111F";
 
 /** Bocas disponíveis; cada personagem usa duas delas, em momentos diferentes do ciclo. */
@@ -81,15 +84,17 @@ function Mouth({ kind }: { kind: (typeof MOUTHS)[number] }) {
   }
 }
 
+// Contorno leve das mãos e dos braços.
 const OUTLINE = "rgba(0,0,0,.28)";
 
+// Formatos de mão usados nos gestos: aberta, fechada, polegar para cima e sinal de paz.
 type HandKind = "open" | "fist" | "thumbs" | "peace";
 const HAND_FOR: Record<(typeof ARMS)[number], HandKind> = { wave: "open", thumbs: "thumbs", flex: "fist", pump: "fist", peace: "peace" };
 
 /** Mão com dedos, desenhada acima do pulso (160, 127) com os dedos para cima. */
 function Hand({ kind, skin, big = false }: { kind: HandKind; skin: string; big?: boolean }) {
   const line = { stroke: OUTLINE, strokeWidth: 1.2, strokeLinejoin: "round" as const };
-  // dedo: retângulo arredondado que nasce em (x, y) e sobe `h`, inclinado `a` graus a partir da base
+  // dedo: retângulo arredondado que nasce em (x, y) e sobe h, inclinado a graus a partir da base
   const finger = (x: number, h: number, a = 0, w = 4.4) => (
     <rect key={`${x}-${h}`} x={x} y={110 - h} width={w} height={h + 4} rx={w / 2} fill={skin} {...line}
       transform={`rotate(${a} ${x + w / 2} 112)`} />
@@ -140,8 +145,8 @@ function Hand({ kind, skin, big = false }: { kind: HandKind; skin: string; big?:
 }
 
 /**
- * Busto da lenda: da barriga para cima, com rosto. `mood` muda a expressão base.
- * `animated` liga a animação própria do personagem (assinatura em lib/legend-motion.ts):
+ * Busto da lenda: da barriga para cima, com rosto. mood muda a expressão base.
+ * animated liga a animação própria do personagem (assinatura em lib/legend-motion.ts):
  * duas expressões de boca, um efeito nos olhos (piscadinha, olhar de lado, olhos
  * arregalados, sorriso nos olhos...), sobrancelhas, balanço do corpo e um gesto
  * do braço. Ritmo de 5 a 7 s por ciclo, sempre voltando à pose padrão; respeita

@@ -1,3 +1,5 @@
+// Testes dos saltos de demonstração: medida calculada pelo servidor, recusa de pedidos com nota
+// inventada ou salto desconhecido e ranking fictício só com as marcas válidas.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {flightHeightCm,evaluateFixture,validateRequest,bestMarks,fixtureFrames,demoLeaderboard} from "../../src/engine/replay/synthetic.mjs";

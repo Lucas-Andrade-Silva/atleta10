@@ -6,6 +6,8 @@ import { legendOf } from "@/lib/legends";
 import { signatureOf } from "@/lib/legend-motion";
 import { GROUPS, SPORT_LABEL, exercisesOf, type Motion } from "@/lib/catalog";
 
+// Mostra os 22 personagens com a assinatura de animação de cada um e, abaixo, todas as poses
+// do personagem 2D, para conferir o desenho.
 export default function Personagens() {
   return (
     <main style={{ padding: 12, background: "#0b0b0f", color: "#fff", minHeight: "100dvh" }}>

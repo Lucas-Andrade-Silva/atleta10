@@ -8,6 +8,8 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 let client: SupabaseClient | null = null;
 
+// Cria a conexão com o Supabase uma única vez e a reaproveita. Devolve nada quando as variáveis
+// de ambiente não foram configuradas, e o app segue sem login.
 export function supabase(): SupabaseClient | null {
   if (!url || !anonKey) return null;
   if (!client) {
@@ -18,6 +20,8 @@ export function supabase(): SupabaseClient | null {
   return client;
 }
 
+// Monta o endereço público da foto de perfil. A versão no fim do endereço força o navegador a
+// buscar a foto nova depois que o atleta a troca.
 export function avatarUrl(path: string | null | undefined, version?: string) {
   const sb = supabase();
   if (!sb || !path) return null;
@@ -25,6 +29,7 @@ export function avatarUrl(path: string | null | undefined, version?: string) {
   return version ? `${data.publicUrl}?v=${encodeURIComponent(version)}` : data.publicUrl;
 }
 
+// Tradução das mensagens de erro do Supabase e das funções do banco para frases que o atleta entende.
 const ERRORS: Record<string, string> = {
   "Invalid login credentials": "Email ou senha incorretos.",
   "Email not confirmed": "Confirme seu email antes de entrar. O link chegou na sua caixa de entrada.",
@@ -40,6 +45,8 @@ const ERRORS: Record<string, string> = {
   PACK_EMPTY: "Todos os itens dessa coleção já são seus.",
 };
 
+// Escolhe a frase em português para um erro. Primeiro procura uma das mensagens conhecidas e,
+// se não achar, cai numa frase genérica, sem mostrar detalhes técnicos ao atleta.
 export function friendlyError(message: string | undefined) {
   if (!message) return "Algo deu errado. Tente de novo.";
   const key = Object.keys(ERRORS).find(k => message.includes(k));

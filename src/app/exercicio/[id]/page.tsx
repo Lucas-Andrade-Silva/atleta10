@@ -15,6 +15,9 @@ import {
 } from "@/lib/catalog";
 import { attemptsToday, useAuth } from "@/lib/auth";
 
+// Tela de um exercício: explicação, passos, vídeo de demonstração, regras do desafio e duelo
+// com a marca de referência do personagem da trilha. Aberta pela missão do dia, mostra a
+// recompensa com o bônus de 50%.
 export default function ExercisePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -32,6 +35,8 @@ export default function ExercisePage() {
     return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p><Link className="link-btn" href="/">Voltar</Link></div></main>;
   }
   const group = findGroup(exercise.group);
+  // Calcula as moedas em jogo, as tentativas usadas hoje, a melhor nota do atleta e se o nível
+  // está liberado.
   const clip = clipFor(exercise.id);
   const reward = mission ? Math.round(exercise.coins * MISSION_BONUS) : exercise.coins;
   const used = attemptsToday(activities, exercise.id);

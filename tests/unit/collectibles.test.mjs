@@ -1,3 +1,5 @@
+// Testes das funções de colecionáveis: leitura segura do perfil, progresso de cada coleção,
+// preço do pacote surpresa, agrupamento por série e raridade pelo preço.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { collectiblesOf, collectionProgress, COLLECTION_META, packPriceOf, seriesGroups, rarityOf } from "../../src/lib/collectibles.ts";

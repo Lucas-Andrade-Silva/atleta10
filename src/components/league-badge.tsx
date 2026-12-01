@@ -1,5 +1,7 @@
 import { LEAGUE_TIERS } from "@/lib/catalog";
 
+// Selo da divisão da liga: um hexágono na cor da divisão com o número dela no meio.
+// Se a divisão não existir, mostra a primeira, Bronze.
 export default function LeagueBadge({ tier, size = 64 }: { tier: number; size?: number }) {
   const t = LEAGUE_TIERS[tier] ?? LEAGUE_TIERS[0];
   return (

@@ -1,3 +1,5 @@
+// Login e dados do atleta compartilhados por todas as telas: a sessão do Supabase, o perfil e
+// as tentativas. Também reúne contas simples sobre os dias de treino.
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -6,6 +8,7 @@ import { supabase } from "./supabase";
 import type { SportChoice, Space } from "./catalog";
 import type { Collectibles } from "./collectibles";
 
+// Perfil do atleta como está no banco de dados.
 export type Profile = {
   id: string;
   display_name: string;
@@ -25,6 +28,7 @@ export type Profile = {
   updated_at: string;
 };
 
+// Uma tentativa de exercício como está no banco de dados.
 export type Activity = {
   id: string;
   exercise_id: string;
@@ -34,6 +38,8 @@ export type Activity = {
   created_at: string;
 };
 
+// O que qualquer tela pode ler: se o Supabase está configurado, se ainda está carregando, a sessão,
+// o perfil, as tentativas e as ações de recarregar os dados e sair.
 type AuthState = {
   configured: boolean;
   loading: boolean;
@@ -46,6 +52,7 @@ type AuthState = {
 
 const AuthContext = createContext<AuthState | null>(null);
 
+// Envolve o app inteiro e mantém a sessão e os dados do atleta sempre atualizados.
 export function AuthProvider({ children }: { children: ReactNode }) {
   const sb = supabase();
   const [session, setSession] = useState<Session | null>(null);
@@ -53,6 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [activities, setActivities] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Busca o perfil e as últimas 500 tentativas do atleta. As regras do banco garantem que só
+  // venham os dados da própria pessoa.
   const load = useCallback(async (s: Session | null) => {
     if (!sb || !s) { setProfile(null); setActivities([]); return; }
     const [p, a] = await Promise.all([
@@ -64,6 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setActivities((a.data as Activity[] | null) ?? []);
   }, [sb]);
 
+  // Ao abrir o app, lê a sessão guardada e passa a acompanhar entradas e saídas da conta.
   useEffect(() => {
     if (!sb) { setLoading(false); return; }
     let alive = true;
@@ -93,6 +103,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
+// Dá acesso aos dados do atleta dentro de qualquer tela.
 export function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error("useAuth fora do AuthProvider");
@@ -119,6 +130,8 @@ export function practiceDays(activities: Activity[]) {
   return days;
 }
 
+// Conta quantos dias seguidos o atleta treinou até hoje. Se ainda não treinou hoje, a contagem
+// começa por ontem, para a sequência não zerar logo de manhã.
 export function currentStreak(days: Set<string>, today = new Date()) {
   let streak = 0;
   const d = new Date(today);
@@ -128,6 +141,7 @@ export function currentStreak(days: Set<string>, today = new Date()) {
   return streak;
 }
 
+// Conta quantas tentativas o atleta fez hoje num exercício, para mostrar quantas das três restam.
 export function attemptsToday(activities: Activity[], exerciseId: string, today = new Date()) {
   return activities.filter(a => {
     const d = new Date(a.created_at);

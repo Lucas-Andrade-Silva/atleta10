@@ -18,6 +18,7 @@ const SPOTS = [
   { right: "12%", top: "74px", rot: 17, size: 60 },
   { right: "46%", top: "92px", rot: -22, size: 54 },
 ];
+// Posições da colagem na capa escura do detalhe de uma coleção.
 const HERO_SPOTS = [
   { left: "52%", top: "6px", rot: -16, size: 104 },
   { left: "70%", top: "64px", rot: 12, size: 84 },
@@ -35,16 +36,20 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
   const [error, setError] = useState("");
   const [drop, setDrop] = useState<CollectibleItem | null>(null);
 
+  // Carrega o catálogo de colecionáveis quando a aba abre.
   useEffect(() => { if (sb) void loadCatalog(sb).then(setCatalog); }, [sb]);
 
   const owned = collectiblesOf(profile);
   const ownedSet = new Set(owned.owned);
+  // Separa os itens do catálogo por coleção.
   const byCollection = useMemo(() => {
     const m = new Map<string, CollectibleItem[]>();
     (catalog ?? []).forEach(i => { const l = m.get(i.collection) ?? []; l.push(i); m.set(i.collection, l); });
     return m;
   }, [catalog]);
 
+  // Compra ou equipa um item pelas funções do banco, que conferem preço, saldo e posse. Tocar
+  // no item já equipado tira ele do perfil. Depois, recarrega o perfil para mostrar o novo saldo.
   const act = async (kind: "buy" | "equip", id: string) => {
     if (!sb || busy) return;
     setBusy(id); setError("");
@@ -56,6 +61,7 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
     await refresh();
   };
 
+  // Abre o pacote surpresa da coleção aberta e mostra o item sorteado pelo servidor.
   const openPack = async () => {
     if (!sb || busy || !open) return;
     setBusy("pack"); setError("");
@@ -79,6 +85,7 @@ export default function CollectionsTab({ profile }: { profile: Profile }) {
     );
   }
 
+  // Nome e cor padrão para uma coleção que ainda não tenha apresentação cadastrada.
   const meta = (c: string) => COLLECTION_META[c] ?? {
     title: c, tagline: "", kind: "ITENS DIGITAIS", dark: false,
   };

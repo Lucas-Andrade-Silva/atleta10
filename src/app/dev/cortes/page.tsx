@@ -9,6 +9,8 @@ import { YouTubeClip } from "@/components/youtube-clip";
 // Só os exercícios que já têm corte de vídeo.
 const EXERCISES = ALL.filter(e => CLIPS[e.id]);
 
+// Mostra nove trechos de 4 segundos de um mesmo vídeo, igualmente espaçados entre from e to,
+// para escolher o melhor ponto de corte.
 function Scan({ id, from, to }: { id: string; from: number; to: number }) {
   const step = (to - from) / 9;
   const points = Array.from({ length: 9 }, (_, i) => Math.round(from + i * step));
@@ -28,6 +30,7 @@ function Scan({ id, from, to }: { id: string; from: number; to: number }) {
 }
 
 /** ?multi=ID:t1:t2:t3,ID:t1:t2:t3 — vários vídeos lado a lado, um por linha, três instantes cada. */
+// Mostra vários trechos escolhidos à mão, no formato ?multi=video:segundo:segundo,outro:segundo.
 function Multi({ spec }: { spec: string }) {
   const rows = spec.split(",").map(r => { const [id, ...ts] = r.split(":"); return { id, ts: ts.map(Number) }; });
   return (
@@ -46,6 +49,7 @@ function Multi({ spec }: { spec: string }) {
   );
 }
 
+// Lista os cortes de todos os exercícios em páginas, ou abre um dos modos de busca pelo endereço.
 export default function Cortes() {
   const [page, setPage] = useState(0);
   const [scan, setScan] = useState<{ id: string; from: number; to: number } | null>(null);

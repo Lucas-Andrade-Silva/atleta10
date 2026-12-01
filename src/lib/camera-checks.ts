@@ -2,6 +2,8 @@
 // Tudo roda no aparelho: sensores do celular, pose do MediaPipe e visão computacional
 // clássica nos pixels (sem servidor e sem OCR: aro, rede e linhas não são texto).
 
+// Resultado de uma checagem na tela: código, texto, situação (certa, errada ou ainda sem leitura)
+// e a dica que aparece para o atleta corrigir a posição.
 export type Check = { id: string; label: string; ok: boolean | null; hint: string };
 
 // ------------------------------------------------------------------ sensores
@@ -21,11 +23,14 @@ export function tiltFromGravity(gx: number, gy: number, gz: number, landscape: b
   return { roll, pitch };
 }
 
+// Inclinação máxima aceita para o celular ser considerado nivelado.
 export const LEVEL_MAX_ROLL = 3;    // graus fora do horizonte
 export const LEVEL_MAX_PITCH = 12;  // graus de tela deitada
 
 // ------------------------------------------------------------------ pose
 type Lm = { x: number; y: number; visibility?: number };
+// Um ponto do corpo conta como visível com pelo menos 50% de visibilidade, e como dentro do
+// quadro quando está a uma margem m das bordas da imagem.
 const vis = (p?: Lm) => (p?.visibility ?? 0) >= 0.5;
 const inside = (p: Lm, m: number) => p.x > m && p.x < 1 - m && p.y > m && p.y < 1 - m;
 
@@ -141,5 +146,7 @@ export function netTextureScore(gray: Uint8ClampedArray | number[], w: number, h
   return total ? flips / total : 0;
 }
 
+// Notas mínimas para considerar que o aro (pela cor) e a rede (pela textura) foram encontrados
+// no ponto que o atleta marcou.
 export const HOOP_MIN_SCORE = 0.06;
 export const NET_MIN_SCORE = 0.12;

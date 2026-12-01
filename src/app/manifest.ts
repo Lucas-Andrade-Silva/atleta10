@@ -1,3 +1,5 @@
+// Manifesto do app, que permite instalá-lo na tela inicial do celular e abri-lo em tela cheia,
+// como um aplicativo, com nome, cores e ícones do Atleta10.
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {

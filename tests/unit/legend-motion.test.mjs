@@ -1,3 +1,5 @@
+// Testes da animação das lendas: cada personagem tem uma assinatura única, um ritmo calmo e uma
+// animação que sempre volta à pose padrão, e toda trilha tem a sua lenda.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { GROUPS } from "../../src/lib/catalog.ts";
