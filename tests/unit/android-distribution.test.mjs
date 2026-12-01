@@ -20,6 +20,7 @@ test("link APK exige versão publicada no formato esperado", () => {
 test("identidade Android coincide com a associação e o domínio", () => {
   const manifest = JSON.parse(readFileSync(new URL("../../android/twa-manifest.json", import.meta.url)));
   assert.equal(manifest.packageId, PACKAGE_ID);
+  assert.equal(manifest.minSdkVersion, 24, "androidbrowserhelper 2.8.0 exige API 24");
   assert.equal(manifest.host, "atleta10.vercel.app");
   assert.equal(manifest.webManifestUrl, "https://" + manifest.host + "/manifest.webmanifest");
 });

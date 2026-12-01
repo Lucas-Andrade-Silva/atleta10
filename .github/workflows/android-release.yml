@@ -55,7 +55,15 @@ jobs:
         run: bubblewrap update --skipVersionUpgrade
       - name: Compile unsigned APK and AAB
         working-directory: android/generated
-        run: bubblewrap build --skipPwaValidation --skipSigning
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Explicit Gradle tasks generate both unsigned formats before secrets are loaded.
+          bash ./gradlew --no-daemon assembleRelease bundleRelease --stacktrace
+          test -s app/build/outputs/apk/release/app-release-unsigned.apk
+          test -s app/build/outputs/bundle/release/app-release.aab
+          "$ANDROID_HOME/build-tools/36.1.0/zipalign" -P 16 -f 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-unsigned-aligned.apk
+          "$ANDROID_HOME/build-tools/36.1.0/zipalign" -c -P 16 4 app-release-unsigned-aligned.apk
       - name: Sign APK and AAB
         working-directory: android/generated
         env:
@@ -92,9 +100,11 @@ jobs:
           test -n "$tool"
           "$tool" verify --verbose --print-certs dist/atleta10.apk | tee dist/signing-certificate.txt
           aapt="$(dirname "$tool")/aapt"
-          "$aapt" dump badging dist/atleta10.apk | grep -F "package: name='br.com.atleta10.app'"
+          "$aapt" dump badging dist/atleta10.apk > "$RUNNER_TEMP/apk-badging.txt"
+          grep -F "package: name='br.com.atleta10.app'" "$RUNNER_TEMP/apk-badging.txt"
+          grep -Fx "sdkVersion:'24'" "$RUNNER_TEMP/apk-badging.txt"
           (cd dist && sha256sum atleta10.apk atleta10.aab > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: atleta10-android
           path: dist/
