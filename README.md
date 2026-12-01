@@ -108,6 +108,7 @@ Os protocolos de medição em gravação real (salto, agachamento, deslocamento 
 | `ci.yml` | testes unitários, benchmark sintético, typecheck, build, smoke da API e páginas |
 | `browser-qa.yml` | Playwright em Chromium desktop + emulação Pixel 7 |
 | `database-qa.yml` | schema, hardening e migrations (incluindo rename idempotente) em Postgres 17 descartável: RLS, grants, idempotência, isolamento entre contas e trava de progressão |
+| `android-release.yml` | acionado manualmente na `main`: gera APK e AAB assinados com Bubblewrap e, quando autorizado, publica a release com checksums |
 
 ## Documentação
 
