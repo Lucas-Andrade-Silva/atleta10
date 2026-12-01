@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import { AuthProvider } from "@/lib/auth";
 import "./globals.css";
+import PwaRegistration from "@/components/pwa-registration";
 
 // No iPhone a fonte é a do sistema (SF Pro). Inter cobre Android e desktop.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
       <body>
+        <PwaRegistration />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

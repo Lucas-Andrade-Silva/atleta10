@@ -1,0 +1,86 @@
+name: Android APK
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publicar release após QA em aparelho e Digital Asset Links configurado"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Configure Bubblewrap SDK
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          node -e 'require("fs").writeFileSync(process.env.HOME+"/.bubblewrap/config.json",JSON.stringify({jdkPath:process.env.JAVA_HOME_17_X64,androidSdkPath:process.env.ANDROID_HOME}))'
+          npm install --global @bubblewrap/cli@1.27.0
+          mkdir -p android/generated
+          cp android/twa-manifest.json android/generated/
+      - name: Generate Android project
+        working-directory: android/generated
+        run: bubblewrap update --skipVersionUpgrade
+      - name: Build signed APK and AAB
+        working-directory: android/generated
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -eu
+          : "${KEYSTORE_BASE64:?Configure ANDROID_KEYSTORE_BASE64}"
+          : "${BUBBLEWRAP_KEYSTORE_PASSWORD:?Configure ANDROID_KEYSTORE_PASSWORD}"
+          : "${BUBBLEWRAP_KEY_PASSWORD:?Configure ANDROID_KEY_PASSWORD}"
+          umask 077
+          key="$RUNNER_TEMP/atleta10.keystore"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$key"
+          unset KEYSTORE_BASE64
+          bubblewrap build --skipPwaValidation --signingKeyPath="$key" --signingKeyAlias=atleta10
+      - name: Verify APK and prepare artifacts
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p dist
+          cp android/generated/app-release-signed.apk dist/atleta10.apk
+          cp android/generated/app-release-bundle.aab dist/atleta10.aab
+          tool="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          test -n "$tool"
+          "$tool" verify --verbose --print-certs dist/atleta10.apk | tee dist/signing-certificate.txt
+          aapt="$(dirname "$tool")/aapt"
+          "$aapt" dump badging dist/atleta10.apk | grep -F "package: name='br.com.atleta10.app'"
+          (cd dist && sha256sum atleta10.apk atleta10.aab > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atleta10-android
+          path: dist/
+          if-no-files-found: error
+      - name: Verify live Digital Asset Links
+        if: inputs.publish
+        run: |
+          curl --fail --silent --show-error https://atleta10.vercel.app/.well-known/assetlinks.json > "$RUNNER_TEMP/assetlinks.json"
+          node scripts/check-android-association.mjs "$RUNNER_TEMP/assetlinks.json" dist/signing-certificate.txt
+      - name: Publish release
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p 'require("./android/twa-manifest.json").appVersionName')
+          gh release create "android-v$version" dist/atleta10.apk dist/atleta10.aab dist/SHA256SUMS dist/signing-certificate.txt --target "$GITHUB_SHA" --title "Atleta10 Android $version" --notes "APK assinado para Android. Confira SHA256SUMS antes de instalar."

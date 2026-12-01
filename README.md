@@ -78,6 +78,10 @@ npm run dev     # http://localhost:3000
 
 Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md).
 
+## Instalar no celular
+
+Acesse [/download](https://atleta10.vercel.app/download) para as opções de instalação. O Android usa Trusted Web Activity (Bubblewrap) e a mesma aplicação web; o APK assinado depende da configuração de distribuição. Consulte [docs/android.md](docs/android.md).
+
 ## Estrutura
 
 ```
