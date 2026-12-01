@@ -258,7 +258,7 @@ A análise SWOT organiza forças e fraquezas internas e oportunidades e ameaças
 
 #### 3.1.8.1 Forças e fraquezas
 
-Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto voltado ao atleta encontrado no vôlei brasileiro, uma rota de demonstração em que o servidor calcula a medida e não aceita notas enviadas pelo celular, 64 testes de unidade, 7 de integração e 4 de navegador, que rodam a cada envio de código e uma nuvem barata, já que o vídeo fica no aparelho ([ATLETA10, 2026](#ref-atleta10-2026)). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
+Entre as forças estão um plano gratuito completo, com treino, métricas e evolução, a ausência de concorrente direto voltado ao atleta encontrado no vôlei brasileiro, uma rota de demonstração em que o servidor calcula a medida e não aceita notas enviadas pelo celular, 68 testes de unidade, 7 de integração e 4 de navegador, que rodam a cada envio de código e uma nuvem barata, já que o vídeo fica no aparelho ([ATLETA10, 2026](#ref-atleta10-2026)). As fraquezas são a medição por vídeo ainda não validada, a falta de entrevistas com atletas e recrutadores, uma equipe pequena sem rede no esporte, dados de mercado de 2015 e um plano Pro que depende de recrutadores que ainda não estão na plataforma.
 
 #### 3.1.8.2 Oportunidades e ameaças
 
