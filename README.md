@@ -86,11 +86,12 @@ Acesse [/download](https://atleta10.vercel.app/download) para as opções de ins
 
 ```
 src/            App Next.js (rotas, componentes, motor JS em src/engine/, lib)
-public/         Marca e imagens de categorias
+public/         Marca, imagens de categorias, página offline e service worker
+android/        Configuração da Trusted Web Activity (Bubblewrap)
 docs/           documentacao.md (documentação geral), images/ e research/cv-benchmark/ (scripts da pesquisa)
 supabase/       Schema, hardening e migrations do banco dedicado
 tests/          unit (node --test), integration, e2e (Playwright), database (SQL)
-scripts/        Geradores auxiliares (ex.: SQL da progressão)
+scripts/        Geradores auxiliares (ex.: SQL da progressão) e checagem da associação Android
 benchmarks/     Runner do benchmark sintético de salto
 ```
 
