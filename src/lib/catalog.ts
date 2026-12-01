@@ -1,7 +1,7 @@
 // Catálogo do app: esportes, trilhas (categorias) de exercícios com níveis,
 // perguntas do onboarding, divisões da liga e conquistas. Pontuações de
 // referência são metas internas do Atleta10 para motivar, não recordes de
-// atletas reais. Desenho: docs/research/catalogo-progressao-exercicios.md
+// atletas reais. Desenho e motivos: docs/documentacao.md, seções 4.3 e 5.5
 
 // Esporte de um exercício, e a escolha do atleta, que pode incluir os dois esportes.
 export type Sport = "volleyball" | "basketball";
