@@ -702,7 +702,7 @@ npm run build
 npm run dev
 ```
 
-Sem nenhuma configuração extra, o app abre e a rota de demonstração funciona em modo local, calculando as medidas sem guardar nada. Para usar o login, o perfil, as ligas e os colecionáveis, porém, é preciso ligar o app a um projeto do Supabase. Isso é feito por um arquivo chamado *.env.local*, criado na pasta principal com as variáveis abaixo. As duas primeiras são a chave pública e o endereço que o navegador usa para falar com o Supabase, e as duas seguintes só são necessárias para que a rota de demonstração guarde as sessões no banco, devendo ficar apenas no servidor e nunca ser publicadas.
+Sem nenhuma configuração extra, o app abre e a rota de demonstração funciona em modo local, calculando as medidas sem guardar nada. Para usar o login, o perfil, as ligas e os colecionáveis, porém, é preciso ligar o app a um projeto do Supabase. Isso é feito por um arquivo chamado *.env.local*, criado na pasta principal com as variáveis abaixo. As duas primeiras são a chave pública e o endereço que o navegador usa para falar com o Supabase, e as duas seguintes só são necessárias para que a rota de demonstração guarde as sessões no banco, devendo ficar apenas no servidor e nunca ser publicadas. As duas últimas só importam para o app Android: a primeira alimenta o arquivo de associação descrito na seção 5.7, e a segunda faz a página de instalação mostrar o link de download do APK da versão indicada.
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://<projeto>.supabase.co
@@ -710,6 +710,8 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<chave publica do projeto>
 SUPABASE_URL=https://<projeto>.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=<chave secreta, so no servidor>
 ENABLE_PRIVATE_CAPTURE=false
+ANDROID_CERT_SHA256=<impressao digital do certificado do app>
+ANDROID_APK_VERSION=<versao publicada, como 1.0.0>
 ```
 
 Num projeto novo do Supabase, a estrutura do banco deve ser criada aplicando, nesta ordem, o arquivo *supabase/schema-draft.sql*, o arquivo *supabase/demo-hardening.sql* e, depois, cada arquivo da pasta *supabase/migrations* pela ordem de data, como explica o README dessa pasta. Esses arquivos não devem ser aplicados de novo num banco que já os recebeu, nem num banco de outro produto.
@@ -726,7 +728,7 @@ createdb atleta10_test
 psql -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
 ```
 
-Em 30 de novembro de 2026, os 64 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
+Na versão entregue, os 68 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
 
 # <a name="c6"></a>6. Testes e qualidade
 
