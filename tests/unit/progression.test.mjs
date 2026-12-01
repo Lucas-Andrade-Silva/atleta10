@@ -1,3 +1,5 @@
+// Testes da progressão de níveis: trilhas sem buracos, liberação pela nota no nível anterior,
+// missão do dia só com exercícios liberados e a migration do banco igual ao catálogo do app.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
