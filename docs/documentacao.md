@@ -292,7 +292,27 @@ A oportunidade mais forte é o recrutamento de atletas estrangeiros por universi
 
 ### 3.1.11 Validação
 
-### 3.1.12 Perguntas difíceis sobre o negócio
+As metas dizem, com número e prazo, se o negócio segue, muda ou para. A métrica principal é a quantidade de atletas que treinam em pelo menos dois dias diferentes por semana, porque ela mostra hábito, e o hábito é o que sustenta tanto o plano gratuito quanto a conversão para o Pro.
+
+<p align="center">Figura 12 — Metas de avaliação do Atleta10</p>
+<p align="center"><img src="imagens/12_metas_de_avaliacao.png" alt="Quatro quadros de metas com indicador, meta e prazo para produto, engajamento, os dois lados do mercado e receita" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.11.1 Produto e medição
+
+Em noventa dias, a medição do salto precisa ter erro médio de até 3 cm quando comparada com fita métrica, testada em três aparelhos, sendo um deles um Android de entrada. No mesmo prazo, a primeira missão deve ser concluída em menos de dois minutos, e toda tentativa recusada precisa vir com um motivo claro para o atleta.
+
+#### 3.1.11.2 Engajamento
+
+Também em noventa dias, a meta é chegar a mil usuários ativos no mês, com pelo menos 25% deles ainda ativos na quarta semana. Em seis meses, pelo menos 30% dos ativos devem treinar em dois dias ou mais por semana, e a nota média dada pelos usuários deve ser de pelo menos 4.
+
+#### 3.1.11.3 Os dois lados do mercado
+
+Do lado dos recrutadores, a meta de noventa dias é ter quinze recrutadores ativos por mês e ouvir de pelo menos cinco em cada dez que eles gastam um valor relevante com viagens para encontrar atletas. Em doze meses, a meta é ter vinte recrutadores parceiros. Em seis meses, o app deve medir e publicar quantos convites os atletas Pro recebem a cada cem assinantes, para que todos saibam o que estão comprando.
+
+#### 3.1.11.4 Receita e eficiência
+
+A primeira prova de receita é vender trinta assinaturas anuais antecipadas em noventa dias. Em seis meses, a conversão do plano gratuito para o Pro deve chegar a 2%. Em doze meses, o custo para conquistar cada assinante deve ficar em até R$ 45, com relação entre valor do cliente e custo de aquisição de pelo menos 3. Em até três anos, o objetivo é alcançar o ponto de equilíbrio, com 2.700 assinantes Pro, ou 1.750 se vinte recrutadores estiverem pagando.
 
 ## 3.2 Personas
 
