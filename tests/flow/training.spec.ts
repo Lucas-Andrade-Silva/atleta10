@@ -30,6 +30,7 @@ test("authenticated exercise -> capture consent -> coach consent -> invalid vide
  await expect(page.getByRole("button",{name:/Ativar voz IA/})).toBeVisible();
  await page.getByRole("checkbox",{name:/Autorizo o envio/}).uncheck();
  await expect(page.getByRole("button",{name:/Ativar voz IA/})).toHaveCount(0);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.getByRole("button",{name:"Ativar voz",exact:true}).click();
  await expect(page.getByRole("button",{name:"Silenciar treinador"})).toBeVisible();
  await page.getByRole("checkbox",{name:/Tenho 18 anos/}).check();
