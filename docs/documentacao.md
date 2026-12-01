@@ -2,7 +2,7 @@
 
 ## Equipe FilasOff
 
-João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jéssica Ferreira Alves, Lucas Andrade e Pablo Marchina.
+João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jessica Ferreira Alves, Lucas Andrade e Pablo Marchina.
 
 ## Sumário
 
@@ -119,6 +119,16 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 ### 3.1.1 Resumo executivo
 
 ### 3.1.2 Tipo de negócio
+
+O Atleta10 é um *marketplace de talentos esportivos de dois lados*. De um lado estão os atletas de vôlei e basquete, que treinam, medem o próprio desempenho e acompanham a evolução pelo celular. Do outro lado estão os recrutadores, ou seja, clubes de base, universidades e agências de bolsas de estudo, que procuram atletas com dados confiáveis. As marcas esportivas entram como patrocinadoras dos campeonatos que acontecem dentro do app.
+
+Treinar, medir e ver a evolução é gratuito para qualquer pessoa, e é isso que forma a base de usuários. Quem quer seguir carreira ou conseguir uma bolsa assina o Atleta10 Pro, por R$ 19,90 por mês ou R$ 179 por ano, e passa a ter o perfil visto por recrutadores verificados, além de acesso aos Campeonatos Pro. Os recrutadores usam a plataforma de graça nos primeiros doze meses e depois podem assinar um plano próprio, de R$ 490 por mês. As marcas pagam para patrocinar os campeonatos, o que também financia prêmios e seletivas presenciais para os atletas.
+
+<p align="center">Figura 1 — Modelo de negócio de dois lados do Atleta10</p>
+<p align="center"><img src="imagens/01_tipo_de_negocio.png" alt="Diagrama com atletas grátis e atletas Pro à esquerda, o Atleta10 no centro e recrutadores e marcas à direita, com setas de valor e de dinheiro" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+O público principal tem pouco dinheiro, e cobrar pelo treino travaria o crescimento logo no começo. Por isso a cobrança recai apenas sobre quem tem um objetivo de alto valor, que é a carreira ou a bolsa, e sobre quem economiza dinheiro com o produto, que são os recrutadores que deixam de viajar para peneiras sem saber o que vão encontrar. Com o tempo, o negócio ganha força pelo *efeito de rede*: cada atleta verificado torna a plataforma mais útil para os recrutadores, e cada recrutador ativo torna o plano Pro mais valioso para os atletas.
 
 ### 3.1.3 Business Model Canvas
 
