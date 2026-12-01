@@ -202,6 +202,8 @@ As moedas definem a posição do atleta nas ligas, que funcionam em seis divisõ
 
 Ao lado da competição, o app valoriza a constância. O perfil mostra a sequência de dias seguidos de treino e sete conquistas, que vão de *Primeiro treino* e *3 dias seguidos* até *Semana cheia*, *Atleta completo*, para quem treina em todas as trilhas do seu esporte, e *Trilha completa*, para quem libera o último nível de uma trilha. Cada trilha também tem o seu personagem fictício, cuja marca de referência funciona como um adversário a ser superado.
 
+Esses personagens são inventados de propósito. A ideia de desafiar o atleta a superar a marca de um ídolo é atraente, mas usar a imagem de uma pessoa real com fins comerciais, sem autorização, pode ser proibido a pedido dela e gera direito a indenização ([BRASIL, 2002](#ref-brasil-2002)), e o Superior Tribunal de Justiça entende que essa indenização independe de prova do prejuízo ([BRASIL, 2009](#ref-stj-2009)). Como o Atleta10 tem moedas, ligas e uma parte profissional, o seu uso tem fim comercial. Por isso, cada trilha ganhou uma lenda própria, com nome, apelido, história e desenho criados pela equipe, e as marcas de referência são metas internas do app, e não recordes de atletas reais. No futuro, atletas de verdade só poderão aparecer como referência por meio de parcerias com autorização por escrito.
+
 Por fim, as moedas acumuladas podem ser trocadas por colecionáveis, itens digitais organizados em quatro coleções, de pins, camisas, tênis e uma coleção exclusiva de fundador, com preços entre 100 e 5.000 moedas. O atleta pode escolher um item para exibir no perfil e no cartão do duelo 1X1, e também pode abrir um pacote surpresa, que custa o preço do item mais barato que ele ainda não tem e entrega um item aleatório que ele também não tem, às vezes mais valioso. Como as moedas vêm só do treino e não existe compra com dinheiro, esse sorteio funciona como um prêmio pelo esforço, e o preço de cada item é sempre conferido pelo servidor, para que ninguém consiga pagar menos do que deve.
 
 # <a name="c5"></a>5. Solução técnica
@@ -589,6 +591,10 @@ Depois dessas etapas, os passos seguintes são concluir a escolha de adversário
 # <a name="c9"></a>9. Referências
 
 <a name="ref-balsalobre-2015"></a>BALSALOBRE-FERNÁNDEZ, Carlos; GLAISTER, Mark; LOCKEY, Richard Anthony. The validity and reliability of an iPhone app for measuring vertical jump performance. *Journal of Sports Sciences*, [S. l.], v. 33, n. 15, p. 1574-1579, 2015. Disponível em: https://research.stmarys.ac.uk/id/eprint/1715/1/iPhone%20paper.pdf. Acesso em: 30 nov. 2026.
+
+<a name="ref-brasil-2002"></a>BRASIL. Lei nº 10.406, de 10 de janeiro de 2002. Institui o Código Civil. Brasília, DF: Câmara dos Deputados, 2002. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2002/lei-10406-10-janeiro-2002-432893-publicacaooriginal-1-pl.html. Acesso em: 30 nov. 2026.
+
+<a name="ref-stj-2009"></a>BRASIL. Superior Tribunal de Justiça. Súmula nº 403. Independe de prova do prejuízo a indenização pela publicação não autorizada de imagem de pessoa com fins econômicos ou comerciais. Brasília, DF: STJ, 2009. Disponível em: https://www.stj.jus.br/docs_internet/revista/eletronica/stj-revista-sumulas-2014_38_capSumula403.pdf. Acesso em: 30 nov. 2026.
 
 <a name="ref-brasil-2018"></a>BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Câmara dos Deputados, 2018. Disponível em: https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html. Acesso em: 30 nov. 2026.
 
