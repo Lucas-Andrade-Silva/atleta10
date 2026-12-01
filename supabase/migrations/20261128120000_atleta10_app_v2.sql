@@ -5,6 +5,8 @@
 -- Aplicar uma vez, no SQL Editor do projeto Atleta10, depois das migrations da demo.
 
 -- ---------------------------------------------------------------- perfis
+-- Um perfil por conta, com o mesmo id do login. Guarda as respostas iniciais, os dados físicos
+-- opcionais, a confirmação de idade e o saldo de moedas, que nunca pode ficar negativo.
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text not null default '' check (char_length(display_name) <= 60),
@@ -24,6 +26,7 @@ create table public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Cada pessoa lê e altera só o próprio perfil.
 alter table public.profiles enable row level security;
 create policy profiles_select_own on public.profiles
   for select to authenticated using (id = auth.uid());
@@ -37,6 +40,7 @@ grant update (display_name, avatar_path, bio, sport, position, years_playing,
   weekly_sessions, goal, recording_space, height_cm, weight_kg)
   on public.profiles to authenticated;
 
+-- Atualiza a data de alteração do perfil sempre que ele muda.
 create or replace function public.atleta10_touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -48,7 +52,7 @@ create trigger atleta10_profiles_touch before update on public.profiles
   for each row execute function public.atleta10_touch_updated_at();
 
 -- Cria o perfil a partir das respostas do onboarding enviadas no cadastro.
--- Recusa o cadastro sem a confirmação de 18+ (regra do produto e do hackathon).
+-- Recusa o cadastro sem a confirmação de 18 anos ou mais, regra do produto.
 create or replace function public.atleta10_handle_new_user() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -98,6 +102,7 @@ revoke all on public.activities from anon, authenticated;
 grant select on public.activities to authenticated;
 
 -- ---------------------------------------------------------------- ligas (ranking global opcional)
+-- Uma liga é um grupo de até 20 atletas da mesma divisão. Cada atleta participa de no máximo uma.
 create table public.leagues (
   id uuid primary key default gen_random_uuid(),
   tier smallint not null check (tier between 0 and 5),
@@ -111,6 +116,7 @@ create table public.league_members (
 );
 create index league_members_league_idx on public.league_members (league_id);
 
+-- As tabelas de ligas não têm acesso direto pelo app: tudo passa pelas funções abaixo.
 alter table public.leagues enable row level security;
 alter table public.league_members enable row level security;
 revoke all on public.leagues, public.league_members from anon, authenticated;
@@ -168,6 +174,7 @@ begin
   return lid;
 end $$;
 
+-- Sai da liga atual.
 create or replace function public.leave_league() returns void
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -194,6 +201,7 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ---------------------------------------------------------------- grupos de amigos
+-- Grupos de amigos, com nome, código de entrada único e dono, e os seus participantes.
 create table public.friend_groups (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 40),
@@ -210,10 +218,13 @@ create table public.friend_group_members (
 );
 create index friend_group_members_user_idx on public.friend_group_members (user_id);
 
+-- Como as ligas, os grupos só são acessados pelas funções abaixo.
 alter table public.friend_groups enable row level security;
 alter table public.friend_group_members enable row level security;
 revoke all on public.friend_groups, public.friend_group_members from anon, authenticated;
 
+-- Cria um grupo e coloca o dono nele. Cada pessoa cria até 10 grupos. O código tem seis
+-- caracteres de um alfabeto sem letras e números fáceis de confundir, como O, 0, I e 1.
 create or replace function public.create_friend_group(p_name text)
 returns table (id uuid, code text)
 language plpgsql security definer set search_path = '' as $$
@@ -240,6 +251,7 @@ begin
   return query select gid, new_code;
 end $$;
 
+-- Entra num grupo pelo código, sem diferenciar maiúsculas e minúsculas. Cada grupo aceita até 50 pessoas.
 create or replace function public.join_friend_group(p_code text) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -257,6 +269,7 @@ begin
   return gid;
 end $$;
 
+-- Sai de um grupo.
 create or replace function public.leave_friend_group(p_group uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
@@ -266,6 +279,7 @@ begin
     and not exists (select 1 from public.friend_group_members m where m.group_id = p_group);
 end $$;
 
+-- Lista os grupos de que a pessoa participa, com o código para convidar outras pessoas.
 create or replace function public.my_friend_groups()
 returns table (id uuid, name text, code text, member_count integer, is_owner boolean)
 language sql stable security definer set search_path = '' as $$
