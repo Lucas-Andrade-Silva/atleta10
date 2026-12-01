@@ -45,7 +45,7 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 - **106 exercícios em 22 trilhas** (vôlei e basquete): a maioria com nota mínima, limite de 3 tentativas por dia, moedas de recompensa e marca de referência interna; 3 são treinos guiados, sem nota.
 - **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
 - **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, moedas e endereço da foto de terceiros só saem pelas funções de ranking (as fotos ficam em bucket de leitura pública).
-- **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
+- **A API de demo recalcula, nunca confia**: na rota de demonstração, score ou landmarks enviados pelo cliente são rejeitados; o servidor gera o salto sintético e calcula a métrica com o motor compartilhado. A captura real é processada no aparelho e ainda é experimental.
 
 ## Aplicação
 
