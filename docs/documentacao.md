@@ -402,19 +402,16 @@ Todas essas trocas seguem contratos de dados escritos em TypeScript, que definem
 
 ## 5.8 Estrutura de pastas
 
-O repositório foi organizado para que cada tipo de conteúdo tenha o seu lugar, separando o código do app, o banco de dados, os testes, a documentação e os materiais internos da equipe. A árvore a seguir mostra essa organização, e o Quadro 6, logo depois, explica o que cada pasta reúne.
+O repositório foi organizado para que cada tipo de conteúdo tenha o seu lugar, separando o código do app, o banco de dados, os testes e a documentação. A árvore a seguir mostra essa organização, e o Quadro 6, logo depois, explica o que cada pasta reúne.
 
 ```
 atleta10/
 ├── .github/workflows/   verificações automáticas
 ├── benchmarks/          teste do salto com movimentos gerados por computador
-├── docs/                documentação técnica e esta documentação geral
-│   ├── decisions/
-│   ├── images/
-│   ├── protocols/
-│   ├── research/
-│   └── validation/
-├── pessoal/             documentos internos e código de pesquisa (legacy/)
+├── docs/                esta documentação geral
+│   ├── images/          capturas de tela e mapa de funcionalidades
+│   └── research/
+│       └── cv-benchmark/  scripts da pesquisa de visão computacional
 ├── public/              marca, ícones e fotos das trilhas
 ├── scripts/             programas auxiliares
 ├── src/
@@ -449,13 +446,12 @@ atleta10/
 | tests | Os testes automáticos, separados em testes de unidade, de integração, de navegador e de banco de dados. |
 | benchmarks | O teste do cálculo do salto com movimentos gerados por computador. |
 | scripts | Programas auxiliares, como o que gera as instruções do banco para a progressão de níveis a partir do catálogo. |
-| docs | A documentação técnica, com o protocolo do salto, as pesquisas de visão computacional, os registros de decisão, as imagens e esta documentação geral. |
-| pessoal | Os documentos internos da equipe, como o plano mestre, o projeto completo, o guia de design, os registros diários e a pasta *legacy*, com o código de pesquisa sobre a bola, que não é usado pelo app. |
+| docs | Esta documentação geral, as imagens usadas nela e no README e os scripts que reproduzem os testes de visão computacional da seção 2.4. |
 | .github/workflows | As três rotinas de verificação automática descritas na seção 2.2. |
 
 <p align="center">Fonte: os autores (2026).</p>
 
-Na raiz do repositório ficam ainda os arquivos de configuração do projeto, como a lista de dependências e as configurações do Next.js e do TypeScript, um modelo das variáveis de ambiente necessárias para ligar o app ao Supabase, o README com a apresentação do projeto e o inventário das bibliotecas de terceiros usadas, com as suas licenças. Essa separação permite que quem chega ao projeto encontre rapidamente o que procura e saiba quais pastas fazem parte do produto e quais guardam apenas o histórico de pesquisa.
+Na raiz do repositório ficam ainda os arquivos de configuração do projeto, como a lista de dependências e as configurações do Next.js e do TypeScript, um modelo das variáveis de ambiente necessárias para ligar o app ao Supabase, o README com a apresentação do projeto e o inventário das bibliotecas de terceiros usadas, com as suas licenças. Essa separação permite que quem chega ao projeto encontre rapidamente o que procura e saiba quais pastas fazem parte do produto e quais servem apenas para reproduzir a pesquisa.
 
 ## 5.9 Privacidade e LGPD
 
