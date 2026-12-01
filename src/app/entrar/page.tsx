@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { friendlyError, supabase } from "@/lib/supabase";
 import { SetupNotice } from "@/components/ui";
 
+// Tela de entrada com e-mail e senha. Quem já tem sessão vai direto para a tela inicial.
 export default function SignIn() {
   const router = useRouter();
   const { session, configured } = useAuth();
@@ -16,6 +17,7 @@ export default function SignIn() {
   const [error, setError] = useState("");
   useEffect(() => { if (session) router.replace("/"); }, [session, router]);
 
+  // Envia e-mail e senha ao Supabase. Em caso de erro, mostra a mensagem traduzida para o atleta.
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const sb = supabase();
