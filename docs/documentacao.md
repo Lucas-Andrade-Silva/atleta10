@@ -261,7 +261,7 @@ Enquanto os requisitos funcionais dizem o que o sistema faz, as regras de negóc
 | RN11 | O preço de um colecionável é sempre lido do catálogo no servidor, e a compra só acontece se o atleta tiver saldo e ainda não tiver o item, tudo numa única operação, para que o mesmo valor não seja descontado duas vezes. | Banco de dados |
 | RN12 | Só é possível equipar um colecionável que o atleta já possui. | Banco de dados |
 | RN13 | O pacote surpresa custa o preço do item mais barato que o atleta ainda não tem e sempre entrega um item que ele também não tem. | Banco de dados |
-| RN14 | Nenhuma nota enviada pelo aparelho é aceita. A medida é sempre recalculada no servidor a partir dos pontos do corpo. | Servidor |
+| RN14 | Na rota de demonstração, o servidor não aceita nota nem pontos do corpo enviados pelo aparelho. Ele recebe só a identificação de um salto gerado por computador, monta os pontos desse salto e calcula a medida. As medidas da câmera real são calculadas no próprio aparelho, sempre como experimentais, e a conferência de tentativas reais pelo servidor é uma etapa futura. | Servidor, na demonstração |
 | RN15 | Medidas tiradas da câmera real são experimentais e não contam para o ranking até que a medição seja validada com atletas reais. | Aplicativo |
 | RN16 | O vídeo gravado nunca sai do aparelho do atleta. | Aplicativo |
 
