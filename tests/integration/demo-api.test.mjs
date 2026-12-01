@@ -1,3 +1,6 @@
+// Testes de integração com o app rodando de verdade em BASE_URL (por padrão, localhost:3000):
+// páginas abrindo, rota de demonstração calculando no servidor e recusando pedidos de outros
+// sites ou grandes demais. Rodam no modo local, sem banco de dados.
 import test from "node:test";
 import assert from "node:assert/strict";
 const base=process.env.BASE_URL||"http://localhost:3000";
