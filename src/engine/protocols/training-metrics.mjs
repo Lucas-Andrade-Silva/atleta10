@@ -76,5 +76,5 @@ export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
  }
  if(!protocol.scorable||exercise.needs==="ball"||exercise.needs==="target"){reasonCodes.push("UNSUPPORTED_EXERCISE");primary=null;}
  if(primary===null&&reasonCodes.length===0)reasonCodes.push("NO_SCORE_AVAILABLE");
- return {version:VERSION,metrics,scores:options.incomplete?[]:scores,score:primary===null||options.incomplete?null:Math.round(clamp(primary)),status:primary===null||options.incomplete?"partial":"experimental",warnings,reasonCodes:[...new Set(reasonCodes)],rankingEligible:false}
+ return {version:VERSION,metrics,scores:options.incomplete||primary===null?[]:scores,score:primary===null||options.incomplete?null:Math.round(clamp(primary)),status:primary===null||options.incomplete?"partial":"experimental",warnings,reasonCodes:[...new Set(reasonCodes)],rankingEligible:false}
 }

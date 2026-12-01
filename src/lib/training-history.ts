@@ -1,4 +1,4 @@
-import {VERSION} from "@/engine/protocols/training-metrics.mjs";
+import {VERSION} from "../engine/protocols/training-metrics.mjs";
 export type TrainingMetric={id:string;label:string;value:number|null;unit:string;note:string};
 export type TrainingScore={id:string;label:string;value:number;note:string};
 export type TrainingResult={version:string;metrics:TrainingMetric[];scores:TrainingScore[];score:number|null;status:"rejected"|"partial"|"experimental";warnings:string[];reasonCodes?:string[];rankingEligible:false};

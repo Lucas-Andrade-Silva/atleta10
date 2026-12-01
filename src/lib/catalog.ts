@@ -1,4 +1,4 @@
-import {protocolFor} from "@/engine/protocols/training-protocol.mjs";
+import {protocolFor} from "../engine/protocols/training-protocol.mjs";
 
 // Catálogo do app: esportes, trilhas (categorias) de exercícios com níveis,
 // perguntas do onboarding, divisões da liga e conquistas. Pontuações de

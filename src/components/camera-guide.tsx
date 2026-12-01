@@ -31,7 +31,6 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const model = useRef<PoseLandmarker | null>(null);
   const raf = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
-  const chunks = useRef<Blob[]>([]);
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
 
@@ -234,12 +233,13 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
   function record() {
     if(!stream.current||!consent||phase!=="live"||!fresh.current.ready||performance.now()-fresh.current.at>1200||recorder.current?.state==="recording")return;
-    discarded.current=false;setElapsed(0);setError("");coach.stop();chunks.current = [];
+    discarded.current=false;setElapsed(0);setError("");coach.stop();const recordingGeneration=generation.current;const recordedChunks:Blob[]=[];
     const type = ["video/webm;codecs=vp8", "video/mp4", "video/webm"].find(t => MediaRecorder.isTypeSupported?.(t)) ?? "";
     let rec:MediaRecorder;try{rec=new MediaRecorder(stream.current, type ? { mimeType: type } : undefined)}catch{setError("Gravação indisponível neste navegador.");return;}
-    rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
+    rec.ondataavailable = ev => { if (ev.data.size) recordedChunks.push(ev.data); };
     rec.onstop = () => {
-      const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
+      if(recordingGeneration!==generation.current||discarded.current||!mounted.current)return;
+      const blob = new Blob(recordedChunks, { type: rec.mimeType || "video/webm" });
       if(discarded.current||!mounted.current){stopAll();return;}if(!blob.size){stopAll();setError("Vídeo vazio. Tente gravar novamente.");setPhase("idle");return;}
       if(clipRef.current)URL.revokeObjectURL(clipRef.current);clipRef.current=URL.createObjectURL(blob);setClipUrl(clipRef.current);
       setClipName(exercise.id+(blob.type.includes("mp4")?".mp4":".webm"));
