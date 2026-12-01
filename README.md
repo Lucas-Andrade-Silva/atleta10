@@ -76,7 +76,7 @@ npm run build
 npm run dev     # http://localhost:3000
 ```
 
-Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md).
+Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). O `.env.example` ainda não traz `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, necessárias para o login; a lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
 
 ## Instalar no celular
 
