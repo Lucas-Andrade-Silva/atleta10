@@ -148,27 +148,65 @@ O Business Model Canvas reúne em uma só página os nove blocos que descrevem o
 <p align="center"><img src="imagens/02_business_model_canvas.png" alt="Quadro com os nove blocos do Business Model Canvas preenchidos para o Atleta10" width="70%"></p>
 <p align="center">Fonte: elaborado pelos autores (2026).</p>
 
-### 3.1.4 Canvas de Proposta de Valor
+### 3.1.4 Proposta de Valor
 
-#### 3.1.4.1 Atleta que quer virar profissional
+#### 3.1.4.1 Clientes e proposta de valor
 
-#### 3.1.4.2 Recrutador de clube, universidade ou agência
+São quatro grupos de clientes. Os atletas de 18 a 24 anos que querem carreira ou bolsa são os que pagam. Os amadores, que só querem treinar e evoluir, usam de graça e formam a maior parte da base. Os recrutadores de clubes, universidades e agências usam primeiro e pagam depois. As marcas esportivas patrocinam. Para o atleta que quer ser profissional, a promessa é ser visto com dados confiáveis sem precisar viajar para peneiras. Para o amador, é ter treino guiado e evolução medida sem custo. Para o recrutador, é encontrar talentos fora do eixo Rio–São Paulo com medidas feitas sempre do mesmo jeito.
 
-#### 3.1.4.3 Amador que quer treinar e evoluir
+#### 3.1.4.2 Canais e relacionamento
 
-### 3.1.5 Unit economics e ponto de equilíbrio
+O app funciona como página web instalável no celular, o que dispensa as lojas de aplicativos no começo e reduz custos. O crescimento vem principalmente de convites entre amigos, das ligas e grupos dentro do app, de atléticas e projetos sociais que levam turmas inteiras e dos próprios Campeonatos Pro, que geram conteúdo para redes sociais. O relacionamento com o atleta é feito pelo próprio app, com comunidade e contato sempre intermediado com recrutadores. Os recrutadores parceiros recebem atendimento dedicado.
 
-### 3.1.6 Cadeia de comando
+#### 3.1.4.3 Recursos, atividades e parcerias
 
-### 3.1.7 Cinco Forças de Porter
+O recurso mais importante é o motor de medição com seus protocolos, junto com a base de métricas verificadas, a rede de recrutadores e a reputação de confiança. As atividades centrais são validar a medição, verificar atletas, organizar campeonatos, atrair recrutadores e proteger dados. As parcerias que sustentam isso envolvem clubes de base, agências de bolsas e universidades, atléticas e projetos sociais, marcas esportivas e treinadores certificados que fazem a verificação presencial.
 
-### 3.1.8 Análise SWOT
+#### 3.1.4.4 Custos e receitas
 
-### 3.1.9 Matriz de riscos
+O maior custo é a equipe. A nuvem custa pouco, cerca de R$ 350 por mês, porque o vídeo é processado no próprio celular e o servidor recebe apenas pontos do corpo e números. Somam-se taxas de pagamento, impostos, serviços jurídicos e contábeis e as seletivas presenciais. As receitas vêm da assinatura Pro, do plano para recrutadores e do patrocínio dos campeonatos, este último estimado entre R$ 20 mil e R$ 80 mil por temporada, valor que ainda é hipótese.
 
-### 3.1.10 Validação
+O canvas de proposta de valor compara o que o cliente precisa, no círculo, com o que o produto oferece, no quadrado. Ele foi feito para os três públicos principais, e o encaixe mais forte aparece no atleta que quer virar profissional.
 
-### 3.1.11 Perguntas difíceis sobre o negócio
+### 3.1.5 Canvas Proposta de Valor
+
+#### 3.1.5.1 Atleta que quer virar profissional
+
+Esse atleta quer ser visto por clubes e universidades, provar o próprio nível e saber onde há seletivas. As dores são fortes e frequentes, porque as peneiras exigem viagem e dinheiro, quase ninguém observa quem joga fora do Sudeste, as agências cobram caro sem garantia e um vídeo editado não convence quem recruta. O Atleta10 responde com um perfil visível para recrutadores verificados, relatório de métricas, Campeonatos Pro e selo de verificação, o que permite aparecer sem viajar e com medidas que seguem um protocolo e mostram a margem de erro. O ganho esperado é um convite para treino ou seletiva e, no fim, uma bolsa ou um contrato. Em 2018, cerca de 3 mil adolescentes brasileiros conseguiram bolsas esportivas no exterior, segundo a associação das agências de intercâmbio citada pela IstoÉ, o que mostra que esse caminho existe e é procurado (ISTOÉ, 2019).
+
+<p align="center">Figura 3 — Canvas de proposta de valor do atleta que quer virar profissional</p>
+<p align="center"><img src="imagens/03_vpc_atleta_pro.png" alt="Canvas de proposta de valor com produtos, aliviadores de dor e criadores de ganho de um lado e tarefas, dores e ganhos do atleta do outro" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.5.2 Recrutador de clube, universidade ou agência
+
+O recrutador precisa montar listas de atletas por posição e tipo físico e justificar cada viagem para a diretoria do clube. Hoje ele recebe vídeos sem padrão, viaja para peneiras que muitas vezes não revelam ninguém e não consegue comparar atletas de regiões diferentes. O Atleta10 oferece busca com filtros por posição, idade, altura e medidas, sempre pelo mesmo protocolo em todo o país, apenas com atletas que autorizaram o contato e com o histórico de evolução de cada um, e não só a melhor marca. O ganho é revelar talentos antes dos concorrentes e gastar menos para encontrar cada atleta.
+
+<p align="center">Figura 4 — Canvas de proposta de valor do recrutador</p>
+<p align="center"><img src="imagens/04_vpc_recrutador.png" alt="Canvas de proposta de valor do recrutador de clube, universidade ou agência" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.5.3 Amador que quer treinar e evoluir
+
+O amador quer treinar com regularidade e jogar melhor com os amigos, mas tem pouco tempo, não sabe se está melhorando e tem medo de se machucar ao voltar a treinar. O app entrega trilhas curtas com vídeo, mostra a evolução apenas quando ela supera a margem de erro e respeita dias de descanso sem punição. Ligas semanais, moedas e desafios do grupo mantêm a motivação. Esse público não paga, mas sustenta o negócio, porque traz volume, convida outras pessoas e cria o histórico de onde vêm os futuros assinantes Pro.
+
+<p align="center">Figura 5 — Canvas de proposta de valor do amador</p>
+<p align="center"><img src="imagens/05_vpc_amador.png" alt="Canvas de proposta de valor do amador que quer treinar e evoluir" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+### 3.1.6 Unit economics e ponto de equilíbrio
+
+### 3.1.7 Cadeia de comando
+
+### 3.1.8 Cinco Forças de Porter
+
+### 3.1.9 Análise SWOT
+
+### 3.1.10 Matriz de riscos
+
+### 3.1.11 Validação
+
+### 3.1.12 Perguntas difíceis sobre o negócio
 
 ## 3.2 Personas
 
