@@ -511,7 +511,7 @@ O Atleta10 é conferido por quatro tipos de teste automático, cada um olhando o
 
 | Tipo | Quantidade | O que confere |
 |---|---|---|
-| Unidade | 53 testes em 7 arquivos | O cálculo do salto e as regras de rejeição, os saltos de demonstração, a comparação entre tentativas, a liberação de níveis e a missão do dia, a coerência do catálogo de exercícios com o banco, as checagens do guia de câmera, os colecionáveis e os movimentos dos personagens. |
+| Unidade | 64 testes em 8 arquivos | O cálculo do salto e as regras de rejeição, as métricas experimentais de treino, os saltos de demonstração, a comparação entre tentativas, a liberação de níveis e a missão do dia, a coerência do catálogo de exercícios com o banco, as checagens do guia de câmera, os colecionáveis e os movimentos dos personagens. |
 | Integração | 7 testes | O app rodando de verdade, com as páginas principais e o manifesto abrindo, e a rota de demonstração calculando a medida no servidor, ignorando notas inventadas e recusando pedidos vindos de outros sites ou grandes demais. |
 | Navegador | 4 testes, rodados como computador e como celular | A jornada inicial, como o envio para as boas-vindas de quem não entrou, as sete perguntas com a exigência de 18 anos, a volta às perguntas para quem tenta se cadastrar sem respondê-las e a preservação das respostas ao voltar uma tela. |
 | Banco de dados | 5 roteiros | As regras de acesso por linha, as permissões de cada coluna, o isolamento entre contas, a trava de progressão, a compra de colecionáveis sem desconto duplo, os limites da demonstração e a troca de nomes internos. |
