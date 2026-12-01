@@ -38,7 +38,7 @@
 
 ## Overview
 
-Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → tentativa → resultado com moedas → ranking por liga ou grupo de amigos → evolução no perfil.
+Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → gravação com guia de câmera → ranking por liga ou grupo de amigos → evolução no perfil. A gravação ainda não gera nota nem moedas: a medição por vídeo está em validação.
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
