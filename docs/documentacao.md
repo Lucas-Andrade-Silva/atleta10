@@ -493,7 +493,7 @@ Os requisitos não funcionais tratam da qualidade com que o sistema entrega as s
 
 | Código | Categoria | Requisito | Como é atendido |
 |---|---|---|---|
-| RNF01 | Compatibilidade | O app deve funcionar no navegador de celulares Android e iPhone, sem depender de loja de aplicativos, e poder ser instalado na tela inicial. | O app é um site com manifesto de instalação, que abre em tela cheia quando instalado. Ainda não foi testado em um Android de entrada real. |
+| RNF01 | Compatibilidade | O app deve funcionar no navegador de celulares Android e iPhone, sem depender de loja de aplicativos, e poder ser instalado na tela inicial. | O app é um site com manifesto de instalação, que abre em tela cheia quando instalado. No Android, também há um aplicativo que empacota o mesmo site, publicado com o seu código de conferência na página de versões do repositório. Quando falta conexão, aparece só uma página de aviso. Ainda não foi testado em um Android de entrada real. |
 | RNF02 | Desempenho | A identificação dos pontos do corpo deve rodar no próprio celular, em tempo real, durante o posicionamento da câmera. | É usada a versão mais leve do MediaPipe, e cada gravação guarda no máximo 64 MB de quadros na memória. A velocidade em aparelhos simples ainda precisa ser medida. |
 | RNF03 | Consumo de dados | O app deve gastar pouco do pacote de dados do atleta. | O vídeo não é enviado ao servidor, e só os resultados viajam pela internet. O modelo de visão computacional é baixado na primeira vez em que a câmera é usada. |
 | RNF04 | Privacidade | Nenhum vídeo ou imagem da câmera deve sair do aparelho. | A gravação fica só na memória do celular e é apagada quando o atleta grava de novo ou fecha o app. |
