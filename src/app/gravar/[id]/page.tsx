@@ -7,6 +7,9 @@ import CameraGuide from "@/components/camera-guide";
 import { bestScores, findExercise, isUnlocked, prerequisiteOf, targetsOf } from "@/lib/catalog";
 import { useAuth } from "@/lib/auth";
 
+// Tela de gravação de um exercício. Confere se o nível está liberado pelas melhores notas do
+// atleta e, se estiver, abre o guia de câmera com os objetos que a câmera precisa encontrar.
+// Exercícios só guiados não têm gravação. A gravação ainda não gera nota nesta versão.
 export default function RecordPage() {
   const { id } = useParams<{ id: string }>();
   const { activities } = useAuth();
@@ -14,6 +17,7 @@ export default function RecordPage() {
   return (
     <Gate>{() => {
       if (!exercise) return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p></div></main>;
+      // A liberação também é conferida pelo banco quando uma tentativa for registrada.
       const unlocked = isUnlocked(exercise, bestScores(activities));
       const prev = prerequisiteOf(exercise);
       return (
