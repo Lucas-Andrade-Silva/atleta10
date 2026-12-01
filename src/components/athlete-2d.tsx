@@ -1,6 +1,6 @@
 // Personagem 2D de referência das trilhas. Desenho vetorial original, em estilo
 // plano, com a camisa do Atleta10: não representa nenhum atleta real (uso de
-// imagem de pessoa real exige autorização; ver docs/research/catalogo-progressao-exercicios.md).
+// imagem de pessoa real exige autorização; ver docs/documentacao.md, seção 4.3).
 import type { Coach, Motion } from "@/lib/catalog";
 
 type Pt = [number, number];
