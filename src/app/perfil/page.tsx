@@ -17,6 +17,7 @@ import { currentStreak, practiceDays, useAuth, type Activity, type Profile } fro
 import { collectiblesOf, loadCatalog, type CollectibleItem } from "@/lib/collectibles";
 import { friendlyError, supabase } from "@/lib/supabase";
 
+// Maior sequência de dias seguidos de treino que o atleta já fez.
 function longestStreak(days: Set<string>) {
   const sorted = [...days].sort();
   let best = 0, run = 0, prev: Date | null = null;
@@ -29,6 +30,8 @@ function longestStreak(days: Set<string>) {
   return best;
 }
 
+// Nota de 0 a 100 de cada habilidade: a melhor tentativa do atleta nos exercícios daquela
+// habilidade, comparada com a marca de referência de cada exercício.
 function skillScores(sport: Sport, activities: Activity[]) {
   return SKILLS[sport].map(s => {
     const exs = EXERCISES.filter(e => e.sport === sport && e.skill === s.id);
@@ -43,6 +46,7 @@ function skillScores(sport: Sport, activities: Activity[]) {
   });
 }
 
+// Calendário do mês atual com os dias em que o atleta treinou marcados.
 function Calendar({ days }: { days: Set<string> }) {
   const [offset, setOffset] = useState(0);
   const base = new Date();
@@ -76,6 +80,8 @@ function Calendar({ days }: { days: Set<string> }) {
   );
 }
 
+// Visão geral do perfil: dados do atleta, divisão da liga, sequência de dias, habilidades,
+// conquistas e calendário de treinos.
 function Overview({ profile }: { profile: Profile }) {
   const { activities } = useAuth();
   const sports = sportsOf(profile.sport);
@@ -84,6 +90,7 @@ function Overview({ profile }: { profile: Profile }) {
   const days = practiceDays(activities);
   const streakMax = longestStreak(days);
 
+  // Descobre a divisão do atleta pela classificação da liga, quando ele participa de uma.
   useEffect(() => {
     supabase()?.rpc("league_ranking").then(({ data }) => {
       const rows = data as { tier: number }[] | null;
@@ -147,6 +154,8 @@ function Overview({ profile }: { profile: Profile }) {
   );
 }
 
+// Reduz a foto para no máximo 512 pixels no lado maior e a converte para WebP antes do envio,
+// para economizar dados e espaço.
 async function shrinkImage(file: File) {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
@@ -158,6 +167,8 @@ async function shrinkImage(file: File) {
     canvas.toBlob(b => (b ? resolve(b) : reject(new Error("imagem"))), "image/webp", .85));
 }
 
+// Edição dos dados do perfil e da foto, que ficam visíveis só para o próprio atleta, exceto
+// nome e foto, que aparecem para os colegas de liga e de grupo.
 function EditData({ profile }: { profile: Profile }) {
   const { refresh, signOut } = useAuth();
   const [form, setForm] = useState({
@@ -174,6 +185,8 @@ function EditData({ profile }: { profile: Profile }) {
   const flash = (m: string) => { setMessage(m); setTimeout(() => setMessage(""), 2200); };
 
   const num = (v: string) => (v.trim() ? Number(v) : null);
+  // Salva os dados no banco, que só permite alterar as colunas liberadas e recusa altura ou peso
+  // fora dos limites.
   const save = async (e: FormEvent) => {
     e.preventDefault();
     const sb = supabase();
@@ -191,6 +204,7 @@ function EditData({ profile }: { profile: Profile }) {
     flash("Dados salvos");
   };
 
+  // Envia a foto para a pasta do próprio atleta no armazenamento do Supabase e guarda o endereço no perfil.
   const upload = async (file: File | undefined) => {
     const sb = supabase();
     if (!sb || !file) return;
@@ -261,6 +275,7 @@ function EditData({ profile }: { profile: Profile }) {
   );
 }
 
+// Aba de perfil, com três partes: visão geral, edição dos dados e colecionáveis.
 function ProfileScreen({ profile }: { profile: Profile }) {
   const [tab, setTab] = useState<"overview" | "edit" | "collect">("overview");
   const [equippedItem, setEquippedItem] = useState<CollectibleItem | null>(null);
