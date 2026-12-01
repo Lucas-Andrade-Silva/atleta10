@@ -1,3 +1,5 @@
+// Configuração dos testes de navegador: abre o app já montado, sem Supabase e sem câmera, e roda
+// cada teste duas vezes, como computador (Chrome) e como celular (Pixel 7).
 import {defineConfig,devices} from "@playwright/test";
 export default defineConfig({
  testDir:".",fullyParallel:false,workers:1,retries:0,
