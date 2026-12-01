@@ -19,7 +19,7 @@ export function flightHeightCm(ms){if(!Number.isFinite(ms)||ms<=0||ms>1200)throw
 // Ajusta uma parábola (y = a·t² + b·t + c) aos pontos do quadril durante o voo, pelo método
 // dos mínimos quadrados. A parábola serve para conferir se o corpo fez a curva esperada de
 // um salto e para estimar o momento do ponto mais alto. Devolve também a qualidade do ajuste
-// (r2, de 0 a 1, e rmse, o erro médio) ou nada, quando há poucos pontos para calcular.
+// (r2, o coeficiente de determinação, que vale 1 num ajuste perfeito e pode até ficar negativo num ajuste\n// muito ruim, e rmse, a raiz do erro quadrático médio) ou nada, quando há poucos pontos para calcular.
 export function fitQuadratic(points){
  if(points.length<5)return null;
  // O tempo passa a contar do primeiro ponto, em segundos, para evitar números muito grandes.
