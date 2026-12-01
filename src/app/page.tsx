@@ -1,14 +1,14 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Lightning, CoinVertical, Timer } from "@phosphor-icons/react";
+import { Lightning, Timer } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { CoachArt } from "@/components/exercise-media";
 import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
+  SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
 import { type Profile } from "@/lib/auth";
 import { useTrainingScores } from "@/hooks/use-training-scores";
@@ -51,7 +51,7 @@ function Home({ profile }: { profile: Profile }) {
           <p className="t-foot" style={{ color: "#C7C7CC" }}>{SPORT_LABEL[mission.sport]} · {mission.measures}</p>
           <div className="mission-meta">
             <span className="row" style={{ gap: 4 }}><Timer size={16} /> {mission.minutes} min</span>
-            <b className="row" style={{ gap: 4 }}><CoinVertical size={16} weight="fill" /> +{Math.round(mission.coins * MISSION_BONUS)}</b>
+            <b>Prática experimental</b>
           </div>
         </div>
       </Link>

@@ -12,3 +12,5 @@ Configurar em preview protegido, não expor segredos. Aplicar a migration de quo
 
 ## Gates de aceite
 CI/typecheck/build, testes SQL e de navegador; teste físico em Android e iOS, permissões recusadas e cancelamento, reprodução do resultado para vídeos de referência, análise curta/rejeitada, queda de modelo, zonas laterais, histórico isolado e limpeza, provedor com credencial de preview e orçamento. Os resultados não estão homologados como medida física; não afirmar precisão, avaliação de acerto ou elegibilidade competitiva.
+
+Revisão de integração: a interface mostra metas de prática, sem anunciar moedas ou tentativas oficiais para a gravação experimental. Validação do arquivo antes da inferência, cancelamento/timeout de carregamento da pose e correção da contagem regressiva. A QA autenticada usa sessão e respostas sintéticas, não credenciais ou dados reais.

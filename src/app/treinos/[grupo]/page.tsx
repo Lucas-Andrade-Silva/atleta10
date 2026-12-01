@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { CaretLeft, CoinVertical, Timer, LockSimple } from "@phosphor-icons/react";
+import { CaretLeft, Timer, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";
@@ -63,7 +63,7 @@ export default function GroupPage() {
                         {unlocked ? (
                           <div className="ex-tags">
                             <span><Timer size={13} /> {e.minutes} min</span>
-                            <span className="tag-coins"><CoinVertical size={13} weight="fill" /> +{e.coins}</span>
+                            <span className="tag-coins">Prática</span>
                           </div>
                         ) : prev && (
                           <span className="unlock-hint"><LockSimple size={13} weight="bold" /> Faça {prev.unlockScore} pontos em {prev.title}</span>

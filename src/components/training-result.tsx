@@ -21,7 +21,7 @@ export default function TrainingResultPanel({exercise,clipUrl,synthetic=false}:{
  const diagnosis=result?JSON.stringify({exercise:exercise.id,...result},null,2):"";
  const duration=result?.metrics.find(m=>m.id==="duration")?.value;
  return <section className="training-result" aria-label="Resultado do treino"><h2 className="t-title2">Análise do treino</h2>
- <video ref={video} src={clipUrl} muted playsInline preload="auto" aria-hidden style={{position:"absolute",width:1,height:1,opacity:0,pointerEvents:"none"}}/>
+ <video key={`${clipUrl}:${retry}:${waiting}:${course?.a}:${course?.b}`} ref={video} src={clipUrl} muted playsInline preload="auto" aria-hidden style={{position:"absolute",width:1,height:1,opacity:0,pointerEvents:"none"}}/>
  <p className="t-foot muted">Métrica do exercício: {exercise.measures}. Avaliação experimental no aparelho, sem envio de vídeo, moedas ou ranking. São analisados até os primeiros {protocol.durationSeconds} segundos.</p>
  {!protocol.scorable&&<p className="notice">Este exercício dispõe apenas de métricas descritivas, sem nota específica.</p>}
  {waiting&&<div className="training-calibration"><p>Com a câmera fixa, marque as duas posições horizontais onde o quadril chega às extremidades do percurso. Não é uma calibração física nem comprova toque na linha.</p><div style={{position:"relative"}}><video src={clipUrl} muted playsInline preload="auto" style={{width:"100%",display:"block"}} onClick={e=>{const b=e.currentTarget.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));setMarks(old=>old.length===2?[x]:[...old,x])}}/>{marks.map((x,i)=><span key={i} aria-hidden style={{position:"absolute",left:(x*100)+"%",top:0,bottom:0,borderLeft:"3px solid #CFF500",pointerEvents:"none"}}/>)}</div>

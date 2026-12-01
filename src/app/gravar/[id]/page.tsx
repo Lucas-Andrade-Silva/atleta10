@@ -38,7 +38,7 @@ export default function RecordPage() {
             ) : exercise.needs === "guided" ? (
               <p className="notice">Treino guiado: siga os passos do exercício, sem gravação.</p>
             ) : (
-              <CameraGuide exercise={exercise} targets={targetsOf(exercise.id)} />
+              <CameraGuide key={exercise.id} exercise={exercise} targets={targetsOf(exercise.id)} />
             )}
           </main>
         </div>

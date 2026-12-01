@@ -40,6 +40,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const recordTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const clipRef = useRef("");
   const clipMime = useRef("");
+  const clipName = useRef("");
   const fresh = useRef({ ready: false, at: 0 });
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
@@ -284,6 +285,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       if (!blob.size) { setError("Vídeo vazio. Tente gravar novamente."); setPhase("idle"); return; }
       if (clipRef.current) URL.revokeObjectURL(clipRef.current);
       clipMime.current = mime;
+      clipName.current = `${exercise.id}.${mime.startsWith("video/mp4") ? "mp4" : "webm"}`;
       clipRef.current = URL.createObjectURL(blob);
       setClipUrl(clipRef.current);
       setPhase("done");
@@ -339,7 +341,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
             Câmera {facing === "environment" ? "traseira" : "frontal"}
           </button>
         </div>
-        <label className="btn btn-ghost-dark">Selecionar vídeo local<input type="file" aria-label="Selecionar vídeo local" accept="video/*" disabled={!consent} onChange={e => { const file=e.currentTarget.files?.[0]; if(!file || !consent) return; if ((!file.type.startsWith("video/") && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)) || file.size > 150*1024*1024) { setError("Selecione um vídeo de até 150 MB."); return; } coach.stop(); stopAll(); if(clipRef.current) URL.revokeObjectURL(clipRef.current); clipMime.current=file.type || "video/webm"; clipRef.current=URL.createObjectURL(file); setClipUrl(clipRef.current); setSynthetic(false); setError(""); setPhase("done"); }}/></label>
+        <label className="btn btn-ghost-dark">Selecionar vídeo local<input type="file" aria-label="Selecionar vídeo local" accept="video/*" disabled={!consent} onChange={e => { const file=e.currentTarget.files?.[0]; if(!file || !consent) return; if ((!file.type.startsWith("video/") && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)) || file.size > 150*1024*1024) { setError("Selecione um vídeo de até 150 MB."); return; } coach.stop(); stopAll(); if(clipRef.current) URL.revokeObjectURL(clipRef.current); clipMime.current=file.type || "video/webm"; clipName.current=file.name; clipRef.current=URL.createObjectURL(file); setClipUrl(clipRef.current); setSynthetic(false); setError(""); setPhase("done"); }}/></label>
         {coachPanel()}
         {error && <p className="notice error" role="alert">{error}</p>}
       </section>
@@ -355,7 +357,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         <TrainingResultPanel key={clipUrl} exercise={exercise} clipUrl={clipUrl} synthetic={synthetic} />
         {coachPanel()}
         <div className="cg-row">
-          <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.${clipMime.current.startsWith("video/mp4") ? "mp4" : "webm"}`}>Salvar vídeo</a>
+          <a className="btn btn-lime" href={clipUrl} download={clipName.current}>Salvar vídeo</a>
           <button className="btn btn-ghost-dark" onClick={() => { coach.stop(); URL.revokeObjectURL(clipUrl); clipRef.current = ""; setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>

@@ -17,8 +17,8 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  latest.current={phase,ready,preferences,onCancel};
  const cue=instruction(checks,phase,{title:exercise.title,shortJump,ready,goal:profile?.goal,experience:profile?.years_playing}) as VoiceCue|null;
  const current=useRef(cue);current.current=cue;
- const speaking=useRef(false),connectionPending=useRef(false);
- useEffect(()=>{mounted.current=true;try{const p=JSON.parse(localStorage.getItem("atleta10-voice-preferences")??"null");if(p&&["calm","technical","motivating"].includes(p.style)&&["marin","cedar"].includes(p.voice)&&[.85,1,1.1].includes(p.rate))setPreferences({...p,enabled:false})}catch{}return()=>{mounted.current=false;controller.current?.close();controller.current=null;stopLocal()}},[]);
+ const speaking=useRef(false),connectionPending=useRef(false),connectionGeneration=useRef(0);
+ useEffect(()=>{mounted.current=true;try{const p=JSON.parse(localStorage.getItem("atleta10-voice-preferences")??"null");if(p&&["calm","technical","motivating"].includes(p.style)&&["marin","cedar"].includes(p.voice)&&[.85,1,1.1].includes(p.rate))setPreferences({...p,enabled:false})}catch{}return()=>{mounted.current=false;connectionGeneration.current++;connectionPending.current=false;controller.current?.close();controller.current=null;stopLocal()}},[]);
  useEffect(()=>{try{localStorage.setItem("atleta10-voice-preferences",JSON.stringify({...preferences,enabled:false}))}catch{}},[preferences]);
  function speak(c:VoiceCue,forceLocal=false,force=false){
  if(!latest.current.preferences.enabled)return;
@@ -26,17 +26,17 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  setCaption("");speaking.current=true;
  if(!speakLocal(c.text,latest.current.preferences.rate,()=>{speaking.current=false},{onError:()=>setNotice("Voz local indisponível. Ative a voz natural ou use as legendas.")})){speaking.current=false;setNotice("Voz local em português indisponível neste aparelho. Siga as legendas ou ative a voz natural.")}
  }
- function disconnect(){connectionPending.current=false;const c=controller.current;controller.current=null;c?.close();setTalking(false);setCaption("");setNaturalState("idle");stopLocal();speaking.current=false}
+ function disconnect(preserveSpeech=false){connectionGeneration.current++;connectionPending.current=false;const c=controller.current;controller.current=null;c?.close();setTalking(false);setCaption("");setNaturalState("idle");if(!preserveSpeech)stopLocal();speaking.current=false}
  function stop(){disconnect();policy.current.reset();setRequestStart(false)}
- useEffect(()=>{setCaption("");if(phase!=="live")setRequestStart(false);if(phase==="recording"||phase==="countdown"){disconnect();policy.current.reset();return}const tick=()=>{const c=policy.current.next(current.current,performance.now()) as VoiceCue|null;if(c&&latest.current.preferences.enabled&&!speaking.current)speak(c)};tick();const timer=setInterval(tick,250);return()=>clearInterval(timer)},[phase,preferences.enabled]); // controller access through refs
+ useEffect(()=>{setCaption("");if(phase!=="live")setRequestStart(false);if(phase==="recording"||phase==="countdown"){disconnect(true);policy.current.reset();return}const tick=()=>{const c=policy.current.next(current.current,performance.now()) as VoiceCue|null;if(c&&latest.current.preferences.enabled&&!speaking.current&&!connectionPending.current)speak(c)};tick();const timer=setInterval(tick,250);return()=>clearInterval(timer)},[phase,preferences.enabled]); // controller access through refs
  useEffect(()=>{if(!ready)setRequestStart(false)},[ready]);
  function update(p:VoicePreferences){setPreferences(p);latest.current.preferences=p;if(!p.enabled)stop();else if(p.style!==preferences.style&&controller.current){disconnect();setNotice("Reconecte a voz natural para aplicar o novo estilo.")}}
  function toggle(){const enabled=!preferences.enabled;update({...preferences,enabled});setNotice("");policy.current.reset();if(enabled&&current.current)speak(current.current)}
  async function natural(){
  if(controller.current||connectionPending.current){disconnect();return}
  if(phase==="recording"||phase==="countdown")return;
- connectionPending.current=true;setNaturalState("connecting");setNotice("");stopLocal();speaking.current=false;
- try{const {data}=await (supabase()?.auth.getSession()??Promise.resolve({data:{session:null}}));if(!mounted.current||!connectionPending.current)return;
+ const attempt=++connectionGeneration.current;connectionPending.current=true;setNaturalState("connecting");setNotice("");stopLocal();speaking.current=false;
+ try{const {data}=await (supabase()?.auth.getSession()??Promise.resolve({data:{session:null}}));if(!mounted.current||!connectionPending.current||attempt!==connectionGeneration.current)return;
  const token=data.session?.access_token;if(!token)throw Error("AUTH_REQUIRED");
  const p={...latest.current.preferences,enabled:true};update(p);
  let client:RealtimeCoach|ElevenCoach;
@@ -59,7 +59,7 @@ export function useVoiceCoach(exercise:Exercise,checks:Check[],phase:string,read
  else client=new RealtimeCoach({onState,onCommand,onCaption,onTalking,onNotice:code=>{if(mounted.current&&controller.current===client)setNotice(voiceMessage(code)+" ["+code+"]")}});
  controller.current=client;
  if(client instanceof ElevenCoach){client.setExercise(exercise);await client.connect(token); }else await client.connect(token,exercise.id,p);
- }catch{const failed=controller.current;controller.current=null;failed?.close();connectionPending.current=false;setNaturalState("failed");if(current.current)speak(current.current,true);setNotice("Entre novamente na conta e tente ativar a voz natural. [AUTH_REQUIRED]")}
+ }catch{if(!mounted.current||attempt!==connectionGeneration.current)return;const failed=controller.current;controller.current=null;failed?.close();connectionPending.current=false;setNaturalState("failed");if(current.current)speak(current.current,true);setNotice("Entre novamente na conta e tente ativar a voz natural. [AUTH_REQUIRED]")}
  }
  return {cue,caption,coachName,preferences,update,toggle,explain:(text:string)=>{if(phase==="recording"||phase==="countdown")return;if(!latest.current.preferences.enabled)update({...latest.current.preferences,enabled:true});speak({id:"exercise-step",text,stage:1},false,true)},repeat:()=>{if(current.current&&phase!=="recording"&&phase!=="countdown"){if(!preferences.enabled){const p={...preferences,enabled:true};update(p)}speak(current.current,false,true)}},natural,naturalState,talking,talk:()=>void controller.current?.toggleTalk(),requestStart,clearRequest:()=>setRequestStart(false),stop,notice,mode:naturalState==="connected"?"Voz natural":preferences.enabled?"Orientação local":"Legendas",silence:()=>{stopLocal();speaking.current=false},countdown:(n:number)=>{if(latest.current.preferences.enabled)speakLocal(String(n),1.1)},startCue:()=>{if(latest.current.preferences.enabled)speakLocal("Já.",1.1)}};
 }
