@@ -1,23 +1,22 @@
 "use client";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { CaretLeft, CoinVertical, Timer, LockSimple } from "@phosphor-icons/react";
+import { CaretLeft, Timer, LockSimple } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";
 import { MediaOrArt } from "@/components/exercise-media";
 import { clipFor } from "@/lib/clips";
 import { Coins, TabBar } from "@/components/ui";
-import { bestScores, exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
-import { useAuth } from "@/lib/auth";
+import { exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
+import { useTrainingScores } from "@/hooks/use-training-scores";
 
 // Tela de uma trilha: mostra o progresso, o personagem da trilha e os níveis em ordem, com o
 // tempo e as moedas de cada exercício. open conta quantos níveis o atleta já liberou.
 export default function GroupPage() {
   const { grupo } = useParams<{ grupo: string }>();
-  const { activities } = useAuth();
   const group = findGroup(grupo);
-  const best = bestScores(activities);
+  const best = useTrainingScores();
   const list = group ? exercisesOf(group.id) : [];
   const open = list.filter(e => isUnlocked(e, best)).length;
   return (
@@ -36,7 +35,7 @@ export default function GroupPage() {
                   aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={open}>
                   <i style={{ width: `${(open / Math.max(1, list.length)) * 100}%` }} />
                 </div>
-                <p className="t-foot muted" style={{ marginTop: 6 }}>{open} de {list.length} níveis liberados</p>
+                <p className="t-foot muted" style={{ marginTop: 6 }}>{open} de {list.length} níveis de prática liberados</p>
               </section>
 
               <div className="coach-row">
@@ -64,7 +63,7 @@ export default function GroupPage() {
                         {unlocked ? (
                           <div className="ex-tags">
                             <span><Timer size={13} /> {e.minutes} min</span>
-                            <span className="tag-coins"><CoinVertical size={13} weight="fill" /> +{e.coins}</span>
+                            <span className="tag-coins">Prática</span>
                           </div>
                         ) : prev && (
                           <span className="unlock-hint"><LockSimple size={13} weight="bold" /> Faça {prev.unlockScore} pontos em {prev.title}</span>

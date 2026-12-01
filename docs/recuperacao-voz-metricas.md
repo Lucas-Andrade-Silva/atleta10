@@ -1,0 +1,16 @@
+# Recuperação seletiva — Voice Coach e análise automática 0.2
+
+Base: main 5d848ebdb79df2f8a0d7541b823d0e66c30d245c; voz e integração de vídeo: f8245e7b1392a877ab70c0cf0579124d7a43ffdb; painel de preferências/testes complementares: 7622227d471b1d96a374984acad53d2993b4394d. Não restauramos a interface antiga, economia paralela, loja ou arena. Os protocolos de métricas, câmera e PWA/Android mais recentes da main foram preservados.
+
+## Fluxo
+- Em Gravar: consentimento, câmera e guia de pose; treinador local opcional, preferências, instruções e voz natural. Contagem regressiva e confirmação manual, sem início remoto pelo agente.
+- A captura termina na janela do protocolo. O vídeo permanece no aparelho, com opção de seleção de vídeo local. Análise automática de pose Full/Lite, detector de bola opcional, métricas de salto, séries, agachamento, deslocamento lateral com zonas, extensão, prancha e métricas descritivas. Sem nota quando a evidência é insuficiente.
+- Resultados experimentais e históricos por usuário neste aparelho. Progressão de prática separada da pontuação oficial; nenhum crédito de moedas ou ranking pela análise local. Vídeo sintético de desenvolvimento não entra no histórico.
+
+## Voz IA
+Configurar em preview protegido, não expor segredos. Aplicar a migration de quota no Supabase dedicado após revisão e teste; não reaplicar se já existir sem comparar esquema. OPENAI_API_KEY, VOICE_REALTIME_ENABLED=true, OPENAI_REALTIME_MODEL e variáveis Supabase permitem OpenAI Realtime. NEXT_PUBLIC_VOICE_PROVIDER=openai é o padrão. Para ElevenLabs, usar NEXT_PUBLIC_VOICE_PROVIDER=eleven, VOICE_ELEVENLABS_ENABLED=true, ELEVENLABS_API_KEY e ELEVENLABS_AGENT_ID; o agente deve ser privado, em português, com prompt de treino ATLETA10_PRODUCTION_COACH_V1, áudio PCM e sessão máxima de 180 s. O agente antigo de laboratório (salto simulado) é recusado; o script de criação é opcional e deve ser executado conscientemente, com orçamento e chave. O usuário consente separadamente antes de conectar. A voz IA não recebe imagens, landmarks ou vídeo; microfone só sob ação e consentimento, com desligamento em gravação, cancelamento e troca de tela. A orientação local continua disponível se a voz natural falhar. Cota de 10 sessões/dia por adulto, 100 globais/dia, 30 segundos entre inícios; sem bypass de reconexão ilimitada. Não publicar até confirmar termos, retenção de áudio e custos do provedor.
+
+## Gates de aceite
+CI/typecheck/build, testes SQL e de navegador; teste físico em Android e iOS, permissões recusadas e cancelamento, reprodução do resultado para vídeos de referência, análise curta/rejeitada, queda de modelo, zonas laterais, histórico isolado e limpeza, provedor com credencial de preview e orçamento. Os resultados não estão homologados como medida física; não afirmar precisão, avaliação de acerto ou elegibilidade competitiva.
+
+Revisão de integração: a interface mostra metas de prática, sem anunciar moedas ou tentativas oficiais para a gravação experimental. Validação do arquivo antes da inferência, cancelamento/timeout de carregamento da pose e correção da contagem regressiva. A QA autenticada usa sessão e respostas sintéticas, não credenciais ou dados reais.

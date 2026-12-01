@@ -124,3 +124,7 @@ Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas rea
 ## Dependências e atribuições
 
 Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Treinador por voz e análise de treinos
+
+Veja [docs/recuperacao-voz-metricas.md](docs/recuperacao-voz-metricas.md) para configuração dos provedores, quotas e critérios de homologação. Voz natural requer credenciais, migrações e consentimento; a orientação local funciona sem chamadas pagas. A análise usa vídeo local e não foi homologada fisicamente.
