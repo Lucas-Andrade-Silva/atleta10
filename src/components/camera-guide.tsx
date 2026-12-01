@@ -5,7 +5,7 @@
 // MediaPipe), linhas da quadra (visão computacional clássica) e o aro, a rede ou o
 // alvo que a pessoa marca com um toque (conferidos pela cor ou pela textura).
 // O vídeo gravado fica só no aparelho.
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
 import {
@@ -27,7 +27,11 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const model = useRef<PoseLandmarker | null>(null);
   const raf = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
-  const chunks = useRef<Blob[]>([]);
+  const generation = useRef(0);
+  const recordTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const clipRef = useRef("");
+  const clipMime = useRef("");
+  const fresh = useRef({ ready: false, at: 0 });
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
 
@@ -46,50 +50,74 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const lastMarkCheck = useRef(0);
 
   // ---------------------------------------------------------------- ciclo de vida
-  function stopAll() {
+  // Guarda a direção da gravidade lida pelo acelerômetro, usada para saber se o celular está nivelado.
+  const onMotion = useCallback((e: DeviceMotionEvent) => {
+    const g = e.accelerationIncludingGravity;
+    if (g && g.x != null && g.y != null && g.z != null) gravity.current = { x: g.x, y: g.y, z: g.z };
+  }, []);
+
+  // Invalida aberturas pendentes e descarta callbacks de gravações encerradas.
+  const stopAll = useCallback(() => {
+    generation.current++;
+    fresh.current = { ready: false, at: 0 };
     cancelAnimationFrame(raf.current);
-    if (recorder.current?.state === "recording") recorder.current.stop();
+    if (recordTimer.current !== null) { clearInterval(recordTimer.current); recordTimer.current = null; }
+    const rec = recorder.current;
+    recorder.current = null;
+    if (rec && rec.state !== "inactive") rec.stop();
     stream.current?.getTracks().forEach(t => t.stop());
     stream.current = null;
     model.current?.close();
     model.current = null;
     window.removeEventListener("devicemotion", onMotion);
-  }
-  useEffect(() => () => { stopAll(); if (clipUrl) URL.revokeObjectURL(clipUrl); }, []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Guarda a direção da gravidade lida pelo acelerômetro, usada para saber se o celular está nivelado.
-  function onMotion(e: DeviceMotionEvent) {
-    const g = e.accelerationIncludingGravity;
-    if (g && g.x != null && g.y != null && g.z != null) gravity.current = { x: g.x, y: g.y, z: g.z };
-  }
+  }, [onMotion]);
+  useEffect(() => () => {
+    stopAll();
+    if (clipRef.current) { URL.revokeObjectURL(clipRef.current); clipRef.current = ""; }
+  }, [stopAll]);
 
   async function start() {
-    setError(""); setPhase("loading");
+    if (!consent) return;
+    const token = ++generation.current;
+    setError(""); setReady(false); setChecks([]); setElapsed(0);
+    fresh.current = { ready: false, at: 0 };
+    okSince.current = 0; gravity.current = null;
+    setPhase("loading");
     try {
       // iOS pede permissão para o acelerômetro, e só a partir de um toque
       const DM = (window as unknown as { DeviceMotionEvent?: { requestPermission?: () => Promise<string> } }).DeviceMotionEvent;
       if (DM?.requestPermission) { try { await DM.requestPermission(); } catch { /* segue sem sensor */ } }
+      // A tela de gravação precisa estar montada antes de acessar o elemento.
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+      if (token !== generation.current) return;
+      const v = video.current;
+      if (!v) throw new Error("Câmera indisponível.");
       window.addEventListener("devicemotion", onMotion);
-      const v = video.current!;
       // Só em desenvolvimento: ?fonte=/arquivo.mp4 usa um vídeo no lugar da câmera (testes e demo sintética)
       const fonte = process.env.NODE_ENV !== "production" ? new URLSearchParams(window.location.search).get("fonte") : null;
       if (fonte) {
         v.srcObject = null; v.src = fonte; v.loop = true; v.muted = true; await v.play();
         const cap = (v as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
         if (!cap) throw new Error("Este navegador não grava a partir de um vídeo.");
+        if (token !== generation.current) { cap.getTracks().forEach(t => t.stop()); return; }
         stream.current = cap;
       } else {
         if (!navigator.mediaDevices?.getUserMedia) throw new Error("Câmera indisponível neste navegador (é preciso HTTPS).");
         const s = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } }, audio: false,
         });
+        if (token !== generation.current) { s.getTracks().forEach(t => t.stop()); return; }
         stream.current = s;
         v.srcObject = s; await v.play();
       }
-      model.current = await createPoseModel();
+      if (token !== generation.current) return;
+      const loaded = await createPoseModel();
+      if (token !== generation.current) { loaded.close(); return; }
+      model.current = loaded;
       setPhase("live");
       loop();
     } catch (e) {
+      if (token !== generation.current) return;
       stopAll(); setPhase("idle");
       const name = e instanceof DOMException ? e.name : "";
       setError(name === "NotAllowedError" ? "A câmera foi bloqueada. Libere o acesso à câmera nas permissões do navegador e tente de novo."
@@ -185,7 +213,9 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
 
     const allOk = list.every(x => x.ok !== false);
     if (allOk) { if (!okSince.current) okSince.current = now; } else okSince.current = 0;
-    setReady(allOk && now - okSince.current > 800);
+    const stable = allOk && now - okSince.current > 800;
+    fresh.current = { ready: stable, at: performance.now() };
+    setReady(stable);
     setChecks(list);
     raf.current = requestAnimationFrame(loop);
   }
@@ -205,26 +235,47 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
 
   // ---------------------------------------------------------------- gravação (local)
   function record() {
-    if (!stream.current) return;
-    chunks.current = [];
-    const type = ["video/webm;codecs=vp9", "video/webm", "video/mp4"].find(t => MediaRecorder.isTypeSupported?.(t)) ?? "";
-    const rec = new MediaRecorder(stream.current, type ? { mimeType: type } : undefined);
-    rec.ondataavailable = ev => { if (ev.data.size) chunks.current.push(ev.data); };
+    if (!stream.current || !consent || phase !== "live" || recorder.current ||
+        !fresh.current.ready || performance.now() - fresh.current.at > 1200) return;
+    const chunks: Blob[] = [];
+    let rec: MediaRecorder;
+    try {
+      const type = ["video/webm;codecs=vp8", "video/mp4", "video/webm"].find(t => MediaRecorder.isTypeSupported?.(t)) ?? "";
+      rec = new MediaRecorder(stream.current, type ? { mimeType: type } : undefined);
+    } catch {
+      stopAll(); setError("Gravação indisponível neste navegador."); setPhase("idle"); return;
+    }
+    rec.ondataavailable = ev => { if (ev.data.size) chunks.push(ev.data); };
     rec.onstop = () => {
-      const blob = new Blob(chunks.current, { type: rec.mimeType || "video/webm" });
-      setClipUrl(URL.createObjectURL(blob));
-      setPhase("done");
+      if (recorder.current !== rec) return;
+      const mime = rec.mimeType || chunks[0]?.type || "video/webm";
+      const blob = new Blob(chunks, { type: mime });
       stopAll();
+      if (!blob.size) { setError("Vídeo vazio. Tente gravar novamente."); setPhase("idle"); return; }
+      if (clipRef.current) URL.revokeObjectURL(clipRef.current);
+      clipMime.current = mime;
+      clipRef.current = URL.createObjectURL(blob);
+      setClipUrl(clipRef.current);
+      setPhase("done");
+    };
+    rec.onerror = () => {
+      if (recorder.current !== rec) return;
+      stopAll(); setError("Não foi possível gravar o vídeo. Tente novamente."); setPhase("idle");
     };
     recorder.current = rec;
-    rec.start(1000);
-    setPhase("recording");
+    try { rec.start(1000); }
+    catch { stopAll(); setError("Não foi possível iniciar a gravação."); setPhase("idle"); return; }
+    setElapsed(0); setPhase("recording");
     const t0 = Date.now();
     const limit = Math.max(20, exercise.minutes * 60) * 1000;
-    const tick = setInterval(() => {
+    recordTimer.current = setInterval(() => {
+      if (recorder.current !== rec || rec.state !== "recording") {
+        if (recordTimer.current !== null) { clearInterval(recordTimer.current); recordTimer.current = null; }
+        return;
+      }
       const ms = Date.now() - t0;
       setElapsed(Math.floor(ms / 1000));
-      if (ms >= limit || rec.state !== "recording") { clearInterval(tick); if (rec.state === "recording") rec.stop(); }
+      if (ms >= limit) rec.stop();
     }, 250);
   }
 
@@ -263,8 +314,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         <video className="cg-review" src={clipUrl} controls playsInline />
         <p className="muted">O vídeo ficou só no seu aparelho. A nota automática deste exercício chega na próxima versão.</p>
         <div className="cg-row">
-          <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.webm`}>Salvar vídeo</a>
-          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
+          <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.${clipMime.current.startsWith("video/mp4") ? "mp4" : "webm"}`}>Salvar vídeo</a>
+          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); clipRef.current = ""; setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>
     );
@@ -326,7 +377,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
           )}
           <div className="cg-row">
             {phase === "live" && <button className="btn btn-lime" disabled={!ready} onClick={record}>● Gravar</button>}
-            {phase === "recording" && <button className="btn btn-lime" onClick={() => recorder.current?.stop()}>■ Parar</button>}
+            {phase === "recording" && <button className="btn btn-lime" onClick={() => { if (recorder.current?.state === "recording") recorder.current.stop(); }}>■ Parar</button>}
             <button className="btn btn-ghost-dark" onClick={() => { stopAll(); setMarks({}); setPhase("idle"); }}>Fechar</button>
           </div>
         </div>

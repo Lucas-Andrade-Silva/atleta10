@@ -19,9 +19,10 @@ export function snapshot(video:HTMLVideoElement,canvas:HTMLCanvasElement,timesta
  const ctx=canvas.getContext("2d",{willReadFrequently:true});if(!ctx)throw Error("CANVAS_UNAVAILABLE");
  ctx.drawImage(video,0,0,w,h);frames.push({timestampMs,pixels:ctx.getImageData(0,0,w,h)});
 }
-// Toca um vídeo já gravado do começo ao fim, em meia velocidade, e copia cada quadro exibido.
-// Termina quando o vídeo acaba, quando a pessoa cancela ou depois de 25 segundos.
-export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal):Promise<PixelFrame[]>{
+// Toca um vídeo já gravado do começo ao fim, em meia velocidade, e copia cada quadro exibido,
+// reduzido a no máximo maxSide pixels no lado maior. Termina quando o vídeo acaba, quando a pessoa
+// cancela ou depois de 25 segundos.
+export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal,maxSide=480):Promise<PixelFrame[]>{
  const frames:PixelFrame[]=[],canvas=document.createElement("canvas");
  if(!video.requestVideoFrameCallback||!video.cancelVideoFrameCallback)throw Error("VIDEO_CALLBACK_UNAVAILABLE");
  if(signal.aborted)throw Error("CANCELLED");
@@ -32,7 +33,7 @@ export async function decodeClip(video:HTMLVideoElement,signal:AbortSignal):Prom
  const finish=(e?:Error)=>{if(done)return;done=true;clearTimeout(timer);video.cancelVideoFrameCallback(handle);video.removeEventListener("ended",ended);video.removeEventListener("error",failed);signal.removeEventListener("abort",abort);video.pause();if(e){frames.length=0;reject(e)}else resolve(frames)};
  const ended=()=>finish(),failed=()=>finish(Error("VIDEO_DECODE_FAILED")),abort=()=>finish(Error("CANCELLED"));
  // A cada quadro novo que o navegador exibe, copia o quadro e pede o próximo.
- const next:VideoFrameRequestCallback=(_now,meta)=>{if(done)return;try{snapshot(video,canvas,meta.mediaTime*1000,frames);handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("FRAME_FAILED"))}};
+ const next:VideoFrameRequestCallback=(_now,meta)=>{if(done)return;try{snapshot(video,canvas,meta.mediaTime*1000,frames,maxSide);handle=video.requestVideoFrameCallback(next)}catch(e){finish(e instanceof Error?e:Error("FRAME_FAILED"))}};
  video.addEventListener("ended",ended);video.addEventListener("error",failed);signal.addEventListener("abort",abort,{once:true});handle=video.requestVideoFrameCallback(next);video.play().catch(()=>finish(Error("PLAYBACK_FAILED")));
  });
 }
