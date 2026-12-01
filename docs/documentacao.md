@@ -552,7 +552,7 @@ Os números mostram que o cálculo funciona como esperado e confirmam, em pequen
 
 O benchmark também confere se o motor sabe dizer não. Para isso, ele gera dez casos com defeito, que são os pés cortados da imagem, duas pessoas no quadro, um vídeo sem ninguém, um vídeo sem salto, um salto duplo, quadros com horário repetido, uma falha longa entre quadros, pontos do corpo estimados em vez de vistos, pontos com pouca confiança e a câmera se movendo. Nove deles foram rejeitados, e o caso da câmera em movimento foi marcado como experimental, de modo que nenhum dos dez recebeu uma medida aceita.
 
-É importante deixar claro o limite desse teste. Os saltos foram gerados pelo mesmo modelo de física que o motor usa para calcular a altura, o que significa que o benchmark prova que o cálculo está correto, mas não que a medida feita a partir de um vídeo de verdade será precisa. Ele não envolve o MediaPipe, uma câmera real, um celular simples nem um atleta, e por isso não substitui os testes com pessoas descritos na próxima seção. O benchmark roda a cada envio de código e pode ser reproduzido com o comando abaixo.
+É importante deixar claro o limite desse teste. Os saltos foram gerados pelo mesmo modelo de física que o motor usa para calcular a altura, o que significa que o benchmark mostra que o cálculo é consistente nos cenários sintéticos testados, mas não prova que ele esteja correto em geral nem que a medida feita a partir de um vídeo de verdade será precisa. Ele não envolve o MediaPipe, uma câmera real, um celular simples nem um atleta, e por isso não substitui os testes com pessoas descritos na próxima seção. O benchmark roda a cada envio de código e pode ser reproduzido com o comando abaixo.
 
 ```bash
 node benchmarks/synthetic-jump.mjs
