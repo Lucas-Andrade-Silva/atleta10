@@ -12,7 +12,7 @@ export const dynamic="force-dynamic";
 function json(data:unknown,status=200,cookie?:string){
   return Response.json(data,{status,headers:{"Cache-Control":"no-store",...(cookie?{"Set-Cookie":cookie}:{})}});
 }
-// Aceita só pedidos vindos do próprio site, comparando a origem do pedido com o endereço da rota.
+// Confere se o cabeçalho Origin do pedido coincide com a origem da própria rota. É usada nos pedidos\n// de envio e de apagar e barra chamadas feitas por outros sites pelo navegador, mas não autentica o\n// cliente nem impede chamadas diretas de programas que preencham esse cabeçalho.
 function sameOrigin(req:Request){const o=req.headers.get("origin");return o===new URL(req.url).origin;}
 // Traduz os erros internos em respostas HTTP: chave repetida com outro conteúdo, limite de
 // tentativas atingido (com aviso para tentar de novo em 60 segundos), sessão expirada ou falha
