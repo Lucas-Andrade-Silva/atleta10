@@ -99,7 +99,7 @@ benchmarks/     Runner do benchmark sintético de salto
 
 O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação **ainda não gera nota**. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
 
-Captura real por câmera existe em modo **experimental e privado** (`ENABLE_PRIVATE_CAPTURE=true`, só localhost/preview protegido): MediaPipe Lite processa localmente, sem upload de pixels. Não homologada em aparelho real.
+Os protocolos de medição em gravação real (salto, agachamento, deslocamento lateral, postura) existem no motor como **experimentais**: MediaPipe processa localmente, sem upload de pixels, e nenhum resultado entra no ranking. Não homologados em aparelho real.
 
 ## CI e qualidade
 
