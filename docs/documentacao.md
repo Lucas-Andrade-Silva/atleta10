@@ -196,7 +196,31 @@ O amador quer treinar com regularidade e jogar melhor com os amigos, mas tem pou
 
 ### 3.1.6 Unit economics e ponto de equilíbrio
 
-### 3.1.7 Cadeia de comando
+#### 3.1.6.1 Planos e preços
+
+O Pro custa R$ 19,90 por mês ou R$ 179 por ano. O valor foi escolhido para ficar abaixo do principal aplicativo de treino de basquete vendido no Brasil, o HomeCourt, que cobra R$ 23,90 por mês e R$ 204,90 por ano na loja brasileira (APPLE, 2026). Para recrutadores, o plano de R$ 490 por mês é bem mais barato que ferramentas profissionais de observação de atletas, como o Scouting4U, que cobra 2.000 euros por temporada no plano de equipe mais simples (SCOUTING4U, 2026).
+
+#### 3.1.6.2 Margem por assinante
+
+Cada assinante Pro gera, em média, R$ 16,91 por mês, considerando que 60% escolham o plano anual e 40% o mensal. Desse valor saem cerca de R$ 2,54 de taxa de pagamento ou de loja, calculada no pior caso de 15%, cerca de R$ 1,01 de impostos, R$ 0,50 de custo variável com verificação e suporte e R$ 2,45 para cobrir os usuários gratuitos que cada assinante sustenta, supondo que 2% da base assine. Sobram cerca de R$ 10,40 por mês, a chamada margem de contribuição. Com um tempo médio de assinatura estimado em catorze meses, cada assinante vale cerca de R$ 146 ao longo da vida, o que se chama LTV. Se o custo para conquistar cada assinante, o CAC, ficar em até R$ 45, a relação entre os dois será de 3,2, e esse custo se paga em pouco mais de quatro meses. Todos esses números são hipóteses de trabalho e serão medidos no piloto.
+
+<p align="center">Figura 6 — Margem por assinante e ponto de equilíbrio</p>
+<p align="center"><img src="imagens/06_unit_economics.png" alt="Gráfico em cascata que parte de R$ 16,91 e chega a R$ 10,41 de margem, ao lado de indicadores de LTV, CAC, payback e ponto de equilíbrio" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
+
+#### 3.1.6.3 Ponto de equilíbrio e crescimento
+
+Com um custo fixo estimado em R$ 28 mil por mês, que inclui quatro pessoas, nuvem, serviços jurídicos e contábeis e seletivas, o negócio se paga com cerca de 2.700 assinantes Pro. Se vinte recrutadores pagarem o plano deles, esse número cai para cerca de 1.750. Para chegar a 2.700 assinantes, é preciso ter algo entre 67 mil e 135 mil usuários ativos, dependendo de a conversão ficar em 4% ou em 2%. Como o vídeo não sai do celular, o custo de nuvem cresce bem mais devagar do que a base de usuários. O custo que cresce de verdade é o das seletivas presenciais, e por isso elas devem ser financiadas por patrocínio.
+
+### 3.1.7 Tamanho do mercado
+
+O plano gratuito mira toda a base de pessoas que praticam ou já praticaram vôlei, basquete ou handebol a partir dos 15 anos, cerca de 4,6 milhões segundo a pesquisa do IBGE sobre práticas esportivas, que reúne essas três modalidades num só grupo (IBGE, 2017). Esse é o TAM. O Pro mira apenas quem compete e quer carreira ou bolsa, estimado entre 10% e 20% dos cerca de 1,1 milhão de praticantes, o que dá de 110 mil a 220 mil pessoas. Esse é o SAM, e ele é uma hipótese, porque o número de atletas federados de vôlei e basquete não foi encontrado. O SOM, que é a parte alcançável em três anos, fica entre 2.200 e 8.800 assinantes, ou de 2% a 4% do SAM.
+
+<p align="center">Figura 7 — TAM, SAM e SOM do Atleta10</p>
+<p align="center"><img src="imagens/07_tam_sam_som.png" alt="Três círculos concêntricos com TAM de 4,6 milhões, SAM de 110 a 220 mil e SOM de 2.200 a 8.800 assinantes, com os valores de receita ao lado" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026) com dados do IBGE (2017).</p>
+
+Em receita, o teto teórico seria de cerca de R$ 197 milhões por ano se todos os praticantes assinassem, o que não é realista. O SAM equivale a algo entre R$ 19,7 milhões e R$ 39,4 milhões por ano. A receita alcançável em três anos fica entre R$ 540 mil e R$ 2,0 milhões por ano, somando o Pro, os recrutadores e o patrocínio. É um valor pequeno perto do teto, como se espera de um mercado que ainda está se formando, e suficiente para cobrir o ponto de equilíbrio descrito na seção anterior.
 
 ### 3.1.8 Cinco Forças de Porter
 
