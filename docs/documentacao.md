@@ -380,35 +380,35 @@ Por trás dessas escolhas há alguns princípios de interface que acompanham o p
 
 A navegação fica numa barra fixa na parte de baixo da tela, com quatro ícones que levam a Treinos, Ranking, Evolução e Perfil. As trilhas aparecem como cartões com fotos de atletas, retiradas de um banco de imagens gratuito, e cada trilha tem um personagem ilustrado próprio, uma espécie de lenda fictícia que serve de referência e de adversário nos desafios. As figuras a seguir mostram as principais telas do app, capturadas em 29 de novembro de 2026, antes da chegada do duelo 1X1 e dos colecionáveis. Para que as telas aparecessem preenchidas, elas foram capturadas com uma atleta fictícia, *Ana Demo*, e com tentativas de exemplo, que não vieram de medições reais.
 
-<p align="center">Figura 1 - Tela inicial com a missão do dia e as trilhas de treino</p>
+<p align="center">Figura 15 - Tela inicial com a missão do dia e as trilhas de treino</p>
 <p align="center"><img src="images/screens/05-home.webp" alt="Tela inicial do Atleta10 com saudação ao atleta, cartão da missão do dia e cartões das trilhas de treino" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-A tela inicial, mostrada na Figura 1, reúne o saldo de moedas, a missão do dia em destaque e, logo abaixo, as trilhas do esporte do atleta, cada uma com o número de níveis já liberados. Ao tocar em uma trilha, o atleta chega à lista de níveis, mostrada na Figura 2, que começa com o progresso na trilha e com a apresentação do personagem que a representa e, em seguida, lista os exercícios em ordem, cada um com o tempo estimado e as moedas que rende.
+A tela inicial, mostrada na Figura 15, reúne o saldo de moedas, a missão do dia em destaque e, logo abaixo, as trilhas do esporte do atleta, cada uma com o número de níveis já liberados. Ao tocar em uma trilha, o atleta chega à lista de níveis, mostrada na Figura 16, que começa com o progresso na trilha e com a apresentação do personagem que a representa e, em seguida, lista os exercícios em ordem, cada um com o tempo estimado e as moedas que rende.
 
-<p align="center">Figura 2 - Trilha de impulsão com os níveis em sequência</p>
+<p align="center">Figura 16 - Trilha de impulsão com os níveis em sequência</p>
 <p align="center"><img src="images/screens/06-trilha-impulsao.webp" alt="Tela da trilha de impulsão com o progresso, o personagem da trilha e a lista de níveis" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-A Figura 3 mostra a tela de um exercício, já com o fundo escuro. Nela aparecem o esporte, a trilha e o nível, o tempo estimado, as moedas em jogo, os passos para executar o movimento e o vídeo de demonstração com o crédito do canal de origem.
+A Figura 17 mostra a tela de um exercício, já com o fundo escuro. Nela aparecem o esporte, a trilha e o nível, o tempo estimado, as moedas em jogo, os passos para executar o movimento e o vídeo de demonstração com o crédito do canal de origem.
 
-<p align="center">Figura 3 - Tela do exercício Bloqueio parado</p>
+<p align="center">Figura 17 - Tela do exercício Bloqueio parado</p>
 <p align="center"><img src="images/screens/07-exercicio-bloqueio.webp" alt="Tela escura do exercício Bloqueio parado com passos numerados e vídeo de demonstração" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-Já a Figura 4 apresenta a aba de ranking, com a escolha entre a liga e os grupos de amigos e um convite para entrar numa liga de até 20 pessoas com pontuação parecida.
+Já a Figura 18 apresenta a aba de ranking, com a escolha entre a liga e os grupos de amigos e um convite para entrar numa liga de até 20 pessoas com pontuação parecida.
 
-<p align="center">Figura 4 - Aba de ranking com o convite para a liga</p>
+<p align="center">Figura 18 - Aba de ranking com o convite para a liga</p>
 <p align="center"><img src="images/screens/08-ranking.webp" alt="Aba de ranking com as opções Liga e Amigos e o botão para entrar na liga" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-Por fim, as Figuras 5 e 6 mostram as abas de evolução e de perfil. A primeira resume quantas atividades o atleta fez, quantas foram aprovadas e em quantos dias ele treinou, e lista cada tentativa com a nota e as moedas ganhas. A segunda reúne os dados do atleta, como altura, peso, dias treinados e moedas, e uma nota de 0 a 100 para cada habilidade, calculada em comparação com a marca de referência de cada exercício.
+Por fim, as Figuras 19 e 20 mostram as abas de evolução e de perfil. A primeira resume quantas atividades o atleta fez, quantas foram aprovadas e em quantos dias ele treinou, e lista cada tentativa com a nota e as moedas ganhas. A segunda reúne os dados do atleta, como altura, peso, dias treinados e moedas, e uma nota de 0 a 100 para cada habilidade, calculada em comparação com a marca de referência de cada exercício.
 
-<p align="center">Figura 5 - Aba de evolução com o resumo e o histórico de tentativas</p>
+<p align="center">Figura 19 - Aba de evolução com o resumo e o histórico de tentativas</p>
 <p align="center"><img src="images/screens/09-evolucao.webp" alt="Aba de evolução com o histórico de treinos do atleta" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
-<p align="center">Figura 6 - Aba de perfil com dados do atleta e habilidades</p>
+<p align="center">Figura 20 - Aba de perfil com dados do atleta e habilidades</p>
 <p align="center"><img src="images/screens/10-perfil.webp" alt="Aba de perfil com dados do atleta e notas de habilidade" width="30%"></p>
 <p align="center">Fonte: os autores (2026).</p>
 
@@ -511,9 +511,9 @@ Alguns desses requisitos só serão totalmente comprovados com testes em aparelh
 
 ## 5.4 Arquitetura
 
-A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a análise do vídeo, aconteça no celular do atleta, enquanto o servidor cuida apenas do que precisa ser confiável e compartilhado, como contas, moedas e rankings. Ela se divide em três partes principais, o aplicativo no navegador, o servidor da aplicação e o banco de dados, além de alguns serviços externos que fornecem o modelo de visão computacional e os vídeos de demonstração. A Figura 7 mostra como essas partes se ligam.
+A arquitetura do Atleta10 foi pensada para que o trabalho mais pesado, a análise do vídeo, aconteça no celular do atleta, enquanto o servidor cuida apenas do que precisa ser confiável e compartilhado, como contas, moedas e rankings. Ela se divide em três partes principais, o aplicativo no navegador, o servidor da aplicação e o banco de dados, além de alguns serviços externos que fornecem o modelo de visão computacional e os vídeos de demonstração. A Figura 21 mostra como essas partes se ligam.
 
-<p align="center">Figura 7 - Arquitetura do Atleta10</p>
+<p align="center">Figura 21 - Arquitetura do Atleta10</p>
 
 ```mermaid
 flowchart LR
