@@ -8,6 +8,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { createPoseModel } from "@/engine/pose/mediapipe-adapter";
+import TrainingResultPanel from "@/components/training-result";
+import CoachPanel from "@/components/voice/coach-panel";
+import { useVoiceCoach } from "@/hooks/use-voice-coach";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
 import {
   HOOP_MIN_SCORE, LEVEL_MAX_PITCH, LEVEL_MAX_ROLL, NET_MIN_SCORE,
   framingFromPose, hoopColorScore, netTextureScore, tiltFromGravity, type Check,
@@ -20,6 +24,12 @@ type Phase = "idle" | "loading" | "live" | "recording" | "done";
 type Mark = { x: number; y: number; ok: boolean; score: number };
 
 export default function CameraGuide({ exercise, targets }: { exercise: Exercise; targets: Target[] }) {
+  const protocol = protocolFor(exercise.id);
+  const prepTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [countdown, setCountdown] = useState(0);
+  const [synthetic, setSynthetic] = useState(false);
+  const [voiceConsent, setVoiceConsent] = useState(false);
+  const [coachOpen, setCoachOpen] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const work = useRef<HTMLCanvasElement | null>(null);
@@ -31,6 +41,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const recordTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const clipRef = useRef("");
   const clipMime = useRef("");
+  const clipName = useRef("");
   const fresh = useRef({ ready: false, at: 0 });
   const gravity = useRef<{ x: number; y: number; z: number } | null>(null);
   const okSince = useRef(0);
@@ -59,6 +70,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   // Invalida aberturas pendentes e descarta callbacks de gravações encerradas.
   const stopAll = useCallback(() => {
     generation.current++;
+    if (prepTimer.current !== null) { clearInterval(prepTimer.current); prepTimer.current = null; }
     fresh.current = { ready: false, at: 0 };
     cancelAnimationFrame(raf.current);
     if (recordTimer.current !== null) { clearInterval(recordTimer.current); recordTimer.current = null; }
@@ -76,10 +88,15 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     if (clipRef.current) { URL.revokeObjectURL(clipRef.current); clipRef.current = ""; }
   }, [stopAll]);
 
+  const closeCamera = () => { stopAll(); setCoachOpen(false); setCountdown(0); setMarks({}); setPhase("idle"); };
+  const coach = useVoiceCoach(exercise, checks, countdown > 0 ? "countdown" : phase, ready, protocol.type === "jump" && protocol.minJumps === 1, closeCamera);
+  const coachRef = useRef(coach); coachRef.current = coach;
+  useEffect(() => { const hide = () => { if (document.hidden) { coachRef.current.stop(); stopAll(); setCountdown(0); setPhase(p => p === "done" ? p : "idle"); } }; document.addEventListener("visibilitychange", hide); return () => document.removeEventListener("visibilitychange", hide); }, [stopAll]);
+
   async function start() {
     if (!consent) return;
     const token = ++generation.current;
-    setError(""); setReady(false); setChecks([]); setElapsed(0);
+    setError(""); setCoachOpen(false); setReady(false); setChecks([]); setElapsed(0); setCountdown(0); setSynthetic(false);
     fresh.current = { ready: false, at: 0 };
     okSince.current = 0; gravity.current = null;
     setPhase("loading");
@@ -96,6 +113,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       // Só em desenvolvimento: ?fonte=/arquivo.mp4 usa um vídeo no lugar da câmera (testes e demo sintética)
       const fonte = process.env.NODE_ENV !== "production" ? new URLSearchParams(window.location.search).get("fonte") : null;
       if (fonte) {
+        setSynthetic(true);
         v.srcObject = null; v.src = fonte; v.loop = true; v.muted = true; await v.play();
         const cap = (v as HTMLVideoElement & { captureStream?: () => MediaStream }).captureStream?.();
         if (!cap) throw new Error("Este navegador não grava a partir de um vídeo.");
@@ -184,8 +202,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     const f = framingFromPose(people);
     list.push({ id: "pessoa", label: "Uma pessoa no quadro", ok: f.people === 1, hint: f.people > 1 ? "Só o atleta no quadro" : "Entre no quadro" });
     list.push({ id: "corpo", label: "Corpo inteiro, pés visíveis", ok: f.people === 1 && f.fullBody, hint: "Afaste o celular ou mostre os pés" });
-    list.push({ id: "centro", label: "Atleta na mira", ok: f.people === 1 && f.centered, hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
-    list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && f.sizeOk, hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
+    list.push({ id: "centro", label: protocol.requiresCalibration ? "Atleta visível no percurso" : "Atleta na mira", ok: f.people === 1 && (protocol.requiresCalibration || f.centered), hint: f.offsetX < 0 ? "Atleta à esquerda da mira: centralize" : "Atleta à direita da mira: centralize" });
+    list.push({ id: "tamanho", label: "Distância boa", ok: f.people === 1 && (protocol.requiresCalibration ? f.height >= .2 && f.height <= .85 : f.sizeOk), hint: f.height > 0.85 ? "Afaste o celular" : "Chegue mais perto" });
 
     // 4. aro, rede, alvo marcados com toque (reconfere a cada 1 s: se a câmera mexer, cai)
     const recheck = now - lastMarkCheck.current > 1000;
@@ -234,6 +252,20 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   }
 
   // ---------------------------------------------------------------- gravação (local)
+  function prepareRecording() {
+    if (!stream.current || !consent || phase !== "live" || prepTimer.current !== null || !fresh.current.ready || performance.now() - fresh.current.at > 1200) return;
+    setCoachOpen(false); coach.clearRequest(); coach.stop();
+    const token = generation.current;
+    let left = 3; setCountdown(left); coach.countdown(left);
+    prepTimer.current = setInterval(() => {
+      if (token !== generation.current) { if (prepTimer.current !== null) clearInterval(prepTimer.current); prepTimer.current = null; setCountdown(0); return; }
+      left--; setCountdown(left);
+      if (left > 0) { coach.countdown(left); return; }
+      if (prepTimer.current !== null) clearInterval(prepTimer.current); prepTimer.current = null;
+      if (!fresh.current.ready || performance.now() - fresh.current.at > 1200) { setError("Enquadramento mudou. Ajuste a câmera e tente novamente."); return; }
+      coach.startCue(); record();
+    }, 1000);
+  }
   function record() {
     if (!stream.current || !consent || phase !== "live" || recorder.current ||
         !fresh.current.ready || performance.now() - fresh.current.at > 1200) return;
@@ -254,6 +286,7 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       if (!blob.size) { setError("Vídeo vazio. Tente gravar novamente."); setPhase("idle"); return; }
       if (clipRef.current) URL.revokeObjectURL(clipRef.current);
       clipMime.current = mime;
+      clipName.current = `${exercise.id}.${mime.startsWith("video/mp4") ? "mp4" : "webm"}`;
       clipRef.current = URL.createObjectURL(blob);
       setClipUrl(clipRef.current);
       setPhase("done");
@@ -265,9 +298,12 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
     recorder.current = rec;
     try { rec.start(1000); }
     catch { stopAll(); setError("Não foi possível iniciar a gravação."); setPhase("idle"); return; }
+    // Evita competição da inferência ao vivo com o MediaRecorder; a análise é feita depois.
+    cancelAnimationFrame(raf.current); model.current?.close(); model.current = null;
     setElapsed(0); setPhase("recording");
     const t0 = Date.now();
-    const limit = Math.max(20, exercise.minutes * 60) * 1000;
+    // A janela vem do protocolo experimental 0.2, não da duração total do treino.
+    const limit = protocol.durationSeconds * 1000;
     recordTimer.current = setInterval(() => {
       if (recorder.current !== rec || rec.state !== "recording") {
         if (recordTimer.current !== null) { clearInterval(recordTimer.current); recordTimer.current = null; }
@@ -285,10 +321,14 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
   const moldOk = ["pessoa", "corpo", "centro", "tamanho"]
     .every(id => checks.find(c => c.id === id)?.ok === true);
 
+  function coachPanel() {
+    return <div className="cg-coach-panel"><CoachPanel cue={coach.cue} caption={coach.caption} coachName={coach.coachName} steps={exercise.steps} onExplain={coach.explain} preferences={coach.preferences} onEnable={coach.toggle} onRepeat={coach.repeat} onPreferences={coach.update} mode={coach.mode} naturalState={coach.naturalState} onNatural={() => { if (voiceConsent) void coach.natural(); }} onTalk={coach.talk} talking={coach.talking} canNatural={voiceConsent} requestStart={phase === "live" && coach.requestStart} onConfirmStart={prepareRecording}/><label className="check"><input type="checkbox" checked={voiceConsent} onChange={e => { setVoiceConsent(e.target.checked); if (!e.target.checked) coach.stop(); }}/> Autorizo o envio de contexto do exercício e, se ativar a conversa, áudio do microfone ao provedor de IA. Nenhum vídeo é enviado.</label>{coach.notice && <p role="status" className="notice">{coach.notice}</p>}</div>;
+  }
   if (phase === "idle") {
     return (
       <section className="cg-intro">
         <h2 className="t-title2">Antes de gravar</h2>
+        <p className="t-foot muted">Janela de análise: {protocol.durationSeconds} s. {protocol.requiresCalibration ? "Mostre as duas extremidades do percurso na câmera fixa." : "Prepare-se antes de iniciar."}</p>
         <ul className="cg-tips">
           <li>Apoie o celular <b>na horizontal</b>, parado, na altura da cintura.</li>
           <li>Afaste até aparecer o <b>corpo inteiro</b>, com os pés.</li>
@@ -302,6 +342,8 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
             Câmera {facing === "environment" ? "traseira" : "frontal"}
           </button>
         </div>
+        <label className="cg-upload"><span>Selecionar vídeo local</span><input type="file" aria-label="Selecionar vídeo local" accept="video/*" disabled={!consent} onChange={e => { const file=e.currentTarget.files?.[0]; if(!file || !consent) return; if ((!file.type.startsWith("video/") && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)) || file.size > 150*1024*1024) { setError("Selecione um vídeo de até 150 MB."); return; } coach.stop(); stopAll(); if(clipRef.current) URL.revokeObjectURL(clipRef.current); clipMime.current=file.type || "video/webm"; clipName.current=file.name; clipRef.current=URL.createObjectURL(file); setClipUrl(clipRef.current); setSynthetic(false); setError(""); setPhase("done"); }}/></label>
+        {coachPanel()}
         {error && <p className="notice error" role="alert">{error}</p>}
       </section>
     );
@@ -312,10 +354,12 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
       <section className="cg-intro">
         <h2 className="t-title2">Vídeo gravado</h2>
         <video className="cg-review" src={clipUrl} controls playsInline />
-        <p className="muted">O vídeo ficou só no seu aparelho. A nota automática deste exercício chega na próxima versão.</p>
+        <p className="muted">O vídeo fica só neste aparelho. A análise é experimental e não altera moedas ou ranking.</p>
+        <TrainingResultPanel key={clipUrl} exercise={exercise} clipUrl={clipUrl} synthetic={synthetic} />
+        {coachPanel()}
         <div className="cg-row">
-          <a className="btn btn-lime" href={clipUrl} download={`${exercise.id}.${clipMime.current.startsWith("video/mp4") ? "mp4" : "webm"}`}>Salvar vídeo</a>
-          <button className="btn btn-ghost-dark" onClick={() => { URL.revokeObjectURL(clipUrl); clipRef.current = ""; setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
+          <a className="btn btn-lime" href={clipUrl} download={clipName.current}>Salvar vídeo</a>
+          <button className="btn btn-ghost-dark" onClick={() => { coach.stop(); URL.revokeObjectURL(clipUrl); clipRef.current = ""; setClipUrl(""); setMarks({}); setPhase("idle"); }}>Gravar de novo</button>
         </div>
       </section>
     );
@@ -359,13 +403,15 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
         </ul>
 
         <div className="cg-status" role="status" aria-live="polite">
-          {phase === "loading" ? "Abrindo câmera e modelo…"
-            : phase === "recording" ? (ready ? `● Gravando ${elapsed}s · posição OK` : `● Gravando ${elapsed}s · ${firstProblem?.hint ?? "ajuste a câmera"}`)
+          {countdown > 0 ? `Prepare-se: ${countdown}` : phase === "loading" ? "Abrindo câmera e modelo…"
+            : phase === "recording" ? (ready ? `● Gravando ${elapsed}/${protocol.durationSeconds}s` : `● Gravando ${elapsed}/${protocol.durationSeconds}s`)
               : marking ? `Toque em cima do ${marking}`
                 : ready ? "✓ Tudo certo. Pode gravar." : firstProblem ? firstProblem.hint : "Conferindo…"}
         </div>
 
         <div className="cg-controls">
+          {phase === "live" && countdown === 0 && <button className="btn btn-ghost-dark" aria-expanded={coachOpen} onClick={() => {setMarking(null);setCoachOpen(v=>!v)}}>Treinador por voz</button>}
+          {phase === "live" && error && <p className="notice error" role="alert">{error}</p>}
           {markable.length > 0 && phase !== "recording" && (
             <div className="cg-row">
               {markable.map(t => (
@@ -376,11 +422,12 @@ export default function CameraGuide({ exercise, targets }: { exercise: Exercise;
             </div>
           )}
           <div className="cg-row">
-            {phase === "live" && <button className="btn btn-lime" disabled={!ready} onClick={record}>● Gravar</button>}
+            {phase === "live" && <button className="btn btn-lime" disabled={!ready || countdown > 0} onClick={prepareRecording}>{countdown > 0 ? `Prepare-se: ${countdown}` : coach.requestStart ? "Confirmar gravação" : "● Gravar"}</button>}
             {phase === "recording" && <button className="btn btn-lime" onClick={() => { if (recorder.current?.state === "recording") recorder.current.stop(); }}>■ Parar</button>}
-            <button className="btn btn-ghost-dark" onClick={() => { stopAll(); setMarks({}); setPhase("idle"); }}>Fechar</button>
+            <button className="btn btn-ghost-dark" onClick={() => { coach.stop(); closeCamera(); }}>Fechar</button>
           </div>
         </div>
+        {phase === "live" && countdown === 0 && coachOpen && <aside className="cg-voice-drawer" aria-label="Configurações do treinador" onPointerDown={e=>e.stopPropagation()}><button className="btn btn-ghost-dark" onClick={()=>setCoachOpen(false)}>Voltar à câmera</button>{coachPanel()}</aside>}
       </div>
     </section>
   );

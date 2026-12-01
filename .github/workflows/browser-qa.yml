@@ -22,3 +22,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npx playwright test --config tests/e2e/playwright.config.ts
+      - name: Build isolated authenticated-flow fixture
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://atleta10-qa.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: synthetic-test-key
+          NEXT_PUBLIC_VOICE_PROVIDER: openai
+        run: npm run build
+      - run: npx playwright test --config tests/flow/playwright.config.ts

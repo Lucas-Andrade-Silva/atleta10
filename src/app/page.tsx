@@ -1,25 +1,25 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Lightning, CoinVertical, Timer } from "@phosphor-icons/react";
+import { Lightning, Timer } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
 import { CoachArt } from "@/components/exercise-media";
 import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
 import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
 import {
-  MISSION_BONUS, SPORT_LABEL, bestScores, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
+  SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
 } from "@/lib/catalog";
-import { useAuth, type Profile } from "@/lib/auth";
+import { type Profile } from "@/lib/auth";
+import { useTrainingScores } from "@/hooks/use-training-scores";
 
 // Tela inicial: cumprimenta o atleta pelo primeiro nome, mostra a missão do dia e as trilhas do
 // esporte escolhido, ordenadas pelo objetivo dele. Quem joga os dois esportes alterna entre eles.
 function Home({ profile }: { profile: Profile }) {
   const sports = sportsOf(profile.sport);
   const [sport, setSport] = useState<Sport>(sports[0]);
-  const { activities } = useAuth();
   // As melhores notas definem quais exercícios estão liberados e entram no sorteio da missão do dia.
-  const best = bestScores(activities);
+  const best = useTrainingScores();
   const mission = dailyMission(profile.id, profile.sport, profile.recording_space ?? undefined, profile.goal ?? undefined, best);
   const missionClip = clipFor(mission.id);
   const firstName = profile.display_name.split(" ")[0] || "atleta";
@@ -51,7 +51,7 @@ function Home({ profile }: { profile: Profile }) {
           <p className="t-foot" style={{ color: "#C7C7CC" }}>{SPORT_LABEL[mission.sport]} · {mission.measures}</p>
           <div className="mission-meta">
             <span className="row" style={{ gap: 4 }}><Timer size={16} /> {mission.minutes} min</span>
-            <b className="row" style={{ gap: 4 }}><CoinVertical size={16} weight="fill" /> +{Math.round(mission.coins * MISSION_BONUS)}</b>
+            <b>Prática experimental</b>
           </div>
         </div>
       </Link>

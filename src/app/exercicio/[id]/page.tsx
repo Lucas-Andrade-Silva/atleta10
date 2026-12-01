@@ -11,9 +11,11 @@ import { ClipCredit, YouTubeClip, type ClipHandle } from "@/components/youtube-c
 import { clipFor } from "@/lib/clips";
 import { Avatar, Coins, initials } from "@/components/ui";
 import {
-  ATTEMPTS_PER_DAY, MISSION_BONUS, bestScores, findExercise, findGroup, isUnlocked, prerequisiteOf,
+  findExercise, findGroup, isUnlocked, prerequisiteOf,
 } from "@/lib/catalog";
-import { attemptsToday, useAuth } from "@/lib/auth";
+
+import { useTrainingScores } from "@/hooks/use-training-scores";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
 
 // Tela de um exercício: explicação, passos, vídeo de demonstração, regras do desafio e duelo
 // com a marca de referência do personagem da trilha. Aberta pela missão do dia, mostra a
@@ -21,7 +23,7 @@ import { attemptsToday, useAuth } from "@/lib/auth";
 export default function ExercisePage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
-  const { activities } = useAuth();
+  const scores = useTrainingScores();
   const exercise = findExercise(id);
   const [playing, setPlaying] = useState(true);
   const [mission, setMission] = useState(false);
@@ -38,9 +40,6 @@ export default function ExercisePage() {
   // Calcula as moedas em jogo, as tentativas usadas hoje, a melhor nota do atleta e se o nível
   // está liberado.
   const clip = clipFor(exercise.id);
-  const reward = mission ? Math.round(exercise.coins * MISSION_BONUS) : exercise.coins;
-  const used = attemptsToday(activities, exercise.id);
-  const scores = bestScores(activities);
   const best = scores[exercise.id] ?? 0;
   const unlocked = isUnlocked(exercise, scores);
   const prev = prerequisiteOf(exercise);
@@ -64,7 +63,7 @@ export default function ExercisePage() {
             </div>
           </section>
 
-          <p className="ex-summary">{exercise.summary}</p>
+          <p className="ex-summary">{exercise.summary}</p><p className="notice">{guided ? "Treino guiado, sem análise." : protocolFor(exercise.id).scorable ? "Nota experimental: pode liberar níveis de prática neste aparelho." : "Métricas descritivas, sem nota automática."} Moedas, tentativas e ranking oficiais não são alterados pela análise experimental.</p>
           <ol className="ex-steps">{exercise.steps.map(s => <li key={s}>{s}</li>)}</ol>
 
           {clip && (
@@ -84,7 +83,7 @@ export default function ExercisePage() {
             <div className="locked-banner" role="status">
               <LockSimple size={20} weight="fill" style={{ flex: "none", marginTop: 1 }} />
               <span>Este é o nível {exercise.level} da trilha. Faça <b>{prev.unlockScore} pontos</b> em{" "}
-                <Link href={`/exercicio/${prev.id}`}>{prev.title}</Link> para liberar a gravação e o envio de vídeo.</span>
+                <Link href={`/exercicio/${prev.id}`}>{prev.title}</Link> para liberar a gravação local.</span>
             </div>
           )}
 
@@ -105,9 +104,9 @@ export default function ExercisePage() {
           )}
 
           <div className="rules">
-            <div className="rule"><b>{exercise.minScore}</b><span>mínimo para valer</span></div>
-            <div className="rule"><b>{Math.max(0, ATTEMPTS_PER_DAY - used)}/{ATTEMPTS_PER_DAY}</b><span>tentativas hoje</span></div>
-            <div className="rule"><b style={{ color: "var(--lime)" }}>+{reward}</b><span>moedas ao passar</span></div>
+            <div className="rule"><b>{guided ? "—" : protocolFor(exercise.id).durationSeconds+"s"}</b><span>janela de análise</span></div>
+            <div className="rule"><b>{!guided && protocolFor(exercise.id).scorable ? exercise.unlockScore : "—"}</b><span>meta de prática</span></div>
+            <div className="rule"><b>—</b><span>sem moedas nesta análise</span></div>
           </div>
 
           <section className="battle" aria-label="Desafio de pontuação">
@@ -129,7 +128,7 @@ export default function ExercisePage() {
                     ? <Avatar name={profile.display_name} path={profile.avatar_path} version={profile.updated_at} size={76} />
                     : initials(profile.display_name)}
                 </div>
-                <div className="battle-name">Você</div>
+                <div className="battle-name">Você · melhor nota de prática</div>
                 <div className="battle-score">{best}</div>
               </div>
             </div>
