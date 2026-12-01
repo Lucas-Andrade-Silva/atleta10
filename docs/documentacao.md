@@ -114,6 +114,8 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 
 ## 3.1 Modelo de negócios
 
+*Seção em elaboração pela equipe de negócio. O plano de negócio, com o modelo de receita, os públicos, os riscos e as metas de validação, será incorporado aos subtópicos abaixo.*
+
 ### 3.1.1 Resumo executivo
 
 ### 3.1.2 Tipo de negócio
@@ -143,6 +145,8 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 ### 3.1.11 Perguntas difíceis sobre o negócio
 
 ## 3.2 Personas
+
+*Seção em elaboração pela equipe de negócio. As personas do atleta que quer seguir carreira, do recrutador e do atleta amador serão incorporadas aqui.*
 
 # <a name="c4"></a>4. Experiência do usuário
 
