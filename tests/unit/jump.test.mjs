@@ -1,3 +1,5 @@
+// Testes do protocolo do salto: altura pelo tempo de voo em várias taxas de quadros, rejeição de
+// gravações ruins, captura real nunca aceita no ranking e ajuste da parábola do quadril.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {evaluateJump,makeJumpFrames,flightHeightCm,fitQuadratic} from "../../src/engine/protocols/jump.mjs";
