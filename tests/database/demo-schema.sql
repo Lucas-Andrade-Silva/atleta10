@@ -1,4 +1,5 @@
--- Executed only inside the disposable PostgreSQL service in CI.
+-- Executado só no PostgreSQL descartável da verificação automática. Prova a estrutura da
+-- demonstração: regras de acesso, permissões e restrições das tabelas de sessões e tentativas.
 \set ON_ERROR_STOP on
 create role anon nologin;
 create role authenticated nologin;
