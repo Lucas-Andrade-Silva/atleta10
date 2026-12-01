@@ -1,3 +1,4 @@
+// Teste da comparação entre tentativas: só alinha saltos comparáveis e não altera a altura deles.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {alignGhost} from "../../src/engine/replay/ghost.mjs";
