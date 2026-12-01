@@ -1,3 +1,5 @@
+// Estrutura comum a todas as telas: idioma, título, ícones, configuração da tela do celular e o
+// AuthProvider, que deixa a sessão e os dados do atleta disponíveis em qualquer tela.
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
@@ -7,6 +9,7 @@ import "./globals.css";
 // No iPhone a fonte é a do sistema (SF Pro). Inter cobre Android e desktop.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
+// Título, descrição e ícones que aparecem na aba do navegador e ao instalar o app.
 export const metadata: Metadata = {
   title: "Atleta10 | Salta. Evolui. Aparece.",
   description: "Treinos de vôlei e basquete medidos pela câmera do celular. Evolua, ganhe moedas e suba no ranking.",
@@ -15,6 +18,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Atleta10", statusBarStyle: "default" },
 };
 
+// Ocupa a tela inteira do celular, inclusive a área ao redor do entalhe da câmera.
 export const viewport: Viewport = {
   themeColor: "#FFFFFF",
   width: "device-width",
