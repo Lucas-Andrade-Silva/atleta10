@@ -112,7 +112,9 @@ Os protocolos de medição em gravação real (salto, agachamento, deslocamento 
 
 ## Documentação
 
-- Geral: [`docs/documentacao.md`](docs/documentacao.md) — problema, proposta, metodologia, experiência do usuário, solução técnica, testes, resultados e próximos passos.
+A documentação completa do projeto está em **[`docs/documentacao.md`](docs/documentacao.md)**, o documento central do Atleta10. Ela reúne contexto e problema, objetivos e justificativa, metodologia e histórico de decisões, modelo de negócios e personas, jornada e telas, requisitos e regras de negócio, arquitetura, motor de medição, banco de dados, API, privacidade e LGPD, como rodar o projeto, testes e validação, resultados, próximos passos, referências, anexos e a declaração do uso de IA.
+
+- Geral: [`docs/documentacao.md`](docs/documentacao.md) — documento central, descrito acima.
 - Banco: [`supabase/README.md`](supabase/README.md) — estado aplicado no projeto dedicado e exceções conhecidas.
 
 ## Status e limitações
