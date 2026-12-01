@@ -269,6 +269,7 @@ function EditData({ profile }: { profile: Profile }) {
       <p className="t-foot muted" style={{ marginTop: 20 }}>
         Sua conta é isolada: só você vê seus dados e atividades. No ranking aparecem seu nome, sua foto e suas moedas, apenas para quem está na mesma liga ou no mesmo grupo.
       </p>
+      <a href="/download" className="btn btn-ghost" style={{ marginTop: 16 }}>Instalar o Atleta10</a>
       <button type="button" className="danger-link" onClick={() => signOut()}><SignOut size={18} /> Sair da conta</button>
       {message && <div className="toast" role="status">{message}</div>}
     </form>

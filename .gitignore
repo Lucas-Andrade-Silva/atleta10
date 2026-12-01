@@ -37,3 +37,12 @@ public/dev-test/
 
 # Gerado automaticamente pelo next dev (Next.js 16)
 AGENTS.md
+
+# Android: nunca versionar chaves ou binários gerados
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab
+/android/build/
+/android/generated/

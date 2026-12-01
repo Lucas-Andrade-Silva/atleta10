@@ -6,7 +6,7 @@ const config = {
       {key:"Referrer-Policy",value:"strict-origin-when-cross-origin"},
       {key:"Permissions-Policy",value:"camera=(self), microphone=(), geolocation=()"},
       {key:"X-Frame-Options",value:"DENY"}
-    ]}];
+    ]}, {source:"/sw.js",headers:[{key:"Cache-Control",value:"no-cache, no-store, must-revalidate"}]}];
   }
 };
 export default config;
