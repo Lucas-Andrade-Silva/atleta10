@@ -14,8 +14,8 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
@@ -28,6 +28,23 @@ jobs:
       - name: Configure Bubblewrap SDK
         shell: bash
         run: |
+          set -euo pipefail
+          export JAVA_HOME="${JAVA_HOME_17_X64:?JDK 17 missing}"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          sdk="${ANDROID_HOME:?Android SDK missing}"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$manager" ]; then
+            manager="$(find "$sdk/cmdline-tools" -path '*/bin/sdkmanager' -type f | sort -V | tail -1)"
+          fi
+          test -x "$manager"
+          "$manager" --sdk_root="$sdk" --install "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+          # Bubblewrap 1.27 validates a legacy bin/ or tools/ directory at SDK root.
+          # The actual SDK remains intact; link the modern command-line tools.
+          if [ ! -e "$sdk/bin" ]; then ln -s "$(dirname "$manager")" "$sdk/bin"; fi
+          test -d "$sdk/bin" || test -d "$sdk/tools"
+          test -x "$sdk/build-tools/36.1.0/apksigner"
+          echo "JAVA_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME/bin" >> "$GITHUB_PATH"
           mkdir -p "$HOME/.bubblewrap"
           node -e 'require("fs").writeFileSync(process.env.HOME+"/.bubblewrap/config.json",JSON.stringify({jdkPath:process.env.JAVA_HOME_17_X64,androidSdkPath:process.env.ANDROID_HOME}))'
           npm install --global @bubblewrap/cli@1.27.0
@@ -36,7 +53,10 @@ jobs:
       - name: Generate Android project
         working-directory: android/generated
         run: bubblewrap update --skipVersionUpgrade
-      - name: Build signed APK and AAB
+      - name: Compile unsigned APK and AAB
+        working-directory: android/generated
+        run: bubblewrap build --skipPwaValidation --skipSigning
+      - name: Sign APK and AAB
         working-directory: android/generated
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -53,7 +73,14 @@ jobs:
           trap 'rm -f "$key"' EXIT
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$key"
           unset KEYSTORE_BASE64
-          bubblewrap build --skipPwaValidation --signingKeyPath="$key" --signingKeyAlias=atleta10
+          # Pass passwords via environment, not as arguments or shell interpolation.
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" sign --ks "$key" --ks-key-alias atleta10 \
+            --ks-pass env:BUBBLEWRAP_KEYSTORE_PASSWORD --key-pass env:BUBBLEWRAP_KEY_PASSWORD \
+            --out app-release-signed.apk app-release-unsigned-aligned.apk
+          "$JAVA_HOME/bin/jarsigner" -keystore "$key" \
+            -storepass:env BUBBLEWRAP_KEYSTORE_PASSWORD -keypass:env BUBBLEWRAP_KEY_PASSWORD \
+            -signedjar app-release-bundle.aab app/build/outputs/bundle/release/app-release.aab atleta10
+          "$JAVA_HOME/bin/jarsigner" -verify app-release-bundle.aab
       - name: Verify APK and prepare artifacts
         shell: bash
         run: |
@@ -61,7 +88,7 @@ jobs:
           mkdir -p dist
           cp android/generated/app-release-signed.apk dist/atleta10.apk
           cp android/generated/app-release-bundle.aab dist/atleta10.aab
-          tool="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)"
+          tool="$ANDROID_HOME/build-tools/36.1.0/apksigner"
           test -n "$tool"
           "$tool" verify --verbose --print-certs dist/atleta10.apk | tee dist/signing-certificate.txt
           aapt="$(dirname "$tool")/aapt"
