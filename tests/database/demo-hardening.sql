@@ -1,3 +1,5 @@
+// Executado só em PostgreSQL descartável. Prova os limites da rota de demonstração: sessões e
+// tentativas por minuto, repetição pela chave única e acesso só para o papel do servidor.
 \set ON_ERROR_STOP on
 \ir ../../supabase/demo-hardening.sql
 begin;
