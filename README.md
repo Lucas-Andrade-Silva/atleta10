@@ -42,7 +42,7 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
-- **19 exercícios em 8 grupos** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
+- **106 exercícios em 22 trilhas** (vôlei e basquete): cada um com nota mínima, 3 tentativas por dia, moedas de recompensa e marca de referência interna.
 - **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
 - **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, foto e moedas de terceiros só saem pelas funções de ranking.
 - **A API recalcula, nunca confia**: score enviado pelo cliente é rejeitado; a métrica sai do motor compartilhado no servidor.
@@ -70,7 +70,7 @@ Node 22+, npm. Na raiz:
 
 ```bash
 npm install
-npm test        # 47 testes unitários (node --test)
+npm test        # 68 testes unitários (node --test)
 npm run typecheck
 npm run build
 npm run dev     # http://localhost:3000
