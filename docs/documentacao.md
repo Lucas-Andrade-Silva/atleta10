@@ -499,7 +499,7 @@ createdb atleta10_test
 psql -d atleta10_test -v ON_ERROR_STOP=1 -f tests/database/app-v2.sql
 ```
 
-Em 30 de novembro de 2026, os 53 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
+Em 30 de novembro de 2026, os 64 testes de unidade passavam no ambiente da equipe, e as três rotinas de verificação automática do GitHub rodavam a cada envio de código, como descrito na seção 6.
 
 # <a name="c6"></a>6. Testes e qualidade
 
