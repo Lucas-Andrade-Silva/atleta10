@@ -11,6 +11,8 @@ import { Coins, TabBar } from "@/components/ui";
 import { bestScores, exercisesOf, findGroup, isUnlocked, prerequisiteOf } from "@/lib/catalog";
 import { useAuth } from "@/lib/auth";
 
+// Tela de uma trilha: mostra o progresso, o personagem da trilha e os níveis em ordem, com o
+// tempo e as moedas de cada exercício. open conta quantos níveis o atleta já liberou.
 export default function GroupPage() {
   const { grupo } = useParams<{ grupo: string }>();
   const { activities } = useAuth();
