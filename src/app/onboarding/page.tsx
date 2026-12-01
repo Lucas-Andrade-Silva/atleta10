@@ -13,6 +13,8 @@ import { loadAnswers, saveAnswers } from "@/lib/onboarding";
 type Option = { value: string; label: string; icon?: ReactNode; group?: string };
 type Step = { key: keyof Answers; kicker: string; title: string; options: (a: Answers) => Option[] };
 
+// Tamanho dos ícones das opções e lista das perguntas iniciais, uma por tela. As opções de
+// algumas perguntas, como a posição, dependem da resposta anterior.
 const I = 24;
 const STEPS: Step[] = [
   { key: "sport", kicker: "Seu jogo", title: "Qual é seu esporte?", options: () => [
@@ -43,6 +45,8 @@ const STEPS: Step[] = [
   ] },
 ];
 
+// Perguntas iniciais, feitas antes do cadastro. As respostas ficam guardadas no aparelho e a
+// última tela pede a confirmação de 18 anos antes de seguir para o cadastro.
 export default function Onboarding() {
   const router = useRouter();
   const [answers, setAnswers] = useState<Answers>({});
@@ -54,6 +58,8 @@ export default function Onboarding() {
   const isLast = step === STEPS.length;
   const current = STEPS[step];
 
+  // Ao escolher uma opção, guarda a resposta e avança sozinho para a próxima pergunta. Trocar
+  // de esporte apaga a posição escolhida, que depende do esporte.
   const choose = (key: keyof Answers, value: string) => {
     const next: Answers = { ...answers, [key]: value };
     if (key === "sport" && answers.sport !== value) delete next.position;
