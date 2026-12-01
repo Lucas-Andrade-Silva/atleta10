@@ -1,12 +1,15 @@
 -- Colecionáveis: catálogo e preços no servidor; ownership e equipado no perfil
 -- só mudam pelas RPCs (o cliente nunca escreve a coluna).
 
+-- Cada perfil ganha a lista de itens comprados e o item equipado, começando vazia.
 alter table public.profiles
   add column if not exists collectibles jsonb not null default '{"owned":[],"equipped":null}'::jsonb;
 
 -- profiles tem update próprio via RLS: tira a coluna do escopo do cliente.
 revoke update (collectibles) on public.profiles from anon, authenticated;
 
+-- Catálogo dos colecionáveis, com coleção, nome, preço em moedas e arte. Qualquer pessoa logada
+-- pode ler, mas só uma migração pode alterar.
 create table if not exists public.collectible_catalog (
   id text primary key check (char_length(id) <= 60),
   collection text not null check (char_length(collection) <= 60),
@@ -20,6 +23,7 @@ create policy collectible_catalog_read on public.collectible_catalog
 revoke all on public.collectible_catalog from anon, authenticated;
 grant select on public.collectible_catalog to authenticated;
 
+-- Itens iniciais das três primeiras coleções: pins, camisas e tênis.
 insert into public.collectible_catalog (id, collection, title, price_coins, asset) values
   -- pins-quadra
   ('pin-rede','pins-quadra','Pin Rede',100,'pin-rede'),
@@ -38,6 +42,8 @@ insert into public.collectible_catalog (id, collection, title, price_coins, asse
   ('tenis-elite','tenis','Tênis Elite',5000,'tenis-elite')
 on conflict (id) do nothing;
 
+-- Compra um item do catálogo. Confere, numa mesma operação, se o item existe, se a pessoa ainda
+-- não o tem e se o saldo cobre o preço lido do catálogo, e devolve o novo saldo.
 create or replace function public.atleta10_buy_collectible(p_id text) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -62,6 +68,7 @@ begin
   return bal;
 end $$;
 
+-- Equipa um item que a pessoa possui, ou tira o equipado quando recebe nada.
 create or replace function public.atleta10_equip_collectible(p_id text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -76,6 +83,7 @@ begin
     where p.id = uid;
 end $$;
 
+-- Só pessoas logadas podem comprar e equipar.
 revoke all on function public.atleta10_buy_collectible(text) from public;
 revoke all on function public.atleta10_equip_collectible(text) from public;
 revoke execute on function public.atleta10_buy_collectible(text) from anon;
