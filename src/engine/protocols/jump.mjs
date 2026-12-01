@@ -125,7 +125,7 @@ export function evaluateJump(frames,sport,options={}){
  if(synthetic&&Number.isFinite(options.normalizedUnitsPerMeter)&&options.normalizedUnitsPerMeter>0&&fit&&fit.a>0&&fit.apexMs>=takeoff&&fit.apexMs<=landing){
  const at=t=>{const x=(t-fit.t0)/1000;return fit.a*x*x+fit.b*x+fit.c};
  complementary=100*((at(takeoff)+at(landing))/2-at(fit.apexMs))/options.normalizedUnitsPerMeter;
- // Se as duas estimativas discordam em mais de 5 cm ou 25%, a medida fica sob suspeita.
+ // Marca divergência quando a diferença entre as duas estimativas supera o maior limite entre 5 cm e\n // 25% da altura calculada pelo tempo de voo.
  if(Math.abs(complementary-nominal)>Math.max(5,nominal*.25))flags.push("ESTIMATORS_DIVERGE");
  }else flags.push("NO_INDEPENDENT_SPATIAL_SCALE");
  // Gravações que não são saltos gerados por computador ainda não foram validadas.
