@@ -118,6 +118,16 @@ Por fim, a pesquisa sobre o acompanhamento da bola, descrita na seção anterior
 
 ### 3.1.1 Resumo executivo
 
+O Atleta10 usa a câmera do celular para medir salto, velocidade e técnica de atletas de vôlei e basquete, transformando essas medidas em treino, evolução e vitrine para recrutadores. Ele ataca um problema antigo: quem joga longe dos grandes centros quase não é visto, e as peneiras custam viagem e dinheiro. Do outro lado, clubes, universidades e agências viajam para avaliar atletas sem nenhum dado confiável.
+
+O negócio é um marketplace de talentos de dois lados. Treinar e evoluir é gratuito para todos. Quem quer carreira ou bolsa assina o Pro, por R$ 19,90 por mês ou R$ 179 por ano, e passa a ser visto por recrutadores verificados. Os recrutadores usam de graça no primeiro ano e depois pagam R$ 490 por mês, e marcas patrocinam os campeonatos.
+
+O mercado reúne cerca de 4,6 milhões de praticantes e ex-praticantes, segundo o IBGE, dos quais 110 mil a 220 mil querem carreira ou bolsa. A meta para três anos é de 2.200 a 8.800 assinantes, com receita de R$ 540 mil a R$ 2,0 milhões por ano. O negócio se paga com cerca de 2.700 assinantes, e a nuvem custa pouco porque o vídeo é processado no próprio celular.
+
+A defesa está na rede entre atletas verificados e recrutadores, não na tecnologia. Não há concorrente direto no vôlei brasileiro, e o benefício do esporte para a saúde e o recrutamento por universidades dos Estados Unidos ampliam as oportunidades.
+
+Os riscos decisivos são a precisão da medição e a presença de recrutadores. Por isso as primeiras metas, em noventa dias, são erro médio de até 3 cm, quinze recrutadores ativos, mil usuários ativos e trinta assinaturas antecipadas. O produto funciona, mas o modelo ainda é uma hipótese, e essas metas existem para prová-lo ou corrigi-lo rapidamente.
+
 ### 3.1.2 Tipo de negócio
 
 O Atleta10 é um *marketplace de talentos esportivos de dois lados*. De um lado estão os atletas de vôlei e basquete, que treinam, medem o próprio desempenho e acompanham a evolução pelo celular. Do outro lado estão os recrutadores, ou seja, clubes de base, universidades e agências de bolsas de estudo, que procuram atletas com dados confiáveis. As marcas esportivas entram como patrocinadoras dos campeonatos que acontecem dentro do app.
@@ -131,6 +141,12 @@ Treinar, medir e ver a evolução é gratuito para qualquer pessoa, e é isso qu
 O público principal tem pouco dinheiro, e cobrar pelo treino travaria o crescimento logo no começo. Por isso a cobrança recai apenas sobre quem tem um objetivo de alto valor, que é a carreira ou a bolsa, e sobre quem economiza dinheiro com o produto, que são os recrutadores que deixam de viajar para peneiras sem saber o que vão encontrar. Com o tempo, o negócio ganha força pelo *efeito de rede*: cada atleta verificado torna a plataforma mais útil para os recrutadores, e cada recrutador ativo torna o plano Pro mais valioso para os atletas.
 
 ### 3.1.3 Business Model Canvas
+
+O Business Model Canvas reúne em uma só página os nove blocos que descrevem o negócio. A Figura 2 mostra esses blocos, e as subseções a seguir explicam como eles se ligam.
+
+<p align="center">Figura 2 — Business Model Canvas do Atleta10</p>
+<p align="center"><img src="imagens/02_business_model_canvas.png" alt="Quadro com os nove blocos do Business Model Canvas preenchidos para o Atleta10" width="70%"></p>
+<p align="center">Fonte: elaborado pelos autores (2026).</p>
 
 ### 3.1.4 Canvas de Proposta de Valor
 
