@@ -26,6 +26,8 @@ João Paulo Barreto Ferreira Andrade Rodrigues de Paula, Jessica Ferreira Alves,
 
 [10. Anexos](#c10)
 
+[11. Declaração do uso de IA](#c11)
+
 <br>
 
 # <a name="c1"></a>1. Introdução
@@ -893,3 +895,14 @@ Além das bibliotecas, o app usa dois tipos de conteúdo de terceiros. As fotos 
 Também fazem parte do inventário os itens usados apenas na pesquisa, como os modelos de rastreamento de bola descritos na seção 10.1 e as bases de vídeos de vôlei e de basquete usadas nos testes da seção 2.4, que não podem ser usadas comercialmente e por isso ficam fora do app. Os saltos de demonstração do motor, por sua vez, são gerados pelo próprio código do projeto, sem imagens nem dados de pessoas reais.
 
 Por fim, dois pontos desse inventário ainda precisam ser completados. A tabela de vídeos do arquivo de avisos lista só os trechos dos primeiros exercícios, o arquivo ainda não cita o Bubblewrap, enquanto o catálogo atual já usa trechos em todos os 106, e o repositório ainda não tem um arquivo de licença próprio que diga em que condições o código do Atleta10 pode ser usado por outras pessoas. Os dois ajustes são simples e estão entre os próximos passos de organização do projeto.
+
+# <a name="c11"></a>11. Declaração do uso de IA
+
+A inteligência artificial foi usada como ferramenta de apoio ao desenvolvimento, em duas formas, o Claude, da Anthropic, e o Devin, da Cognition, sempre sob a condução de um integrante da equipe, que decidia o que pedir, revisava o resultado e fazia o envio para o repositório. O registro mais objetivo desse uso está no próprio histórico do repositório, em que muitos commits trazem a ferramenta como coautora.
+
+No código e na pesquisa, Lucas usou o Claude em 29 commits da versão principal e o Devin em 17. Com o Claude, ele apoiou a construção da segunda versão do app, das trilhas com progressão, dos personagens ilustrados, do guia de câmera, dos cortes de vídeo de cada exercício e da pesquisa de visão computacional, incluindo os testes com modelos de bola e de pose. Com o Devin, apoiou o primeiro motor de rastreamento de bola, a reorganização do repositório e a troca do nome do produto, o README, a migração de troca de nomes do banco, o redesenho dos colecionáveis e as melhorias do guia de câmera. Nos commits de Pablo, que construiu a primeira versão do app, o motor de medição, as métricas experimentais e o app Android, não há registro de uso dessas ferramentas.
+
+Na documentação, João Paulo usou o Claude, por meio do Claude Code, para auditar o repositório, redigir esta documentação a partir do código e dos documentos da equipe, conferir se cada fonte citada abre e contém a informação usada, comentar o código do projeto e revisar os pull requests da equipe. Cada seção foi apresentada a ele antes do commit e só entrou depois da sua aprovação, e os comentários do código foram conferidos por um teste automático que garante que nenhuma linha de código foi alterada. Esses commits não trazem a ferramenta como coautora, por isso o uso é declarado aqui. Jéssica também usou o Claude em 4 commits, ao ajustar o capítulo 3 depois da revisão do pull request, enquanto o plano de negócio e as personas foram elaborados por ela.
+
+As decisões do projeto ficaram com a equipe. A escolha do problema e do público, o modelo de negócio, as regras do produto, a aprovação de cada pull request, o merge na versão principal e a conferência do que é apresentado como resultado foram feitos pelos integrantes. Os números de desempenho citados nesta documentação vêm de testes que podem ser repetidos com os comandos descritos nas seções 5.10 e 6.3, e não de afirmações geradas pelas ferramentas.
+
