@@ -12,3 +12,7 @@
 - #35 e #36 sem commits novos desde 14:15Z; #36 CONFLICTING; #35 base main.
 - Publicado (produção): nada novo; main@e0228e2 de 30/11 (cache de produção construído 3 min após esse merge). SHA/branch de produção e migrations Supabase: NOT_VERIFIED.
 - Baseline: site dev PASS local / produção FAIL; repo dev verde, main desatualizada; pitch existe mas PDF≠PPTX≠roteiro.
+
+## Promoção T+115 (11:55 BRT) — autorizada pelo humano
+- #38, #39, #41, #40 integrados; main fast-forward para f73275e (11:38) e 6ee8297 (11:51); produção confirmada em main.
+- Evidência: RESULTS E12–E15. Pendentes: deck único (DEV-4), #35/#36, migrations em produção.
