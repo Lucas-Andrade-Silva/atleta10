@@ -1,9 +1,9 @@
 name: Atleta10 CI
 on:
   pull_request:
-    branches: [main]
+    branches: [dev]
   push:
-    branches: [main, 'feat/**']
+    branches: [main, dev, 'feat/**']
 permissions:
   contents: read
 jobs:

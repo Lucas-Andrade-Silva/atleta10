@@ -1,0 +1,11 @@
+# Txx — nome
+- Dono / branch / base SHA / contrato versão:
+- Estado: PENDING
+- Rxx/Cxx / prioridade / prazo e orçamento:
+- Dependências e arquivos permitidos:
+- Escopo / não escopo:
+- Critérios de aceitação e comandos de validação:
+- PRP / revisão / evidência:
+- Head SHA / integração SHA:
+- Tentativas de correção e bloqueios:
+- Próximo passo:
