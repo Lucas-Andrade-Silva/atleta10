@@ -7,7 +7,7 @@ const STEPS = [
   { title: "Conte como você joga", text: "Escolha vôlei, basquete ou os dois, sua posição, seu objetivo e o espaço que você tem para treinar." },
   { title: "Siga uma trilha", text: "São 106 exercícios em 22 trilhas como impulsão, saque, bloqueio, passe, arremesso e rebote, cada um com vídeo de referência e níveis." },
   { title: "Grave com o guia de câmera", text: "O app confere ao vivo se o celular está nivelado, se você está enquadrado e onde estão os alvos antes de gravar." },
-  { title: "Compare com quem treina como você", text: "Entre numa liga de até 20 pessoas da sua divisão ou crie um grupo privado com código para treinar com amigos." },
+  { title: "Acompanhe e compare", text: "Veja o histórico das suas gravações na tela de evolução e entre numa liga de até 20 pessoas ou num grupo privado com código. A pontuação por moedas ainda não é concedida." },
 ];
 
 const STATUS = [
@@ -16,16 +16,15 @@ const STATUS = [
 ];
 
 const SHOTS = [
-  { src: "/landing/home.webp", alt: "Tela inicial do Atleta10 com a missão do dia e as trilhas de vôlei" },
-  { src: "/landing/exercicio.webp", alt: "Tela de um exercício de bloqueio com vídeo de referência e instruções" },
-  { src: "/landing/ranking.webp", alt: "Tela de ranking de uma liga com a posição de cada atleta" },
+  { src: "/landing/trilha.webp", alt: "Trilha de impulsão do vôlei com seis níveis, três deles liberados", caption: "Trilha com níveis, do básico ao avançado" },
+  { src: "/landing/exercicio.webp", alt: "Tela de um exercício de bloqueio com vídeo de referência e instruções", caption: "Exercício com passo a passo e vídeo de referência" },
 ];
 
 export default function Landing() {
   return (
     <main className="landing">
       <header className="landing-top">
-        <img src="/brand/wordmark.png" alt="Atleta10" width={120} height={28} style={{ height: 28, width: "auto" }} />
+        <img src="/landing/wordmark.webp" alt="Atleta10" width={106} height={28} />
         <Link href="/entrar" className="landing-link">Entrar</Link>
       </header>
 
@@ -35,6 +34,10 @@ export default function Landing() {
         <p className="landing-lead">
           O Atleta10 é um app gratuito para atletas amadores sem técnico ou time: trilhas de exercícios com
           vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou com seus amigos.
+        </p>
+        <p className="landing-lead">
+          Na prática: você sabe o que treinar em cada nível, posiciona o celular do jeito certo antes de gravar
+          e acompanha o histórico das suas gravações, sem precisar de técnico.
         </p>
         <div className="landing-cta">
           <Link href="/onboarding" className="btn btn-lime">Começar grátis</Link>
@@ -62,8 +65,11 @@ export default function Landing() {
 
       <section className="landing-section" aria-labelledby="landing-shots">
         <h2 id="landing-shots">Telas do app</h2>
+        <p>Telas reais do app em uma conta de demonstração. O saldo e os valores de moedas são ilustrativos: o ganho de moedas está desligado até a medição ser validada.</p>
         <div className="landing-shots">
-          {SHOTS.map(s => <img key={s.src} src={s.src} alt={s.alt} width={200} height={433} loading="lazy" decoding="async" />)}
+          {SHOTS.map(s => (
+            <figure key={s.src}><img src={s.src} alt={s.alt} width={200} height={433} loading="lazy" decoding="async" /><figcaption>{s.caption}</figcaption></figure>
+          ))}
         </div>
       </section>
 
