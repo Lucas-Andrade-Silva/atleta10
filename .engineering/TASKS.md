@@ -24,3 +24,14 @@ Uma tarefa implementadora por pessoa. PR só dev. Donos e decisões D01/D02 agua
 - Gate 12:15–12:20 (T+135, desvio registrado de T+120): três blocos em baseline; promoção dev→main somente com autorização humana; medir produção.
 - R3 12:20–13:15: T11 (DEV-1) simula jurados; correções no bloco mais fraco; deck v2.
 - 13:15 (T+195) freeze de opcionais · 13:40 (T+220) candidato + envio imediato.
+## R4 (12:15–13:15) — ver [tasks/R4-otimizacao.md](tasks/R4-otimizacao.md)
+| ID | Dono | Critérios | Pri | Estado |
+|---|---|---|---|---|
+| T16 | DEV-2 | C04, S08, P06 | P0 | TODO — alinhar nova landing ao código |
+| T17 | DEV-1 | C04, S01–S07 | P0 | BLOQUEADA por T16+T18; promoção até 13:05 |
+| T18 | DEV-3 | C01, C04 | P0 | TODO — merge depois de T16 |
+| T19 | DEV-1 | S01, S02, S04, C04 | P1 | TODO |
+| T20 | DEV-4 | P02, P03, P06 | P1 | TODO |
+| T21 | DEV-3 | C01, C04 | P1 | TODO |
+| T22 | DEV-2 | C03, C04 | P1 | TODO |
+| T23 | DEV-3 | qualidade | P2 | TODO |
