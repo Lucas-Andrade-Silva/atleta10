@@ -34,7 +34,7 @@ export default function ExercisePage() {
   useEffect(() => { setMission(new URLSearchParams(window.location.search).get("missao") === "1"); }, []);
 
   if (!exercise) {
-    return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p><Link className="link-btn" href="/">Voltar</Link></div></main>;
+    return <main className="dark"><div className="dark-shell"><p className="muted">Exercício não encontrado.</p><Link className="link-btn" href="/treinos">Voltar</Link></div></main>;
   }
   const group = findGroup(exercise.group);
   // Calcula as moedas em jogo, as tentativas usadas hoje, a melhor nota do atleta e se o nível
@@ -52,7 +52,7 @@ export default function ExercisePage() {
           <section className="ex-hero">
             <MediaOrArt clip={clip} groupId={exercise.group} motion={exercise.motion} alt={exercise.title} align="right" />
             <div className="ex-hero-top">
-              <button className="icon-btn" onClick={() => (window.history.length > 1 ? router.back() : router.push("/"))} aria-label="Voltar">
+              <button className="icon-btn" onClick={() => (window.history.length > 1 ? router.back() : router.push("/treinos"))} aria-label="Voltar">
                 <CaretLeft size={22} weight="bold" />
               </button>
               <Coins value={profile.coins} dark />

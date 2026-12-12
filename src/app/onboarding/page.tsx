@@ -67,7 +67,7 @@ export default function Onboarding() {
     setTimeout(() => setStep(s => Math.min(s + 1, STEPS.length)), 180);
   };
 
-  const back = () => (step === 0 ? router.push("/bem-vindo") : setStep(step - 1));
+  const back = () => (step === 0 ? router.push("/") : setStep(step - 1));
   const finish = () => {
     const next = { ...answers, adult_confirmed: true };
     saveAnswers(next);

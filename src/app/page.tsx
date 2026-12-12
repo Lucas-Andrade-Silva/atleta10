@@ -1,81 +1,184 @@
-"use client";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { Lightning, Timer } from "@phosphor-icons/react";
-import Gate from "@/components/gate";
-import { CoachArt } from "@/components/exercise-media";
-import { YouTubeClip } from "@/components/youtube-clip";
-import { clipFor } from "@/lib/clips";
-import { AppShell, Avatar, Coins, Segmented, SectionTitle, Wordmark } from "@/components/ui";
-import {
-  SPORT_LABEL, categoryPhoto, dailyMission, groupsFor, sportsOf, type Sport,
-} from "@/lib/catalog";
-import { type Profile } from "@/lib/auth";
-import { useTrainingScores } from "@/hooks/use-training-scores";
+import styles from "./landing.module.css";
 
-// Tela inicial: cumprimenta o atleta pelo primeiro nome, mostra a missão do dia e as trilhas do
-// esporte escolhido, ordenadas pelo objetivo dele. Quem joga os dois esportes alterna entre eles.
-function Home({ profile }: { profile: Profile }) {
-  const sports = sportsOf(profile.sport);
-  const [sport, setSport] = useState<Sport>(sports[0]);
-  // As melhores notas definem quais exercícios estão liberados e entram no sorteio da missão do dia.
-  const best = useTrainingScores();
-  const mission = dailyMission(profile.id, profile.sport, profile.recording_space ?? undefined, profile.goal ?? undefined, best);
-  const missionClip = clipFor(mission.id);
-  const firstName = profile.display_name.split(" ")[0] || "atleta";
-  const groups = groupsFor(sport, profile.goal ?? undefined);
+const title = "Atleta10 | Treinos de vôlei e basquete";
+const description = "Treine vôlei e basquete com o celular. Explore trilhas por nível, acompanhe sua evolução e dispute ligas com o Atleta10.";
 
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "https://atleta10.vercel.app/" },
+  openGraph: {
+    title,
+    description,
+    url: "https://atleta10.vercel.app/",
+    siteName: "Atleta10",
+    locale: "pt_BR",
+    type: "website",
+    images: [{ url: "https://atleta10.vercel.app/categorias/v-cortada.webp", alt: "Atleta se preparando para atacar no vôlei" }],
+  },
+};
+
+const steps = [
+  { number: "01", title: "Escolha seu treino", text: "Comece por uma habilidade de vôlei ou basquete. Cada exercício traz instruções e uma demonstração." },
+  { number: "02", title: "Posicione o celular", text: "Nos exercícios com captura, apoie o celular e enquadre o corpo inteiro para registrar sua tentativa." },
+  { number: "03", title: "Acompanhe sua evolução", text: "Consulte seu histórico de prática e use sua melhor nota para avançar nas trilhas compatíveis." },
+];
+
+const sports = [
+  { title: "Vôlei", image: "/categorias/v-impulsao.webp", text: "Treine saque, defesa, ataque e impulsão." },
+  { title: "Basquete", image: "/categorias/b-finalizacao.webp", text: "Pratique controle de bola, arremesso, finalização e mais." },
+];
+
+const screens = [
+  { title: "Trilhas por nível", text: "Comece no nível 1 e desbloqueie os próximos com a nota do exercício anterior.", image: "/site/06-trilha-impulsao.webp", alt: "Tela do app com os níveis da trilha de impulsão" },
+  { title: "Histórico de evolução", text: "Veja as práticas feitas no aparelho e acompanhe suas atividades oficiais.", image: "/site/09-evolucao.webp", alt: "Tela do Atleta10 com o histórico de evolução" },
+  { title: "Ligas e amigos", text: "Entre numa liga com atletas de nível parecido ou forme um grupo privado com seus amigos.", image: "/site/08-ranking.webp", alt: "Tela de ranking do Atleta10 com as opções de liga e amigos" },
+];
+
+const questions = [
+  { question: "Preciso de equipamento especial?", answer: "Para os exercícios com câmera, use um celular com navegador compatível, um apoio firme e espaço suficiente para enquadrar seu corpo inteiro. Os materiais de quadra variam conforme o exercício." },
+  { question: "O que a câmera consegue avaliar?", answer: "Nos exercícios compatíveis, a visão computacional estima aspectos do movimento, como a impulsão no salto. A nota é experimental e pode liberar níveis de prática neste aparelho. A análise experimental não altera moedas, tentativas ou ranking oficiais." },
+  { question: "Meu vídeo é enviado?", answer: "Nos exercícios com análise local, o vídeo fica no aparelho. A câmera exige consentimento e é destinada a maiores de 18 anos. O treinador por voz segue um consentimento separado para o envio de contexto e, se você ativar a conversa, áudio ao provedor de IA." },
+  { question: "Como funcionam as moedas?", answer: "Atividades oficiais podem render moedas para a classificação nas ligas e para colecionáveis do perfil. As notas da prática experimental ficam separadas da pontuação oficial." },
+];
+
+function StartLink({ children }: { children: string }) {
+  return <Link className={styles.primary} href="/onboarding" prefetch={false}>{children} <span aria-hidden="true">↗</span></Link>;
+}
+
+export default function LandingPage() {
   return (
-    <AppShell>
-      <header className="topbar">
-        <Wordmark />
-        <div className="row">
-          <Coins value={profile.coins} />
-          <Link href="/perfil" aria-label="Abrir perfil">
-            <Avatar name={profile.display_name} path={profile.avatar_path} version={profile.updated_at} size={36} />
+    <div className={styles.site}>
+      <a className={styles.skip} href="#conteudo">Pular para o conteúdo</a>
+      <header className={styles.header}>
+        <div className={styles.navInner}>
+          <Link href="/" className={styles.brand} aria-label="Atleta10, início">
+            <Image src="/brand/wordmark-white.png" alt="" width={126} height={33} />
           </Link>
+          <nav className={styles.nav} aria-label="Navegação do site">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#esportes">Esportes</a>
+            <a href="#por-dentro">Por dentro do app</a>
+          </nav>
+          <Link className={styles.signIn} href="/entrar" prefetch={false}>Entrar <span aria-hidden="true">↗</span></Link>
         </div>
       </header>
 
-      <section className="home-hello">
-        <p className="t-caps">{new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</p>
-        <h1 className="t-large">Bora treinar,<br /><span>{firstName}.</span></h1>
-      </section>
-
-      <Link href={`/exercicio/${mission.id}?missao=1`} className="mission" aria-label={`Missão do dia: ${mission.title}`}>
-        {missionClip ? <YouTubeClip clip={missionClip} label={mission.title} /> : <CoachArt groupId={mission.group} motion={mission.motion} align="right" />}
-        <span className="mission-num" aria-hidden>{new Date().getDate().toString().padStart(2, "0")}</span>
-        <div className="mission-body">
-          <span className="mission-tag"><Lightning size={14} weight="fill" /> Missão do dia</span>
-          <h2 className="mission-title">{mission.title}</h2>
-          <p className="t-foot" style={{ color: "#C7C7CC" }}>{SPORT_LABEL[mission.sport]} · {mission.measures}</p>
-          <div className="mission-meta">
-            <span className="row" style={{ gap: 4 }}><Timer size={16} /> {mission.minutes} min</span>
-            <b>Prática experimental</b>
+      <main id="conteudo">
+        <section className={styles.hero} aria-labelledby="titulo">
+          <Image className={styles.heroImage} src="/categorias/v-cortada.webp" fill sizes="(min-width: 1440px) 1400px, 100vw" preload alt="" />
+          <div className={styles.heroShade} />
+          <div className={styles.heroBody}>
+            <p className={styles.kicker}><span /> Vôlei & basquete</p>
+            <h1 id="titulo">Treine vôlei<br /> <em>e basquete.</em></h1>
+            <p className={styles.lead}>Use o celular para seguir trilhas de exercícios, acompanhar seu progresso e disputar ligas com outros atletas.</p>
+            <div className={styles.actions}>
+              <StartLink>Começar a treinar</StartLink>
+              <a className={styles.secondary} href="#como-funciona">Como funciona <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-        </div>
-      </Link>
+        </section>
 
-      <SectionTitle>Treinos</SectionTitle>
-      {sports.length > 1 && (
-        <div style={{ marginBottom: 14 }}>
-          <Segmented label="Esporte" value={sport} onChange={setSport}
-            options={sports.map(s => ({ value: s, label: SPORT_LABEL[s] }))} />
+        <div className={styles.sportStrip} aria-label="Recursos do Atleta10">
+          <a href="#esportes">Vôlei e basquete</a><span aria-hidden="true">✦</span>
+          <a href="#como-funciona">Treino com o celular</a><span aria-hidden="true">✦</span>
+          <a href="#por-dentro">Evolução e ligas</a>
         </div>
-      )}
-      <div className="groups">
-        {groups.map(g => (
-          <Link key={g.id} href={`/treinos/${g.id}`} className="group-card">
-            <img className="media-fill" src={categoryPhoto(g.id)} alt="" loading="lazy" decoding="async" />
-            <h3>{g.title}</h3>
-          </Link>
-        ))}
-      </div>
-    </AppShell>
+
+        <section className={styles.section} id="como-funciona">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>Como funciona</p>
+              <h2>Do primeiro treino<br /> ao próximo nível.</h2>
+            </div>
+            <p>Para quem joga por lazer ou está começando a treinar e quer saber onde pode melhorar entre uma partida e outra.</p>
+          </div>
+          <ol className={styles.steps}>
+            {steps.map(step => (
+              <li key={step.number}>
+                <span className={styles.stepNumber} aria-hidden="true">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <aside className={styles.practice} aria-labelledby="pratica-titulo">
+            <strong id="pratica-titulo">Sua tentativa, quadro a quadro</strong>
+            <p>Nos exercícios compatíveis, a visão computacional ajuda a estimar movimentos como o salto. A nota experimental fica no aparelho e pode liberar níveis de prática.</p>
+          </aside>
+        </section>
+
+        <section className={styles.section} id="esportes">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>Esportes</p>
+              <h2>Escolha sua quadra.</h2>
+            </div>
+            <p>Construa sua base com trilhas focadas nas habilidades que você mais usa no jogo.</p>
+          </div>
+          <div className={styles.sports}>
+            {sports.map(sport => (
+              <article key={sport.title} className={styles.sport}>
+                <Image src={sport.image} alt="" fill sizes="(min-width: 760px) 50vw, 100vw" />
+                <div>
+                  <h3>{sport.title}</h3>
+                  <p>{sport.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.showcase} id="por-dentro">
+          <div className={styles.section}>
+            <div className={styles.sectionHeading}>
+              <div>
+                <p className={styles.eyebrow}>Por dentro do app</p>
+                <h2>Treine. Evolua. <em>Compita.</em></h2>
+              </div>
+              <p>Da próxima meta na sua trilha ao ranking com os amigos, veja como o Atleta10 acompanha o seu jogo.</p>
+            </div>
+            <div className={styles.screens}>
+              {screens.map(screen => (
+                <figure key={screen.title} className={styles.screen}>
+                  <div className={styles.screenArt}><Image src={screen.image} alt={screen.alt} width={460} height={995} sizes="(min-width: 760px) 230px, 55vw" /></div>
+                  <figcaption><h3>{screen.title}</h3><p>{screen.text}</p></figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section} id="perguntas">
+          <div className={styles.faq}>
+            <div><p className={styles.eyebrow}>Perguntas frequentes</p><h2>Antes de entrar<br /> em quadra.</h2></div>
+            <div className={styles.questions}>
+              {questions.map(({ question, answer }) => (
+                <details key={question}>
+                  <summary>{question}<span aria-hidden="true">+</span></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.final} aria-labelledby="bora">
+          <div><p className={styles.eyebrow}>Vôlei & basquete</p><h2 id="bora">Bora treinar?</h2></div>
+          <StartLink>Criar minha conta</StartLink>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <div className={styles.navInner}>
+          <Link href="/" className={styles.brand} aria-label="Atleta10, início"><Image src="/brand/wordmark-white.png" alt="" width={108} height={29} /></Link>
+          <span>Projeto do Hack Brasil 2026</span>
+          <nav aria-label="Links úteis"><a href="#perguntas">Perguntas frequentes</a><Link href="/download" prefetch={false}>Instalar</Link><Link href="/treinos" prefetch={false}>Abrir app</Link></nav>
+        </div>
+      </footer>
+    </div>
   );
-}
-
-// A tela só aparece com o atleta logado e o perfil carregado.
-export default function Page() {
-  return <Gate>{profile => <Home profile={profile} />}</Gate>;
 }

@@ -39,7 +39,7 @@ function Evolution({ profile }: { profile: Profile }) {
           <div className="empty-art"><ClipFrame clip={CLIPS["b-drible-alternado"]} alt="Atleta driblando" /></div>
           <h2>Sua história começa no primeiro treino</h2>
           <p>As análises de prática aparecem aqui neste aparelho. As atividades oficiais e suas recompensas são registradas separadamente.</p>
-          <Link href="/" className="btn btn-primary">Ver treinos</Link>
+          <Link href="/treinos" className="btn btn-primary">Ver treinos</Link>
         </section>
       ) : (
         <section style={{ marginTop: 16 }}>
