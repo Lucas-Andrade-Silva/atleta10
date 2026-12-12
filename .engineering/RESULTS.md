@@ -91,3 +91,21 @@ Tecnologias oficiais NÃO executadas: Firecrawl, Gemini, Nemotron, Devin (indisp
 | Próximos passos | 3/3 | 3/3 | B: cronograma inconsistente (recrutadores mês 1–3 × card 4–6) |
 | Visual | 3,5 | 4,3 | B mais escaneável; S6/S8 densos |
 | Geral | ~3,0 | ~3,1 | B > A **somente se** a pesquisa for real e rotulada como intenção declarada; extração do S8 de B troca rótulos dos % |
+
+## T12 — gap analysis (12/12 12:08 BRT, @ce90840; proxies independentes + verificação no código)
+Verificado: catálogo = 106 exercícios / 22 trilhas (`src/lib/catalog.ts`, contagem real); landing.tsx:52 promete "Para ser visto, depende de peneiras" sem funcionalidade correspondente; nenhuma página pública mostra produto (rotas de app redirecionam para /bem-vindo; /onboarding vazio no HTML); nada grava `activities`; 1X1 é busca infinita com fantasmas; vídeos de referência são cortes de terceiros no YouTube ("uso temporário"); repo público versiona BRIEF.md, .engineering/RUBRIC/STRATEGY/CHALLENGE e docs/COMPETITION-*. Mercado: teto "R$ 197 mi" = 1,1 mi × R$ 179 (não 4,6 mi); "até R$ 2 mi" é bruto e misto (Pro = R$ 1,79 mi); 8.800 assinantes a 2% exigem 440 mil ativos (40% dos praticantes); SOM baixo (R$ 22,9 mil/mês de margem) não cobre R$ 28 mil fixos; pesquisa n=17 sem dados no repo e contraditada por documentacao.md:263.
+
+| # | Oportunidade | Bloco/critérios | Sev. | Conf. | Esforço | Risco | Ganho |
+|---|---|---|---|---|---|---|---|
+| G1 | Página pública `/trilhas` server-side a partir de catalog.ts (22 trilhas, 106 exercícios) + link na landing/bem-vindo + sitemap | Site S01/S02/S04/S08, C04 | alta | alta | 35 min | baixo | alto |
+| G2 | Deck v2: título "nota 7+" em vez de "76% usariam", método da pesquisa ou retirada, rótulos do S8, eixo S7, cronograma S11, 83 testes, mercado ativo 1,1 mi, receita bruta Pro explícita | Pitch P02/P03/P06 | alta | alta | 30 min | médio | alto |
+| G3 | Trocar promessa "ser visto/peneiras" e jargão ("economia está pronta") por dor entregue hoje | S08, C04, P01 | alta | alta | 10 min | baixo | alto |
+| G4 | 1X1: aviso honesto "em breve" no lugar da busca infinita | C01, C04 | alta | alta | 10 min | baixo | médio |
+| G5 | Metadata/title por rota, canonical, sitemap sem /onboarding e /entrar, JSON-LD SoftwareApplication | S02/S03 | média | alta | 15 min | baixo | médio |
+| G6 | Decisão humana: BRIEF/RUBRIC/STRATEGY/kit no repo público (risco de enunciado reservado e leitura de "instrução ao jurado") | C01/C02, conformidade | alta | média | 10 min | médio | médio |
+| G7 | README: arquitetura honesta (progressão experimental local; banco/trigger prontos para pontuação oficial desligada) e sem seção "final" | C03/C04 | alta | média | 10 min | baixo | médio |
+| G8 | Testes: 106/22, training-history, landing sem frases proibidas | C01/C04 | média | alta | 15 min | baixo | médio |
+| G9 | Código morto (synthetic-inference.tsx; capture.tsx após conferir attempt.ts) | qualidade | média | média | 10 min | baixo | baixo |
+| G10 | Crédito visível dos vídeos de terceiros | C02 licença | baixa | alta | 5 min | baixo | baixo |
+Não fazer: gravar activities/moedas pelo cliente; conta demo com senha pública; CSP enforce; merge #35/#36 antes do freeze; otimizar TBT; inventar prova social.
+Preservar e comunicar: transparência "funciona hoje / em validação"; vídeo não sai do aparelho; guia de câmera ao vivo; 106 exercícios progressivos grátis; engenharia verificável (83 testes, audit 0, /api/version, headers, Lighthouse 90/100/100/100).
