@@ -128,3 +128,8 @@ Next.js, React, MediaPipe e Supabase são projetos externos. Inventário complet
 ## Treinador por voz e análise de treinos
 
 Veja [docs/recuperacao-voz-metricas.md](docs/recuperacao-voz-metricas.md) para configuração dos provedores, quotas e critérios de homologação. Voz natural requer credenciais, migrações e consentimento; a orientação local funciona sem chamadas pagas. A análise usa vídeo local e não foi homologada fisicamente.
+
+## Desenvolvimento da final — 12/12/2026
+Kit de engenharia autorizado, importado como arquivos sem histórico Git de origem. Consulte [roteiro de 240 minutos](docs/COMPETITION-DAY.md), [prompts](docs/PROMPT-LIBRARY.md), [modelos](docs/MODEL-ROUTING.md) e [fluxo Git](docs/GIT-WORKFLOW.md). Código e stack existentes preservados. PRs de desenvolvimento exclusivamente para dev; main estável.
+
+Origem: [Competition Engineering 0ad2ced](https://github.com/pablo-marchina/competition-engineering/tree/0ad2ced9a2dc4413136112ca3175b699b05f37e9). [Referência original](docs/COMPETITION-ENGINEERING.md).

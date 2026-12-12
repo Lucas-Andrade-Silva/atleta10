@@ -30,14 +30,16 @@ next-env.d.ts
 playwright-report/
 test-results/
 supabase/.temp
-.claude/
-
+# Configuração de IA compartilhada; demais arquivos locais ignorados
+.claude/*
+!.claude/agents/
+!.claude/skills/
+!.claude/rules/
+!.claude/settings.json
 # vídeos de teste locais (não versionar)
 public/dev-test/
 
-# Gerado automaticamente pelo next dev (Next.js 16)
-AGENTS.md
-
+# AGENTS.md é versionado como instrução compartilhada
 # Android: nunca versionar chaves ou binários gerados
 *.jks
 *.keystore
@@ -46,3 +48,21 @@ AGENTS.md
 *.aab
 /android/build/
 /android/generated/
+
+# Competition Engineering — arquivos locais e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+.engineering/local/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+.DS_Store
+
+.agents/
