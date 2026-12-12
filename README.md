@@ -128,7 +128,7 @@ scripts/        Geradores auxiliares (ex.: SQL da progressão) e checagem da ass
 benchmarks/     Runner do benchmark sintético de salto
 ```
 
-O produto está em src, public, android, supabase, tests, benchmarks e nos scripts do app. O restante registra o processo de engenharia da equipe na final do Hack Brasil e não é usado pelo app nem pelo build: .engineering guarda a rubrica interna, as tarefas, as evidências e as decisões; .claude, AGENTS.md e CLAUDE.md guardam as instruções e os agentes usados no desenvolvimento assistido; BRIEF.md resume o desafio; docs/COMPETITION-*.md, docs/CARD-240.md, docs/GATES.md, docs/PROMPT-LIBRARY.md e scripts/kit.py fazem parte do mesmo kit, e o workflow kit-checks.yml confere esse processo. Nenhum desses arquivos tem segredo ou dado pessoal.
+O produto está em src, public, android, supabase, tests, benchmarks e nos scripts do app. O restante registra o processo de engenharia da equipe na final do Hack Brasil e não é usado pelo app nem pelo build: .engineering guarda o plano, as tarefas, as evidências e as decisões; .claude, AGENTS.md e CLAUDE.md guardam as instruções e os agentes usados no desenvolvimento assistido; BRIEF.md resume o desafio; docs/COMPETITION-*.md, docs/CARD-240.md, docs/GATES.md, docs/PROMPT-LIBRARY.md e scripts/kit.py fazem parte do mesmo kit, e o workflow kit-checks.yml confere esse processo. Nenhum desses arquivos tem segredo ou dado pessoal.
 
 ## Mapa da arquitetura
 
