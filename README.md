@@ -133,3 +133,5 @@ Veja [docs/recuperacao-voz-metricas.md](docs/recuperacao-voz-metricas.md) para c
 Kit de engenharia autorizado, importado como arquivos sem histórico Git de origem. Consulte [roteiro de 240 minutos](docs/COMPETITION-DAY.md), [prompts](docs/PROMPT-LIBRARY.md), [modelos](docs/MODEL-ROUTING.md) e [fluxo Git](docs/GIT-WORKFLOW.md). Código e stack existentes preservados. PRs de desenvolvimento exclusivamente para dev; main estável.
 
 Origem: [Competition Engineering 0ad2ced](https://github.com/pablo-marchina/competition-engineering/tree/0ad2ced9a2dc4413136112ca3175b699b05f37e9). [Referência original](docs/COMPETITION-ENGINEERING.md).
+
+Para trabalho interno da final, comece pela [central de competição](.engineering/README.md) e [rubrica](.engineering/RUBRIC.md). Site, código e pitch são avaliados em três blocos iguais; toda mudança deve ter evidência real e preservar a aplicação existente.
