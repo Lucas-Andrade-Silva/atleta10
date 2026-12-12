@@ -73,7 +73,7 @@ function League({ profile }: { profile: Profile }) {
         <span className="big-num" aria-hidden>20</span>
         <span className="mission-tag"><GlobeHemisphereWest size={14} weight="fill" /> Liga Atleta10</span>
         <h2>Dispute com quem está no seu nível</h2>
-        <p>Você entra num grupo de até 20 pessoas com pontuação parecida com a sua. Cada exercício que você passa vale moedas, e as moedas sobem você no ranking e de divisão.</p>
+        <p>Você entra num grupo de até 20 pessoas com pontuação parecida com a sua. O ranking usa o saldo de moedas; o ganho de moedas pelos exercícios está desativado enquanto a medição por câmera é validada.</p>
         <button className="btn btn-lime" onClick={join} disabled={busy}>{busy ? "Entrando..." : "Entrar na liga"} <ArrowRight size={20} weight="bold" /></button>
         {error && <p className="error-text">{error}</p>}
       </section>

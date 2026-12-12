@@ -6,7 +6,7 @@
 
 ### O jogo que acontece fora da tela. Salta. Evolui. Aparece.
 
-**App de desafios de vôlei e basquete** — trilhas de exercícios com progressão por nota, moedas, ligas de ranking e grupos de amigos, com motor de medição por visão computacional em validação. Projeto do **Hack Brasil 2026**, trilha Saúde & bem-estar.
+**App gratuito de treino de vôlei e basquete** para atletas amadores que treinam sozinhos: trilhas de exercícios com vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou grupos de amigos. A análise de movimento por câmera é experimental e ainda não gera nota, moedas nem ranking. Projeto do **Hack Brasil 2026**, trilha Saúde & bem-estar.
 
 <br>
 
@@ -42,9 +42,10 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
-- **106 exercícios em 22 trilhas** (vôlei e basquete): a maioria com nota mínima, limite de 3 tentativas por dia, moedas de recompensa e marca de referência interna; 3 são treinos guiados, sem nota.
+- **106 exercícios em 22 trilhas** (vôlei e basquete): a maioria com nota mínima, limite de 3 tentativas por dia e marca de referência interna; 3 são treinos guiados, sem nota.
+- **Economia de moedas preparada, ganho desativado**: saldo e loja existem no app, mas nenhum exercício concede moedas enquanto a medição por vídeo é validada.
 - **Progressão travada no banco**: o nível 1 de cada trilha está sempre livre; os seguintes exigem nota mínima no anterior — validado por trigger, não só no cliente.
-- **Ranking sem estranhos**: ligas de até 20 pessoas por divisão de moedas, e grupos privados por código de 6 caracteres. Nome, moedas e endereço da foto de terceiros só saem pelas funções de ranking (as fotos ficam em bucket de leitura pública).
+- **Ranking sem estranhos**: ligas de até 20 pessoas por divisão, e grupos privados por código de 6 caracteres. Nome, moedas e endereço da foto de terceiros só saem pelas funções de ranking (as fotos ficam em bucket de leitura pública).
 - **A API de demo recalcula, nunca confia**: na rota de demonstração, score ou landmarks enviados pelo cliente são rejeitados; o servidor gera o salto sintético e calcula a métrica com o motor compartilhado. A captura real é processada no aparelho e ainda é experimental.
 
 ## Aplicação
@@ -69,14 +70,26 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 Node 22+, npm. Na raiz:
 
 ```bash
-npm install
-npm test        # 68 testes unitários (node --test)
+npm ci              # instala exatamente o package-lock.json
+npm test            # suíte unitária (node --test tests/unit/*.test.mjs)
 npm run typecheck
 npm run build
-npm run dev     # http://localhost:3000
+npm run dev         # http://localhost:3000
 ```
 
-Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` + `SUPABASE_URL`/`SERVICE_ROLE_KEY` no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). O `.env.example` ainda não traz `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, necessárias para o login; a lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
+Suítes adicionais, as mesmas usadas pelos workflows em `.github/workflows/`:
+
+```bash
+node benchmarks/synthetic-jump.mjs        # benchmark sintético de salto (ci.yml)
+# Playwright não é dependência do projeto; o browser-qa.yml o instala sem salvar no lock:
+npm install --no-save --package-lock=false @playwright/test@1.56.1
+npx playwright install chromium
+npm run build && npx playwright test --config tests/e2e/playwright.config.ts
+# Banco: scripts SQL em tests/database/ rodam com psql contra um PostgreSQL 17 descartável (database-qa.yml)
+psql -v ON_ERROR_STOP=1 -d <banco_descartavel> -f tests/database/app-v2.sql
+```
+
+Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`NEXT_PUBLIC_SUPABASE_ANON_KEY` (login) e `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` (somente servidor) no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). A lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
 
 ## Instalar no celular
 
@@ -95,6 +108,24 @@ scripts/        Geradores auxiliares (ex.: SQL da progressão) e checagem da ass
 benchmarks/     Runner do benchmark sintético de salto
 ```
 
+## Mapa da arquitetura
+
+| Caminho | Papel |
+|---|---|
+| `src/app/` | Rotas Next.js (App Router): `bem-vindo`, `entrar`, `cadastro`, `onboarding`, `treinos`, `exercicio`, `gravar`, `ranking`, `evolucao`, `perfil`, `download`, `dev`; APIs em `src/app/api/demo` e `src/app/api/voice` |
+| `src/components/` | Guia de câmera (`camera-guide.tsx`), captura, clipes de referência, voz e UI compartilhada |
+| `src/engine/` | Motor JS: `pose` (MediaPipe no aparelho), `protocols` (protocolos experimentais), `replay`, `voice` |
+| `src/lib/` | Catálogo de exercícios, cliente Supabase, autenticação, checagens de câmera, onboarding, histórico |
+| `supabase/migrations/` | Migrations do banco (perfis, atividades, ligas, grupos, progressão, colecionáveis, quota de voz) com RLS |
+| `tests/unit/` | Testes unitários (`node --test`) |
+| `tests/integration/` | Teste da API de demo |
+| `tests/e2e/`, `tests/flow/` | Playwright (páginas públicas e fluxo autenticado com fixture sintética) |
+| `tests/database/` | Testes SQL de schema, RLS, grants e progressão |
+
+## Site ao vivo × código
+
+O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste repositório. Rotas públicas, acessíveis sem login: `/` (para quem não entrou, a raiz mostra a apresentação pública), `/bem-vindo`, `/entrar`, `/cadastro`, `/onboarding` e `/download`. As demais rotas (`/treinos`, `/exercicio`, `/gravar`, `/ranking`, `/evolucao`, `/perfil`) exigem sessão. O que o site promete segue o que o código faz: guia de câmera ao vivo, análise de movimento experimental e local (o vídeo não sai do aparelho), ligas de até 20 pessoas e grupos privados por código, economia de moedas sem ganho ativo e treinador por voz experimental, apenas para adultos.
+
 ## Fluxo demonstrável
 
 O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação **ainda não gera nota**. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
@@ -105,7 +136,7 @@ Os protocolos de medição em gravação real (salto, agachamento, deslocamento 
 
 | Workflow | O que cobre |
 |---|---|
-| `ci.yml` | testes unitários, benchmark sintético, typecheck, build, smoke da API e páginas |
+| `ci.yml` | `npm ci`, testes unitários, benchmark sintético, typecheck, build, smoke da API e páginas |
 | `browser-qa.yml` | Playwright em Chromium desktop + emulação Pixel 7 |
 | `database-qa.yml` | schema, hardening e migrations (incluindo rename idempotente) em Postgres 17 descartável: RLS, grants, idempotência, isolamento entre contas e trava de progressão |
 | `android-release.yml` | acionado manualmente na `main`: gera APK e AAB assinados com Bubblewrap e, quando autorizado, publica a release com checksums |
