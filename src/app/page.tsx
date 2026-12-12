@@ -250,7 +250,7 @@ export default function LandingPage() {
         <section className={styles.section} id="esportes">
           <div id="como-funciona" className={styles.sectionHeading}>
             <h2>O que você quer treinar?</h2>
-            <p>Escolha um fundamento, veja a demonstração e tente o primeiro nível.</p>
+            <p>Escolha um fundamento, veja a demonstração e tente o primeiro nível. <Link href="/trilhas" style={{ fontWeight: 700, textDecoration: "underline" }}>Ver as 22 trilhas e os 106 exercícios</Link></p>
           </div>
           <div className={styles.sports}>
             {sports.map(sport => (
