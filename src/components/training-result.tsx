@@ -144,13 +144,11 @@ export default function TrainingResultPanel({ exercise, clipUrl, synthetic }: {
       {result && (
         <div className={result.score === null ? "cg-metric bad" : "cg-metric"}>
           <h3>Pontuação do treino</h3>
+          <p className="cg-metric-note">Análise experimental, sem valor oficial. O vídeo é analisado no aparelho, sem envio. O resultado não gera moedas nem altera o ranking.</p>
           {result.score === null ? (
             <p className="cg-result-tip">{protocol.scorable ? "Sem pontuação nesta tentativa" : "Este exercício tem análise descritiva"}</p>
           ) : (
-            <>
-              <div className="cg-metric-value" data-testid="training-score">{format.format(result.score)}<small>pts</small></div>
-              <p className="cg-metric-note">Pontuação experimental, sem valor oficial. O vídeo é analisado no aparelho, sem envio. A nota não gera moedas nem altera o ranking.</p>
-            </>
+            <div className="cg-metric-value" data-testid="training-score">{format.format(result.score)}<small>pts</small></div>
           )}
           {featured.length > 0 && <dl className="cg-training-metrics">{featured.map(metric => (
             <div key={metric.id}><dt>{metric.label}</dt><dd><MetricValue metric={metric} /></dd></div>
