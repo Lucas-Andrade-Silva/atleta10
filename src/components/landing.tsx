@@ -16,16 +16,15 @@ const STATUS = [
 ];
 
 const SHOTS = [
-  { src: "/landing/home.webp", alt: "Tela inicial do Atleta10 com a missão do dia e as trilhas de vôlei" },
+  { src: "/landing/trilha.webp", alt: "Trilha de impulsão do vôlei com seis níveis e o primeiro exercício liberado" },
   { src: "/landing/exercicio.webp", alt: "Tela de um exercício de bloqueio com vídeo de referência e instruções" },
-  { src: "/landing/ranking.webp", alt: "Tela de ranking de uma liga com a posição de cada atleta" },
 ];
 
 export default function Landing() {
   return (
     <main className="landing">
       <header className="landing-top">
-        <img src="/brand/wordmark.png" alt="Atleta10" width={120} height={28} style={{ height: 28, width: "auto" }} />
+        <img src="/landing/wordmark.webp" alt="Atleta10" width={106} height={28} />
         <Link href="/entrar" className="landing-link">Entrar</Link>
       </header>
 
@@ -62,6 +61,7 @@ export default function Landing() {
 
       <section className="landing-section" aria-labelledby="landing-shots">
         <h2 id="landing-shots">Telas do app</h2>
+        <p>Telas reais do app em uma conta de demonstração. O saldo e os valores de moedas são ilustrativos: o ganho de moedas está desligado até a medição ser validada.</p>
         <div className="landing-shots">
           {SHOTS.map(s => <img key={s.src} src={s.src} alt={s.alt} width={200} height={433} loading="lazy" decoding="async" />)}
         </div>

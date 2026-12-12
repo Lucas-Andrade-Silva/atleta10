@@ -512,6 +512,6 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .landing-status { display: grid; gap: 18px; }
 .landing-status ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .landing-final { background: var(--grouped); border-radius: var(--radius); padding: 24px 20px; border-top: 0; margin-top: 8px; }
-.landing-foot { padding: 24px 0 8px; font-size: 14px; color: var(--muted); }
+.landing-foot { padding: 24px 0 8px; font-size: 14px; color: var(--ink-2); }
 .landing-foot a { text-decoration: underline; }
 @media (min-width: 720px) { .landing-hero h1 { font-size: 44px; line-height: 50px; } .landing-status { grid-template-columns: 1fr 1fr; } .landing-cta { grid-template-columns: 1fr 1fr; } }
