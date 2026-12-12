@@ -40,10 +40,38 @@ const screens = [
 ];
 
 const questions = [
-  { question: "Preciso de equipamento especial?", answer: "Para os exercícios com câmera, use um celular com navegador compatível, um apoio firme e espaço suficiente para enquadrar seu corpo inteiro. Os materiais de quadra variam conforme o exercício." },
-  { question: "O que a câmera consegue avaliar?", answer: "Nos exercícios compatíveis, a visão computacional estima aspectos do movimento, como a impulsão no salto. A nota é experimental e pode liberar níveis de prática neste aparelho. A análise experimental não altera moedas, tentativas ou ranking oficiais." },
-  { question: "Meu vídeo é enviado?", answer: "Nos exercícios com análise local, o vídeo fica no aparelho. A câmera exige consentimento e é destinada a maiores de 18 anos. O treinador por voz segue um consentimento separado para o envio de contexto e, se você ativar a conversa, áudio ao provedor de IA." },
-  { question: "Como funcionam as moedas?", answer: "Atividades oficiais podem render moedas para a classificação nas ligas e para colecionáveis do perfil. As notas da prática experimental ficam separadas da pontuação oficial." },
+  {
+    question: "Posso começar mesmo se nunca treinei?",
+    answer: "Sim. Você escolhe vôlei, basquete ou os dois no cadastro e começa no primeiro nível de cada trilha. As instruções e o vídeo de referência mostram como fazer o exercício. O cadastro é para maiores de 18 anos.",
+  },
+  {
+    question: "Preciso baixar o app?",
+    answer: "Você pode usar o Atleta10 no navegador do celular. Se preferir abrir pelo ícone na tela inicial, a página de instalação mostra as opções disponíveis.",
+  },
+  {
+    question: "Dá para treinar em casa ou preciso de uma quadra?",
+    answer: "Depende do exercício. Práticas como o salto parado pedem uma área livre e espaço para enquadrar o corpo inteiro. Saques, arremessos e outros fundamentos podem exigir bola, rede, aro ou quadra. Confira as instruções do treino antes de começar.",
+  },
+  {
+    question: "Como posiciono o celular para gravar?",
+    answer: "Apoie o celular em uma superfície firme. No salto parado, por exemplo, o app orienta a usar o celular na horizontal, na altura da cintura. Afaste o aparelho até que a câmera mostre o corpo inteiro, incluindo os pés.",
+  },
+  {
+    question: "O que a câmera consegue avaliar?",
+    answer: "Em exercícios compatíveis, a visão computacional estima aspectos do movimento, como a altura do salto. A análise é experimental e não altera suas moedas, tentativas nem posição no ranking oficial.",
+  },
+  {
+    question: "Como desbloqueio níveis e acompanho minha evolução?",
+    answer: "O nível 1 de cada trilha já está liberado. Alcance a meta do exercício anterior para avançar. Nos exercícios com análise experimental, a melhor nota pode liberar níveis de prática no mesmo aparelho. A aba Evolução mostra o histórico de prática separado das atividades oficiais.",
+  },
+  {
+    question: "Meu vídeo fica onde? E o áudio do treinador?",
+    answer: "Nos treinos com análise local, o vídeo fica no aparelho. O treinador por voz pede um consentimento separado para enviar contexto do exercício e, se você ativar a conversa, áudio do microfone ao provedor de IA.",
+  },
+  {
+    question: "Como treino com amigos e para que servem as moedas?",
+    answer: "Em Ranking, você pode entrar numa liga ou criar um grupo privado e compartilhar o código com amigos. Moedas de atividades oficiais contam para sua divisão e podem ser usadas nos colecionáveis do perfil.",
+  },
 ];
 
 function StartLink({ children }: { children: string }) {

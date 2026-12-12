@@ -2,6 +2,21 @@ import { test, expect } from "@playwright/test";
 
 // Sem Supabase configurado no CI: cobre o caminho de quem ainda não tem conta.
 
+test("a landing mostra o acesso à demo e abre respostas do FAQ", async ({ page }) => {
+  await page.goto("/#demo");
+
+  const demo = page.getByRole("region", { name: "Experimente a demo." });
+  await expect(demo.getByRole("link", { name: "Abrir demo do Atleta10" })).toHaveAttribute(
+    "href", "https://atleta10.vercel.app/entrar",
+  );
+
+  const question = page.locator("summary").filter({ hasText: "O que a câmera consegue avaliar?" });
+  const answer = page.getByText(/A análise é experimental e não altera/);
+  await expect(answer).toBeHidden();
+  await question.click();
+  await expect(answer).toBeVisible();
+});
+
 test("sem login, as rotas do app levam à página pública", async ({ page }) => {
   for (const path of ["/treinos", "/ranking", "/evolucao", "/perfil", "/treinos/v-impulsao", "/exercicio/v-bloqueio"]) {
     await page.goto(path);
