@@ -23,7 +23,7 @@
 <br>
 
 <p>
-  <a href="https://atleta10.vercel.app"><strong>Demo ao vivo</strong></a>
+  <a href="https://atleta10-app.vercel.app"><strong>Demo ao vivo</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#quick-start"><strong>Quick Start</strong></a>
   &nbsp;&middot;&nbsp;
@@ -113,7 +113,7 @@ Em banco novo, aplique primeiro supabase/schema-draft.sql e supabase/demo-harden
 
 ## Instalar no celular
 
-Acesse [/download](https://atleta10.vercel.app/download) para as opções de instalação. O Android usa Trusted Web Activity (Bubblewrap) e a mesma aplicação web; o APK assinado depende da configuração de distribuição. Consulte [docs/android.md](docs/android.md).
+Acesse [/download](https://atleta10-app.vercel.app/download) para as opções de instalação. O Android usa Trusted Web Activity (Bubblewrap) e a mesma aplicação web; o APK assinado depende da configuração de distribuição. Consulte [docs/android.md](docs/android.md).
 
 ## Estrutura do repositório
 
@@ -174,7 +174,7 @@ flowchart LR
 
 ## Site ao vivo × código
 
-O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste repositório. O endereço [atleta10.vercel.app/api/version](https://atleta10.vercel.app/api/version) mostra o commit que gerou o deploy em produção, para conferir que ele corresponde a este repositório. Rotas públicas, acessíveis sem login: `/` (para quem não entrou, a raiz mostra a apresentação pública), `/bem-vindo`, `/entrar`, `/cadastro`, `/onboarding` e `/download`. As demais rotas (`/treinos`, `/exercicio`, `/gravar`, `/ranking`, `/evolucao`, `/perfil`) exigem sessão. O que o site promete segue o que o código faz: guia de câmera ao vivo, análise de movimento experimental e local (o vídeo não sai do aparelho), ligas de até 20 pessoas e grupos privados por código, economia de moedas sem ganho ativo e treinador por voz experimental, apenas para adultos.
+O site em [atleta10-app.vercel.app](https://atleta10-app.vercel.app) é o build deste repositório. O endereço [atleta10-app.vercel.app/api/version](https://atleta10-app.vercel.app/api/version) mostra o commit que gerou o deploy em produção, para conferir que ele corresponde a este repositório. Rotas públicas, acessíveis sem login: `/` (para quem não entrou, a raiz mostra a apresentação pública), `/bem-vindo`, `/entrar`, `/cadastro`, `/onboarding` e `/download`. As demais rotas (`/treinos`, `/exercicio`, `/gravar`, `/ranking`, `/evolucao`, `/perfil`) exigem sessão. O que o site promete segue o que o código faz: guia de câmera ao vivo, análise de movimento experimental e local (o vídeo não sai do aparelho), ligas de até 20 pessoas e grupos privados por código, economia de moedas sem ganho ativo e treinador por voz experimental, apenas para adultos.
 
 ## Fluxo demonstrável
 

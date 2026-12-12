@@ -5,7 +5,7 @@
 
 export type FaqItem = { question: string; answer: string };
 
-export const SITE = "https://atleta10.vercel.app";
+export const SITE = "https://atleta10-app.vercel.app";
 export const REPOSITORY = "https://github.com/Lucas-Andrade-Silva/atleta10";
 
 export type CatalogCounts = { groups: number; exercises: number };

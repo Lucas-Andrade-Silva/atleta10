@@ -11,7 +11,7 @@ import PwaRegistration from "@/components/pwa-registration";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 // Título, descrição e ícones que aparecem na aba do navegador e ao instalar o app.
-const SITE = "https://atleta10.vercel.app";
+const SITE = "https://atleta10-app.vercel.app";
 const TITLE = "Atleta10 — treino de vôlei e basquete para quem treina sozinho";
 const DESCRIPTION = "App gratuito para atletas amadores: 106 exercícios em 22 trilhas com vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou grupos de amigos. Análise de movimento experimental, no próprio aparelho.";
 

@@ -4,6 +4,6 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/dev/", "/perfil", "/evolucao", "/gravar/", "/ranking", "/treinos/", "/exercicio/", "/cadastro"] },
-    sitemap: "https://atleta10.vercel.app/sitemap.xml",
+    sitemap: "https://atleta10-app.vercel.app/sitemap.xml",
   };
 }

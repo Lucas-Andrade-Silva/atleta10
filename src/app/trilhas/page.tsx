@@ -14,8 +14,8 @@ const description = `Catálogo aberto do Atleta10: ${GROUPS.length} trilhas e ${
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://atleta10.vercel.app/trilhas" },
-  openGraph: { title: `${title} | Atleta10`, description, url: "https://atleta10.vercel.app/trilhas", siteName: "Atleta10", locale: "pt_BR", type: "website" },
+  alternates: { canonical: "https://atleta10-app.vercel.app/trilhas" },
+  openGraph: { title: `${title} | Atleta10`, description, url: "https://atleta10-app.vercel.app/trilhas", siteName: "Atleta10", locale: "pt_BR", type: "website" },
 };
 
 // Três situações, iguais às do motor (training-protocol.mjs): treino guiado; nota experimental

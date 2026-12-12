@@ -12,22 +12,22 @@ import AskRafael from "@/components/site/ask-rafael";
 import RafaelChat, { RafaelFace } from "@/components/site/rafael-chat";
 import Transparency from "@/components/site/transparency";
 
-const demoUrl = "https://atleta10.vercel.app/entrar";
+const demoUrl = "https://atleta10-app.vercel.app/entrar";
 const title = "Atleta10 | Treinos de vôlei e basquete";
 const description = "Treine vôlei e basquete de graça com o celular. Explore 22 trilhas, acompanhe sua evolução e dispute ligas com amigos.";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "https://atleta10.vercel.app/" },
+  alternates: { canonical: "https://atleta10-app.vercel.app/" },
   openGraph: {
     title,
     description,
-    url: "https://atleta10.vercel.app/",
+    url: "https://atleta10-app.vercel.app/",
     siteName: "Atleta10",
     locale: "pt_BR",
     type: "website",
-    images: [{ url: "https://atleta10.vercel.app/categorias/v-cortada.webp", alt: "Atleta se preparando para atacar no vôlei" }],
+    images: [{ url: "https://atleta10-app.vercel.app/categorias/v-cortada.webp", alt: "Atleta se preparando para atacar no vôlei" }],
   },
 };
 

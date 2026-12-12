@@ -17,7 +17,7 @@ export function normalize(text) {
 const SITE = {
   start: { label: "Começar grátis", href: "/onboarding" },
   plans: { label: "Ver planos", href: "#planos" },
-  demo: { label: "Abrir o app", href: "https://atleta10.vercel.app/entrar" },
+  demo: { label: "Abrir o app", href: "https://atleta10-app.vercel.app/entrar" },
   install: { label: "Instalar o app", href: "/download" },
   features: { label: "Ver recursos", href: "#recursos" },
   recruiters: { label: "Para recrutadores", href: "#para-quem" },

@@ -17,7 +17,7 @@ Resumo factual do que existe hoje, com o mesmo conteúdo do site.
 - Atleta10 Pro e plano para recrutadores: em pré-lançamento, sem cobrança por enquanto.
 
 ## Páginas
-- [Página inicial](https://atleta10.vercel.app/): proposta, planos, privacidade e perguntas frequentes.
-- [Catálogo de trilhas](https://atleta10.vercel.app/trilhas): todas as trilhas e exercícios, sem login.
-- [Instalar](https://atleta10.vercel.app/download)
+- [Página inicial](https://atleta10-app.vercel.app/): proposta, planos, privacidade e perguntas frequentes.
+- [Catálogo de trilhas](https://atleta10-app.vercel.app/trilhas): todas as trilhas e exercícios, sem login.
+- [Instalar](https://atleta10-app.vercel.app/download)
 - [Código-fonte](https://github.com/Lucas-Andrade-Silva/atleta10)
