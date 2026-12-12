@@ -6,7 +6,7 @@
 
 ### O jogo que acontece fora da tela. Salta. Evolui. Aparece.
 
-**App gratuito de treino de vôlei e basquete** para atletas amadores que treinam sozinhos: trilhas de exercícios com vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou grupos de amigos. A análise de movimento por câmera é experimental e ainda não gera nota, moedas nem ranking. Projeto do **Hack Brasil 2026**, trilha Saúde & bem-estar.
+**App gratuito de treino de vôlei e basquete** para atletas amadores que treinam sozinhos: trilhas de exercícios com vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou grupos de amigos. A análise de movimento por câmera é experimental: mostra uma nota de treino que fica só no aparelho e ainda não gera nota oficial, moedas nem ranking. Projeto do **Hack Brasil 2026**, trilha Saúde & bem-estar.
 
 <br>
 
@@ -38,7 +38,7 @@
 
 ## Overview
 
-Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → gravação com guia de câmera → ranking por liga ou grupo de amigos → evolução no perfil. A gravação ainda não gera nota nem moedas: a medição por vídeo está em validação.
+Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/técnico → vídeo de referência → gravação com guia de câmera → ranking por liga ou grupo de amigos → evolução no perfil. A gravação mostra uma nota experimental de treino, guardada só no aparelho, que pode liberar níveis de prática. Ela ainda não gera nota oficial, moedas nem ranking, porque a medição por vídeo está em validação.
 
 ![atleta10 — o app por fora; motor, dados & privacidade por dentro](docs/images/atleta10-features.svg)
 
@@ -128,7 +128,7 @@ O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste re
 
 ## Fluxo demonstrável
 
-O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação **ainda não gera nota**. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
+O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação gera apenas uma nota experimental de treino, guardada no aparelho, sem efeito na nota oficial, nas moedas ou no ranking. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
 
 Os protocolos de medição em gravação real (salto, agachamento, deslocamento lateral, postura) existem no motor como **experimentais**: MediaPipe processa localmente, sem upload de pixels, e nenhum resultado entra no ranking. Não homologados em aparelho real.
 
