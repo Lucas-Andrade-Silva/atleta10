@@ -35,3 +35,13 @@ Uma tarefa implementadora por pessoa. PR só dev. Donos e decisões D01/D02 agua
 | T21 | DEV-3 | C01, C04 | P1 | TODO |
 | T22 | DEV-2 | C03, C04 | P1 | TODO |
 | T23 | DEV-3 | qualidade | P2 | TODO |
+## R5 (13:10–13:45) — pareceres recebidos; ver [tasks/R5-feedback.md](tasks/R5-feedback.md)
+R4: T16 DONE (#55, produção), T17 DONE (a1b1796, 12:53), T18 DONE (#53), T19 DONE (#56/#57, produção), T21 DONE (#51), T23 DONE (#52), T20 e T22 PENDENTES, absorvidas por T26 e T28.
+| ID | Dono | Critérios | Pri | Estado |
+|---|---|---|---|---|
+| T25 | DEV-4 | P (visual, C04) | P0 | TODO |
+| T26 | DEV-4 | P02–P08 | P1 | TODO |
+| T27 | DEV-1 | S03, S04 (GEO), S02 | P1 | TODO |
+| T28 | DEV-3 | C01, C03 | P1 | TODO |
+| T29 | DEV-2 | P (revisão), S09 | P2 | TODO |
+| T30 | DEV-1 | gate de entrega | P0 | BLOQUEADA por H1 |
