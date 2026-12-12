@@ -67,7 +67,7 @@ Cadastro com onboarding guiado → trilhas de exercícios por grupo muscular/té
 
 ## Quick start
 
-Node 22+, npm. Na raiz:
+Node 22.15+ na série 22 ou Node 24, npm. Na raiz:
 
 ```bash
 npm ci              # instala exatamente o package-lock.json
@@ -128,9 +128,9 @@ O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste re
 
 ## Fluxo demonstrável
 
-O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e a gravação gera apenas uma nota experimental de treino, guardada no aparelho, sem efeito na nota oficial, nas moedas ou no ranking. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
+O botão "Iniciar" dos exercícios abre a gravação com o guia de câmera, que confere ao vivo nível do celular, enquadramento e alvos marcados; o vídeo fica só no aparelho e 21 dos 106 exercícios podem gerar nota experimental de treino, guardada no aparelho, sem efeito na nota oficial, nas moedas ou no ranking. A rota `/api/demo` continua disponível para os testes automáticos: ela gera landmarks matematicamente e calcula a métrica no servidor, e caso inválido (ex.: pés cortados) não recebe marca. Não há mais tela pública de demo.
 
-Os protocolos de medição em gravação real (salto, agachamento, deslocamento lateral, postura) existem no motor como **experimentais**: MediaPipe processa localmente, sem upload de pixels, e nenhum resultado entra no ranking. Não homologados em aparelho real.
+O MediaPipe processa o vídeo no aparelho e precisa de rede para baixar modelos e arquivos de execução. Os outros 85 exercícios ficam sem nota. A detecção de bola não confirma acertos. Consulte o [guia de validação da câmera](docs/validacao-camera.md) para reproduzir o teste com WebM e MediaPipe no Chromium, conferir a cobertura por exercício e comparar saltos com referências independentes. A precisão com atletas permanece sem validação.
 
 ## CI e qualidade
 
