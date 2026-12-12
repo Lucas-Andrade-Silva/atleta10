@@ -91,6 +91,26 @@ DATABASE_URL=postgres://postgres:senha@localhost:5432/postgres npm run test:db
 
 Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`NEXT_PUBLIC_SUPABASE_ANON_KEY` (login) e `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` (somente servidor) no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). A lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
 
+## Variáveis de ambiente
+
+Nenhuma variável é obrigatória para instalar, rodar npm test e fazer o build. Sem elas, o site público, o catálogo e os treinos guiados funcionam, o cadastro e o login mostram um aviso pedindo a configuração do Supabase e a voz natural fica desligada, com o treino usando a voz do próprio aparelho e as legendas. A tabela lista cada variável lida pelo código, onde ela é lida e o que acontece sem ela. Os valores reais ficam só na Vercel e nunca no repositório; o arquivo .env.example traz os nomes vazios.
+
+| Variável | Onde é lida | Sem ela |
+|---|---|---|
+| NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY | src/lib/supabase.ts, rotas de voz e next.config.mjs | o app roda sem login, ranking e perfil, com aviso na tela, e a política de conteúdo libera o domínio geral do Supabase |
+| SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY, só no servidor | src/lib/demo-store.ts e rotas de voz | a rota /api/demo roda em modo local, sem persistência, e definir só uma das duas gera o erro INCOMPLETE_DATABASE_CONFIG; sem a chave de serviço, as rotas de voz respondem VOICE_NOT_CONFIGURED |
+| VOICE_REALTIME_ENABLED, OPENAI_API_KEY e OPENAI_REALTIME_MODEL | src/app/api/voice/session/route.ts | a voz pela OpenAI responde VOICE_DISABLED; o modelo padrão é gpt-realtime-2.1 |
+| NEXT_PUBLIC_VOICE_PROVIDER | src/hooks/use-voice-coach.ts | usa a OpenAI; com eleven, usa a ElevenLabs |
+| VOICE_ELEVENLABS_ENABLED, ELEVENLABS_API_KEY e ELEVENLABS_AGENT_ID | src/app/api/voice/eleven/route.ts e src/engine/voice | a voz pela ElevenLabs responde ELEVEN_NOT_CONFIGURED |
+| ELEVENLABS_VOICE_ID | src/engine/voice/eleven-config.mjs e scripts/create-eleven-agent.mjs | opcional no app: se definida, a voz do agente precisa ser essa; obrigatória para o script que cria o agente |
+| VOICE_DEMO_LOCAL_ENABLED | scripts/check-eleven-env.mjs, pela função de src/engine/voice/eleven-env.mjs | o script de checagem local marca a demonstração como pendente; não muda o app |
+| ANDROID_APK_VERSION | src/app/download/page.tsx | a página de download não oferece o APK |
+| ANDROID_CERT_SHA256 | src/app/.well-known/assetlinks.json/route.ts | o assetlinks.json sai vazio e o app Android abre como navegador comum |
+| VERCEL_GIT_COMMIT_SHA, VERCEL_GIT_COMMIT_REF e VERCEL_ENV, preenchidas pela Vercel | src/app/api/version/route.ts | /api/version mostra o commit nulo e o ambiente local |
+| DATABASE_URL, só para testes | scripts/test-db.mjs | npm run test:db não roda |
+
+As migrations do banco ficam em supabase/migrations e são aplicadas na ordem do nome, que começa pela data: 20261128120000_atleta10_app_v2.sql primeiro e 20261212150000_activities_check_unlocked_search_path.sql por último. O supabase/README.md explica a configuração do projeto dedicado.
+
 ## Instalar no celular
 
 Acesse [/download](https://atleta10.vercel.app/download) para as opções de instalação. O Android usa Trusted Web Activity (Bubblewrap) e a mesma aplicação web; o APK assinado depende da configuração de distribuição. Consulte [docs/android.md](docs/android.md).
@@ -107,6 +127,8 @@ tests/          unit (node --test), integration, e2e (Playwright), database (SQL
 scripts/        Geradores auxiliares (ex.: SQL da progressão) e checagem da associação Android
 benchmarks/     Runner do benchmark sintético de salto
 ```
+
+O produto está em src, public, android, supabase, tests, benchmarks e nos scripts do app. O restante registra o processo de engenharia da equipe na final do Hack Brasil e não é usado pelo app nem pelo build: .engineering guarda o plano, as tarefas, as evidências e as decisões; .claude, AGENTS.md e CLAUDE.md guardam as instruções e os agentes usados no desenvolvimento assistido; BRIEF.md resume o desafio; docs/COMPETITION-*.md, docs/CARD-240.md, docs/GATES.md, docs/PROMPT-LIBRARY.md e scripts/kit.py fazem parte do mesmo kit, e o workflow kit-checks.yml confere esse processo. Nenhum desses arquivos tem segredo ou dado pessoal.
 
 ## Mapa da arquitetura
 
