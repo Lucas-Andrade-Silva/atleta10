@@ -124,7 +124,7 @@ benchmarks/     Runner do benchmark sintético de salto
 
 ## Site ao vivo × código
 
-O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste repositório. Rotas públicas, acessíveis sem login: `/` (para quem não entrou, a raiz mostra a apresentação pública), `/bem-vindo`, `/entrar`, `/cadastro`, `/onboarding` e `/download`. As demais rotas (`/treinos`, `/exercicio`, `/gravar`, `/ranking`, `/evolucao`, `/perfil`) exigem sessão. O que o site promete segue o que o código faz: guia de câmera ao vivo, análise de movimento experimental e local (o vídeo não sai do aparelho), ligas de até 20 pessoas e grupos privados por código, economia de moedas sem ganho ativo e treinador por voz experimental, apenas para adultos.
+O site em [atleta10.vercel.app](https://atleta10.vercel.app) é o build deste repositório. O endereço [atleta10.vercel.app/api/version](https://atleta10.vercel.app/api/version) mostra o commit que gerou o deploy em produção, para conferir que ele corresponde a este repositório. Rotas públicas, acessíveis sem login: `/` (para quem não entrou, a raiz mostra a apresentação pública), `/bem-vindo`, `/entrar`, `/cadastro`, `/onboarding` e `/download`. As demais rotas (`/treinos`, `/exercicio`, `/gravar`, `/ranking`, `/evolucao`, `/perfil`) exigem sessão. O que o site promete segue o que o código faz: guia de câmera ao vivo, análise de movimento experimental e local (o vídeo não sai do aparelho), ligas de até 20 pessoas e grupos privados por código, economia de moedas sem ganho ativo e treinador por voz experimental, apenas para adultos.
 
 ## Fluxo demonstrável
 
@@ -154,7 +154,7 @@ Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas rea
 
 ## Dependências e atribuições
 
-Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+O código do Atleta10 está sob a licença MIT, no arquivo [LICENSE](LICENSE). Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Treinador por voz e análise de treinos
 
