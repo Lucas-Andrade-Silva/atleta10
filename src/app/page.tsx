@@ -10,6 +10,7 @@ import StructuredData from "@/components/site/structured-data";
 import { questions, topics } from "@/lib/landing-faq";
 import AskRafael from "@/components/site/ask-rafael";
 import RafaelChat, { RafaelFace } from "@/components/site/rafael-chat";
+import Transparency from "@/components/site/transparency";
 
 const demoUrl = "https://atleta10.vercel.app/entrar";
 const title = "Atleta10 | Treinos de vôlei e basquete";
@@ -281,6 +282,8 @@ export default function LandingPage() {
             {privacy.map(p => <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>)}
           </ul>
         </section>
+
+        <Transparency />
 
         <section className={styles.demo} id="demo" aria-labelledby="demo-titulo">
           <div className={styles.demoInner}>
