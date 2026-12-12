@@ -110,6 +110,34 @@ benchmarks/     Runner do benchmark sintético de salto
 
 ## Mapa da arquitetura
 
+O diagrama mostra como as partes se ligam. O celular roda o app Next.js e analisa o vídeo no próprio aparelho; o Supabase guarda contas, ligas, grupos e colecionáveis com segurança por linha; as rotas de servidor cuidam da voz, da demonstração para testes e da versão publicada; e os testes do CI cobrem o motor, o banco e as páginas.
+
+```mermaid
+flowchart LR
+  subgraph Celular["Celular do atleta (navegador ou app Android)"]
+    UI["App Next.js<br/>src/app, src/components"]
+    Pose["Motor de pose no aparelho<br/>src/engine/pose, src/engine/protocols<br/>MediaPipe"]
+    Hist["Histórico de treino local<br/>src/lib/training-history.ts"]
+    UI -->|vídeo da câmera| Pose --> Hist
+  end
+  subgraph Servidor["Servidor Next.js na Vercel"]
+    Voz["/api/voice/session e /api/voice/eleven"]
+    Demo["/api/demo<br/>salto sintético para testes"]
+    Ver["/api/version<br/>commit publicado"]
+  end
+  DB[("Supabase Postgres<br/>RLS, RPCs e migrations<br/>supabase/migrations")]
+  IA["OpenAI Realtime ou ElevenLabs"]
+  UI -->|login, ligas, grupos, colecionáveis| DB
+  UI --> Voz
+  Voz -->|cota diária| DB
+  Voz --> IA
+  Demo --> DB
+  UI --> Ver
+  CI["GitHub Actions<br/>tests/unit, tests/database, tests/e2e"] -.-> Pose
+  CI -.-> DB
+  CI -.-> Demo
+```
+
 | Caminho | Papel |
 |---|---|
 | `src/app/` | Rotas Next.js (App Router): `bem-vindo`, `entrar`, `cadastro`, `onboarding`, `treinos`, `exercicio`, `gravar`, `ranking`, `evolucao`, `perfil`, `download`, `dev`; APIs em `src/app/api/demo` e `src/app/api/voice` |
