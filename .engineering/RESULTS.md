@@ -109,3 +109,14 @@ Verificado: catálogo = 106 exercícios / 22 trilhas (`src/lib/catalog.ts`, cont
 | G10 | Crédito visível dos vídeos de terceiros | C02 licença | baixa | alta | 5 min | baixo | baixo |
 Não fazer: gravar activities/moedas pelo cliente; conta demo com senha pública; CSP enforce; merge #35/#36 antes do freeze; otimizar TBT; inventar prova social.
 Preservar e comunicar: transparência "funciona hoje / em validação"; vídeo não sai do aparelho; guia de câmera ao vivo; 106 exercícios progressivos grátis; engenharia verificável (83 testes, audit 0, /api/version, headers, Lighthouse 90/100/100/100).
+
+## T17/T19 — promoção e produção (12/12 12:53 BRT)
+- 12:30: #49 (dev→main) foi integrado por DEV-3, fora da política de fast-forward. Produção ficou em 3ca0d7e (T16 + T18), sem frases proibidas no texto visível.
+- 12:53:17: **fast-forward main 3ca0d7e→a1b1796 autorizado pelo humano ("Autorizo")**. CI, browser QA, database QA e Kit checks estavam verdes em a1b1796. Às 12:54:40, /api/version = a1b1796/main/production.
+- Produção a1b1796: `/`, `/trilhas`, `/download`, robots e sitemap = 200; /dev/cortes = 404. Sitemap = `/`, `/trilhas`, `/download`. /trilhas: 22 `<h3>`, 106 `<details>`, canonical próprio, e a landing aponta para /trilhas. Busca de frases proibidas do contrato em `/` e `/trilhas`: nenhuma.
+- Lighthouse mobile, 1 execução cada (a1b1796):
+  - /trilhas: perf 97, a11y 100, BP 100, SEO 100, LCP 1,3 s, TBT 190 ms, CLS 0, 377 KiB.
+  - /: perf 93, a11y 100, BP 100, SEO 100, LCP 2,0 s, TBT 300 ms, CLS 0, 530 KiB.
+- TTFB logo após o deploy (cache frio, 1 amostra): 0,27–0,99 s.
+- T19: revisão independente pediu correções (rótulos seguem `protocolFor().scorable`: 21 com nota experimental, 82 descritivos, 3 guiados); corrigido e revalidado (#56, #57).
+- Pendente para o candidato: clone limpo em a1b1796, sha256 do PDF final, migrations Supabase (NOT_VERIFIED), prazo/canal oficial.
