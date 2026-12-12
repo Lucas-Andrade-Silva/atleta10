@@ -93,7 +93,7 @@ Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistên
 
 ## Variáveis de ambiente
 
-Nenhuma variável é obrigatória para instalar, testar e fazer o build. Sem elas, o site público, o catálogo e os treinos guiados funcionam, o cadastro e o login mostram um aviso pedindo a configuração do Supabase e a voz natural fica desligada, com o treino usando a voz do próprio aparelho e as legendas. A tabela lista cada variável lida pelo código, onde ela é lida e o que acontece sem ela. Os valores reais ficam só na Vercel e nunca no repositório; o arquivo .env.example traz os nomes vazios.
+Nenhuma variável é obrigatória para instalar, rodar npm test e fazer o build. Sem elas, o site público, o catálogo e os treinos guiados funcionam, o cadastro e o login mostram um aviso pedindo a configuração do Supabase e a voz natural fica desligada, com o treino usando a voz do próprio aparelho e as legendas. A tabela lista cada variável lida pelo código, onde ela é lida e o que acontece sem ela. Os valores reais ficam só na Vercel e nunca no repositório; o arquivo .env.example traz os nomes vazios.
 
 | Variável | Onde é lida | Sem ela |
 |---|---|---|
