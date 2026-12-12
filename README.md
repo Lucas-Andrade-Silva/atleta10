@@ -102,7 +102,7 @@ Nenhuma variável é obrigatória para instalar, testar e fazer o build. Sem ela
 | VOICE_REALTIME_ENABLED, OPENAI_API_KEY e OPENAI_REALTIME_MODEL | src/app/api/voice/session/route.ts | a voz pela OpenAI responde VOICE_DISABLED; o modelo padrão é gpt-realtime-2.1 |
 | NEXT_PUBLIC_VOICE_PROVIDER | src/hooks/use-voice-coach.ts | usa a OpenAI; com eleven, usa a ElevenLabs |
 | VOICE_ELEVENLABS_ENABLED, ELEVENLABS_API_KEY, ELEVENLABS_AGENT_ID e ELEVENLABS_VOICE_ID | src/app/api/voice/eleven/route.ts e src/engine/voice | a voz pela ElevenLabs responde ELEVEN_NOT_CONFIGURED |
-| VOICE_DEMO_LOCAL_ENABLED | src/engine/voice/eleven-env.mjs | sem conversa de demonstração; só vale em desenvolvimento no localhost |
+| VOICE_DEMO_LOCAL_ENABLED | scripts/check-eleven-env.mjs, pela função de src/engine/voice/eleven-env.mjs | o script de checagem local marca a demonstração como pendente; não muda o app |
 | ANDROID_APK_VERSION | src/app/download/page.tsx | a página de download não oferece o APK |
 | ANDROID_CERT_SHA256 | src/app/.well-known/assetlinks.json/route.ts | o assetlinks.json sai vazio e o app Android abre como navegador comum |
 | VERCEL_GIT_COMMIT_SHA, VERCEL_GIT_COMMIT_REF e VERCEL_ENV, preenchidas pela Vercel | src/app/api/version/route.ts | /api/version mostra o commit nulo e o ambiente local |
