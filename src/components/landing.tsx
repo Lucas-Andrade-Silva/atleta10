@@ -11,7 +11,7 @@ const STEPS = [
 ];
 
 const STATUS = [
-  { label: "Funciona hoje", items: ["Catálogo de 106 exercícios em 22 trilhas de vôlei e basquete", "Vídeo de referência e níveis em cada trilha", "Guia de câmera ao vivo para posicionar o celular", "Ligas de até 20 pessoas e grupos privados por código", "Instalação no celular como app (Android ou navegador)"] },
+  { label: "Funciona hoje", items: ["Catálogo de 106 exercícios em 22 trilhas de vôlei e basquete", "Vídeo de referência e níveis em cada trilha", "Guia de câmera ao vivo para posicionar o celular", "Ligas de até 20 pessoas e grupos privados por código (a pontuação por moedas ainda não é concedida)", "Instalação no celular como app (Android ou navegador)"] },
   { label: "Em validação", items: ["Análise de movimento pela câmera: roda no próprio celular e ainda é experimental, sem nota oficial", "Moedas e divisões: a economia está pronta, mas o ganho fica desligado até a medição ser validada", "Treinador por voz, experimental e só para maiores de 18 anos"] },
 ];
 
@@ -25,7 +25,7 @@ export default function Landing() {
   return (
     <main className="landing">
       <header className="landing-top">
-        <img src="/brand/wordmark.png" alt="Atleta10" height={28} style={{ height: 28, width: "auto" }} />
+        <img src="/brand/wordmark.png" alt="Atleta10" width={120} height={28} style={{ height: 28, width: "auto" }} />
         <Link href="/entrar" className="landing-link">Entrar</Link>
       </header>
 
@@ -63,7 +63,7 @@ export default function Landing() {
       <section className="landing-section" aria-labelledby="landing-shots">
         <h2 id="landing-shots">Telas do app</h2>
         <div className="landing-shots">
-          {SHOTS.map(s => <img key={s.src} src={s.src} alt={s.alt} width={260} height={563} loading="lazy" decoding="async" />)}
+          {SHOTS.map(s => <img key={s.src} src={s.src} alt={s.alt} width={200} height={433} loading="lazy" decoding="async" />)}
         </div>
       </section>
 

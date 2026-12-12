@@ -19,7 +19,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: TITLE, template: "%s | Atleta10" },
   description: DESCRIPTION,
-  alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "pt_BR", url: SITE, siteName: "Atleta10", title: TITLE, description: DESCRIPTION, images: [{ url: "/brand/icon-192.png", width: 192, height: 192, alt: "Atleta10" }] },
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
   manifest: "/manifest.webmanifest",
