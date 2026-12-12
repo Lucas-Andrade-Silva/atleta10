@@ -4,11 +4,18 @@ import { useRequireAuth, type Profile } from "@/lib/auth";
 import { Splash } from "./ui";
 
 /** Só renderiza a tela com sessão e perfil carregados. */
-export default function Gate({ children }: { children: (profile: Profile) => ReactNode }) {
-  const auth = useRequireAuth();
-  // Enquanto a sessão carrega, mostra a tela de abertura. Sem sessão, o useRequireAuth já levou
-  // a pessoa para as boas-vindas.
-  if (auth.loading || !auth.session) return <Splash />;
+export default function Gate({ children, anonymous }: {
+  children: (profile: Profile) => ReactNode;
+  /** Conteúdo público para quem não tem sessão. Se presente, a tela não redireciona. */
+  anonymous?: ReactNode;
+}) {
+  const auth = useRequireAuth({ redirect: anonymous === undefined });
+  // Sem sessão (inclusive no HTML gerado no build, antes de ler a sessão), mostra o conteúdo
+  // público quando a tela tem um; senão, a tela de abertura enquanto o useRequireAuth leva a
+  // pessoa para as boas-vindas.
+  if (!auth.session) return anonymous !== undefined ? <>{anonymous}</> : <Splash />;
+  // Com sessão, mostra a tela de abertura enquanto o perfil carrega.
+  if (auth.loading) return <Splash />;
   // Com sessão, mas sem perfil, normalmente por falha de conexão: oferece tentar de novo ou sair.
   if (!auth.profile) {
     return (
