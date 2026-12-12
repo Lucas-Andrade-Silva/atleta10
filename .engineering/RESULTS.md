@@ -42,3 +42,52 @@ Logs brutos em local/ protegido; resumos sanitizados em evidence/ se permitido. 
 | E13 | S01–S07 | produção main@6ee8297 (11:55) | Lighthouse 12 mobile 3× + curl | perf 90/89/92, a11y 100, BP 100, SEO 100, LCP 2,6 s, 460 KiB; 508 palavras; TTFB 0,13 s | mesmas condições de E12 | ce-code-reviewer (#41) |
 | E14 | S04/S08 | produção 11:47 | ce-judge leitura cega (proxy) | S01 4, S04 4,5, S08 4/4/3, S09 N/A | não é nota oficial | ce-judge |
 | E15 | C02 | #40 0bbd388 | ce-security-reviewer + CI | APPROVE; /dev/* 404 em produção (verificado curl) | migrations não aplicadas em produção | ce-security-reviewer |
+
+## T11 — avaliação competitiva independente (12/12 ~12:10 BRT, produção = main = dev @ce90840)
+Tecnologias oficiais NÃO executadas: Firecrawl, Gemini, Nemotron, Devin (indisponíveis). Tudo abaixo é **proxy interno** por subagentes isolados (cada um viu só o entregável do seu bloco), exceto a linha "medido".
+**Medido (real):** clone limpo @ce90840: npm ci/test 83/83/typecheck/build exit 0; `npm audit --omit=dev` 0 vulnerabilidades; produção: HSTS, X-Frame DENY, nosniff, Referrer/Permissions-Policy, CSP só report-only; /api/voice/* sem token = 401; /api/demo de outra origem = 403; /dev/cortes = 404; /api/version = ce90840/main/production; Lighthouse mobile mediana perf 90, a11y 100, BP 100, SEO 100, LCP 2,6 s, TBT 300 ms, CLS 0, 460 KiB.
+
+### Site (proxy Firecrawl+Gemini)
+| Critério | Nota proxy | Perda principal |
+|---|---|---|
+| Conteúdo S01 | 4 | /bem-vindo pobre; H1 "Salta.Evolui.Aparece." sem espaços na extração |
+| Rastreamento IA S02 | 3 | /onboarding no sitemap com HTML vazio (só JS); sem JSON-LD |
+| SEO S03 | 3 | mesmo title em /, /bem-vindo, /entrar, /onboarding; sem canonical; og:url sempre raiz |
+| GEO S04 | 4 | sem FAQ/dados estruturados |
+| TTFB S05 | 4 | páginas secundárias 0,49–0,79 s (amostra única) |
+| Tamanho S06 | 4 | pôster YouTube externo em /bem-vindo |
+| Mobile S07 | 4 | TBT 270–440 ms |
+| Clareza S08a | 4 | ranking sem dizer o que mede hoje |
+| Comunicação S08b | 3 | jargão ("a economia está pronta", "medição ser validada") |
+| Proposta de valor S08c | 3 | problema promete "ser visto", nenhuma funcionalidade entrega |
+| Prova social S09 | 1 | nenhuma (honesto); só "Hack Brasil" + GitHub |
+
+### Repo (proxy Devin; code-reviewer + security-reviewer)
+| Critério | Nota proxy | Perda principal |
+|---|---|---|
+| Completude/instruções C01 | 3,5 | setup do banco espalhado (docs/supabase README) |
+| Reprodutibilidade | 4,5 | Playwright fora do lock |
+| Qualidade | 3 | código morto (capture.tsx, synthetic-inference.tsx); estilo minificado em api/demo e training-history |
+| Segurança C02 | 4 | CSP report-only + unsafe-inline; código de grupo com random() sem limite; cotas globais |
+| Arquitetura C03 | 2,5 | **ninguém grava `activities`**: trigger de progressão, moedas e ranking desconectados; progressão real em localStorage |
+| Integrações | 3 | voz não verificável sem env |
+| Testes | 3,5 | sem teste de 106/22, nem de training-history/landing |
+| Incompletas | 2,5 | **1X1 "Duelar" é stub** exposto no Ranking; moedas só diminuem |
+| Documentação | 3,5 | README mistura material da prova; "o que existe, está testado" exagerado |
+| Aderência site C04 | 3,5 | 106 não testado; "histórico" é só local |
+
+### Pitch (proxy Gemini-like, Nemotron-like, visual) — A = PDF em main (ac99ea2a), B = v2 #42 (047ea697)
+| Critério | A Gem/Nem | B Gem/Nem | Observação |
+|---|---|---|---|
+| Problema | 4/3 | 4/4 | B: dado próprio sem método |
+| Mercado | 3/3 | 3/3 | só Pro dimensionado; "até R$ 2 mi" sem base líquida |
+| Modelo | 3/4 | 3/4 | B removeu LTV/CAC |
+| Concorrência | 3/3 | 3/3 | eixo rotacionado extrai invertido ("serodaturcer éta aveL") |
+| Diferencial | 3/2 | 3/2 | recrutadores é roadmap |
+| Solução | 4/4 | 4/4 | telas ilegíveis no S4 |
+| Tração | 2/3 | 3/2 | A honesto "sem usuários"; B removeu essa frase |
+| Validação | 1/2 | 3/3 | B depende da pesquisa n=17 **sem fonte verificável**; título "76% usariam" exagera "nota 7+" |
+| Time | 2/3 | 3/3 | B tem fotos e cursos |
+| Próximos passos | 3/3 | 3/3 | B: cronograma inconsistente (recrutadores mês 1–3 × card 4–6) |
+| Visual | 3,5 | 4,3 | B mais escaneável; S6/S8 densos |
+| Geral | ~3,0 | ~3,1 | B > A **somente se** a pesquisa for real e rotulada como intenção declarada; extração do S8 de B troca rótulos dos % |
