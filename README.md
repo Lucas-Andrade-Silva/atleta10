@@ -109,13 +109,13 @@ Nenhuma variável é obrigatória para instalar, rodar npm test e fazer o build.
 | VERCEL_GIT_COMMIT_SHA, VERCEL_GIT_COMMIT_REF e VERCEL_ENV, preenchidas pela Vercel | src/app/api/version/route.ts | /api/version mostra o commit nulo e o ambiente local |
 | DATABASE_URL, só para testes | scripts/test-db.mjs | npm run test:db não roda |
 
-As migrations do banco ficam em supabase/migrations e são aplicadas na ordem do nome, que começa pela data: 20261128120000_atleta10_app_v2.sql primeiro e 20261212150000_activities_check_unlocked_search_path.sql por último. O supabase/README.md explica a configuração do projeto dedicado.
+Em banco novo, aplique primeiro supabase/schema-draft.sql e supabase/demo-hardening.sql e depois as 8 migrations de supabase/migrations, na ordem do nome (que começa pela data): de 20261128120000_atleta10_app_v2.sql até 20261212150000_activities_check_unlocked_search_path.sql. Não reaplique sobre um banco existente. O supabase/README.md explica a configuração do projeto dedicado.
 
 ## Instalar no celular
 
 Acesse [/download](https://atleta10.vercel.app/download) para as opções de instalação. O Android usa Trusted Web Activity (Bubblewrap) e a mesma aplicação web; o APK assinado depende da configuração de distribuição. Consulte [docs/android.md](docs/android.md).
 
-## Estrutura
+## Estrutura do repositório
 
 ```
 src/            App Next.js (rotas, componentes, motor JS em src/engine/, lib)
