@@ -14,7 +14,7 @@ export default function DownloadPage() {
       <div style={{ display: "grid", gap: 18, marginTop: 32 }}>
         <img src="/brand/icon-192.png" width={84} height={84} alt="" />
         <h1 className="t-large">Leve seu jogo com você.</h1>
-        <p className="t-callout">Instale o Atleta10 ou continue no navegador. Use a mesma conta para acessar seus treinos, moedas e evolução.</p>
+        <p className="t-callout">Instale o Atleta10 ou continue no navegador. Use a mesma conta para acessar seus treinos e sua evolução.</p>
         <section aria-label="Android" style={{ display: "grid", gap: 12, padding: 20, background: "var(--grouped)", borderRadius: 20 }}>
           <h2 className="t-title2">Android</h2>
           {apk ? <><a href={apk} className="btn btn-lime">Baixar APK · {version}</a>

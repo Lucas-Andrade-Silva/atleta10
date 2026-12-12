@@ -1,9 +1,22 @@
-# Índice de tarefas — líder
-Diagnóstico inicial proposto. Confirmar donos imediatamente; leitura autorizada pode começar sem esperar. Base origin/dev após merge. Uma tarefa implementadora por pessoa.
-| ID | Dono | Critérios | Prioridade | Estado |
-|---|---|---|---|---|
-| [T01](tasks/T01.md) | DEV-1 | C04, S08, P05/P06 | P0 | PENDING |
-| [T02](tasks/T02.md) | DEV-2 | S01–S09 | P0 | PENDING |
-| [T03](tasks/T03.md) | DEV-3 | C01–C04 | P0 | PENDING |
-| [T04](tasks/T04.md) | DEV-4 | P01–P08 | P0 | PENDING |
-Janela inicial 5–10 min; CI e deck continuam em paralelo. Dono único por arquivo de tarefa; RESULTS é status da avaliação. Criar T05+ após evidências, com ganho, risco, esforço, fallback, paths e teste. PR só dev.
+# Índice de tarefas — líder (plano 12/12 11:05 BRT, base origin/dev@0a62718)
+Uma tarefa implementadora por pessoa. PR só dev. Donos e decisões D01/D02 aguardam confirmação humana.
+| ID | Dono | Critérios | Prioridade | Janela (BRT) | Estado |
+|---|---|---|---|---|---|
+| [T01](tasks/T01.md) | DEV-1 | C04, S08, P05/P06 | P0 | — | DONE (diagnóstico em CHALLENGE.md) |
+| [T02](tasks/T02.md) | DEV-2 | S01–S09 | P0 | — | PARCIAL (curl; S06/S07 NOT_VERIFIED) |
+| [T03](tasks/T03.md) | DEV-3 | C01–C04 | P0 | — | DONE (npm ci/test/typecheck/build verdes; revisão estática) |
+| [T04](tasks/T04.md) | DEV-4 | P01–P08 | P0 | — | substituída por T09 |
+| [T05](tasks/T05.md) | DEV-1 | C04, S04, S08, P05/P06 | P0 | 11:05–11:15 | PENDING |
+| [T06](tasks/T06.md) | DEV-2 | S01–S04, S08, C04 | P0 | 11:05–11:50 | PENDING |
+| [T07](tasks/T07.md) | DEV-3 | C01, C03, C04 | P0 | 11:05–11:35 | PENDING |
+| [T08](tasks/T08.md) | DEV-3 | C02, C03 | P1 | 11:40–12:30 | PENDING (após T07) |
+| [T09](tasks/T09.md) | DEV-4 | P01–P08 | P0 | 11:05–13:15 | PENDING |
+| [T10](tasks/T10.md) | DEV-1 | C04, S05–S07 | P0 | contínuo | PENDING |
+| [T11](tasks/T11.md) | DEV-1 | S08, S09, P0x | P1 | 12:15–13:15 | PENDING |
+## Rodadas
+- R1 11:05–11:35: T05 (até 11:15) → T06, T07, T09 em paralelo; DEV-1 confirma Vercel/Supabase/organização.
+- Sync 11:35 (T+95): merge T07; T06 ainda em andamento. Gate rígido: sem confirmação de acesso à Vercel até 11:35 → fallback de T10.
+- R2 11:35–12:15: T06 PR até 11:50, review/merge até 12:05; T08 inicia; deck v1 até 12:00.
+- Gate 12:15–12:20 (T+135, desvio registrado de T+120): três blocos em baseline; promoção dev→main somente com autorização humana; medir produção.
+- R3 12:20–13:15: T11 (DEV-1) simula jurados; correções no bloco mais fraco; deck v2.
+- 13:15 (T+195) freeze de opcionais · 13:40 (T+220) candidato + envio imediato.

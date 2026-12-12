@@ -11,9 +11,16 @@ import PwaRegistration from "@/components/pwa-registration";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 // Título, descrição e ícones que aparecem na aba do navegador e ao instalar o app.
+const SITE = "https://atleta10.vercel.app";
+const TITLE = "Atleta10 — treino de vôlei e basquete para quem treina sozinho";
+const DESCRIPTION = "App gratuito para atletas amadores: 106 exercícios em 22 trilhas com vídeo de referência, guia de câmera no celular e ranking em ligas pequenas ou grupos de amigos. Análise de movimento experimental, no próprio aparelho.";
+
 export const metadata: Metadata = {
-  title: "Atleta10 | Salta. Evolui. Aparece.",
-  description: "Treinos de vôlei e basquete medidos pela câmera do celular. Evolua, ganhe moedas e suba no ranking.",
+  metadataBase: new URL(SITE),
+  title: { default: TITLE, template: "%s | Atleta10" },
+  description: DESCRIPTION,
+  openGraph: { type: "website", locale: "pt_BR", url: SITE, siteName: "Atleta10", title: TITLE, description: DESCRIPTION, images: [{ url: "/brand/icon-192.png", width: 192, height: 192, alt: "Atleta10" }] },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
   manifest: "/manifest.webmanifest",
   icons: { icon: [{ url: "/brand/favicon-48.png", sizes: "48x48", type: "image/png" }, { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/brand/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Atleta10", statusBarStyle: "default" },

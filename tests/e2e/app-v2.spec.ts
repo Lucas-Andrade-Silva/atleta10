@@ -2,6 +2,14 @@ import { test, expect } from "@playwright/test";
 
 // Sem Supabase configurado no CI: cobre o caminho de quem ainda não tem conta.
 
+test("sem login, a raiz apresenta o Atleta10 sem redirecionar", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: /vôlei e basquete/i })).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("link", { name: "Começar a treinar" }).first()).toHaveAttribute("href", "/onboarding");
+  await expect(page.getByRole("heading", { name: "O que você quer treinar?" })).toBeVisible();
+});
+
 test("a landing mostra o acesso à demo e abre respostas do FAQ", async ({ page }) => {
   await page.goto("/#demo");
 
@@ -28,7 +36,7 @@ test("sem login, as rotas do app levam à página pública", async ({ page }) =>
 
 test("onboarding de 7 passos leva ao cadastro e exige 18+", async ({ page }) => {
   await page.goto("/bem-vindo");
-  await page.getByRole("link", { name: /Começar/ }).click();
+  await page.getByRole("link", { name: /Começar a treinar/ }).click();
   await expect(page).toHaveURL(/\/onboarding$/);
 
   await page.getByRole("button", { name: "Vôlei" }).click();
