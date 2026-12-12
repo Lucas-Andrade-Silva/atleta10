@@ -1,0 +1,22 @@
+# Operação da prova — líder + Dev 4
+- Modo: PROVA — materiais prévios autorizados segundo equipe
+- T0 informado pela equipe (ISO com fuso): 2026-12-12T10:00:00-03:00
+- Fim previsto (4h informadas): 2026-12-12T14:00:00-03:00; confirmar prazo oficial
+- Relógio da máquina DEV-1: 12/12 10:59 BRT = T+59 (confirmar com relógio oficial)
+- Formato confirmado pela transcrição: continuar Atleta10; site, repo, pitch deck
+- Critérios: BRIEF.md/RUBRIC.md; 3 blocos iguais, top 10/66, empate por envio anterior, penalidade site/repo. Slides 6–10 ausentes.
+- Materiais e ferramentas liberados segundo confirmação da equipe; respeitar dados, licenças e privacidade; confirmar detalhes de envio.
+- Repositório: Lucas-Andrade-Silva/atleta10; integração dev; PRs exclusivamente dev
+- Envio / judge / formato / prazo / confirmação: PENDENTE
+- Integrador: DEV-1; responsável pelo relógio/envio: DEV-4 (adaptar)
+- Base inspecionada: 80b2992fedc3c5fedf4f18a98464c4f0df9e253f; atualizar base de trabalho após merge
+- Contrato versão: PENDENTE
+- Último checkpoint: PENDENTE
+- Última baseline verde: PENDENTE
+- Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
+- Fonte: transcrição parcial em BRIEF.md; esclarecimentos a registrar.
+
+- KIT_ROOT = PRODUCT_ROOT = raiz do checkout (DEV-1, 12/12 10:59 BRT; caminho local fora do Git)
+- Modo de workspace: combinado autorizado (raiz do Atleta10)
+- Permissão de enviar enunciado/evidências ao remoto de coordenação: PENDENTE
+- Duração informada: 240 min; se fase atrasada, comprimir diagnóstico, não reiniciar relógio.

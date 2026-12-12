@@ -1,0 +1,8 @@
+# Estratégia competitiva — proposta para o líder
+Três blocos iguais; site, repo e deck em paralelo. Melhorar Atleta10 existente. Hipótese principal: comunicação pública/extração + consistência de claims + confiabilidade + pitch autossuficiente. Confirmar diagnóstico; sem reescrita ampla.
+P0: regras, C04, segurança crítica, entregável ausente ou regressão central. P1: maior ganho esperado comprovável. P2: opcional após baseline. Para P1 estimar ganho interno por bloco (0–5), confiança (0–1), esforço total em minutos (inclui teste/revisão/integração); ordenar por ((Δsite+Δrepo+Δpitch)/3)*confiança/minutos. Risco alto exige fallback/revisão. Não confundir com nota oficial, não contar ganhos duas vezes. Ganho desconhecido: medir primeiro. P0 precede fórmula.
+DEV-1 integração/claims; DEV-2 site; DEV-3 repo; DEV-4 pitch/release; donos propostos, líder confirma. Deck começa agora. T01–T04 diagnóstico, depois T05+ melhorias.
+T+120 baseline dos três blocos, T+195 freeze opcionais, T+220 candidato ou antes. Empate por envio anterior: enviar assim que válido. Cortar extras, não sacrificar pitch/site/código. Proposta não autoriza implementação por si só.
+
+## Estratégia integrada (plano 12/12 11:05 BRT)
+Uma única mensagem (contrato T05) alimenta site, README e deck. Ordem: (1) eliminar a divergência C04 no texto — barata e penalizada; (2) tornar o site legível por crawler na raiz (maior lacuna medida); (3) repo coerente e reproduzível; (4) deck completo em paralelo desde já; (5) só após o gate das 12:00, segurança P2 e simulação de jurados. Sem features novas. Fallback: sem acesso à Vercel, alinhar repo e deck ao que está em produção.

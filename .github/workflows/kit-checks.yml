@@ -1,0 +1,46 @@
+name: Kit checks
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+permissions:
+  contents: read
+jobs:
+  pr-policy:
+    name: PR policy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require dev base
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          test "$BASE" = dev || { echo "PRs devem apontar exclusivamente para dev"; exit 1; }
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check new commit dates
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          cutoff=$(date -u -d '2026-12-12 13:00:00 UTC' +%s)
+          git log --format='%H %at %ct' "$BASE_SHA..$HEAD_SHA" > /tmp/new-commits.txt
+          while read -r sha author committer; do
+            if [ "$author" -lt "$cutoff" ] || [ "$committer" -lt "$cutoff" ]; then
+              echo "Commit anterior ao inicio da prova: $sha"
+              exit 1
+            fi
+          done < /tmp/new-commits.txt
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/kit.py doctor
+      - run: python3 -m unittest discover -s tests -v

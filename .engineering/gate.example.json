@@ -1,0 +1,8 @@
+{
+  "candidate_sha": "EXEMPLO",
+  "rubric_confirmed": false,
+  "required": ["R01"],
+  "evidence": [
+    {"requirement": "R01", "status": "NOT_VERIFIED", "sha": "EXEMPLO", "owner": "DEV-1", "reviewer": "DEV-4", "reference": "resultado sanitizado ou procedimento"}
+  ]
+}

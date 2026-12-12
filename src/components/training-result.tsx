@@ -149,7 +149,7 @@ export default function TrainingResultPanel({ exercise, clipUrl, synthetic }: {
           ) : (
             <>
               <div className="cg-metric-value" data-testid="training-score">{format.format(result.score)}<small>pts</small></div>
-              <p className="cg-metric-note">Pontuação experimental</p>
+              <p className="cg-metric-note">Pontuação experimental, calculada no aparelho, sem envio do vídeo e sem efeito em moedas ou ranking.</p>
             </>
           )}
           {featured.length > 0 && <dl className="cg-training-metrics">{featured.map(metric => (
