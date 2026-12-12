@@ -154,7 +154,7 @@ Projeto de hackathon em desenvolvimento. Sem benchmark empírico com atletas rea
 
 ## Dependências e atribuições
 
-Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+O código do Atleta10 está sob a licença MIT, no arquivo [LICENSE](LICENSE). Next.js, React, MediaPipe e Supabase são projetos externos. Inventário completo de terceiros em [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Treinador por voz e análise de treinos
 
