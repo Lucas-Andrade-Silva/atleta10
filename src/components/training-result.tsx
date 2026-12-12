@@ -1,42 +1,176 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
-import {analyzeRecordedVideo} from "@/engine/pose/analyze-video";
-import {analyzeTraining} from "@/engine/protocols/training-metrics.mjs";
-import {protocolFor} from "@/engine/protocols/training-protocol.mjs";
-import {saveTraining,type TrainingResult} from "@/lib/training-history";
-import {useAuth} from "@/lib/auth";
-import type {Exercise} from "@/lib/catalog";
+
 import Link from "next/link";
-type Course={a:number;b:number};
-export default function TrainingResultPanel({exercise,clipUrl,synthetic=false}:{exercise:Exercise;clipUrl:string;synthetic?:boolean}){
- const protocol=protocolFor(exercise.id);
- const {session}=useAuth();
- const [result,setResult]=useState<TrainingResult|null>(null),[progress,setProgress]=useState("Preparando análise…"),[error,setError]=useState(""),[saved,setSaved]=useState(false),[retry,setRetry]=useState(0);
- const [marks,setMarks]=useState<number[]>([]),[course,setCourse]=useState<Course|null|undefined>(undefined);
- const video=useRef<HTMLVideoElement>(null),ctrl=useRef<AbortController|null>(null),id=useRef("");
- const waiting=protocol.requiresCalibration&&course===undefined;
- useEffect(()=>{if(waiting)return;const c=new AbortController();ctrl.current=c;let active=true;const v=video.current;const user=session?.user.id;setError("");setResult(null);setSaved(false);setProgress("Preparando análise…");
- async function run(){if(!v)return;try{const raw=await analyzeRecordedVideo(v,c.signal,exercise.needs==="ball"||exercise.needs==="target",s=>{if(active)setProgress(s)},protocol.playbackRate,protocol.durationSeconds);if(!active||c.signal.aborted)return;const r=analyzeTraining(exercise,raw.frames,raw.balls,{incomplete:raw.incomplete,course}) as TrainingResult;r.warnings.push("Modelo de postura: "+raw.poseQuality+" · vídeo "+raw.videoWidth+"×"+raw.videoHeight+".");if(raw.windowed)r.warnings.push("Somente os primeiros "+protocol.durationSeconds+" s foram analisados, conforme o protocolo.");if(raw.ballUnavailable)r.warnings.push("Detector de bola não carregou ou foi interrompido.");setResult(r);if(user&&!synthetic&&r.status!=="rejected"){try{id.current ||=crypto.randomUUID();saveTraining(user,{id:id.current,exerciseId:exercise.id,createdAt:new Date().toISOString(),result:r});setSaved(true)}catch{setError("Resultado calculado, mas não foi possível salvar neste aparelho.")}}}catch(e){if(active)setError(c.signal.aborted?"Análise cancelada.":"Não foi possível analisar o vídeo: "+(e instanceof Error?e.message:"ERRO"))}}
- const hide=()=>{if(document.hidden)c.abort()};document.addEventListener("visibilitychange",hide);void run();return()=>{active=false;c.abort();document.removeEventListener("visibilitychange",hide)}},[clipUrl,exercise.id,retry,session?.user.id,synthetic,waiting,course,protocol.playbackRate,protocol.durationSeconds]);
- const diagnosis=result?JSON.stringify({exercise:exercise.id,...result},null,2):"";
- const duration=result?.metrics.find(m=>m.id==="duration")?.value;
- return <section className="training-result" aria-label="Resultado do treino"><h2 className="t-title2">Análise do treino</h2>
- <video key={`${clipUrl}:${retry}:${waiting}:${course?.a}:${course?.b}`} ref={video} src={clipUrl} muted playsInline preload="auto" aria-hidden style={{position:"absolute",width:1,height:1,opacity:0,pointerEvents:"none"}}/>
- <p className="t-foot muted">Métrica do exercício: {exercise.measures}. Avaliação experimental no aparelho, sem envio de vídeo, moedas ou ranking. São analisados até os primeiros {protocol.durationSeconds} segundos.</p>
- {!protocol.scorable&&<p className="notice">Este exercício dispõe apenas de métricas descritivas, sem nota específica.</p>}
- {waiting&&<div className="training-calibration"><p>Com a câmera fixa, marque as duas posições horizontais onde o quadril chega às extremidades do percurso. Não é uma calibração física nem comprova toque na linha.</p><div style={{position:"relative"}}><video src={clipUrl} muted playsInline preload="auto" style={{width:"100%",display:"block"}} onClick={e=>{const b=e.currentTarget.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));setMarks(old=>old.length===2?[x]:[...old,x])}}/>{marks.map((x,i)=><span key={i} aria-hidden style={{position:"absolute",left:(x*100)+"%",top:0,bottom:0,borderLeft:"3px solid #CFF500",pointerEvents:"none"}}/>)}</div>
- <p>Toque nas duas posições na imagem ou ajuste as zonas pelos controles abaixo; revise ambas antes de analisar.</p>{[0,1].map(i=><label key={i} style={{display:"block"}}>Zona {i===0?"A":"B"} <input type="range" min="0" max="100" value={Math.round((marks[i]??(i===0?.2:.8))*100)} onChange={e=>setMarks(old=>{const next=[old[0]??.2,old[1]??.8];next[i]=Number(e.target.value)/100;return next})}/></label>)}
- <p>{marks.length} de 2 zonas marcadas.</p><button className="btn btn-lime" disabled={marks.length!==2||Math.abs(marks[0]-marks[1])<.12} onClick={()=>setCourse({a:marks[0],b:marks[1]})}>Analisar percurso</button> <button className="btn btn-ghost-dark" onClick={()=>setCourse(null)}>Analisar sem marcação</button></div>}
- {!waiting&&!result&&!error&&<><p role="status" data-testid="training-progress">{progress}</p><button className="btn btn-ghost-dark" onClick={()=>ctrl.current?.abort()}>Cancelar análise</button></>}
- {error&&<p className="notice error" role="alert">{error}</p>}{error&&!result&&<button className="btn btn-lime" onClick={()=>setRetry(n=>n+1)}>Tentar análise novamente</button>}
- {result&&<><div className="training-score"><small>Nota específica de treino</small><b data-testid="training-score">{result.score===null?"Não disponível":result.score+" pts"}</b><span>{result.status==="experimental"?"Experimental · escala provisória":result.status==="partial"?"Resultado parcial":"Captura insuficiente"}</span>{duration!=null&&<small>{duration.toLocaleString("pt-BR")} s analisados · janela de {protocol.durationSeconds} s</small>}</div>
- {result.status!=="experimental"&&<p className="notice">As métricas disponíveis são preservadas. Confira os avisos antes de repetir a avaliação.</p>}
- {result.scores.map(s=><p key={s.id}><b>{s.label}: {s.value} pts</b><br/><small>{s.note}</small></p>)}
- <div className="training-metrics">{result.metrics.map(m=><div key={m.id}><small>{m.label}</small><b>{m.value===null?"Não observado":m.value.toLocaleString("pt-BR")+" "+m.unit}</b>{m.note&&<small>{m.note}</small>}</div>)}</div>
- {result.warnings.map((w,i)=><p key={i} className="t-foot muted">{w}</p>)}
- <details><summary>Diagnóstico detalhado</summary><pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:12}}>{diagnosis}</pre><button className="btn btn-ghost-dark" onClick={()=>{void navigator.clipboard?.writeText(diagnosis)}}>Copiar diagnóstico (sem vídeo)</button></details>
- {saved&&<p role="status">Resultado salvo em Evolução neste aparelho.</p>}{synthetic&&<p>Fonte de desenvolvimento: não salva no histórico.</p>}
- {protocol.requiresCalibration&&<button className="btn btn-ghost-dark" onClick={()=>{setResult(null);setError("");setCourse(undefined);setMarks([])}}>Remarcar percurso</button>}
- <Link href="/evolucao" className="btn btn-ghost-dark">Ver evolução</Link></>}
- </section>
+import { useEffect, useRef, useState } from "react";
+import { analyzeRecordedVideo } from "@/engine/pose/analyze-video";
+import { analyzeTraining } from "@/engine/protocols/training-metrics.mjs";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
+import { useAuth } from "@/lib/auth";
+import type { Exercise } from "@/lib/catalog";
+import { saveTraining, type TrainingMetric, type TrainingResult } from "@/lib/training-history";
+
+const featuredIds = new Set([
+  "jumpHeight", "jumpMean", "jumpCount", "flight", "reps", "depth",
+  "traversals", "hold", "alignment", "handReach", "ballCoverage",
+]);
+
+type Course = { a: number; b: number };
+const format = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+
+function MetricValue({ metric }: { metric: TrainingMetric }) {
+  return <strong>{metric.value === null ? "Não observado" : [format.format(metric.value), metric.unit].filter(Boolean).join(" ")}</strong>;
+}
+
+export default function TrainingResultPanel({ exercise, clipUrl, synthetic }: {
+  exercise: Exercise;
+  clipUrl: string;
+  synthetic?: boolean;
+}) {
+  const protocol = protocolFor(exercise.id);
+  const { session } = useAuth();
+  const video = useRef<HTMLVideoElement>(null);
+  const recordId = useRef<string | null>(null);
+  const analysisJob = useRef<AbortController | null>(null);
+  const [result, setResult] = useState<TrainingResult>();
+  const [progress, setProgress] = useState("Preparando análise…");
+  const [failure, setFailure] = useState("");
+  const [saved, setSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const [zones, setZones] = useState<number[]>([]);
+  const [course, setCourse] = useState<Course | null>();
+  const waiting = protocol.requiresCalibration && course === undefined;
+
+  const userId = session?.user.id;
+  function saveResult(out: TrainingResult, user: string) {
+    try {
+      recordId.current ??= crypto.randomUUID();
+      saveTraining(user, {
+        id: recordId.current, exerciseId: exercise.id, createdAt: new Date().toISOString(), result: out,
+      });
+      setSaved(true);
+    } catch {
+      setSaveFailed(true);
+    }
+  }
+
+  useEffect(() => {
+    const source = video.current;
+    if (waiting || !source) return;
+    const job = new AbortController();
+    analysisJob.current = job;
+    let active = true;
+    const onVisibility = () => { if (document.hidden) job.abort(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    setSaved(false);
+    setSaveFailed(false);
+    setFailure("");
+    setResult(undefined);
+    setProgress("Preparando análise…");
+    void (async () => {
+      try {
+        const analysis = await analyzeRecordedVideo(
+          source, job.signal, exercise.needs === "ball" || exercise.needs === "target",
+          message => { if (active) setProgress(message); }, protocol.playbackRate, protocol.durationSeconds,
+        );
+        if (!active) return;
+        job.signal.throwIfAborted();
+        const out = analyzeTraining(
+          exercise, analysis.frames, analysis.balls, { incomplete: analysis.incomplete, course },
+        ) as TrainingResult;
+        out.warnings.push("Modelo de postura: " + analysis.poseQuality + " · vídeo " + analysis.videoWidth + "×" + analysis.videoHeight + ".");
+        if (analysis.windowed) out.warnings.push(`A janela de análise deste exercício cobre os primeiros ${protocol.durationSeconds} s do vídeo.`);
+        if (analysis.ballUnavailable) out.warnings.push("O detector de bola ficou indisponível nesta análise.");
+        setResult(out);
+        if (userId && !synthetic && out.status !== "rejected") saveResult(out, userId);
+      } catch (error) {
+        if (active) setFailure(job.signal.aborted
+          ? "A análise foi interrompida. Mantenha o app aberto para tentar novamente."
+          : "Não foi possível analisar o vídeo: " + (error instanceof Error ? error.message : "ERRO"));
+      } finally {
+        document.removeEventListener("visibilitychange", onVisibility);
+      }
+    })();
+    return () => {
+      active = false;
+      job.abort();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [clipUrl, course, exercise, protocol.durationSeconds, protocol.playbackRate, retry, synthetic, userId, waiting]);
+
+  const featured = result?.metrics.filter(metric => featuredIds.has(metric.id) && metric.value !== null) ?? [];
+  const details = result?.metrics.filter(metric => !featured.includes(metric)) ?? [];
+  const warnings = result?.warnings ?? [];
+  return (
+    <section className="cg-training" aria-label="Análise do treino">
+      <h3>Análise do treino</h3>
+      {!waiting && <video key={retry} ref={video} src={clipUrl} muted playsInline preload="auto" aria-hidden className="cg-analysis-video" />}
+      {waiting && (
+        <div className="cg-calibration">
+          <h3>Marque as extremidades do percurso</h3>
+          <p className="cg-result-tip">Toque onde o quadril chega em cada lado do percurso.</p>
+          <button type="button" className="cg-calibration-image" aria-label="Marcar zona no vídeo" onClick={event => {
+            if (event.detail === 0) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            setZones(current => current.length === 2 ? [x] : [...current, x]);
+          }}>
+            <video src={clipUrl} muted playsInline preload="auto" aria-hidden />
+            {zones.map((x, i) => <i key={i} style={{ left: `${x * 100}%` }} />)}
+          </button>
+          {[0, 1].map(i => <label key={i}>
+            Zona {i === 0 ? "A" : "B"}
+            <input type="range" min={0} max={100} value={Math.round((zones[i] ?? (i === 0 ? .2 : .8)) * 100)}
+              onChange={event => {
+                const value = Number(event.target.value) / 100;
+                setZones(current => i === 0 ? [value, current[1] ?? .8] : [current[0] ?? .2, value]);
+              }} />
+          </label>)}
+          <div className="cg-result-actions">
+            <button type="button" className="btn btn-lime" disabled={zones.length !== 2 || Math.abs(zones[0] - zones[1]) < .12}
+              onClick={() => setCourse({ a: zones[0], b: zones[1] })}>Analisar percurso</button>
+            <button type="button" className="btn btn-ghost-dark" onClick={() => setCourse(null)}>Pular marcação</button>
+          </div>
+        </div>
+      )}
+      {!waiting && !result && !failure && <div className="cg-metric">
+        <p className="cg-metric-note" role="status" data-testid="training-progress">{progress}</p>
+        <button type="button" className="btn btn-ghost-dark" onClick={() => analysisJob.current?.abort()}>Cancelar análise</button>
+      </div>}
+      {failure && <div className="cg-metric bad">
+        <p className="cg-result-tip" role="alert">{failure}</p>
+        <button type="button" className="btn btn-ghost-dark" onClick={() => { setFailure(""); setRetry(value => value + 1); }}>Tentar análise novamente</button>
+      </div>}
+      {result && (
+        <div className={result.score === null ? "cg-metric bad" : "cg-metric"}>
+          <h3>Pontuação do treino</h3>
+          <p className="cg-metric-note">Análise experimental, sem valor oficial. O vídeo é analisado no aparelho, sem envio. O resultado não gera moedas nem altera o ranking.</p>
+          {result.score === null ? (
+            <p className="cg-result-tip">{protocol.scorable ? "Sem pontuação nesta tentativa" : "Este exercício tem análise descritiva"}</p>
+          ) : (
+            <div className="cg-metric-value" data-testid="training-score">{format.format(result.score)}<small>pts</small></div>
+          )}
+          {featured.length > 0 && <dl className="cg-training-metrics">{featured.map(metric => (
+            <div key={metric.id}><dt>{metric.label}</dt><dd><MetricValue metric={metric} /></dd></div>
+          ))}</dl>}
+          {result.score === null && warnings[0] && <p className="cg-result-tip">{warnings[0]}</p>}
+          <details className="cg-details">
+            <summary>Ver cálculos e detalhes</summary>
+            {result.scores.map(score => <p key={score.id}>{score.note}</p>)}
+            {details.map(metric => <p key={metric.id}>{metric.label} <MetricValue metric={metric} />{metric.note && <small> · {metric.note}</small>}</p>)}
+            {(result.score === null ? warnings.slice(1) : warnings).map((warning, index) => <p key={index}>{warning}</p>)}
+            <button type="button" className="btn btn-ghost-dark" onClick={() => {
+              void navigator.clipboard?.writeText(JSON.stringify({ exercise: exercise.id, ...result }, null, 2));
+            }}>Copiar diagnóstico (sem vídeo)</button>
+          </details>
+          {protocol.requiresCalibration && <button type="button" className="btn btn-ghost-dark" onClick={() => {
+            setResult(undefined); setCourse(undefined); setZones([]);
+          }}>Remarcar percurso</button>}
+          {synthetic && <p className="cg-metric-note">Fonte de desenvolvimento: não salva no histórico.</p>}
+          {saveFailed && <p className="cg-result-tip" role="status">A análise foi concluída, mas o aparelho não conseguiu salvar o resultado.</p>}
+          {saved && <Link href="/evolucao" className="cg-history-link">Ver em Evolução</Link>}
+        </div>
+      )}
+    </section>
+  );
 }

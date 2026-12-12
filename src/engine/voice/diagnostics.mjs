@@ -1,5 +1,6 @@
 const messages={
- ELEVEN_AGENT_NOT_CONFIGURED_FOR_TRAINING:"O agente ElevenLabs ainda usa uma configuração de laboratório. Configure o agente privado de treino antes de conectar.",
+ ELEVEN_VOICE_MISMATCH:"A voz do agente não corresponde à voz configurada para o Rafael.",
+ ELEVEN_AGENT_NOT_CONFIGURED_FOR_TRAINING:"O agente de voz ainda não está configurado para treinos. Você pode gravar sem a voz natural.",
  VOICE_CUSTOM_NOT_CONFIGURED:"Crie a voz do Rafa e configure OPENAI_LIVE_RAFA_VOICE_ID no .env.local. Reinicie o servidor.",
  AUDIO_NO_TRACK:"Sessão conectada, mas nenhuma faixa de áudio foi recebida. Encerre e teste outro modelo.",
  AUDIO_NO_PACKETS:"Faixa de áudio criada, porém sem pacotes recebidos. Confira a rede e tente o teste de fala.",

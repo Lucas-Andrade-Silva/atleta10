@@ -23,7 +23,7 @@ test("authenticated exercise -> capture consent -> coach consent -> invalid vide
  await expect(page.getByText("sem moedas nesta análise")).toBeVisible();
  await page.getByRole("link",{name:"Iniciar",exact:true}).click();
  await expect(page).toHaveURL(/\/gravar\/v-salto-parado$/);
- await expect(page.getByRole("heading",{name:"Antes de gravar"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Prepare o treino"})).toBeVisible();
  await expect(page.getByRole("button",{name:"Abrir câmera"})).toBeDisabled();
  await expect(page.getByRole("button",{name:/Ativar voz IA/})).toHaveCount(0);
  await page.getByRole("checkbox",{name:/Autorizo o envio/}).check();
@@ -40,13 +40,13 @@ test("authenticated exercise -> capture consent -> coach consent -> invalid vide
  await expect(page.getByRole("button",{name:"Tentar análise novamente"})).toBeVisible();
  expect(await page.evaluate(key=>localStorage.getItem(key),key)).toBeNull();
  await page.getByRole("button",{name:"Gravar de novo"}).click();
- await expect(page.getByRole("heading",{name:"Antes de gravar"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Prepare o treino"})).toBeVisible();
 });
 test("experimental history unlocks practice, remains separate from official score, and can be cleared",async({page})=>{
  await page.goto("/gravar/v-bloqueio");
  await expect(page.getByText(/Exercício bloqueado/)).toBeVisible();
  await page.evaluate(({key})=>{localStorage.setItem(key,JSON.stringify([{id:"fixture",exerciseId:"v-salto-parado",createdAt:"2026-11-30T00:00:00Z",result:{version:"training-metrics-0.2",metrics:[{id:"jumpHeight",label:"Altura estimada",value:50,unit:"cm",note:"Sintético"}],scores:[],score:200,status:"experimental",warnings:["Resultado sintético"],rankingEligible:false}}]));window.dispatchEvent(new Event("atleta10-training-changed"))},{key});
- await expect(page.getByRole("heading",{name:"Antes de gravar"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Prepare o treino"})).toBeVisible();
  await page.goto("/evolucao");
  await expect(page.getByRole("heading",{name:"Resultados dos meus treinos"})).toBeVisible();
  await expect(page.getByText(/200 pts/)).toBeVisible();

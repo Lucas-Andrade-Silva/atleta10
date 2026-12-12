@@ -9,9 +9,7 @@ export async function inspectElevenAgent(){
  try{
   const check=await fetch("https://api.elevenlabs.io/v1/convai/agents/"+id,{headers,cache:"no-store",signal:AbortSignal.timeout(10000)});
   if(!check.ok)return {ok:false,error:providerCode(check.status),status:502,environment:status} as const;
-  const agent=await check.json();
-  const problem=validateAgent(agent);
-  if(!agent?.conversation_config?.agent?.prompt?.prompt?.includes("ATLETA10_PRODUCTION_COACH_V1"))return {ok:false,error:"ELEVEN_AGENT_NOT_CONFIGURED_FOR_TRAINING",status:409,environment:status} as const;
+  const problem=validateAgent(await check.json(),process.env.ELEVENLABS_VOICE_ID?.trim());
   if(problem)return {ok:false,error:problem,status:409,environment:status} as const;
   return {ok:true,id,headers,environment:status} as const;
  }catch{return {ok:false,error:"ELEVEN_PROVIDER",status:502,environment:status} as const}
