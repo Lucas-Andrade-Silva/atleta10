@@ -2,19 +2,19 @@
 Fonte de status vivo. Todos inicialmente NOT_VERIFIED; nenhuma nota medida. Donos enviam evidência; DEV-4 consolida. PASS/FAIL/NOT_VERIFIED internos; N/A só com justificativa para critério condicional.
 | Critério | Dono proposto | Status | Evidência / versão / medição |
 |---|---|---|---|
-| S01 | DEV-2 | PASS (build local; produção pendente) | raiz anônima: 0 → 417 palavras no HTML inicial (PR #31, dev@a33a34e) |
-| S02 | DEV-2 | PASS local; produção FAIL | produção: 5 palavras visíveis, 0 H1; dev build: 417 palavras, 1 H1, robots/sitemap 200 (produção 404). Firecrawl NÃO rodado (indisponível) |
-| S03 | DEV-2 | PASS (build local; produção pendente) | title descritivo, description, OG, H1+6 H2; robots/sitemap 404 → 200 |
-| S04 | DEV-2 | PARCIAL | oferta em texto direto na landing; leitura cega pendente (T11) |
-| S05 | DEV-2 | PASS proxy | TTFB produção 0,13–0,17 s (3×, 12/12 11:35); /bem-vindo 0,11–0,58 s; Lighthouse não rodado |
-| S06 | DEV-2 | PARCIAL (medido) | produção: HTML 9 KB, 15 assets, ~1,10 MB; dev local: HTML 17 KB, 19 assets, ~1,39 MB (+0,29 MB: landing, wordmark 134 KB). JS ~0,76 MB nos dois |
-| S07 | DEV-2 | NOT_VERIFIED | Lighthouse mobile pendente (requer aprovação de pacote externo) |
-| S08 | DEV-2 | NOT_VERIFIED | textos alinhados ao contrato v1; teste cego pendente |
+| S01 | DEV-2 | PASS (produção) | produção main@6ee8297: 508 palavras no HTML inicial, H1 + H2 por seção |
+| S02 | DEV-2 | PASS proxy (produção) | HTML estático com landing; robots/sitemap 200; Firecrawl não executado (indisponível) |
+| S03 | DEV-2 | PASS (produção) | title/description descritivos; Lighthouse SEO 100/100/100 |
+| S04 | DEV-2 | PASS proxy | leitura cega do texto extraído: S04 4,5/5 (proxy interno, ce-judge) |
+| S05 | DEV-2 | PASS proxy | TTFB produção 0,13–0,14 s (3×, 11:55); Lighthouse server response 30–40 ms |
+| S06 | DEV-2 | PASS proxy | Lighthouse: 727 → 460 KiB (mediana 3×); imagens da landing ~344 → ~70 KB |
+| S07 | DEV-2 | PARCIAL | Lighthouse mobile perf 90 (89/90/92), LCP 2,6 s mediana (ref. 2,5 s), CLS 0, TBT 300 ms; a11y 100 |
+| S08 | DEV-2 | PARCIAL | leitura cega: clareza 4, linguagem 4, proposta de valor 3 → texto de benefício adicionado (#41); não reavaliado |
 | S09 | DEV-2 | N/A justificado | sem usuários/depoimentos reais; declarado na landing e no deck |
 | C01 | DEV-3 | PASS | npm ci/test 83/83/typecheck/build verdes; CI verify/browser/database verdes em #29–#31 |
 | C02 | DEV-3 | PARCIAL | sem segredos no HEAD, RLS em todas as tabelas; P2 em T08 |
 | C03 | DEV-3 | PASS proxy | README com mapa da arquitetura (PR #30); #38 corrige nota experimental (não integrado) |
-| C04 | DEV-1 | FAIL em produção; PARCIAL em dev | produção ainda serve "ganhe moedas" em /bem-vindo; dev alinhado ao contrato; deck PDF cita moedas como retenção e "75 testes"; #36 e #35 trazem frases fora do contrato |
+| C04 | DEV-1 | PASS proxy no site/repo; PARCIAL no deck | produção = main@6ee8297 = dev (fast-forward 11:51); landing com legenda de moedas ilustrativas; deck PDF ainda cita moedas como retenção |
 | P01 | DEV-4 | PARCIAL | deck v1 #32; ce-judge proxy 4/5; revisão em andamento |
 | P02 | DEV-4 | PARCIAL | proxy 3/5 |
 | P03 | DEV-4 | PARCIAL | proxy 3/5 |
@@ -38,3 +38,7 @@ Logs brutos em local/ protegido; resumos sanitizados em evidence/ se permitido. 
 | E09 | P0x | deck dev@bd7add1 | pdftotext + sha256 | PDF ac99ea2a… ≠ PPTX 15ec6222…/roteiro b056542c…; 12 págs | PPTX nunca renderizado | — |
 | E10 | C01 | dev@bd7add1 + docs | npm test, typecheck, build | 83/83, ok, ok | Node 26 local; CI Node 22 verde | CI |
 | E11 | C04 | #38 c6f1476 | leitura de código | README passa a descrever a nota experimental corretamente | CI browser pendente | DEV-1 (leitura) |
+| E12 | S01–S07 | produção main@f73275e (11:41) | Lighthouse 12 mobile 3× | perf 91/96/88, a11y 96, BP 100, SEO 100, LCP 2,9 s, 727 KiB | laboratório, sem INP de campo | — |
+| E13 | S01–S07 | produção main@6ee8297 (11:55) | Lighthouse 12 mobile 3× + curl | perf 90/89/92, a11y 100, BP 100, SEO 100, LCP 2,6 s, 460 KiB; 508 palavras; TTFB 0,13 s | mesmas condições de E12 | ce-code-reviewer (#41) |
+| E14 | S04/S08 | produção 11:47 | ce-judge leitura cega (proxy) | S01 4, S04 4,5, S08 4/4/3, S09 N/A | não é nota oficial | ce-judge |
+| E15 | C02 | #40 0bbd388 | ce-security-reviewer + CI | APPROVE; /dev/* 404 em produção (verificado curl) | migrations não aplicadas em produção | ce-security-reviewer |
