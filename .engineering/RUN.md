@@ -2,7 +2,7 @@
 - Modo: PROVA — materiais prévios autorizados segundo equipe
 - T0 informado pela equipe (ISO com fuso): 2026-12-12T10:00:00-03:00
 - Fim previsto (4h informadas): 2026-12-12T14:00:00-03:00; confirmar prazo oficial
-- Tempo restante informado pelo relógio humano: PENDENTE
+- Relógio da máquina DEV-1: 12/12 10:59 BRT = T+59 (confirmar com relógio oficial)
 - Formato confirmado pela transcrição: continuar Atleta10; site, repo, pitch deck
 - Critérios: BRIEF.md/RUBRIC.md; 3 blocos iguais, top 10/66, empate por envio anterior, penalidade site/repo. Slides 6–10 ausentes.
 - Materiais e ferramentas liberados segundo confirmação da equipe; respeitar dados, licenças e privacidade; confirmar detalhes de envio.
@@ -16,7 +16,7 @@
 - Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
 - Fonte: transcrição parcial em BRIEF.md; esclarecimentos a registrar.
 
-- KIT_ROOT / PRODUCT_ROOT (locais por máquina, registre em `.engineering/local/WORKSPACE.md`): PENDENTE
+- KIT_ROOT = PRODUCT_ROOT = raiz do checkout (DEV-1, 12/12 10:59 BRT; caminho local fora do Git)
 - Modo de workspace: combinado autorizado (raiz do Atleta10)
 - Permissão de enviar enunciado/evidências ao remoto de coordenação: PENDENTE
 - Duração informada: 240 min; se fase atrasada, comprimir diagnóstico, não reiniciar relógio.
