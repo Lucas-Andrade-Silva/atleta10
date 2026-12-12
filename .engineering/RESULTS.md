@@ -13,7 +13,7 @@ Fonte de status vivo. Todos inicialmente NOT_VERIFIED; nenhuma nota medida. Dono
 | S09 | DEV-2 | N/A justificado | sem usuários/depoimentos reais; declarado na landing e no deck |
 | C01 | DEV-3 | PASS | npm ci/test 83/83/typecheck/build verdes; CI verify/browser/database verdes em #29–#31 |
 | C02 | DEV-3 | PARCIAL | sem segredos no HEAD, RLS em todas as tabelas; P2 em T08 |
-| C03 | DEV-3 | PASS proxy | README com mapa da arquitetura e comandos reais (PR #30) |
+| C03 | DEV-3 | PASS proxy | README com mapa da arquitetura (PR #30); #38 corrige nota experimental (não integrado) |
 | C04 | DEV-1 | FAIL em produção; PARCIAL em dev | produção ainda serve "ganhe moedas" em /bem-vindo; dev alinhado ao contrato; deck PDF cita moedas como retenção e "75 testes"; #36 e #35 trazem frases fora do contrato |
 | P01 | DEV-4 | PARCIAL | deck v1 #32; ce-judge proxy 4/5; revisão em andamento |
 | P02 | DEV-4 | PARCIAL | proxy 3/5 |
@@ -36,3 +36,5 @@ Logs brutos em local/ protegido; resumos sanitizados em evidence/ se permitido. 
 | E07 | C04 | #36 origin/feat/site | ce-judge (proxy) | manter landing de dev; portar FAQ/âncoras com correções | leitura de código | ce-judge |
 | E08 | C01/C04 | #35 codex/treinador-ia-gravacao | ce-code-reviewer | MERGE-AFTER-FIXES; textos do contrato removidos | sem câmera/ElevenLabs reais | ce-code-reviewer |
 | E09 | P0x | deck dev@bd7add1 | pdftotext + sha256 | PDF ac99ea2a… ≠ PPTX 15ec6222…/roteiro b056542c…; 12 págs | PPTX nunca renderizado | — |
+| E10 | C01 | dev@bd7add1 + docs | npm test, typecheck, build | 83/83, ok, ok | Node 26 local; CI Node 22 verde | CI |
+| E11 | C04 | #38 c6f1476 | leitura de código | README passa a descrever a nota experimental corretamente | CI browser pendente | DEV-1 (leitura) |

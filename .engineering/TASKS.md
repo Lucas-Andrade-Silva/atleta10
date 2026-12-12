@@ -11,11 +11,12 @@ Uma tarefa implementadora por pessoa. PR só dev. Donos e decisões D01/D02 agua
 | [T07](tasks/T07.md) | DEV-3 | C01, C03, C04 | P0 | 11:05–11:35 | DONE em dev (#30) |
 | [T08](tasks/T08.md) | DEV-3 | C02, C03 | P1 | 11:40–12:30 | DONE em dev (#37); migration NÃO aplicada em produção |
 | [T09](tasks/T09.md) | DEV-4 | P01–P08 | P0 | 11:05–13:15 | REABERTA: PDF (#34) ≠ PPTX/roteiro (#32) |
-| [T10](tasks/T10.md) | DEV-1 | C04, S05–S07 | P0 | contínuo | EM ANDAMENTO (11:45) |
+| [T10](tasks/T10.md) | DEV-1 | C04, S05–S07 | P0 | contínuo | EM ANDAMENTO (sync 11:36) |
 | [T11](tasks/T11.md) | DEV-1 | S08, S09, P0x | P1 | 12:15–13:15 | PENDING |
 | T12 | Lucas (dono do #36) | S01, S08, C04 | P1 | 11:45–12:15 | PROPOSTA: portar FAQ e âncoras do #36 para a landing de dev (sem moedas/demo), fechar #36 |
 | T13 | Lucas (dono do #35) | C01, C04 | P1 | até 12:30 | PROPOSTA: retargetar #35 para dev, restaurar avisos do contrato, rodar e2e; DEFER se não passar até 13:15 |
 | T14 | DEV-4 | P01–P08, C04 | P0 | 11:45–12:15 | PROPOSTA: deck único (PDF = PPTX = roteiro), sem moedas como retenção, testes 83 |
+| T15 | DEV-3 (#38) | C04, C03 | P0 | 11:36 | CI pendente; integrar após verde e autorização |
 ## Rodadas
 - R1 11:05–11:35: T05 (até 11:15) → T06, T07, T09 em paralelo; DEV-1 confirma Vercel/Supabase/organização.
 - Sync 11:35 (T+95): merge T07; T06 ainda em andamento. Gate rígido: sem confirmação de acesso à Vercel até 11:35 → fallback de T10.
