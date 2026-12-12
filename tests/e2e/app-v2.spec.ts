@@ -10,11 +10,11 @@ test("sem login, a raiz apresenta o Atleta10 sem redirecionar", async ({ page })
   await expect(page.getByRole("heading", { name: "O que você quer treinar?" })).toBeVisible();
 });
 
-test("a landing mostra o acesso à demo e abre respostas do FAQ", async ({ page }) => {
+test("a landing mostra o convite para criar a conta e abre respostas do FAQ", async ({ page }) => {
   await page.goto("/#demo");
 
-  const demo = page.getByRole("region", { name: "Experimente a demo." });
-  await expect(demo.getByRole("link", { name: "Abrir demo do Atleta10" })).toHaveAttribute(
+  const demo = page.getByRole("region", { name: "Crie sua conta grátis." });
+  await expect(demo.getByRole("link", { name: "Abrir o Atleta10" })).toHaveAttribute(
     "href", "https://atleta10.vercel.app/entrar",
   );
 
