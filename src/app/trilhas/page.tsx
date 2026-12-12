@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EXERCISES, GROUPS, NEEDS_LABEL, SPACE_LABEL, SPORT_LABEL, exercisesOf, type Exercise, type Sport } from "@/lib/catalog";
+import { EXERCISES, GROUPS, SPACE_LABEL, SPORT_LABEL, exercisesOf, type Exercise, type Sport } from "@/lib/catalog";
+import { protocolFor } from "@/engine/protocols/training-protocol.mjs";
 import styles from "./trilhas.module.css";
 
 // Catálogo público: as trilhas e os exercícios vêm de src/lib/catalog.ts, a mesma fonte
@@ -17,10 +18,20 @@ export const metadata: Metadata = {
   openGraph: { title: `${title} | Atleta10`, description, url: "https://atleta10.vercel.app/trilhas", siteName: "Atleta10", locale: "pt_BR", type: "website" },
 };
 
-// A análise pela câmera é experimental; treino guiado não recebe nota.
-function howItIsChecked(ex: Exercise) {
-  return ex.needs === "guided" ? NEEDS_LABEL.guided : `Análise experimental pela câmera: ${NEEDS_LABEL[ex.needs].toLowerCase()}`;
+// Três situações, iguais às do motor (training-protocol.mjs): treino guiado; nota experimental
+// (saltos, agachamentos, deslocamentos, extensões e pranchas); e análise só descritiva, sem nota.
+type Kind = "guided" | "scored" | "descriptive";
+function kindOf(ex: Exercise): Kind {
+  if (ex.needs === "guided") return "guided";
+  return protocolFor(ex.id).scorable ? "scored" : "descriptive";
 }
+const KIND_SHORT: Record<Kind, string> = { guided: "guiado", scored: "nota experimental", descriptive: "sem nota" };
+const KIND_LONG: Record<Kind, string> = {
+  guided: "Treino guiado, sem nota.",
+  scored: "Nota experimental calculada no celular a partir do movimento do corpo. Ainda não validada com atletas.",
+  descriptive: "Análise descritiva experimental, sem nota.",
+};
+const scoredCount = EXERCISES.filter(e => kindOf(e) === "scored").length;
 
 export default function TrailsPage() {
   return (
@@ -29,9 +40,9 @@ export default function TrailsPage() {
         <Link href="/" className={styles.back}>Atleta10</Link>
         <h1>{title}</h1>
         <p>
-          Este é o catálogo completo do app, aberto para consulta. Cada trilha começa no nível 1, já liberado, e o próximo
-          nível abre quando você alcança a meta do anterior. Exercícios marcados como treino guiado não recebem nota; nos
-          demais, a análise do movimento é experimental e roda no próprio celular.
+          Este é o catálogo completo do app, aberto para consulta. Cada trilha começa no nível 1, já liberado. Em {scoredCount}{" "}
+          exercícios o app calcula uma nota experimental no próprio celular, e atingir a meta de prática libera o nível
+          seguinte neste aparelho. Os demais são guiados ou recebem só uma análise descritiva, sem nota.
         </p>
         <nav aria-label="Esportes" className={styles.jump}>
           {SPORTS.map(s => <a key={s} href={`#${s}`}>{SPORT_LABEL[s]}: {GROUPS.filter(g => g.sport === s).length} trilhas</a>)}
@@ -56,13 +67,13 @@ export default function TrailsPage() {
                         <details>
                           <summary>
                             <span className={styles.level}>Nível {ex.level}</span> {ex.title}
-                            <span className={styles.meta}>{ex.minutes} min · {ex.needs === "guided" ? "guiado" : "experimental"}</span>
+                            <span className={styles.meta}>{ex.minutes} min · {KIND_SHORT[kindOf(ex)]}</span>
                           </summary>
                           <p>{ex.summary}</p>
-                          <ol className={styles.steps}>{ex.steps.map(step => <li key={step}>{step}</li>)}</ol>
+                          <ol className={styles.steps}>{ex.steps.map((step, i) => <li key={`${ex.id}-${i}`}>{step}</li>)}</ol>
                           <dl className={styles.facts}>
-                            <div><dt>O que observa</dt><dd>{ex.measures}</dd></div>
-                            <div><dt>Como é conferido</dt><dd>{howItIsChecked(ex)}</dd></div>
+                            <div><dt>Foco do exercício</dt><dd>{ex.measures}</dd></div>
+                            <div><dt>Como é conferido</dt><dd>{KIND_LONG[kindOf(ex)]}</dd></div>
                             <div><dt>Espaço</dt><dd>{SPACE_LABEL[ex.space]}</dd></div>
                             <div><dt>Duração</dt><dd>{ex.minutes} min</dd></div>
                           </dl>
