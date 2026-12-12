@@ -174,6 +174,24 @@
 .screen figcaption { padding: 21px; }
 .screen figcaption p { margin-top: 8px; color: #c8c7c4; font-size: .93rem; }
 
+.demo {
+  background: #262033;
+  color: #faf8ff;
+  border-bottom: 1px solid #6f589f;
+}
+.demoInner {
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding: clamp(36px, 6vw, 78px) clamp(20px, 4vw, 52px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 36px;
+}
+.demo h2 { color: #d7c7ff; }
+.demo p { max-width: 52ch; margin-top: 16px; color: #efebf6; }
+
 .faq { align-items: start; grid-template-columns: 1fr 1.1fr; }
 .questions { border-top: 1px solid var(--line); }
 .questions details { border-bottom: 1px solid var(--line); }

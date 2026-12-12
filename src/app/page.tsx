@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./landing.module.css";
 
+const demoUrl = "https://atleta10.vercel.app/entrar";
 const title = "Atleta10 | Treinos de vôlei e basquete";
 const description = "Treine vôlei e basquete com o celular. Explore trilhas por nível, acompanhe sua evolução e dispute ligas com o Atleta10.";
 
@@ -62,6 +63,7 @@ export default function LandingPage() {
             <a href="#como-funciona">Como funciona</a>
             <a href="#esportes">Esportes</a>
             <a href="#por-dentro">Por dentro do app</a>
+            <a href="#demo">Demo</a>
           </nav>
           <Link className={styles.signIn} href="/entrar" prefetch={false}>Entrar <span aria-hidden="true">↗</span></Link>
         </div>
@@ -152,6 +154,16 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <section className={styles.demo} id="demo" aria-labelledby="demo-titulo">
+          <div className={styles.demoInner}>
+            <div>
+              <h2 id="demo-titulo">Experimente a demo.</h2>
+              <p>Abra a versão ao vivo do Atleta10 para explorar os treinos e conhecer o ranking. Entre com sua conta para acessar o app.</p>
+            </div>
+            <a className={styles.primary} href={demoUrl}>Abrir demo do Atleta10 <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
         <section className={styles.section} id="perguntas">
           <div className={styles.faq}>
             <div><p className={styles.eyebrow}>Perguntas frequentes</p><h2>Antes de entrar<br /> em quadra.</h2></div>
@@ -176,7 +188,7 @@ export default function LandingPage() {
         <div className={styles.navInner}>
           <Link href="/" className={styles.brand} aria-label="Atleta10, início"><Image src="/brand/wordmark-white.png" alt="" width={108} height={29} /></Link>
           <span>Projeto do Hack Brasil 2026</span>
-          <nav aria-label="Links úteis"><a href="#perguntas">Perguntas frequentes</a><Link href="/download" prefetch={false}>Instalar</Link><Link href="/treinos" prefetch={false}>Abrir app</Link></nav>
+          <nav aria-label="Links úteis"><a href="#demo">Demo</a><a href="#perguntas">Perguntas frequentes</a><Link href="/download" prefetch={false}>Instalar</Link><Link href="/treinos" prefetch={false}>Abrir app</Link></nav>
         </div>
       </footer>
     </div>
