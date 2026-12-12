@@ -35,3 +35,6 @@ Duas falhas de CI por tarefa → abandonar e registrar. 13:15: nenhuma tarefa no
 
 ## Não fazer
 Gravar activities/moedas pelo cliente; RPC nova de pontuação; conta demo com senha pública; CSP em modo enforce; otimizar TBT; reverter #35/#36 inteiros; inventar prova social; apagar .engineering sem decisão humana; merge de #49 como PR (a política exige base dev; promoção é fast-forward pelo integrador).
+
+## Situação 12:32 BRT (após #50)
+#50 integrou este plano em dev (12:16). T21 (#51) e T23 (#52) entraram em dev às 12:29. Às 12:30 o #49 (dev→main) foi integrado antes de T16/T18, com "PR policy" falhando: a produção recebeu 71fd84e com as frases que T16 deveria corrigir (RESULTS E16/E17). T18 está em #53, vermelho até T16. Plano mantido sem reverter nada: T16 → #53 → nova promoção T17 até 13:05; T20/T22 em paralelo; T19 é o primeiro corte. Estado por tarefa em TASKS.md.

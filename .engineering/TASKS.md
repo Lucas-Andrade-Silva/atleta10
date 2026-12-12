@@ -25,13 +25,16 @@ Uma tarefa implementadora por pessoa. PR só dev. Donos e decisões D01/D02 agua
 - R3 12:20–13:15: T11 (DEV-1) simula jurados; correções no bloco mais fraco; deck v2.
 - 13:15 (T+195) freeze de opcionais · 13:40 (T+220) candidato + envio imediato.
 ## R4 (12:15–13:15) — ver [tasks/R4-otimizacao.md](tasks/R4-otimizacao.md)
+Plano R4 integrado em dev pelo #50 (12:16 BRT, ed465b2). Estado em 12:32 BRT, base origin/dev = origin/main @71fd84e.
 | ID | Dono | Critérios | Pri | Estado |
 |---|---|---|---|---|
-| T16 | DEV-2 | C04, S08, P06 | P0 | TODO — alinhar nova landing ao código |
-| T17 | DEV-1 | C04, S01–S07 | P0 | BLOQUEADA por T16+T18; promoção até 13:05 |
-| T18 | DEV-3 | C01, C04 | P0 | TODO — merge depois de T16 |
-| T19 | DEV-1 | S01, S02, S04, C04 | P1 | TODO |
-| T20 | DEV-4 | P02, P03, P06 | P1 | TODO |
-| T21 | DEV-3 | C01, C04 | P1 | TODO |
-| T22 | DEV-2 | C03, C04 | P1 | TODO |
-| T23 | DEV-3 | qualidade | P2 | TODO |
+| T16 | DEV-2 (fallback DEV-1 se não houver PR às 12:35) | C04, S08, P06 | P0 | **TODO e agora crítico**: nenhum PR aberto; as frases fora do contrato já estão em produção (ver T17) |
+| T17 | DEV-1 | C04, S01–S07 | P0 | **DESVIO**: #49 (dev→main) foi integrado às 12:30 BRT antes de T16/T18, com o check "PR policy" falhando (base main). Produção recebeu 71fd84e (Vercel success 12:30:56). Nova promoção dev→main, por fast-forward e com autorização humana registrada, só depois de T16 + T18 verdes; prazo 13:05 mantido |
+| T18 | DEV-3 | C01, C04 | P0 | PR #53 aberto, vermelho de propósito até T16 (o teste acusa 4 frases em dev@71fd84e) |
+| T19 | DEV-1 | S01, S02, S04, C04 | P1 | TODO; primeiro corte se DEV-1 assumir T16 |
+| T20 | DEV-4 | P02, P03, P06 | P1 | TODO: o PDF em dev ainda traz o título "76% … usariam" e "83 testes" (hoje são 102) |
+| T21 | DEV-3 | C01, C04 | P1 | DONE em dev e main (#51, 12:29) |
+| T22 | DEV-2 | C03, C04 | P1 | TODO (depois de T16) |
+| T23 | DEV-3 | qualidade | P2 | DONE em dev e main (#52, 12:29); capture.tsx preservado |
+
+Próximos passos, em ordem: (1) T16 com PR para dev até ~12:50; (2) merge de origin/dev em #53, CI verde e merge; (3) T17: promoção dev→main pelo integrador com autorização humana (hora e SHA em RESULTS) até 13:05 e medição de /api/version e das frases em produção; (4) T20 e T22 em paralelo; (5) T19 só se sobrar tempo antes de 13:15. Se T16 não entrar até 13:05, a produção fica com a divergência C04: registrar em DELIVERY e decidir com o humano.

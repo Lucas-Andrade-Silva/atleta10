@@ -11,16 +11,16 @@ Fonte de status vivo. Todos inicialmente NOT_VERIFIED; nenhuma nota medida. Dono
 | S07 | DEV-2 | PARCIAL | Lighthouse mobile perf 90 (89/90/92), LCP 2,6 s mediana (ref. 2,5 s), CLS 0, TBT 300 ms; a11y 100 |
 | S08 | DEV-2 | PARCIAL | leitura cega: clareza 4, linguagem 4, proposta de valor 3 → texto de benefício adicionado (#41); não reavaliado |
 | S09 | DEV-2 | N/A justificado | sem usuários/depoimentos reais; declarado na landing e no deck |
-| C01 | DEV-3 | PASS | npm ci/test 83/83/typecheck/build verdes; CI verify/browser/database verdes em #29–#31 |
+| C01 | DEV-3 | PASS | npm test 102/102 em dev = main @71fd84e (12:32, E17); CI verify/browser/database/offline-tests verdes no push de 71fd84e |
 | C02 | DEV-3 | PARCIAL | sem segredos no HEAD, RLS em todas as tabelas; P2 em T08 |
 | C03 | DEV-3 | PASS proxy | README com mapa da arquitetura (PR #30); #38 corrige nota experimental (não integrado) |
-| C04 | DEV-1 | PASS proxy no site/repo; PARCIAL no deck | produção = main@6ee8297 = dev (fast-forward 11:51); landing com legenda de moedas ilustrativas; deck PDF ainda cita moedas como retenção |
+| C04 | DEV-1 | **FAIL em produção** | #49 levou a nova landing para main @71fd84e às 12:30 sem T16: page.tsx diz "Missão do dia com bônus de moedas", "Moedas de atividades oficiais definem sua divisão" e o FAQ diz que moedas contam; rafael-knowledge.mjs diz "ganha moedas" e "desafia"; o teste de #53 falha com essas 4 frases (E17). Deck v3 marca moedas "em validação" e recrutadores "próximo passo": o site é o bloco divergente. Corrige com T16 + nova promoção (T17) |
 | P01 | DEV-4 | PARCIAL | deck v1 #32; ce-judge proxy 4/5; revisão em andamento |
 | P02 | DEV-4 | PARCIAL | proxy 3/5 |
 | P03 | DEV-4 | PARCIAL | proxy 3/5 |
 | P04 | DEV-4 | PARCIAL | proxy 3/5 |
 | P05 | DEV-4 | PARCIAL | proxy 4/5 |
-| P06 | DEV-4 | PARCIAL | proxy 2/5 — sem usuários; declarado honestamente |
+| P06 | DEV-4 | PARCIAL | proxy 2/5 — sem usuários; deck v3 (a551468) ainda usa o título "76% … usariam" (a pesquisa mede nota 7+) e "83 testes" (hoje 102); correção em T20 |
 | P07 | DEV-4 | PARCIAL | proxy 1/5 → corrigindo time |
 | P08 | DEV-4 | PARCIAL | proxy 3/5 |
 ## Evidência detalhada
@@ -42,6 +42,10 @@ Logs brutos em local/ protegido; resumos sanitizados em evidence/ se permitido. 
 | E13 | S01–S07 | produção main@6ee8297 (11:55) | Lighthouse 12 mobile 3× + curl | perf 90/89/92, a11y 100, BP 100, SEO 100, LCP 2,6 s, 460 KiB; 508 palavras; TTFB 0,13 s | mesmas condições de E12 | ce-code-reviewer (#41) |
 | E14 | S04/S08 | produção 11:47 | ce-judge leitura cega (proxy) | S01 4, S04 4,5, S08 4/4/3, S09 N/A | não é nota oficial | ce-judge |
 | E15 | C02 | #40 0bbd388 | ce-security-reviewer + CI | APPROVE; /dev/* 404 em produção (verificado curl) | migrations não aplicadas em produção | ce-security-reviewer |
+
+| E16 | processo | #50 ed465b2; #51 3013748; #52 c98cf7d; #49 71fd84e | API do GitHub (REST) | #50 (plano R4) integrado em dev 12:16 BRT; #51 (T21) e #52 (T23) em dev 12:29; #49 dev→main integrado 12:30 com "PR policy" = failure (base main), contra docs/GIT-WORKFLOW.md e contra o R4 ("#49 retido até T16"); status Vercel do commit 71fd84e = success 12:30:56 | autorização humana da promoção não registrada; /api/version não medido daqui (host bloqueado na rede desta sessão) = NOT_VERIFIED | DEV-4 (leitura) |
+| E17 | C01/C04 | dev = main @71fd84e | npm test; node --test com tests/unit/contract-claims.test.mjs de #53 (fa7e0a4) | 102/102; guarda C04 falha com 4 frases (page.tsx: "bônus de moedas", "moedas de atividades oficiais"; rafael-knowledge.mjs: "ganha moedas", "desafia") | Node local; teste de #53 ainda não integrado | DEV-4 |
+| E18 | P02/P06 | docs/pitch/atleta10-pitch.pdf sha256 1e22318d… (a551468) | pdftotext | título "TRAÇÃO E VALIDAÇÃO: 76% DE 17 ATLETAS USARIAM O APP"; métrica "83 testes"; moedas/ligas "Em validação"; recrutadores "Próximo passo" | — | DEV-4 |
 
 ## T11 — avaliação competitiva independente (12/12 ~12:10 BRT, produção = main = dev @ce90840)
 Tecnologias oficiais NÃO executadas: Firecrawl, Gemini, Nemotron, Devin (indisponíveis). Tudo abaixo é **proxy interno** por subagentes isolados (cada um viu só o entregável do seu bloco), exceto a linha "medido".
