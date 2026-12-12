@@ -11,7 +11,7 @@ const PRO_YEARLY = 179;
 const brl = (value: number) => value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const saving = Math.round((1 - PRO_YEARLY / (PRO_MONTHLY * 12)) * 100);
 
-const free = ["22 trilhas e 106 exercícios de vôlei e basquete", "Rafael, o treinador virtual, em cada exercício", "Medição experimental pela câmera", "Histórico de evolução", "Ligas, grupos de amigos e 1X1", "Moedas, missão do dia e colecionáveis"];
+const free = ["22 trilhas e 106 exercícios de vôlei e basquete", "Rafael, o treinador virtual, em cada exercício", "Medição experimental pela câmera", "Histórico de evolução", "Ligas e grupos de amigos", "Moedas, missão do dia e colecionáveis"];
 const pro = ["Tudo do plano Grátis", "Perfil visível para recrutadores verificados", "Relatório de métricas e evolução", "Acesso aos Campeonatos Pro", "Selo de atleta verificado"];
 const scout = ["Busca por posição, idade, altura e medidas", "Medidas pelo mesmo protocolo em todo o país", "Histórico de evolução de cada atleta", "Só atletas que autorizaram o contato", "Atendimento dedicado"];
 
@@ -23,9 +23,9 @@ export default function Pricing() {
   const [yearly, setYearly] = useState(true);
   return (
     <>
-      <div className={styles.billing} role="radiogroup" aria-label="Forma de cobrança do Pro">
-        <button type="button" role="radio" aria-checked={!yearly} onClick={() => setYearly(false)}>Mensal</button>
-        <button type="button" role="radio" aria-checked={yearly} onClick={() => setYearly(true)}>Anual <em>-{saving}%</em></button>
+      <div className={styles.billing} role="group" aria-label="Forma de cobrança do Pro">
+        <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Mensal</button>
+        <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Anual <em>-{saving}%</em></button>
       </div>
 
       <div className={styles.plans}>
@@ -40,9 +40,9 @@ export default function Pricing() {
           <List items={free} />
         </article>
 
-        <article className={`${styles.plan} ${styles.planFeatured}`} aria-labelledby="plano-pro">
+        <article className={styles.plan} aria-labelledby="plano-pro">
           <span className={styles.planBadge}>Pré-lançamento</span>
-          <header>
+          <header aria-live="polite" aria-atomic="true">
             <p className={styles.planFor}>Para quem quer carreira ou bolsa</p>
             <h3 id="plano-pro">Atleta10 Pro</h3>
             {yearly ? (
@@ -51,7 +51,7 @@ export default function Pricing() {
               <p className={styles.price}><b>R$ {brl(PRO_MONTHLY)}</b><span>por mês</span></p>
             )}
           </header>
-          <Link className={styles.planCta} href="/onboarding" prefetch={false}>Comece grátis, vire Pro depois</Link>
+          <Link className={styles.planCta} href="/onboarding" prefetch={false}>Começar com o plano grátis</Link>
           <List items={pro} />
         </article>
 
@@ -66,7 +66,6 @@ export default function Pricing() {
           <List items={scout} />
         </article>
       </div>
-      <p className={styles.planNote}>Valores em reais. O Pro e o plano de recrutadores estão em pré-lançamento: ninguém é cobrado hoje, e as condições de pagamento e cancelamento aparecem no app antes de qualquer cobrança.</p>
     </>
   );
 }

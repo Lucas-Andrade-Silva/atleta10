@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./landing.module.css";
 import SiteTabs from "@/components/site/site-tabs";
+import MobileMenu from "@/components/site/mobile-menu";
 import Pricing from "@/components/site/pricing";
 import Faq, { type Question } from "@/components/site/faq";
 import AskRafael from "@/components/site/ask-rafael";
@@ -10,7 +11,7 @@ import RafaelChat, { RafaelFace } from "@/components/site/rafael-chat";
 
 const demoUrl = "https://atleta10.vercel.app/entrar";
 const title = "Atleta10 | Treinos de vôlei e basquete";
-const description = "Treine vôlei e basquete com o celular. Siga trilhas por nível, meça seu salto com a câmera, acompanhe sua evolução e dispute ligas. Grátis para treinar.";
+const description = "Treine vôlei e basquete de graça com o celular. Explore 22 trilhas, acompanhe sua evolução e dispute ligas com amigos.";
 
 export const metadata: Metadata = {
   title,
@@ -28,23 +29,13 @@ export const metadata: Metadata = {
 };
 
 const navLinks = [
+  { href: "#esportes", label: "Esportes" },
   { href: "#recursos", label: "Recursos" },
   { href: "#para-quem", label: "Para quem é" },
   { href: "#planos", label: "Planos" },
   { href: "#privacidade", label: "Privacidade" },
+  { href: "#demo", label: "Demo" },
   { href: "#perguntas", label: "Dúvidas" },
-];
-
-const stats = [
-  { value: "22", label: "trilhas" },
-  { value: "106", label: "exercícios" },
-  { value: "R$ 0", label: "para treinar" },
-];
-
-const steps = [
-  { number: "01", title: "Escolha seu treino", text: "Comece por uma habilidade de vôlei ou basquete. Cada exercício traz instruções e uma demonstração." },
-  { number: "02", title: "Posicione o celular", text: "Nos exercícios com captura, apoie o celular e enquadre o corpo inteiro para registrar sua tentativa." },
-  { number: "03", title: "Acompanhe sua evolução", text: "Consulte seu histórico de prática e use sua melhor nota para avançar nas trilhas compatíveis." },
 ];
 
 const sports = [
@@ -66,7 +57,7 @@ const features = [
     content: (
       <div className={styles.feature}>
         <div>
-          <h3>Trilhas que sobem com você.</h3>
+          <h3>Treinos por nível</h3>
           <p>Cada trilha começa no nível 1, já liberado. Bata a nota mínima para destravar o próximo nível, com 3 tentativas por dia em cada exercício.</p>
           <Bullets items={["Vídeo de referência e passo a passo em cada exercício", "Missão do dia com bônus de moedas", "Treinos para casa ou para a quadra, conforme seu espaço"]} />
         </div>
@@ -79,9 +70,9 @@ const features = [
     content: (
       <div className={styles.feature}>
         <div>
-          <h3>O movimento vira número.</h3>
+          <h3>Como medimos seu salto</h3>
           <p>Nos exercícios compatíveis, a câmera encontra os pontos do corpo, descobre onde fica o chão e mede o tempo no ar para estimar a altura do salto.</p>
-          <Bullets items={["Funciona com o celular apoiado, sem sensores extras", "O vídeo é analisado no próprio aparelho", "Medição experimental, em validação com atletas reais"]} />
+          <Bullets items={["Funciona com o celular apoiado, sem sensores extras", "O vídeo é analisado no próprio aparelho", "A estimativa é experimental e fica fora do ranking"]} />
         </div>
         <figure className={styles.measure}>
           <Image src="/categorias/v-impulsao.webp" alt="Atleta saltando no vôlei" fill sizes="(min-width: 760px) 420px, 90vw" />
@@ -112,9 +103,9 @@ const features = [
     content: (
       <div className={styles.feature}>
         <div>
-          <h3>Liga, amigos ou 1X1.</h3>
-          <p>Dispute uma liga de até 20 atletas do seu nível, do Bronze à Elite, crie um grupo privado com um código de 6 caracteres ou desafie alguém no 1X1.</p>
-          <Bullets items={["Ranking sem estranhos: só sua liga ou seu grupo", "Moedas de atividades oficiais definem sua divisão", "Colecionáveis no perfil, comprados com moedas"]} />
+          <h3>Ligas e grupos privados</h3>
+          <p>Dispute uma liga de até 20 atletas do seu nível, do Bronze à Elite, crie um grupo privado com um código de 6 caracteres.</p>
+          <Bullets items={["Prévia do modo 1X1", "Moedas de atividades oficiais definem sua divisão", "Colecionáveis no perfil, comprados com moedas"]} />
         </div>
         <Phone src="/site/08-ranking.webp" alt="Tela de ranking do Atleta10 com as opções de liga e amigos" />
       </div>
@@ -125,7 +116,7 @@ const features = [
     content: (
       <div className={styles.feature}>
         <div>
-          <h3>Você não treina sozinho.</h3>
+          <h3>Orientação por voz</h3>
           <p>O Rafael, treinador virtual do Atleta10, explica cada exercício, repete a orientação quando você precisa e confere o enquadramento antes da gravação.</p>
           <Bullets items={["Passo a passo em texto e voz", "Estilos calmo, técnico ou motivador", "Voz natural com IA opcional, com consentimento próprio"]} />
           <AskRafael className={styles.ghostCta}>Conversar com o Rafael agora <span aria-hidden="true">→</span></AskRafael>
@@ -146,7 +137,7 @@ const audiences = [
       <div className={styles.audience}>
         <div>
           <h3>Para quem joga por lazer ou está começando.</h3>
-          <p>Treino guiado e evolução medida, sem pagar nada. Tenha um plano entre uma partida e outra e jogue melhor com os amigos.</p>
+          <p>Escolha uma habilidade para praticar entre as partidas e acompanhe seu progresso no celular.</p>
         </div>
         <Bullets items={["Trilhas curtas, com vídeo", "Ligas por nível e grupos de amigos", "Grátis, sem cartão de crédito"]} />
         <Link className={styles.primary} href="/onboarding" prefetch={false}>Criar conta grátis <span aria-hidden="true">↗</span></Link>
@@ -159,7 +150,7 @@ const audiences = [
       <div className={styles.audience}>
         <div>
           <h3>Para quem quer carreira ou bolsa.</h3>
-          <p>Mostre seu nível com medidas feitas sempre pelo mesmo protocolo, sem precisar viajar para peneiras. Com o Pro, seu perfil fica visível para recrutadores verificados.</p>
+          <p>O plano Pro está em pré-lançamento. A proposta é permitir que você compartilhe sua evolução com recrutadores verificados.</p>
         </div>
         <Bullets items={["Histórico de evolução, não só a melhor marca", "Campeonatos Pro e selo de verificação", "Contato sempre intermediado pela plataforma"]} />
         <a className={styles.primary} href="#planos">Conhecer o Pro <span aria-hidden="true">↓</span></a>
@@ -172,7 +163,7 @@ const audiences = [
       <div className={styles.audience}>
         <div>
           <h3>Para clubes, universidades e agências.</h3>
-          <p>Encontre talentos fora do eixo Rio–São Paulo com dados comparáveis, antes de decidir uma viagem.</p>
+          <p>O plano em pré-lançamento prevê uma busca de atletas por posição e desempenho.</p>
         </div>
         <Bullets items={["Filtros por posição, idade, altura e medidas", "Só atletas que autorizaram o contato", "Grátis nos primeiros 12 meses"]} />
         <AskRafael className={styles.primary} question="Sou recrutador, como funciona?">Tirar dúvidas com o Rafael <span aria-hidden="true">→</span></AskRafael>
@@ -195,8 +186,8 @@ const audiences = [
 ];
 
 const privacy = [
-  { title: "O vídeo fica no celular", text: "Nos treinos com análise local, o servidor recebe só pontos do corpo e números." },
-  { title: "Ranking sem estranhos", text: "Nome, foto e moedas aparecem só para sua liga ou seu grupo de amigos." },
+  { title: "O vídeo fica no celular", text: "O app processa as imagens no aparelho durante a análise do movimento." },
+  { title: "Visibilidade no ranking", text: "Nome, foto e moedas aparecem só para sua liga ou seu grupo de amigos." },
   { title: "Você decide quem te vê", text: "Recrutadores verificados só veem quem autorizou, e o contato é intermediado." },
   { title: "Voz com consentimento", text: "A voz natural com IA é opcional e pede uma autorização separada." },
 ];
@@ -237,81 +228,29 @@ export default function LandingPage() {
           <div className={styles.headActions}>
             <Link className={styles.signIn} href="/entrar" prefetch={false}>Entrar</Link>
             <Link className={styles.headCta} href="/onboarding" prefetch={false}>Criar conta</Link>
-            <details className={styles.menu}>
-              <summary aria-label="Abrir menu"><span aria-hidden="true">☰</span></summary>
-              <nav aria-label="Menu do site">
-                {navLinks.map(l => <a key={l.href} href={l.href}>{l.label}</a>)}
-                <a href="#demo">Demo</a>
-              </nav>
-            </details>
+            <MobileMenu links={navLinks} />
           </div>
         </div>
       </header>
 
       <main id="conteudo">
         <section className={styles.hero} aria-labelledby="titulo">
-          <Image className={styles.heroImage} src="/categorias/v-cortada.webp" fill sizes="(min-width: 1440px) 1400px, 100vw" preload alt="" />
+          <Image className={styles.heroImage} src="/categorias/v-cortada.webp" fill sizes="100vw" preload alt="" />
           <div className={styles.heroShade} />
           <div className={styles.heroBody}>
-            <p className={styles.kicker}><span /> Vôlei & basquete · grátis para treinar</p>
             <h1 id="titulo">Treine vôlei<br /> <em>e basquete.</em></h1>
-            <p className={styles.lead}>Siga trilhas por nível, meça seu salto com a câmera do celular e dispute ligas com outros atletas. O Rafael, nosso treinador virtual, te acompanha em cada exercício.</p>
+            <p className={styles.lead}>Escolha entre 106 exercícios gratuitos em 22 trilhas. Siga os vídeos no celular e acompanhe sua evolução.</p>
             <div className={styles.actions}>
               <StartLink>Começar a treinar</StartLink>
               <a className={styles.secondary} href="#planos">Ver planos <span aria-hidden="true">↓</span></a>
             </div>
-            <dl className={styles.stats}>
-              {stats.map(s => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
-            </dl>
-          </div>
-        </section>
-
-        <div className={styles.sportStrip} aria-label="Recursos do Atleta10">
-          <a href="#esportes">Vôlei e basquete</a><span aria-hidden="true">✦</span>
-          <a href="#recursos">Medição pela câmera</a><span aria-hidden="true">✦</span>
-          <a href="#recursos">Evolução e ligas</a><span aria-hidden="true">✦</span>
-          <a href="#planos">Grátis para treinar</a>
-        </div>
-
-        <section className={styles.section} id="como-funciona">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Como funciona</p>
-              <h2>Do primeiro treino<br /> ao próximo nível.</h2>
-            </div>
-            <p>Para quem joga por lazer ou está começando a treinar e quer saber onde pode melhorar entre uma partida e outra.</p>
-          </div>
-          <ol className={styles.steps}>
-            {steps.map(step => (
-              <li key={step.number}>
-                <span className={styles.stepNumber} aria-hidden="true">{step.number}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className={styles.showcase} id="recursos" aria-labelledby="recursos-titulo">
-          <div className={styles.section}>
-            <div className={styles.sectionHeading}>
-              <div>
-                <p className={styles.eyebrow}>Recursos</p>
-                <h2 id="recursos-titulo">Treine. Evolua. <em>Compita.</em></h2>
-              </div>
-              <p>Tudo o que o Atleta10 faz pelo seu jogo, do primeiro nível ao ranking com os amigos.</p>
-            </div>
-            <SiteTabs label="Recursos do Atleta10" items={features} tone="dark" />
           </div>
         </section>
 
         <section className={styles.section} id="esportes">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Esportes</p>
-              <h2>Escolha sua quadra.</h2>
-            </div>
-            <p>Construa sua base com trilhas focadas nas habilidades que você mais usa no jogo.</p>
+          <div id="como-funciona" className={styles.sectionHeading}>
+            <h2>O que você quer treinar?</h2>
+            <p>Escolha um fundamento, veja a demonstração e tente o primeiro nível.</p>
           </div>
           <div className={styles.sports}>
             {sports.map(sport => (
@@ -326,25 +265,23 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.audienceSection}`} id="para-quem" aria-labelledby="para-quem-titulo">
-          <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Para quem é</p>
-              <h2 id="para-quem-titulo">Um app, quatro jogos.</h2>
-            </div>
-            <p>Quem treina por lazer, quem quer ser visto, quem procura talentos e quem apoia o esporte.</p>
+        <section className={styles.showcase} id="recursos" aria-labelledby="recursos-titulo">
+          <div className={styles.section}>
+            <h2 id="recursos-titulo" className={styles.sectionHeading}>Por dentro do app</h2>
+            <SiteTabs label="Recursos do Atleta10" items={features} tone="dark" />
           </div>
+        </section>
+
+        <section className={styles.section} id="para-quem" aria-labelledby="para-quem-titulo">
+          <h2 id="para-quem-titulo" className={styles.sectionHeading}>Para quem é o Atleta10?</h2>
           <SiteTabs label="Para quem é o Atleta10" items={audiences} />
         </section>
 
         <section className={styles.pricing} id="planos" aria-labelledby="planos-titulo">
           <div className={styles.section}>
             <div className={styles.sectionHeading}>
-              <div>
-                <p className={styles.eyebrow}>Planos e valores</p>
-                <h2 id="planos-titulo">Grátis para treinar.<br /> <em>Pro para ir além.</em></h2>
-              </div>
-              <p>O treino é sempre gratuito. A cobrança vale só para quem busca carreira ou bolsa e para quem recruta.</p>
+              <h2 id="planos-titulo">Planos e valores</h2>
+              <p>Treinar é grátis. O Pro e o plano para recrutadores estão em pré-lançamento, sem cobrança por enquanto.</p>
             </div>
             <Pricing />
           </div>
@@ -352,10 +289,7 @@ export default function LandingPage() {
 
         <section className={styles.section} id="privacidade" aria-labelledby="privacidade-titulo">
           <div className={styles.sectionHeading}>
-            <div>
-              <p className={styles.eyebrow}>Privacidade e segurança</p>
-              <h2 id="privacidade-titulo">Seu jogo, seus dados.</h2>
-            </div>
+            <h2 id="privacidade-titulo">Privacidade</h2>
             <p>O cadastro é para maiores de 18 anos. Medição experimental não altera moedas, tentativas nem o ranking oficial.</p>
           </div>
           <ul className={styles.trust}>
@@ -367,7 +301,7 @@ export default function LandingPage() {
           <div className={styles.demoInner}>
             <div>
               <h2 id="demo-titulo">Experimente a demo.</h2>
-              <p>Abra a versão ao vivo do Atleta10 para explorar os treinos e conhecer o ranking. Entre com sua conta para acessar o app.</p>
+              <p>Entre com sua conta para explorar as trilhas e o ranking.</p>
             </div>
             <a className={styles.primary} href={demoUrl}>Abrir demo do Atleta10 <span aria-hidden="true">↗</span></a>
           </div>
@@ -375,21 +309,9 @@ export default function LandingPage() {
 
         <section className={styles.section} id="perguntas">
           <div className={styles.faq}>
-            <div>
-              <p className={styles.eyebrow}>Perguntas frequentes</p>
-              <h2>Antes de entrar<br /> em quadra.</h2>
-              <div className={styles.faqCoach}>
-                <RafaelFace size={64} />
-                <p>Ficou alguma dúvida? O Rafael responde na hora sobre treinos, planos e privacidade.</p>
-              </div>
-            </div>
+            <h2>Perguntas frequentes</h2>
             <Faq topics={topics} questions={questions} />
           </div>
-        </section>
-
-        <section className={styles.final} aria-labelledby="bora">
-          <div><p className={styles.eyebrow}>Vôlei & basquete</p><h2 id="bora">Bora treinar?</h2></div>
-          <StartLink>Criar minha conta</StartLink>
         </section>
       </main>
 
@@ -401,7 +323,7 @@ export default function LandingPage() {
             <span>Projeto do Hack Brasil 2026</span>
           </div>
           <nav aria-label="Produto"><h2>Produto</h2><a href="#recursos">Recursos</a><a href="#esportes">Esportes</a><a href="#demo">Demo</a><Link href="/download" prefetch={false}>Instalar</Link></nav>
-          <nav aria-label="Planos"><h2>Planos</h2><a href="#planos">Grátis</a><a href="#planos">Atleta10 Pro</a><a href="#para-quem">Recrutadores</a></nav>
+          <nav aria-label="Planos"><h2>Planos</h2><a href="#planos">Comparar planos</a><a href="#para-quem">Recrutadores</a></nav>
           <nav aria-label="Ajuda"><h2>Ajuda</h2><a href="#perguntas">Perguntas frequentes</a><a href="#privacidade">Privacidade</a><Link href="/entrar" prefetch={false}>Entrar</Link><Link href="/treinos" prefetch={false}>Abrir app</Link></nav>
         </div>
       </footer>

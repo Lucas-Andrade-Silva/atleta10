@@ -138,8 +138,7 @@ export default function RafaelChat() {
 
       <button ref={launcherRef} className={styles.launcher} onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open} aria-label={open ? "Fechar conversa com o Rafael" : "Tirar dúvidas com o Rafael, treinador virtual"}>
-        <span className={styles.face}><RafaelFace size={56} /><i className={styles.online} aria-hidden="true" /></span>
-        {!open && <span className={styles.bubble} aria-hidden="true">Dúvidas? <b>Fala com o Rafael</b></span>}
+        <span className={styles.face}><RafaelFace size={48} /></span>
       </button>
     </>
   );
