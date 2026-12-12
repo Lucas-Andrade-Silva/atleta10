@@ -34,7 +34,7 @@ const navLinks = [
   { href: "#para-quem", label: "Para quem é" },
   { href: "#planos", label: "Planos" },
   { href: "#privacidade", label: "Privacidade" },
-  { href: "#demo", label: "Demo" },
+  { href: "#demo", label: "Começar" },
   { href: "#perguntas", label: "Dúvidas" },
 ];
 
@@ -59,7 +59,7 @@ const features = [
         <div>
           <h3>Treinos por nível</h3>
           <p>Cada trilha começa no nível 1, já liberado. Bata a nota mínima para destravar o próximo nível, com 3 tentativas por dia em cada exercício.</p>
-          <Bullets items={["Vídeo de referência e passo a passo em cada exercício", "Missão do dia com bônus de moedas", "Treinos para casa ou para a quadra, conforme seu espaço"]} />
+          <Bullets items={["Vídeo de referência e passo a passo em cada exercício", "Missão do dia com um exercício sugerido", "Treinos para casa ou para a quadra, conforme seu espaço"]} />
         </div>
         <Phone src="/site/06-trilha-impulsao.webp" alt="Tela do app com os níveis da trilha de impulsão" />
       </div>
@@ -105,7 +105,7 @@ const features = [
         <div>
           <h3>Ligas e grupos privados</h3>
           <p>Dispute uma liga de até 20 atletas do seu nível, do Bronze à Elite, crie um grupo privado com um código de 6 caracteres.</p>
-          <Bullets items={["Prévia do modo 1X1", "Moedas de atividades oficiais definem sua divisão", "Colecionáveis no perfil, comprados com moedas"]} />
+          <Bullets items={["Duelo 1X1 em breve", "Moedas e divisões em validação, ainda sem ganho de moedas", "Colecionáveis no perfil"]} />
         </div>
         <Phone src="/site/08-ranking.webp" alt="Tela de ranking do Atleta10 com as opções de liga e amigos" />
       </div>
@@ -178,7 +178,7 @@ const audiences = [
           <h3>Para marcas que apoiam o esporte.</h3>
           <p>Patrocine os Campeonatos Pro e ajude a financiar prêmios e seletivas presenciais para atletas de todo o país.</p>
         </div>
-        <Bullets items={["Campeonatos dentro do app", "Seletivas presenciais", "Conteúdo de atletas reais"]} />
+        <Bullets items={["Campeonatos dentro do app (planejado)", "Seletivas presenciais (planejado)", "Conteúdo de atletas reais"]} />
         <AskRafael className={styles.primary} question="Como funciona o patrocínio de marcas?">Falar com o Rafael <span aria-hidden="true">→</span></AskRafael>
       </div>
     ),
@@ -188,7 +188,7 @@ const audiences = [
 const privacy = [
   { title: "O vídeo fica no celular", text: "O app processa as imagens no aparelho durante a análise do movimento." },
   { title: "Visibilidade no ranking", text: "Nome, foto e moedas aparecem só para sua liga ou seu grupo de amigos." },
-  { title: "Você decide quem te vê", text: "Recrutadores verificados só veem quem autorizou, e o contato é intermediado." },
+  { title: "Você decide quem te vê", text: "Quando o Pro abrir, recrutadores verificados só verão quem autorizou, e o contato será intermediado." },
   { title: "Voz com consentimento", text: "A voz natural com IA é opcional e pede uma autorização separada." },
 ];
 
@@ -202,11 +202,11 @@ const questions: Question[] = [
   { topic: "Treino e câmera", question: "O que a câmera consegue avaliar?", answer: "Em exercícios compatíveis, a visão computacional estima aspectos do movimento, como a altura do salto. A análise é experimental e não altera suas moedas, tentativas nem posição no ranking oficial." },
   { topic: "Treino e câmera", question: "Como desbloqueio níveis e acompanho minha evolução?", answer: "O nível 1 de cada trilha já está liberado. Alcance a meta do exercício anterior para avançar. Nos exercícios com análise experimental, a melhor nota pode liberar níveis de prática no mesmo aparelho. A aba Evolução mostra o histórico de prática separado das atividades oficiais." },
   { topic: "Planos e valores", question: "O Atleta10 é grátis?", answer: "Sim. Trilhas, exercícios, medição experimental, evolução, ligas e o treinador virtual são gratuitos. O Atleta10 Pro, para quem quer carreira ou bolsa, custa R$ 19,90 por mês ou R$ 179 por ano." },
-  { topic: "Planos e valores", question: "O que o Pro acrescenta?", answer: "O Pro deixa seu perfil visível para recrutadores verificados, com relatório de métricas e histórico de evolução, e dá acesso aos Campeonatos Pro e ao selo de atleta verificado. Ele está em pré-lançamento e ninguém é cobrado hoje." },
+  { topic: "Planos e valores", question: "O que o Pro acrescenta?", answer: "O Pro está em pré-lançamento e ninguém é cobrado hoje. A proposta é deixar seu perfil visível para recrutadores verificados, com relatório de métricas e histórico de evolução, e dar acesso aos Campeonatos Pro e ao selo de atleta verificado." },
   { topic: "Planos e valores", question: "Quanto custa para recrutadores?", answer: "Clubes, universidades e agências usam grátis nos primeiros 12 meses. Depois, o plano de recrutador custa R$ 490 por mês." },
-  { topic: "Planos e valores", question: "Como treino com amigos e para que servem as moedas?", answer: "Em Ranking, você pode entrar numa liga ou criar um grupo privado e compartilhar o código com amigos. Moedas de atividades oficiais contam para sua divisão e podem ser usadas nos colecionáveis do perfil. Moedas não são dinheiro e não podem ser compradas." },
+  { topic: "Planos e valores", question: "Como treino com amigos e para que servem as moedas?", answer: "Em Ranking, você pode entrar numa liga ou criar um grupo privado e compartilhar o código com amigos. As moedas e as divisões já existem no app, mas o ganho de moedas fica desligado até a medição por vídeo ser validada. Moedas não são dinheiro e não podem ser compradas." },
   { topic: "Privacidade", question: "Meu vídeo fica onde? E o áudio do treinador?", answer: "Nos treinos com análise local, o vídeo fica no aparelho. O treinador por voz pede um consentimento separado para enviar contexto do exercício e, se você ativar a conversa, áudio do microfone ao provedor de IA." },
-  { topic: "Privacidade", question: "Quem pode ver meu perfil?", answer: "Nome, foto e moedas só aparecem para quem está na sua liga ou no seu grupo. Com o Pro, recrutadores verificados veem o perfil de quem autorizou, e o contato é sempre intermediado pela plataforma." },
+  { topic: "Privacidade", question: "Quem pode ver meu perfil?", answer: "Nome, foto e moedas só aparecem para quem está na sua liga ou no seu grupo. Quando o Pro abrir, recrutadores verificados verão o perfil de quem autorizou, e o contato será sempre intermediado pela plataforma." },
 ];
 
 function StartLink({ children }: { children: string }) {
@@ -300,10 +300,10 @@ export default function LandingPage() {
         <section className={styles.demo} id="demo" aria-labelledby="demo-titulo">
           <div className={styles.demoInner}>
             <div>
-              <h2 id="demo-titulo">Experimente a demo.</h2>
+              <h2 id="demo-titulo">Crie sua conta grátis.</h2>
               <p>Entre com sua conta para explorar as trilhas e o ranking.</p>
             </div>
-            <a className={styles.primary} href={demoUrl}>Abrir demo do Atleta10 <span aria-hidden="true">↗</span></a>
+            <a className={styles.primary} href={demoUrl}>Abrir o Atleta10 <span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
@@ -322,7 +322,7 @@ export default function LandingPage() {
             <p>Salta. Evolui. Aparece.</p>
             <span>Projeto do Hack Brasil 2026</span>
           </div>
-          <nav aria-label="Produto"><h2>Produto</h2><a href="#recursos">Recursos</a><a href="#esportes">Esportes</a><a href="#demo">Demo</a><Link href="/download" prefetch={false}>Instalar</Link></nav>
+          <nav aria-label="Produto"><h2>Produto</h2><a href="#recursos">Recursos</a><a href="#esportes">Esportes</a><a href="#demo">Começar</a><Link href="/download" prefetch={false}>Instalar</Link></nav>
           <nav aria-label="Planos"><h2>Planos</h2><a href="#planos">Comparar planos</a><a href="#para-quem">Recrutadores</a></nav>
           <nav aria-label="Ajuda"><h2>Ajuda</h2><a href="#perguntas">Perguntas frequentes</a><a href="#privacidade">Privacidade</a><Link href="/entrar" prefetch={false}>Entrar</Link><Link href="/treinos" prefetch={false}>Abrir app</Link></nav>
         </div>

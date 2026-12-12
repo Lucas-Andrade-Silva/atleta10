@@ -11,7 +11,7 @@ const PRO_YEARLY = 179;
 const brl = (value: number) => value.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const saving = Math.round((1 - PRO_YEARLY / (PRO_MONTHLY * 12)) * 100);
 
-const free = ["22 trilhas e 106 exercícios de vôlei e basquete", "Rafael, o treinador virtual, em cada exercício", "Medição experimental pela câmera", "Histórico de evolução", "Ligas e grupos de amigos", "Moedas, missão do dia e colecionáveis"];
+const free = ["22 trilhas e 106 exercícios de vôlei e basquete", "Rafael, o treinador virtual, em cada exercício", "Medição experimental pela câmera", "Histórico de evolução", "Ligas e grupos de amigos", "Missão do dia e colecionáveis, com moedas em validação"];
 const pro = ["Tudo do plano Grátis", "Perfil visível para recrutadores verificados", "Relatório de métricas e evolução", "Acesso aos Campeonatos Pro", "Selo de atleta verificado"];
 const scout = ["Busca por posição, idade, altura e medidas", "Medidas pelo mesmo protocolo em todo o país", "Histórico de evolução de cada atleta", "Só atletas que autorizaram o contato", "Atendimento dedicado"];
 
@@ -52,6 +52,7 @@ export default function Pricing() {
             )}
           </header>
           <Link className={styles.planCta} href="/onboarding" prefetch={false}>Começar com o plano grátis</Link>
+          <p className={styles.planFor}>Recursos planejados, ainda não disponíveis:</p>
           <List items={pro} />
         </article>
 
@@ -63,6 +64,7 @@ export default function Pricing() {
             <p className={styles.price}><b>Grátis</b><span>nos primeiros 12 meses · depois R$ 490/mês</span></p>
           </header>
           <button type="button" className={styles.planCta} onClick={() => openRafael("Sou recrutador, como funciona?")}>Tirar dúvidas com o Rafael</button>
+          <p className={styles.planFor}>Recursos planejados, ainda não disponíveis:</p>
           <List items={scout} />
         </article>
       </div>

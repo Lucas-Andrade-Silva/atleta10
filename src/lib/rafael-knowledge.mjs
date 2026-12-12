@@ -17,7 +17,7 @@ export function normalize(text) {
 const SITE = {
   start: { label: "Começar grátis", href: "/onboarding" },
   plans: { label: "Ver planos", href: "#planos" },
-  demo: { label: "Abrir demo", href: "https://atleta10.vercel.app/entrar" },
+  demo: { label: "Abrir o app", href: "https://atleta10.vercel.app/entrar" },
   install: { label: "Instalar o app", href: "/download" },
   features: { label: "Ver recursos", href: "#recursos" },
   recruiters: { label: "Para recrutadores", href: "#para-quem" },
@@ -190,13 +190,13 @@ export const INTENTS = [
     id: "duelo",
     keys: ["1x1", "duelo", "desafiar", "desafio", "contra amigo", "versus"],
     answer:
-      "No ranking tem o modo 1X1: você desafia outra pessoa no mesmo exercício e vê quem vai melhor. É um jeito de treinar com amigos mesmo à distância.",
+      "O duelo 1X1 chega em breve: ainda não dá para escolher um adversário. Por enquanto, compare seus resultados na sua liga ou num grupo de amigos.",
   },
   {
     id: "moedas",
     keys: ["moeda", "moedas", "pontos", "colecionavel", "colecionaveis", "loja", "recompensa", "missao", "missao do dia", "bonus"],
     answer:
-      "Você ganha moedas nas atividades oficiais e na missão do dia, que dá bônus. As moedas definem sua divisão na liga e podem ser trocadas por colecionáveis no seu perfil. Moedas não são dinheiro e não podem ser compradas.",
+      "As moedas e as divisões já existem no app, mas o ganho de moedas fica desligado até a medição por vídeo ser validada. Quando ligar, as moedas vão definir sua divisão na liga e poderão ser trocadas por colecionáveis no perfil. Moedas não são dinheiro e não podem ser compradas.",
   },
   {
     id: "privacidade",
@@ -221,7 +221,7 @@ export const INTENTS = [
     id: "demo",
     keys: ["demo", "demonstracao", "testar", "experimentar", "ver funcionando", "conta de teste"],
     answer:
-      "Dá para abrir a versão ao vivo do Atleta10 e explorar os treinos e o ranking. Para acessar o app, entre com a sua conta ou crie uma grátis.",
+      "Não há uma demonstração sem conta: para ver o Atleta10 funcionando, crie uma conta grátis ou entre com a sua e explore os treinos e o ranking.",
     links: [SITE.demo, SITE.start],
   },
   {
