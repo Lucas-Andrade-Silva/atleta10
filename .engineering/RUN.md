@@ -20,3 +20,4 @@
 - Modo de workspace: combinado autorizado (raiz do Atleta10)
 - Permissão de enviar enunciado/evidências ao remoto de coordenação: PENDENTE
 - Duração informada: 240 min; se fase atrasada, comprimir diagnóstico, não reiniciar relógio.
+- 13:05 BRT (T+185): pareceres recebidos registrados em evaluation/FEEDBACK-OFICIAL-R5.md; plano R5 em tasks/R5-feedback.md. Produção = main @a1b1796. Proposta: freeze de código 13:32, promoção 13:33, gate 13:35–13:42, envio até 13:45 (pendente H1, H2, H5).
