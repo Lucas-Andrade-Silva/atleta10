@@ -2,7 +2,7 @@ import type {PoseFrame} from "@/contracts/attempt";
 import {adaptPose,createPoseModel} from "./mediapipe-adapter";
 import type {ObjectDetector} from "@mediapipe/tasks-vision";
 // Late model downloads are disposed after cancellation or timeout; never leave a live model behind.
-async function loadPoseWithDeadline<T extends {close:()=>void}>(signal:AbortSignal,load:()=>Promise<T>):Promise<T>{
+async function loadModelWithDeadline<T extends {close:()=>void}>(signal:AbortSignal,load:()=>Promise<T>):Promise<T>{
  if(signal.aborted)throw Error("CANCELLED");
  let expired=false;let timer:ReturnType<typeof setTimeout>|undefined;let abort:()=>void=()=>{};
  try{return await Promise.race([load().then(model=>{if(expired||signal.aborted){model.close();throw Error("MODEL_CANCELLED")}return model}),new Promise<never>((_,reject)=>{abort=()=>{expired=true;reject(Error("CANCELLED"))};signal.addEventListener("abort",abort,{once:true});timer=setTimeout(()=>{expired=true;reject(Error("MODEL_TIMEOUT"))},30000);if(signal.aborted)abort()})])}finally{clearTimeout(timer);signal.removeEventListener("abort",abort)}
@@ -24,12 +24,15 @@ export async function analyzeRecordedVideo(video:HTMLVideoElement,signal:AbortSi
  if(signal.aborted)throw Error("CANCELLED");
  onProgress("Carregando modelo de postura…");
  let poseQuality="full";
- const model=await loadPoseWithDeadline(signal,()=>createPoseModel("full").catch(e=>{if(signal.aborted)throw e;poseQuality="lite";return createPoseModel("lite")}));
+ const model=await loadModelWithDeadline(signal,()=>createPoseModel("full").catch(e=>{if(signal.aborted)throw e;poseQuality="lite";return createPoseModel("lite")}));
  let detector:ObjectDetector|null=null;
  const frames:PoseFrame[]=[],balls:BallSample[]=[],canvas=document.createElement("canvas");let incomplete=false,ballUnavailable=false,lastBall=-Infinity,windowed=false;
  try{
  if(signal.aborted)throw Error("CANCELLED");
- if(needsBall){onProgress("Carregando detector de bola…");try{const {FilesetResolver,ObjectDetector}=await import("@mediapipe/tasks-vision");const resolver=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm");detector=await ObjectDetector.createFromOptions(resolver,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"CPU"},runningMode:"VIDEO",categoryAllowlist:["sports ball"],scoreThreshold:.35,maxResults:3})}catch{ballUnavailable=true}}
+ if(needsBall){onProgress("Carregando detector de bola…");try{detector=await loadModelWithDeadline(signal,async()=>{
+  const {FilesetResolver,ObjectDetector}=await import("@mediapipe/tasks-vision");const resolver=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm");
+  return ObjectDetector.createFromOptions(resolver,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite",delegate:"CPU"},runningMode:"VIDEO",categoryAllowlist:["sports ball"],scoreThreshold:.35,maxResults:3});
+ })}catch{ballUnavailable=true}}
  if(signal.aborted)throw Error("CANCELLED");
  video.pause();video.playbackRate=playbackRate;if(video.currentTime>0){await new Promise<void>((resolve,reject)=>{const finish=(err?:Error)=>{clearTimeout(timer);video.removeEventListener("seeked",seeked);signal.removeEventListener("abort",abort);err?reject(err):resolve()};const seeked=()=>finish();const abort=()=>finish(Error("CANCELLED"));const timer=setTimeout(()=>finish(Error("VIDEO_SEEK_TIMEOUT")),10000);video.addEventListener("seeked",seeked,{once:true});signal.addEventListener("abort",abort,{once:true});try{video.currentTime=0}catch{finish(Error("VIDEO_SEEK_FAILED"))}})}
  const maxFrames=Math.min(18000,Math.ceil(maxSeconds*120)+120);const batch:{timestampMs:number;pixels:ImageData}[]=[];

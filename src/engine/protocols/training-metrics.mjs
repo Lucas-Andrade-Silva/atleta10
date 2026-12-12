@@ -5,11 +5,6 @@ import {protocolFor} from "./training-protocol.mjs";
 import {lateralPassages,validCourse} from "./lateral.mjs";
 // Versão das métricas e grupos de exercícios de cada tipo de análise.
 export const VERSION="training-metrics-0.2";
-const standing=new Set(["v-salto-parado","v-bloqueio","b-salto-parado","b-rebote","v-bloqueios-repetidos","b-rebotes-repetidos","v-saltos","b-saltos-continuos","v-agachamento","b-agachamento-salto"]);
-const squats=new Set(["v-agachamento-livre","b-agachamento"]);
-const lateral=new Set(["v-deslocamento","b-deslize","b-deslize-bracos"]);
-const extensions=new Set(["b-mecanica","v-ataque-sem-bola","v-mobilidade-ombro","v-maos-bloqueio"]);
-const posture=new Set(["v-prancha","b-prancha","v-base-defesa","b-base-def","v-equilibrio","b-equilibrio","b-box-out"]);
 // Funções de apoio: limitar um valor, arredondar, média, percentil e amplitude entre os percentis
 // 5 e 95, que ignora valores extremos isolados.
 const clamp=(v,min=0,max=200)=>Math.min(max,Math.max(min,v));
@@ -39,7 +34,7 @@ export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
  if(options.incomplete){reasonCodes.push("INCOMPLETE_ANALYSIS");warnings.push("O vídeo não foi analisado integralmente. Sem nota final.")}
  if(duration<protocol.durationSeconds-1&&["squat","lateral","plank"].includes(protocol.type))reasonCodes.push("INSUFFICIENT_DURATION");
  if(fps<protocol.minFps||!Number.isFinite(fps))reasonCodes.push("LOW_FPS");if(fullCoverage<protocol.minCoverage)reasonCodes.push("LOW_COVERAGE");
- if(duration<.8||good.length<8||(!standing.has(exercise.id)&&coverage<.7)||frames.some(f=>f.athleteCount>1)){warnings.push("Evidência insuficiente: mantenha um único atleta visível durante o treino.");return {version:VERSION,metrics,scores,score:null,status:"rejected",warnings,reasonCodes:[...reasonCodes,"INSUFFICIENT_EVIDENCE"],rankingEligible:false}}
+ if(duration<.8||good.length<8||(protocol.type!="jump"&&coverage<protocol.minCoverage)||frames.some(f=>f.athleteCount>1)){warnings.push("Evidência insuficiente: mantenha um único atleta visível durante o treino.");return {version:VERSION,metrics,scores,score:null,status:"rejected",warnings,reasonCodes:[...reasonCodes,"INSUFFICIENT_EVIDENCE"],rankingEligible:false}}
  const all=(key)=>good.map(r=>r[key]).filter(Number.isFinite);
  const knees=all("k"),elbows=all("e"),alignment=all("body"),shoulders=all("shoulder"),ankles=all("ankle"),hands=all("hands");
  const hipRows=good.filter(r=>r.h&&r.scale>.03),sc=quant(hipRows.map(r=>r.scale),.5),hipX=hipRows.map(r=>r.h[0]),hipY=hipRows.map(r=>r.h[1]),sway=span(hipX)/sc,hipRange=span(hipY)/sc;
@@ -48,9 +43,9 @@ export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
  add("elbowMax","Extensão dos cotovelos (P95)",quant(elbows,.95),"°");add("elbowRange","Amplitude dos cotovelos",span(elbows),"°");add("shoulder","Amplitude do braço no ombro",span(shoulders),"°");add("ankle","Amplitude do tornozelo",span(ankles),"°");
  add("handReach","Alcance vertical da mão",quant(hands,.95),"× tronco","Relativo ao ombro, sem escala em cm.");
  add("hipSway","Amplitude horizontal do quadril",sway,"× tronco");add("hipRange","Amplitude vertical do quadril",hipRange,"× tronco");
- const enough=fullCoverage>=protocol.minCoverage&&fps>=protocol.minFps&&!options.incomplete;
+ const enough=Number.isFinite(fps)&&fullCoverage>=protocol.minCoverage&&fps>=protocol.minFps&&!options.incomplete;
  let primary=null;
- if(standing.has(exercise.id)){
+ if(protocol.type==="jump"){
  const {jumps,diagnostics}=captureJumps(frames,exercise.sport);
  add("footCoverage","Quadros com evidência bilateral de pés",diagnostics.observedFootFrames/Math.max(1,diagnostics.totalFrames)*100,"%");
  add("maxFrameGap","Maior intervalo entre quadros",diagnostics.maxGapMs??NaN,"ms");
@@ -60,9 +55,9 @@ export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
  if(jumps.length&&!options.incomplete){const heights=jumps.map(m=>m.value),mean=avg(heights);add("jumpCount","Saltos detectados",jumps.length,"");add("jumpHeight","Altura máxima estimada",Math.max(...heights),"cm");add("jumpMean","Altura média estimada",mean,"cm");add("flight","Tempo médio de voo",avg(jumps.map(m=>m.diagnostics.flightDurationMs)),"ms");const best=jumps.reduce((a,b)=>a.value>=b.value?a:b);add("heightLower","Limite inferior amostral do melhor salto",best.diagnostics.timingBracketCm[0],"cm","Intervalo de amostragem, não intervalo de confiança.");add("heightUpper","Limite superior amostral do melhor salto",best.diagnostics.timingBracketCm[1],"cm");if(jumps.some(m=>m.qualityFlags.includes("LOCAL_CONTACT_WINDOW")))warnings.push("Estimativa experimental por janelas locais de contato. Não é medida física homologada.");if(jumps.some(m=>m.qualityFlags.includes("LOW_FPS_ESTIMATE")))warnings.push("FPS abaixo de 28: estimativa com menor resolução temporal.");if(jumps.length>1){add("fatigue","Variação do primeiro ao último salto",(heights.at(-1)-heights[0])/heights[0]*100,"%");add("contact","Tempo médio entre saltos",avg(jumps.slice(1).map((m,i)=>m.events[0].timestampMs-jumps[i].events.at(-1).timestampMs).filter(v=>v>=0)),"ms")}
  const repeated=/repetidos|continuos|^v-saltos$|agachamento/.test(exercise.id);if(jumps.length>=protocol.minJumps&&(!/agachamento/.test(exercise.id)||duration>=19)){primary=2*(repeated?mean:Math.max(...heights));score("jump","Impulsão",primary,"2 pts/cm, até 200; altura pelo tempo de voo.");}else {reasonCodes.push("INCOMPLETE_JUMP_SERIES");warnings.push("Série incompleta para nota: "+protocol.minJumps+" saltos observados exigidos; confira também a duração do protocolo.")}
  }else warnings.push("Altura indisponível: pés, contato, trajetória ou FPS insuficientes. Use câmera fixa e 30 FPS ou mais.")
- }else if(squats.has(exercise.id)){
+ }else if(protocol.type==="squat"){
  const c=squatCycles(rows),window=squatCycles(rows.map(r=>r&&r.t-frames[0].timestampMs<=20000?r:null));add("reps","Agachamentos completos observados",c.n,"");add("depth","Ângulo mínimo médio dos ciclos",c.depth,"°");if(duration>=19)add("reps20","Repetições nos primeiros 20 s",window.n,"");if(enough&&duration>=19&&window.n>0){primary=window.n*10;score("reps","Repetições em 20 s",primary,"10 pts por repetição nos primeiros 20 s; escala provisória.")}else {if(window.n===0)reasonCodes.push("NO_MOVEMENT_DETECTED");warnings.push("Para nota de agachamento, grave aproximadamente 20 s com ciclos completos e visão lateral.")}
- }else if(lateral.has(exercise.id)){
+ }else if(protocol.type==="lateral"){
   const course=options.course,windowRows=rows.filter((r,i)=>frames[i].timestampMs-frames[0].timestampMs<=20000);
   const allPassages=lateralPassages(rows,course),window=lateralPassages(windowRows,course);
   const unavailable=(id,label)=>metrics.push({id,label,value:null,unit:"",note:"Não observado ou sem zonas de chegada marcadas."});
@@ -75,9 +70,9 @@ export function analyzeTraining(exercise,frames,ballSamples=[],options={}){
   if(enough&&duration>=19&&window.observed&&window.startObserved&&continuous){primary=window.cycles*20;score("lateral","Deslocamento observado",primary,"20 pts por ida e volta nos primeiros 20 s; escala experimental, não confirma toque nas linhas.")}
   else{if(window.observed&&!window.startObserved){reasonCodes.push("START_ZONE_NOT_OBSERVED");warnings.push("Comece com o quadril em uma das zonas marcadas, antes de se deslocar.")}if(duration<19)warnings.push("Grave 20 s, com o percurso inteiro no quadro.");if(!continuous){reasonCodes.push("TRACKING_GAP");warnings.push("Há lacunas no rastreamento do percurso; sem nota final.")}}
 
- }else if(extensions.has(exercise.id)&&elbows.length>=frames.length*.7&&span(elbows)>=20&&!options.incomplete){primary=clamp((quant(elbows,.95)-90)*2);score("extension","Extensão observada",primary,"2 pts por grau acima de 90°; não avalia precisão ou acerto.")}
- else if(posture.has(exercise.id)&&enough){
- if(exercise.motion==="plank"){const horizontal=full.filter(r=>r.h&&r.s&&r.a&&Math.abs(r.s[0]-r.a[0])>Math.abs(r.s[1]-r.a[1])&&r.body>=155);const hold=duration*horizontal.length/frames.length;add("hold","Tempo estimado com alinhamento",hold,"s");if(hold>=1&&duration>=19){primary=Math.min(hold,20)*4;score("hold","Prancha alinhada",primary,"4 pts por segundo observado; não é diagnóstico postural.")}else warnings.push("Grave aproximadamente 20 s de prancha com corpo inteiro visível, de lado.")}
+ }else if(protocol.type==="extension"&&enough&&elbows.length>=frames.length*protocol.minCoverage&&span(elbows)>=20){primary=clamp((quant(elbows,.95)-90)*2);score("extension","Extensão observada",primary,"2 pts por grau acima de 90°; não avalia precisão ou acerto.")}
+ else if(["plank","posture"].includes(protocol.type)&&enough){
+ if(protocol.type==="plank"){const horizontal=full.filter(r=>r.h&&r.s&&r.a&&Math.abs(r.s[0]-r.a[0])>Math.abs(r.s[1]-r.a[1])&&r.body>=155);const hold=duration*horizontal.length/frames.length;add("hold","Tempo estimado com alinhamento",hold,"s");if(hold>=1&&duration>=19){primary=Math.min(hold,20)*4;score("hold","Prancha alinhada",primary,"4 pts por segundo observado; não é diagnóstico postural.")}else warnings.push("Grave aproximadamente 20 s de prancha com corpo inteiro visível, de lado.")}
  else {add("alignment","Alinhamento médio do corpo",avg(alignment),"°");warnings.push("Postura e oscilação medidas; não há regra validada para nota específica deste exercício.")}
  }else warnings.push("Métricas corporais parciais. A métrica específica do catálogo ainda não pode ser comprovada por este protocolo.")
  if(exercise.needs==="ball"||exercise.needs==="target"){
