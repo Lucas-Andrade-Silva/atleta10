@@ -85,8 +85,8 @@ node benchmarks/synthetic-jump.mjs        # benchmark sintético de salto (ci.ym
 npm install --no-save --package-lock=false @playwright/test@1.56.1
 npx playwright install chromium
 npm run build && npx playwright test --config tests/e2e/playwright.config.ts
-# Banco: scripts SQL em tests/database/ rodam com psql contra um PostgreSQL 17 descartável (database-qa.yml)
-psql -v ON_ERROR_STOP=1 -d <banco_descartavel> -f tests/database/app-v2.sql
+# Banco: as suítes de tests/database/, na mesma ordem do database-qa.yml, contra um PostgreSQL 17 descartável (exige psql)
+DATABASE_URL=postgres://postgres:senha@localhost:5432/postgres npm run test:db
 ```
 
 Sem variáveis de ambiente, a API de demo roda em **modo local** (sem persistência remota). Com `NEXT_PUBLIC_SUPABASE_URL`/`NEXT_PUBLIC_SUPABASE_ANON_KEY` (login) e `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` (somente servidor) no projeto dedicado, sessões usam cookie HttpOnly e persistência idempotente — veja [`.env.example`](.env.example) e [`supabase/README.md`](supabase/README.md). A lista completa de variáveis está na seção 5.10 da [documentação](docs/documentacao.md).
