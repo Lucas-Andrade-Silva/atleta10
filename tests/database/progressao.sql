@@ -26,6 +26,7 @@ grant usage on schema auth, storage to anon, authenticated;
 \ir ../../supabase/migrations/20261128120000_atleta10_app_v2.sql
 \ir ../../supabase/migrations/20261129120000_atleta10_progressao.sql
 \ir ../../supabase/migrations/20261212140000_exercise_unlocked_self.sql
+\ir ../../supabase/migrations/20261212150000_activities_check_unlocked_search_path.sql
 
 insert into auth.users values
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"display_name":"Ana","adult_confirmed":"true","sport":"volleyball"}'),
@@ -111,6 +112,10 @@ begin
   if not exists (select 1 from pg_proc where oid = 'public.exercise_unlocked(uuid, text)'::regprocedure
                  and proconfig @> array['search_path=""']) then
     raise exception 'exercise_unlocked deveria fixar search_path vazio';
+  end if;
+  if not exists (select 1 from pg_proc where oid = 'public.activities_check_unlocked()'::regprocedure
+                 and proconfig @> array['search_path=""']) then
+    raise exception 'activities_check_unlocked deveria fixar search_path vazio';
   end if;
 end $$;
 
