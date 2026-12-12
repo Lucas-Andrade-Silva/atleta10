@@ -7,12 +7,12 @@
 - Critérios: BRIEF.md/RUBRIC.md; 3 blocos iguais, top 10/66, empate por envio anterior, penalidade site/repo. Slides 6–10 ausentes.
 - Materiais e ferramentas liberados segundo confirmação da equipe; respeitar dados, licenças e privacidade; confirmar detalhes de envio.
 - Repositório: Lucas-Andrade-Silva/atleta10; integração dev; PRs exclusivamente dev
-- Envio / judge / formato / prazo / confirmação: PENDENTE
+- Envio / judge / formato / prazo / confirmação: PENDENTE (humano); URL provável https://atleta10.vercel.app; branch de produção provável main (não confirmada)
 - Integrador: DEV-1; responsável pelo relógio/envio: DEV-4 (adaptar)
 - Base inspecionada: 80b2992fedc3c5fedf4f18a98464c4f0df9e253f; atualizar base de trabalho após merge
 - Contrato versão: PENDENTE
-- Último checkpoint: PENDENTE
-- Última baseline verde: PENDENTE
+- Último checkpoint: 12/12 11:45 BRT, dev@bd7add1 (T10)
+- Última baseline verde: dev@bd7add1 (CI #29–#37 verdes; npm test 83/83 local em ce168a0)
 - Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
 - Fonte: transcrição parcial em BRIEF.md; esclarecimentos a registrar.
 
