@@ -27,7 +27,7 @@ export default function SignUp() {
     if (!isComplete(a)) { router.replace("/onboarding"); return; }
     setAnswers(a);
   }, [router]);
-  useEffect(() => { if (session) router.replace("/"); }, [session, router]);
+  useEffect(() => { if (session) router.replace("/treinos"); }, [session, router]);
 
   // Cria a conta no Supabase enviando junto as respostas iniciais e o nome. O banco cria o perfil
   // a partir desses dados e recusa a conta sem a confirmação de 18 anos. Se o Supabase exigir
@@ -48,7 +48,7 @@ export default function SignUp() {
     setBusy(false);
     if (err) { setError(friendlyError(err.message)); return; }
     clearAnswers();
-    if (data.session) router.replace("/");
+    if (data.session) router.replace("/treinos");
     else setSentTo(email.trim());
   };
 

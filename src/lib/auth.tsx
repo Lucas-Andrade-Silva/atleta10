@@ -115,7 +115,7 @@ export function useRequireAuth({ redirect = true }: { redirect?: boolean } = {})
   const auth = useAuth();
   const router = useRouter();
   useEffect(() => {
-    if (redirect && !auth.loading && !auth.session) router.replace("/bem-vindo");
+    if (redirect && !auth.loading && !auth.session) router.replace("/");
   }, [redirect, auth.loading, auth.session, router]);
   return { ...auth, ready: !auth.loading && !!auth.session && !!auth.profile };
 }

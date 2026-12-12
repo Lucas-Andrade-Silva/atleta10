@@ -15,7 +15,7 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  useEffect(() => { if (session) router.replace("/"); }, [session, router]);
+  useEffect(() => { if (session) router.replace("/treinos"); }, [session, router]);
 
   // Envia e-mail e senha ao Supabase. Em caso de erro, mostra a mensagem traduzida para o atleta.
   const submit = async (e: FormEvent) => {
@@ -26,13 +26,13 @@ export default function SignIn() {
     const { error: err } = await sb.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
     if (err) setError(friendlyError(err.message));
-    else router.replace("/");
+    else router.replace("/treinos");
   };
 
   return (
     <main className="flow">
       <div className="flow-head">
-        <Link className="icon-btn" href="/bem-vindo" aria-label="Voltar"><CaretLeft size={24} weight="bold" /></Link>
+        <Link className="icon-btn" href="/" aria-label="Voltar"><CaretLeft size={24} weight="bold" /></Link>
       </div>
       <form className="flow-step" onSubmit={submit}>
         <p className="t-caps">De volta</p>

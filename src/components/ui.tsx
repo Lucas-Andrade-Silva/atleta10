@@ -11,7 +11,7 @@ import { avatarUrl } from "@/lib/supabase";
 
 // As quatro abas do app, com o endereço e o ícone de cada uma.
 const TABS = [
-  { href: "/", label: "Treinos", Icon: SneakerMove },
+  { href: "/treinos", label: "Treinos", Icon: SneakerMove },
   { href: "/ranking", label: "Ranking", Icon: Ranking },
   { href: "/evolucao", label: "Evolução", Icon: ClockCounterClockwise },
   { href: "/perfil", label: "Perfil", Icon: IdentificationCard },
@@ -23,8 +23,8 @@ export function TabBar() {
   return (
     <nav className="tabbar" aria-label="Navegação principal">
       {TABS.map(({ href, label, Icon }) => {
-        const active = href === "/"
-          ? path === "/" || path.startsWith("/treinos") || path.startsWith("/exercicio")
+        const active = href === "/treinos"
+          ? path === href || path.startsWith("/treinos/") || path.startsWith("/exercicio/")
           : path.startsWith(href);
         return (
           <Link key={href} href={href} aria-label={label} aria-current={active ? "page" : undefined} className="tab">

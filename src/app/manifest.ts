@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Atleta10",
     description: "Salta. Evolui. Aparece.",
     id: "/",
-    start_url: "/",
+    start_url: "/treinos",
     scope: "/",
     display: "standalone",
     background_color: "#FFFFFF",

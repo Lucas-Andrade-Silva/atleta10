@@ -24,7 +24,7 @@ export default function GroupPage() {
       <div className="dark">
         <main className="dark-shell">
           <header className="topbar">
-            <Link href="/" className="icon-btn" aria-label="Voltar aos treinos"><CaretLeft size={22} weight="bold" /></Link>
+            <Link href="/treinos" className="icon-btn" aria-label="Voltar aos treinos"><CaretLeft size={22} weight="bold" /></Link>
             <Coins value={profile.coins} dark />
           </header>
           {!group ? <p className="muted">Trilha não encontrada.</p> : (
