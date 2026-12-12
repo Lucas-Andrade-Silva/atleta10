@@ -98,7 +98,7 @@ Nenhuma variável é obrigatória para instalar, testar e fazer o build. Sem ela
 | Variável | Onde é lida | Sem ela |
 |---|---|---|
 | NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY | src/lib/supabase.ts e rotas de voz | o app roda sem login, ranking e perfil, com aviso na tela |
-| SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY, só no servidor | src/lib/demo-store.ts | a rota /api/demo roda em modo local, sem persistência; definir só uma das duas gera o erro INCOMPLETE_DATABASE_CONFIG |
+| SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY, só no servidor | src/lib/demo-store.ts e rotas de voz | a rota /api/demo roda em modo local, sem persistência, e definir só uma das duas gera o erro INCOMPLETE_DATABASE_CONFIG; sem a chave de serviço, as rotas de voz respondem VOICE_NOT_CONFIGURED |
 | VOICE_REALTIME_ENABLED, OPENAI_API_KEY e OPENAI_REALTIME_MODEL | src/app/api/voice/session/route.ts | a voz pela OpenAI responde VOICE_DISABLED; o modelo padrão é gpt-realtime-2.1 |
 | NEXT_PUBLIC_VOICE_PROVIDER | src/hooks/use-voice-coach.ts | usa a OpenAI; com eleven, usa a ElevenLabs |
 | VOICE_ELEVENLABS_ENABLED, ELEVENLABS_API_KEY, ELEVENLABS_AGENT_ID e ELEVENLABS_VOICE_ID | src/app/api/voice/eleven/route.ts e src/engine/voice | a voz pela ElevenLabs responde ELEVEN_NOT_CONFIGURED |
