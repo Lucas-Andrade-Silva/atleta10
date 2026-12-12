@@ -10,3 +10,5 @@
 - Avaliação/métrica, baseline e condições de aprovação:
 - Riscos, fallback e condições de parada:
 - Revisões necessárias e handoff:
+
+- IDs Sxx/Cxx/Pxx, benefício real, baseline/medição, impacto cruzado e C04:
