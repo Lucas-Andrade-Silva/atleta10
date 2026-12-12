@@ -2,8 +2,16 @@ import { test, expect } from "@playwright/test";
 
 // Sem Supabase configurado no CI: cobre o caminho de quem ainda não tem conta.
 
-test("sem login, o app manda para as boas-vindas", async ({ page }) => {
-  for (const path of ["/", "/ranking", "/evolucao", "/perfil", "/treinos/v-impulsao", "/exercicio/v-bloqueio"]) {
+test("sem login, a raiz apresenta o Atleta10 sem redirecionar", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1, name: /vôlei e basquete/i })).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("link", { name: "Começar grátis" }).first()).toHaveAttribute("href", "/onboarding");
+  await expect(page.getByRole("heading", { name: "Como funciona" })).toBeVisible();
+});
+
+test("sem login, as telas da conta mandam para as boas-vindas", async ({ page }) => {
+  for (const path of ["/ranking", "/evolucao", "/perfil", "/treinos/v-impulsao", "/exercicio/v-bloqueio"]) {
     await page.goto(path);
     await expect(page).toHaveURL(/\/bem-vindo$/, { timeout: 15000 });
   }

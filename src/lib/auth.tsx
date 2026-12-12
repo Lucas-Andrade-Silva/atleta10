@@ -110,13 +110,13 @@ export function useAuth() {
   return ctx;
 }
 
-/** Login obrigatório: sem sessão, a pessoa vai para as boas-vindas. */
-export function useRequireAuth() {
+/** Login obrigatório: sem sessão, a pessoa vai para as boas-vindas (exceto com redirect: false). */
+export function useRequireAuth({ redirect = true }: { redirect?: boolean } = {}) {
   const auth = useAuth();
   const router = useRouter();
   useEffect(() => {
-    if (!auth.loading && !auth.session) router.replace("/bem-vindo");
-  }, [auth.loading, auth.session, router]);
+    if (redirect && !auth.loading && !auth.session) router.replace("/bem-vindo");
+  }, [redirect, auth.loading, auth.session, router]);
   return { ...auth, ready: !auth.loading && !!auth.session && !!auth.profile };
 }
 

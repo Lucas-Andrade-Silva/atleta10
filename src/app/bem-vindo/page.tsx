@@ -24,7 +24,7 @@ export default function Welcome() {
       </div>
       <div className="welcome-body">
         <h1 className="welcome-title">Salta.<span>Evolui.</span><em>Aparece.</em></h1>
-        <p className="t-callout">Treinos de vôlei e basquete medidos pela câmera do celular. Ganhe moedas, suba de divisão e desafie seus amigos.</p>
+        <p className="t-callout">Treino de vôlei e basquete para quem treina sozinho: trilhas com vídeo de referência, guia de câmera no celular e ranking em ligas ou com seus amigos.</p>
         <Link href="/onboarding" className="btn btn-lime">Começar <ArrowRight size={20} weight="bold" /></Link>
         <Link href="/entrar" className="btn btn-ghost" style={{ marginTop: 6 }}>Já tenho conta</Link>
         <Link href="/download" className="btn btn-ghost">Instalar o Atleta10</Link>

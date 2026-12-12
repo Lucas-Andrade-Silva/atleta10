@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Lightning, Timer } from "@phosphor-icons/react";
 import Gate from "@/components/gate";
+import Landing from "@/components/landing";
 import { CoachArt } from "@/components/exercise-media";
 import { YouTubeClip } from "@/components/youtube-clip";
 import { clipFor } from "@/lib/clips";
@@ -77,5 +78,6 @@ function Home({ profile }: { profile: Profile }) {
 
 // A tela só aparece com o atleta logado e o perfil carregado.
 export default function Page() {
-  return <Gate>{profile => <Home profile={profile} />}</Gate>;
+  // Quem não entrou vê a apresentação pública do Atleta10 na própria raiz, sem redirecionamento.
+  return <Gate anonymous={<Landing />}>{profile => <Home profile={profile} />}</Gate>;
 }
