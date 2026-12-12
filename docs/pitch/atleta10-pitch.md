@@ -12,13 +12,13 @@ Equipe FilasOff · Hack Brasil 2026
 
 _Imagem: Tela inicial real do Atleta10 com a missão do dia e as trilhas de treino_
 
-## Slide 2 — Quem joga vôlei ou basquete no Brasil treina sem treinador, sem medida e paga caro para ser visto
+## Slide 2 — Quem treina vôlei ou basquete sozinho não tem como medir a evolução nem ser visto sem pagar caro
 
 3,5 mi
 
 pessoas deixaram de jogar vôlei, basquete ou handebol (84,4% mulheres).
 
-Falta de tempo foi o motivo mais citado para parar de praticar esporte: 51%.
+Sem acompanhamento nem medida, muita gente desiste no caminho.
 
 Sozinho
 
@@ -70,6 +70,8 @@ Fonte: IBGE, Práticas de esporte e atividade física 2015 (PNAD), 2017. ≈ 1,1
 
 ## Slide 4 — O app já guia o atleta da missão do dia até o exercício com vídeo de referência
 
+Hoje: treino guiado, guia de câmera e ligas. Medição oficial: após validação (slide 10).
+
 1. Missão do dia
 
 2. Trilha por níveis
@@ -114,7 +116,7 @@ EXPERIMENTAL: ainda não gera nota oficial, moedas nem ranking.
 
 Resposta explicada
 
-Cada tentativa é aceita, experimental ou rejeitada com o motivo.
+Cada tentativa sai como experimental, parcial ou recusada, com os avisos que explicam o motivo.
 
 Privacidade e segurança
 
@@ -125,9 +127,9 @@ Privacidade e segurança
 - Funciona como PWA e app Android
 Fonte: documentação do produto (regra RN16: o vídeo gravado nunca sai do aparelho) e testes de banco de dados no CI.
 
-## Slide 6 — De 4,6 milhões de praticantes e ex-praticantes, miramos 2.200 a 8.800 assinantes em 3 anos
+## Slide 6 — De 1,1 milhão de praticantes de vôlei, basquete e handebol, miramos 2.200 a 8.800 assinantes em 3 anos
 
-TAM 4,6 mi
+TAM 1,1 mi
 
 SAM 110–220 mil
 
@@ -137,7 +139,7 @@ SOM
 
 TAM · plano grátis
 
-1,1 mi praticantes (38,8 mi × 2,9%) + 3,5 mi ex-praticantes ≈ 4,6 mi pessoas (IBGE)
+38,8 mi esportistas × 2,9% ≈ 1,1 mi praticantes (IBGE). Potencial adicional: 3,5 mi ex-praticantes
 
 SAM · Pro (hipótese)
 
@@ -181,7 +183,7 @@ Basquete
 
 Aparelho / idioma
 
-Celular Android e web, em português
+Android e navegador, em português
 
 Só iPhone e iPad; sem português na loja BR
 
@@ -191,7 +193,7 @@ Plataforma para equipes
 
 Preço
 
-Treino grátis
+Treino grátis; Pro R$ 19,90/mês (hipótese)
 
 R$ 23,90/mês ou R$ 204,90/ano
 
@@ -199,7 +201,7 @@ Não divulgado
 
 € 2.000 por temporada (plano de equipe mais simples)
 
-Diferencial hoje: grátis, em português, no Android de entrada, com vídeo no celular. Defesa futura: rede de atletas verificados e recrutadores.
+Diferencial: grátis, em Android e navegador, em português, vídeo no celular. Pro R$ 19,90 < HomeCourt R$ 23,90. Defesa futura: rede de atletas e recrutadores.
 
 Fontes: App Store Brasil, HomeCourt (2022) e Global Scout FAQ; Lance!, 27 fev. 2019 (TryoutPlayers); Scouting4U, Basketball analytics pricing. Acesso: 30 nov. 2026.
 
@@ -209,13 +211,13 @@ Pro
 
 R$ 19,90/mês ou R$ 179/ano
 
-Atleta que quer carreira ou bolsa passa a ser visto por recrutadores verificados.
+Abaixo do HomeCourt (R$ 23,90/mês). Atleta que quer carreira é visto por recrutadores verificados.
 
 Recrutadores
 
 Grátis por 12 meses, depois R$ 490/mês
 
-Clubes, universidades e agências encontram atletas com dados padronizados.
+Bem abaixo do Scouting4U (€ 2.000 por temporada). Encontram atletas com dados padronizados.
 
 Patrocínio
 
@@ -229,7 +231,7 @@ Unit economics (hipóteses)
 - Margem de contribuição: R$ 10,41/mês
 - LTV ≈ R$ 146 (14 meses); CAC até R$ 45; LTV/CAC 3,2
 - Equilíbrio: ≈ 2.700 assinantes Pro, ou ≈ 1.750 com 20 recrutadores pagantes
-Fonte: plano de negócio da equipe (docs/documentacao.md, seção 3.1.5); custo fixo estimado R$ 28 mil/mês. Nada foi testado com clientes; a área profissional ainda não foi construída.
+Fontes: plano de negócio (docs/documentacao.md, 3.1.5); App Store BR HomeCourt (2022); Scouting4U pricing. Custo fixo estimado R$ 28 mil/mês. Nada foi testado com clientes; a área profissional ainda não foi construída.
 
 ## Slide 9 — O produto está no ar e testado, mas ainda não temos usuários pagantes nem pilotos
 
@@ -239,7 +241,7 @@ exercícios e trilhas publicados no app web e no Android 1.0.0
 
 CI verde
 
-testes de unidade, integração, navegador e banco em cada mudança
+testes automatizados (unidade, integração, navegador, banco) e CI verdes em 12/12/2026
 
 RLS
 
@@ -284,19 +286,27 @@ Marcas financiam seletivas. Meta: equilíbrio com ≈ 2.700 assinantes Pro.
 
 Fonte: metas de validação do plano (docs/documentacao.md, seções 3.1.10, 6.4 e 8). São metas, não resultados.
 
-## Slide 11 — Um time de quatro pessoas publicou app web, Android e CI em pouco mais de uma semana
+## Slide 11 — Um time de quatro pessoas publicou app web, Android e CI em duas semanas (17–30 nov. 2026)
 
-[NOMES E PAPÉIS — preencher pelo time]
+Pablo Marchina
 
-[NOMES E PAPÉIS — preencher pelo time]
+Plano de desenvolvimento, primeira versão do app, motor de medição do salto e versão Android
 
-[NOMES E PAPÉIS — preencher pelo time]
+Lucas Andrade
 
-[NOMES E PAPÉIS — preencher pelo time]
+Segunda versão do app (trilhas, ranking, guia de câmera), publicação e repositório
 
-Frentes: visão computacional e medição · interface · servidor e banco de dados · produto, negócio e documentação.
+Jessica Ferreira Alves
 
-Equipe FilasOff. Fonte: docs/documentacao.md, seções 2.1 e 8.
+Plano de negócio, públicos, riscos, metas de validação e personas
+
+João Paulo
+
+Documentação geral e comentários que explicam o código
+
+Repositório criado em 17 nov.; app publicado e Android 1.0.0 em 30 nov. 2026. Frentes: medição · interface · servidor e banco · produto e negócio.
+
+Equipe FilasOff. Fonte: docs/documentacao.md, seções 2.1, 2.2 e 7.
 
 ## Slide 12 — Pedimos parceiros para validar a medição com atletas reais nos próximos 90 dias
 
@@ -316,7 +326,7 @@ Treinadores e recrutadores
 
 Conversas para validar o lado profissional antes de construí-lo.
 
-Em troca: resultados agregados e anônimos, publicados com o método. Experimente: atleta10.vercel.app
+Decisão: se o erro médio ficar em até 3 cm a 30 fps (meta do plano), ativamos nota e moedas; senão, ajustamos o método e repetimos. Em troca: resultados agregados e anônimos. atleta10.vercel.app
 
 Plano descrito em docs/documentacao.md, seção 6.4 (protocolo, consentimento e anonimização). Ainda não há parceiros confirmados.
 
