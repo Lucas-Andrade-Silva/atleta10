@@ -101,7 +101,8 @@ Nenhuma variável é obrigatória para instalar, testar e fazer o build. Sem ela
 | SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY, só no servidor | src/lib/demo-store.ts e rotas de voz | a rota /api/demo roda em modo local, sem persistência, e definir só uma das duas gera o erro INCOMPLETE_DATABASE_CONFIG; sem a chave de serviço, as rotas de voz respondem VOICE_NOT_CONFIGURED |
 | VOICE_REALTIME_ENABLED, OPENAI_API_KEY e OPENAI_REALTIME_MODEL | src/app/api/voice/session/route.ts | a voz pela OpenAI responde VOICE_DISABLED; o modelo padrão é gpt-realtime-2.1 |
 | NEXT_PUBLIC_VOICE_PROVIDER | src/hooks/use-voice-coach.ts | usa a OpenAI; com eleven, usa a ElevenLabs |
-| VOICE_ELEVENLABS_ENABLED, ELEVENLABS_API_KEY, ELEVENLABS_AGENT_ID e ELEVENLABS_VOICE_ID | src/app/api/voice/eleven/route.ts e src/engine/voice | a voz pela ElevenLabs responde ELEVEN_NOT_CONFIGURED |
+| VOICE_ELEVENLABS_ENABLED, ELEVENLABS_API_KEY e ELEVENLABS_AGENT_ID | src/app/api/voice/eleven/route.ts e src/engine/voice | a voz pela ElevenLabs responde ELEVEN_NOT_CONFIGURED |
+| ELEVENLABS_VOICE_ID | src/engine/voice/eleven-config.mjs e scripts/create-eleven-agent.mjs | opcional no app: se definida, a voz do agente precisa ser essa; obrigatória para o script que cria o agente |
 | VOICE_DEMO_LOCAL_ENABLED | scripts/check-eleven-env.mjs, pela função de src/engine/voice/eleven-env.mjs | o script de checagem local marca a demonstração como pendente; não muda o app |
 | ANDROID_APK_VERSION | src/app/download/page.tsx | a página de download não oferece o APK |
 | ANDROID_CERT_SHA256 | src/app/.well-known/assetlinks.json/route.ts | o assetlinks.json sai vazio e o app Android abre como navegador comum |
