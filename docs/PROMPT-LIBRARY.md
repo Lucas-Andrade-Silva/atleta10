@@ -60,3 +60,15 @@ Use somente quando autorizado. Os sete comandos principais são o fluxo primári
 
 ## P19 — Contingência
 > Siga somente regras e recursos permitidos. Não carregar material prévio proibido. Manualmente organize requisitos, donos, contratos, testes, integração, revisão, prazo e entrega. Não invente acesso, resultados ou autorização.
+
+## P20 — Diagnóstico Firecrawl/Gemini (site)
+> Leia BRIEF, RUBRIC e evaluation/SITE.md. Teste URL anônima, extração Firecrawl se disponível, HTML, metadata, mobile, TTFB/bytes. Avalie S01–S09; S08 clareza/comunicação/valor separados. Cite conteúdo extraído, medições, versão e limitações; sem nota oficial. Proponha 3 melhorias por ganho/risco. Não contornar auth.
+
+## P21 — Diagnóstico Devin (repo)
+> Leia REPOSITORY e CONSISTENCY. No SHA indicado, avalie C01–C04: build/teste/execução, segurança, arquitetura e relação com URL. Evidências arquivo/linha e comando real, severidade, correção mínima, risco e esforço. Não editar código; não acessar dados de terceiros. Não atribuir resultado ao Devin sem execução real.
+
+## P22 — Avaliação de pitch independente
+> Leia PITCH e RUBRIC. Avalie somente o deck fornecido, P01–P08, slide/trecho, legibilidade, credibilidade e consistência. Nota interna opcional 0–5 por critério observado, pontos positivos/negativos e próximos passos. Distingua simulado/real/estimado; não invente tração. Gemini/Nemotron em execuções independentes se disponíveis; registrar modelo, versão, hash; fallback identificado.
+
+## P23 — Otimização por bloco e consistência
+> Leia RESULTS/STRATEGY/CONSISTENCY. Compare site, repo e deck; priorize P0 e C04. Para melhorias P1, estime ganho por bloco, confiança, minutos totais e risco. Defina teste antes/depois, dono e paths; não editar fora de tarefa. Preserve SHA, URL e claims; envio antecipado após três entregáveis válidos.

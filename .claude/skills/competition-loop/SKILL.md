@@ -8,6 +8,8 @@ effort: medium
 
 # competition-loop
 
+**Atleta10:** toda tarefa autorizada precisa de IDs Sxx/Cxx/Pxx, ganho esperado, teste comparável e impacto C04. Leia protocolo correspondente em `.engineering/evaluation/`, PRP e RESULTS; não refatore fora do objetivo. T01–T04 são diagnóstico sem edição de produto. Registre fato/hipótese, evidência antes/depois e versão; valide impacto nos outros blocos. Para deck, evidência é versão/hash do artefato; para site, URL/deploy. Revisor diferente do autor; PR base dev.
+
 Argumentos: $ARGUMENTS (DEV-n Txx minutos). Confirme tarefa/dono/branch/base/contrato e tempo real informado. Consulte docs/LOOPS.md e docs/TEAM.md. Acione as skills ce-* necessárias pela ferramenta Skill, com argumentos explícitos; se não disponível, leia `.claude/skills/<nome>/SKILL.md` e aplique as instruções com o contexto desta rodada. Nunca carregue todas. As 7 skills competition-* e ce-drill são manuais.
 
 1. SELECT: selecionar tarefa autorizada com dependências satisfeitas e maior prioridade. Não duplicar dono.

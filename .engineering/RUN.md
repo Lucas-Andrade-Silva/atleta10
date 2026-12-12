@@ -1,22 +1,22 @@
 # Operação da prova — líder + Dev 4
 - Modo: PROVA — materiais prévios autorizados segundo equipe
 - T0 informado pela equipe (ISO com fuso): 2026-12-12T10:00:00-03:00
-- Fim oficial: PENDENTE
+- Fim previsto (4h informadas): 2026-12-12T14:00:00-03:00; confirmar prazo oficial
 - Tempo restante informado pelo relógio humano: PENDENTE
-- Formato: PENDENTE (esperado: case em até 4h; regulamento diz "desafio de programação"; confirmar produto / algoritmo / repo / API / dados)
-- Entregável e critérios específicos do desafio: PENDENTE (há apresentação oral? o que o júri lê ou executa?)
-- IA / internet / materiais prévios / templates / máquinas / ferramentas permitidos: PENDENTE
+- Formato confirmado pela transcrição: continuar Atleta10; site, repo, pitch deck
+- Critérios: BRIEF.md/RUBRIC.md; 3 blocos iguais, top 10/66, empate por envio anterior, penalidade site/repo. Slides 6–10 ausentes.
+- Materiais e ferramentas liberados segundo confirmação da equipe; respeitar dados, licenças e privacidade; confirmar detalhes de envio.
 - Repositório: Lucas-Andrade-Silva/atleta10; integração dev; PRs exclusivamente dev
 - Envio / judge / formato / prazo / confirmação: PENDENTE
 - Integrador: DEV-1; responsável pelo relógio/envio: DEV-4 (adaptar)
-- Base SHA compartilhado: PENDENTE
+- Base inspecionada: 80b2992fedc3c5fedf4f18a98464c4f0df9e253f; atualizar base de trabalho após merge
 - Contrato versão: PENDENTE
 - Último checkpoint: PENDENTE
 - Última baseline verde: PENDENTE
 - Freeze opcionais: T+195; candidato: T+220 (ajustar conforme instruções)
-- Fonte oficial de esclarecimentos: PENDENTE
+- Fonte: transcrição parcial em BRIEF.md; esclarecimentos a registrar.
 
 - KIT_ROOT / PRODUCT_ROOT (locais por máquina, registre em `.engineering/local/WORKSPACE.md`): PENDENTE
 - Modo de workspace: combinado autorizado (raiz do Atleta10)
 - Permissão de enviar enunciado/evidências ao remoto de coordenação: PENDENTE
-- Duração oficial e gates ajustados: PENDENTE
+- Duração informada: 240 min; se fase atrasada, comprimir diagnóstico, não reiniciar relógio.

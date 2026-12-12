@@ -1,5 +1,7 @@
 # Folha de operação — quatro pessoas / quatro horas
 
+**Final Atleta10:** [Central](../.engineering/README.md) e [cronograma específico](../.engineering/EXECUTION.md) prevalecem sobre exemplos genéricos. Site/repo/pitch 1/3 cada; C04 divergência penalizada; deck começa agora; empate por envio anterior. Não repetir fases passadas. 
+
 **Objetivo:** atender todos os obrigatórios e maximizar a rubrica com evidências; não maximizar número de skills. T0 é o início real informado pela organização. Se kit, IA, pesquisa ou material prévio não estiverem autorizados, não os utilize. Não tocar no FilasOff congelado. Esta é a folha única de operação do dia; não substitui enunciado nem regulamento.
 
 ## Antes da prova

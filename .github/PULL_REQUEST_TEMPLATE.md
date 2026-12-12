@@ -11,3 +11,10 @@
 ## Revisão independente (spec → qualidade)
 ## Bloqueios, regressões e próximos passos
 Não incluir dados privados ou segredos. Merge somente após autorização.
+
+## Contribuição para avaliação
+- Blocos / IDs Sxx/Cxx/Pxx:
+- Baseline e benefício esperado (hipótese, não nota oficial):
+- Evidência antes/depois ou validação, SHA/URL/hash:
+- Risco, esforço total, regressões, claims afetados (C04):
+- [ ] Sem métricas, funcionalidades ou prova social inventadas; consistência dos três entregáveis.
