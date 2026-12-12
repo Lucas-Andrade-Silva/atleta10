@@ -1,5 +1,5 @@
 "use client";
-// Página temporária de revisão dos personagens 2D das trilhas (sem login). Remover antes do merge.
+// Tela de revisão dos personagens 2D das trilhas, disponível só em desenvolvimento (ver src/app/dev/layout.tsx).
 import { Athlete2D } from "@/components/athlete-2d";
 import { LegendBust } from "@/components/legend-bust";
 import { legendOf } from "@/lib/legends";

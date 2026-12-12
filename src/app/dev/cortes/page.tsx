@@ -1,5 +1,5 @@
 "use client";
-// Página temporária de revisão dos cortes do YouTube. Remover antes do merge.
+// Tela de revisão dos cortes do YouTube, disponível só em desenvolvimento (ver src/app/dev/layout.tsx).
 // ?scan=<id>&from=<s>&to=<s> mostra 9 pontos do vídeo ao mesmo tempo.
 import { useEffect, useState } from "react";
 import { EXERCISES as ALL } from "@/lib/catalog";
