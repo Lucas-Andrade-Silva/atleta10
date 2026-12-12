@@ -1,0 +1,23 @@
+# Atleta10
+
+> App gratuito de treino de vôlei e basquete para atletas amadores que treinam sozinhos, em português, no navegador do celular. Cadastro para maiores de 18 anos.
+
+Resumo factual do que existe hoje, com o mesmo conteúdo do site.
+
+## Funciona hoje
+- 106 exercícios em 22 trilhas (11 de vôlei, 11 de basquete), organizados por nível, com vídeo de referência e passos.
+- Guia de câmera no celular para posicionar o aparelho antes de gravar.
+- Ligas de até 20 pessoas e grupos privados por código.
+- O vídeo fica no aparelho durante a análise.
+
+## Experimental ou planejado
+- Análise de movimento experimental, no próprio aparelho; em parte dos exercícios gera uma nota experimental, ainda não validada com atletas. Não altera o ranking oficial.
+- Moedas e divisões existem no app, mas o ganho de moedas está desligado.
+- Duelo 1X1: em breve.
+- Atleta10 Pro e plano para recrutadores: em pré-lançamento, sem cobrança por enquanto.
+
+## Páginas
+- [Página inicial](https://atleta10.vercel.app/): proposta, planos, privacidade e perguntas frequentes.
+- [Catálogo de trilhas](https://atleta10.vercel.app/trilhas): todas as trilhas e exercícios, sem login.
+- [Instalar](https://atleta10.vercel.app/download)
+- [Código-fonte](https://github.com/Lucas-Andrade-Silva/atleta10)
