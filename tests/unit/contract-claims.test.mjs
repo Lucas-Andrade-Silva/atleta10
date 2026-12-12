@@ -16,6 +16,8 @@ const PUBLIC_FILES = [
   "src/app/page.tsx",
   "src/app/layout.tsx",
   "src/lib/rafael-knowledge.mjs",
+  "src/lib/landing-faq.ts",
+  "public/llms.txt",
   ...readdirSync(new URL(siteDir, root)).filter(f => f.endsWith(".tsx")).map(f => siteDir + f),
 ];
 
