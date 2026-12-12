@@ -16,7 +16,7 @@ const STATUS = [
 ];
 
 const SHOTS = [
-  { src: "/landing/trilha.webp", alt: "Trilha de impulsão do vôlei com seis níveis e o primeiro exercício liberado" },
+  { src: "/landing/trilha.webp", alt: "Trilha de impulsão do vôlei com seis níveis, três deles liberados" },
   { src: "/landing/exercicio.webp", alt: "Tela de um exercício de bloqueio com vídeo de referência e instruções" },
 ];
 
