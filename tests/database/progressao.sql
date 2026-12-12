@@ -25,9 +25,11 @@ grant usage on schema auth, storage to anon, authenticated;
 
 \ir ../../supabase/migrations/20261128120000_atleta10_app_v2.sql
 \ir ../../supabase/migrations/20261129120000_atleta10_progressao.sql
+\ir ../../supabase/migrations/20261212140000_exercise_unlocked_self.sql
 
 insert into auth.users values
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"display_name":"Ana","adult_confirmed":"true","sport":"volleyball"}');
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '{"display_name":"Ana","adult_confirmed":"true","sport":"volleyball"}'),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '{"display_name":"Bruno","adult_confirmed":"true","sport":"volleyball"}');
 
 do $$
 declare ana uuid := 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
@@ -79,5 +81,37 @@ begin
   end;
 end $$;
 commit;
+
+-- T08: usuário autenticado (Bruno) não consulta o estado de desbloqueio de
+-- outro usuário (Ana) nem o próprio por RPC; só o gatilho usa a função.
+begin;
+set local role authenticated;
+set local request.jwt.claim.sub = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+do $$
+begin
+  begin
+    perform public.exercise_unlocked('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'::uuid, 'v-bloqueio');
+    raise exception 'usuário B não deveria consultar o desbloqueio de A';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    perform public.exercise_unlocked('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'::uuid, 'v-salto-parado');
+    raise exception 'authenticated não deveria executar exercise_unlocked';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+commit;
+
+do $$
+begin
+  if has_function_privilege('anon', 'public.exercise_unlocked(uuid, text)', 'execute')
+     or has_function_privilege('authenticated', 'public.exercise_unlocked(uuid, text)', 'execute') then
+    raise exception 'exercise_unlocked não deveria ser executável por anon/authenticated';
+  end if;
+  if not exists (select 1 from pg_proc where oid = 'public.exercise_unlocked(uuid, text)'::regprocedure
+                 and proconfig @> array['search_path=""']) then
+    raise exception 'exercise_unlocked deveria fixar search_path vazio';
+  end if;
+end $$;
 
 \echo 'progressao: todos os testes passaram'
